@@ -1,0 +1,211 @@
+[
+  {
+    "file": "omar-ink.png",
+    "material": "jacket",
+    "colorway": "burgundy",
+    "layer": "layers/omar-ink.jacket.burgundy.png",
+    "coverage": 0.2522,
+    "size": [
+      601,
+      823
+    ]
+  },
+  {
+    "file": "omar-ink.png",
+    "material": "jacket",
+    "colorway": "forest",
+    "layer": "layers/omar-ink.jacket.forest.png",
+    "coverage": 0.2522,
+    "size": [
+      601,
+      823
+    ]
+  },
+  {
+    "file": "omar-ink.png",
+    "material": "jacket",
+    "colorway": "elite-navy",
+    "layer": "layers/omar-ink.jacket.elite-navy.png",
+    "coverage": 0.2522,
+    "size": [
+      601,
+      823
+    ]
+  },
+  {
+    "file": "omar-ink.png",
+    "material": "jacket",
+    "colorway": "podium-silver",
+    "layer": "layers/omar-ink.jacket.podium-silver.png",
+    "coverage": 0.2522,
+    "size": [
+      601,
+      823
+    ]
+  },
+  {
+    "file": "omar-ink.png",
+    "material": "jacket",
+    "colorway": "champion-crimson",
+    "layer": "layers/omar-ink.jacket.champion-crimson.png",
+    "coverage": 0.2522,
+    "size": [
+      601,
+      823
+    ]
+  },
+  {
+    "file": "omar-3d.png",
+    "material": "jacket",
+    "colorway": "burgundy",
+    "layer": "layers/omar-3d.jacket.burgundy.png",
+    "coverage": 0.0939,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "omar-3d.png",
+    "material": "jacket",
+    "colorway": "forest",
+    "layer": "layers/omar-3d.jacket.forest.png",
+    "coverage": 0.0939,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "omar-3d.png",
+    "material": "jacket",
+    "colorway": "elite-navy",
+    "layer": "layers/omar-3d.jacket.elite-navy.png",
+    "coverage": 0.0939,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "omar-3d.png",
+    "material": "jacket",
+    "colorway": "podium-silver",
+    "layer": "layers/omar-3d.jacket.podium-silver.png",
+    "coverage": 0.0939,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "omar-3d.png",
+    "material": "jacket",
+    "colorway": "champion-crimson",
+    "layer": "layers/omar-3d.jacket.champion-crimson.png",
+    "coverage": 0.0939,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "habiba2-ink.png",
+    "material": "scarf",
+    "colorway": "lilac",
+    "layer": "layers/habiba2-ink.scarf.lilac.png",
+    "coverage": 0.0646,
+    "size": [
+      317,
+      495
+    ]
+  },
+  {
+    "file": "habiba2-ink.png",
+    "material": "scarf",
+    "colorway": "sage",
+    "layer": "layers/habiba2-ink.scarf.sage.png",
+    "coverage": 0.0646,
+    "size": [
+      317,
+      495
+    ]
+  },
+  {
+    "file": "habiba2-ink.png",
+    "material": "scarf",
+    "colorway": "navy",
+    "layer": "layers/habiba2-ink.scarf.navy.png",
+    "coverage": 0.0646,
+    "size": [
+      317,
+      495
+    ]
+  },
+  {
+    "file": "habiba2-3d.png",
+    "material": "scarf",
+    "colorway": "lilac",
+    "layer": "layers/habiba2-3d.scarf.lilac.png",
+    "coverage": 0.0731,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "habiba2-3d.png",
+    "material": "scarf",
+    "colorway": "sage",
+    "layer": "layers/habiba2-3d.scarf.sage.png",
+    "coverage": 0.0731,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "habiba2-3d.png",
+    "material": "scarf",
+    "colorway": "navy",
+    "layer": "layers/habiba2-3d.scarf.navy.png",
+    "coverage": 0.0731,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "zein-3d.png",
+    "material": "sweater",
+    "colorway": "navy",
+    "layer": "layers/zein-3d.sweater.navy.png",
+    "coverage": 0.1605,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "zein-3d.png",
+    "material": "sweater",
+    "colorway": "burgundy",
+    "layer": "layers/zein-3d.sweater.burgundy.png",
+    "coverage": 0.1605,
+    "size": [
+      418,
+      418
+    ]
+  },
+  {
+    "file": "zein-3d.png",
+    "material": "sweater",
+    "colorway": "champion-crimson",
+    "layer": "layers/zein-3d.sweater.champion-crimson.png",
+    "coverage": 0.1605,
+    "size": [
+      418,
+      418
+    ]
+  }
+]
