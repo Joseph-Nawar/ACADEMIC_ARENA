@@ -2,6 +2,37 @@
 
 Keep short. Newest first.
 
+## 2026-11-28 — Illustrated Character Studio V2: first artwork cycle integrated (branch `art/illustrated-intake`, local)
+
+- **Handoff audited:** 126 images, classified in
+  `docs/design/artwork-inventory-2026-11-28.json`.
+  - 12 need correction: the Elite/Podium Omar edits don't line up, 4
+    characters are off the cast plan, and 4 icons have letters or fragments.
+- **Omar interchangeability:** 3 hairstyles × 3 outfits compose cleanly from
+  disjoint slot layers (residual 9–13). The redrawn Elite/Podium edits are
+  rejected (residual 40–70).
+- **Integrated, reusing V2:**
+  - 24 3D characters; Comic is deferred for the 15 new ones.
+  - The optional V2 field `character` and three new tops.
+  - `illustrated.js` wraps the shared renderer, so the studio, podium, top
+    ten and Campus Wins all draw illustrated looks.
+  - Character-first studio.
+  - Omar: 3 hairstyles × 8 hair colours, 3 outfits with colourways.
+  - Habiba2 and Zein colourways; 3 painted scenes; 3 earned frames.
+  - Ownership and reward rules are unchanged.
+- **Migrations:**
+  - The unmerged Release B migration's generated catalogue block is
+    regenerated.
+  - New append-only `202611280001_character_library_3d.sql` (24 keys).
+  - Nothing is applied to any hosted database.
+- **Performance:** demo board load 8.1 MB → 1.1 MB; the classic picker is
+  now lazy.
+- **Status and next steps:**
+  - Full report: `docs/design/illustrated-catalogue-status.md`.
+  - Next artwork: `docs/design/artwork-request-2.md` (reward garments,
+    laurel and cast corrections are the blockers).
+  - Release B hosted gates are still paused.
+
 ## 2026-11-28 — Illustrated V2: artwork intake for externally generated art (branch `art/illustrated-intake`)
 
 - **Owner decisions:**
