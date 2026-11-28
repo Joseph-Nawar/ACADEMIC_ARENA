@@ -111,9 +111,17 @@
     const rect = vb.split(" ").map(Number);
     const parts = [];
     if (options.backdrop !== false) parts.push(scene(config.backdrop, rect, id));
-    for (const rel of layers(config)) {
-      const href = asset(rel);
-      if (href) parts.push(`<image href="${href}" x="0" y="0" width="${SIZE}" height="${SIZE}"/>`);
+    // A character without layers uses its small portrait crop for portraits
+    // (the picker and the top ten), which is a fraction of the full figure.
+    const [cx, cy, size] = entry.portrait;
+    if (entry.portraitImage && (context === "portrait" || context === "face")) {
+      const href = asset(entry.portraitImage);
+      if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
+    } else {
+      for (const rel of layers(config)) {
+        const href = asset(rel);
+        if (href) parts.push(`<image href="${href}" x="0" y="0" width="${SIZE}" height="${SIZE}"/>`);
+      }
     }
     const frame = FRAME_FOR_STICKER[config.sticker];
     if (frame && (context === "portrait" || context === "face") && options.frame !== false) {
@@ -144,6 +152,7 @@
     const list = new Set();
     for (const entry of Object.values(manifest.bases)) {
       if (entry.image) list.add(entry.image);
+      if (entry.portraitImage) list.add(entry.portraitImage);
       if (entry.face) list.add(entry.face);
       for (const group of [entry.hair, entry.top, entry.overlays]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
     }

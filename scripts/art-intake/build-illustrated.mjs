@@ -109,22 +109,30 @@ const bases = {};
 for (const key of C.bases) {
   const native = { ...NATIVE[key] };
   const entry = { native, portrait: portraitOf(key) };
+  // Every character also ships a compressed full figure and a small portrait
+  // crop (the production PNGs stay untouched for the classic look).
+  const production = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
+  const [pcx, pcy, psize] = entry.portrait;
+  const portraitSrc = await cv.call("crop", production, { cx: pcx, cy: pcy, size: psize, out: 200 });
   if (key === "omar") Object.assign(entry, omar);
   else if (overlays[key]) {
-    entry.model = "overlay"; entry.image = `characters/${key}-3d.png`; entry.overlays = {};
+    entry.model = "overlay"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 }); entry.overlays = {};
     for (const [field, map] of Object.entries(overlays[key])) {
       entry.overlays[field] = {};
       for (const [value, file] of Object.entries(map)) entry.overlays[field][value] = await save(`${key}/${field.toLowerCase()}-${value}.webp`, poc(file));
     }
-  } else { entry.model = "image"; entry.image = `characters/${key}-3d.png`; }
+  } else {
+    entry.model = "image"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 });
+    entry.portraitImage = await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+  }
   bases[key] = entry;
 }
 
 // --- Scenes (backdrop items with a painted scene) and reward portrait frames ---
 const scenes = {
-  campus: await save("scenes/campus.webp", dataUrl(path.join(handoff, "backgrounds/campus-plaza.png")), { width: 960, height: 540, cover: true, quality: 0.8 }),
-  night: await save("scenes/night.webp", dataUrl(path.join(handoff, "backgrounds/observatory-terrace.png")), { width: 960, height: 540, cover: true, quality: 0.8 }),
-  hall: await save("scenes/hall.webp", dataUrl(path.join(handoff, "backgrounds/trophy-courtyard.png")), { width: 960, height: 540, cover: true, quality: 0.8 }),
+  campus: await save("scenes/campus.webp", dataUrl(path.join(handoff, "backgrounds/campus-plaza.png")), { width: 800, height: 450, cover: true, quality: 0.7 }),
+  night: await save("scenes/night.webp", dataUrl(path.join(handoff, "backgrounds/observatory-terrace.png")), { width: 800, height: 450, cover: true, quality: 0.7 }),
+  hall: await save("scenes/hall.webp", dataUrl(path.join(handoff, "backgrounds/trophy-courtyard.png")), { width: 800, height: 450, cover: true, quality: 0.7 }),
 };
 const frames = {};
 for (const name of ["elite", "podium", "champion"]) frames[name] = await save(`frames/${name}.webp`, dataUrl(path.join(handoff, "frames", `${name}.png`)), { width: 320, height: 320, quality: 0.9 });
@@ -145,7 +153,7 @@ const total = files.reduce((sum, f) => sum + f.bytes, 0);
 const group = (prefix) => files.filter((f) => f.rel.startsWith(prefix));
 const kb = (list) => `${list.length} files, ${Math.round(list.reduce((s, f) => s + f.bytes, 0) / 1024)} KB (max ${Math.round(Math.max(...list.map((f) => f.bytes)) / 1024)} KB)`;
 console.log(`omar layers: ${kb(group("omar/"))}`);
-console.log(`overlays: ${kb(files.filter((f) => /^(habiba2|zein)\//u.test(f.rel)))}`);
+console.log(`other characters: ${kb(files.filter((f) => !/^(omar|scenes|frames)\//u.test(f.rel)))}`);
 console.log(`scenes: ${kb(group("scenes/"))}`);
 console.log(`frames: ${kb(group("frames/"))}`);
 console.log(`total: ${files.length} files, ${Math.round(total / 1024)} KB`);

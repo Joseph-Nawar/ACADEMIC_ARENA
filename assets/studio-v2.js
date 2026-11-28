@@ -227,6 +227,9 @@
         const some = values.filter((value) => value !== "none");
         next[field] = none[field] && (Math.random() < none[field] || !some.length) ? "none" : pick(none[field] ? some : values);
       }
+      // Stay in the current mode: shuffle the code-built figure, or shuffle
+      // among the illustrated characters and their fitted options.
+      next.character = illustratedMode() ? pick(C.bases) : "none";
       if (illustratedMode(next)) {
         const chosen = next.character;
         Object.assign(next, I.nativeLook(chosen));

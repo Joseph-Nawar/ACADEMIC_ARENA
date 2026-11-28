@@ -329,6 +329,9 @@
       const image = document.createElement("img");
       image.dataset.character = id;
       image.alt = "";
+      // The studio is hidden until opened: don't download 24 full figures on the board.
+      image.loading = "lazy";
+      image.decoding = "async";
       preview.append(image);
       const label = document.createElement("span");
       label.className = "base-name";
@@ -348,6 +351,7 @@
       button.className = "style-option";
       button.dataset.style = key;
       const image = document.createElement("img");
+      image.loading = "lazy";
       image.src = artwork("amara", key);
       image.alt = "";
       const name = document.createElement("span");

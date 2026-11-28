@@ -31,11 +31,11 @@ test("every manifest file exists, is a same-origin asset and fits the size budge
   const files = I.files();
   assert.ok(files.length >= 70, `expected the full prepared set, got ${files.length}`);
   for (const rel of files) {
-    assert.match(rel, /^(characters|avatar-v2\/illustrated)\/[a-z0-9/_.-]+\.(webp|png|jpg)$/u, rel);
+    assert.match(rel, /^avatar-v2\/illustrated\/[a-z0-9/_.-]+\.webp$/u, rel);
     const file = new URL(rel, assets);
     assert.ok(existsSync(file), `${rel} missing`);
     const kb = statSync(file).size / 1024;
-    const budget = rel.startsWith("avatar-v2/illustrated/scenes/") ? 220 : rel.startsWith("characters/") ? 400 : 60;
+    const budget = rel.startsWith("avatar-v2/illustrated/scenes/") ? 160 : rel.endsWith("/full.webp") ? 90 : rel.endsWith("/portrait.webp") ? 25 : 40;
     assert.ok(kb <= budget, `${rel} is ${Math.round(kb)} KB (budget ${budget} KB)`);
   }
   for (const key of C.bases) assert.ok(M.bases[key], `${key} has illustrated art`);
@@ -69,7 +69,7 @@ test("each character's own look validates as free, and draws exactly its own art
     assert.equal(result.ok, true, `${character}: ${JSON.stringify(result.errors)}`);
     const layers = I.layers(config);
     if (M.bases[character].model === "slots") assert.equal(layers.length, 3, character);
-    else assert.deepEqual(layers, [`characters/${character}-3d.png`], `${character} draws its production image`);
+    else assert.deepEqual(layers, [`avatar-v2/illustrated/${character}/full.webp`], `${character} draws its production image (compressed)`);
   }
 });
 
@@ -96,7 +96,7 @@ test("compatibility: only prepared options are available; others draw the charac
   assert.equal(I.available("habiba2", "headwearColor", "c14"), true);
   assert.equal(I.available("habiba2", "headwearColor", "c02"), false);
   // An unprepared choice never fakes art: it draws the character's own.
-  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "hoodie" })), ["characters/kofi-3d.png"]);
+  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "hoodie" })), ["avatar-v2/illustrated/kofi/full.webp"]);
   assert.equal(I.drawn(look({ character: "omar", hair: "afro" }), "hair"), "curltop");
   for (const field of ["backdrop", "sticker"]) for (const character of C.bases) assert.equal(I.available(character, field, "mint"), true);
 });

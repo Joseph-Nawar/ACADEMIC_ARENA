@@ -36,21 +36,27 @@ writeFileSync(fixturePath, JSON.stringify(fixture));
 const s = await serve(out);
 const browser = await chromium.launch();
 const made = [];
+const weights = [];
+const track = (page) => { const seen = new Map(); page.on("response", async (r) => { if (r.request().resourceType() === "image" || /\.(webp|png|jpg|svg)(\?|$)/u.test(r.url())) { try { seen.set(r.url(), (await r.body()).length); } catch {} } }); return seen; };
+const weigh = (seen, label) => { const bytes = [...seen.values()].reduce((a, b) => a + b, 0); weights.push(`${label}: ${seen.size} images, ${Math.round(bytes / 1024)} KB`); seen.clear(); };
 const snap = async (page, name, full = true) => { await page.waitForTimeout(250); await page.screenshot({ path: path.join(shots, name), fullPage: full }); made.push(name); };
 const loaded = (page) => page.waitForFunction(() => [...document.querySelectorAll("svg.aa-illustrated image")].every((img) => {
   const probe = new Image(); probe.src = img.getAttribute("href"); return probe.complete;
 }));
 for (const [device, viewport] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });
+  const seen = track(page);
   const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
   await page.goto(s.url); await page.waitForFunction(() => document.documentElement.dataset.appReady === "true");
-  await loaded(page); await snap(page, `${device}-leaderboard.png`);
+  await loaded(page); await page.waitForLoadState("networkidle"); weigh(seen, `${device} leaderboard (5 illustrated looks + 5 classic)`);
+  await snap(page, `${device}-leaderboard.png`);
   await page.locator('.nav-link[data-page="wins"]').click();
   await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length > 0); await loaded(page);
   await snap(page, `${device}-campus-wins.png`);
   await page.locator('.nav-link[data-page="avatar"]').click();
   await page.locator('[data-look="v2"]').click();
-  await page.locator("#v2-cat-character").click(); await loaded(page);
+  await page.locator("#v2-cat-character").click(); await loaded(page); await page.waitForLoadState("networkidle");
+  weigh(seen, `${device} wins + studio with the 24-character picker`);
   await snap(page, `${device}-studio-characters.png`);
   await page.locator('#v2-options button[aria-label^="Wave"]').click(); await loaded(page);
   await page.locator("#v2-cat-hair").click(); await page.locator('#v2-options button[aria-label^="Textured crop"]').click();
@@ -58,6 +64,7 @@ for (const [device, viewport] of [["desktop", { width: 1440, height: 900 }], ["p
   await snap(page, `${device}-studio-hair.png`);
   await page.locator("#v2-cat-top").click(); await page.locator('#v2-options button[aria-label^="Hoodie"]').click();
   await page.locator('#v2-options button[aria-label="Navy"]').click(); await loaded(page);
+  await page.waitForLoadState("networkidle"); weigh(seen, `${device} choosing Omar, hair, outfit (all options' thumbnails)`);
   await snap(page, `${device}-studio-outfit.png`);
   // Wardrobe before any reward: earned items are locked.
   await page.locator("#v2-tab-wardrobe").click(); await page.locator('[data-wcollection="champion"]').click(); await loaded(page);
@@ -77,4 +84,6 @@ for (const [device, viewport] of [["desktop", { width: 1440, height: 900 }], ["p
   await page.close();
 }
 await browser.close(); s.close();
+writeFileSync(path.join(shots, "weights.txt"), `${weights.join("\n")}\n`);
+console.log(weights.join("\n"));
 console.log(`Screens in ${path.relative(root, shots)}: ${made.join(", ")}`);

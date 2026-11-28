@@ -99,7 +99,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/mariam-3d.png"
+      "image": "avatar-v2/illustrated/mariam/full.webp",
+      "portraitImage": "avatar-v2/illustrated/mariam/portrait.webp"
     },
     "youssef": {
       "native": {
@@ -116,7 +117,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/youssef-3d.png"
+      "image": "avatar-v2/illustrated/youssef/full.webp",
+      "portraitImage": "avatar-v2/illustrated/youssef/portrait.webp"
     },
     "amara": {
       "native": {
@@ -133,7 +135,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/amara-3d.png"
+      "image": "avatar-v2/illustrated/amara/full.webp",
+      "portraitImage": "avatar-v2/illustrated/amara/portrait.webp"
     },
     "tariq": {
       "native": {
@@ -149,7 +152,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/tariq-3d.png"
+      "image": "avatar-v2/illustrated/tariq/full.webp",
+      "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp"
     },
     "habiba2": {
       "native": {
@@ -165,7 +169,7 @@
         262
       ],
       "model": "overlay",
-      "image": "characters/habiba2-3d.png",
+      "image": "avatar-v2/illustrated/habiba2/full.webp",
       "overlays": {
         "headwearColor": {
           "c14": "avatar-v2/illustrated/habiba2/headwearcolor-c14.webp",
@@ -188,7 +192,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/malek-3d.png"
+      "image": "avatar-v2/illustrated/malek/full.webp",
+      "portraitImage": "avatar-v2/illustrated/malek/portrait.webp"
     },
     "nour2": {
       "native": {
@@ -205,7 +210,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/nour2-3d.png"
+      "image": "avatar-v2/illustrated/nour2/full.webp",
+      "portraitImage": "avatar-v2/illustrated/nour2/portrait.webp"
     },
     "zein": {
       "native": {
@@ -221,7 +227,7 @@
         262
       ],
       "model": "overlay",
-      "image": "characters/zein-3d.png",
+      "image": "avatar-v2/illustrated/zein/full.webp",
       "overlays": {
         "topColor": {
           "c13": "avatar-v2/illustrated/zein/topcolor-c13.webp",
@@ -243,7 +249,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/kofi-3d.png"
+      "image": "avatar-v2/illustrated/kofi/full.webp",
+      "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp"
     },
     "salwa": {
       "native": {
@@ -259,7 +266,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/salwa-3d.png"
+      "image": "avatar-v2/illustrated/salwa/full.webp",
+      "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp"
     },
     "dina": {
       "native": {
@@ -277,7 +285,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/dina-3d.png"
+      "image": "avatar-v2/illustrated/dina/full.webp",
+      "portraitImage": "avatar-v2/illustrated/dina/portrait.webp"
     },
     "rami": {
       "native": {
@@ -295,7 +304,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/rami-3d.png"
+      "image": "avatar-v2/illustrated/rami/full.webp",
+      "portraitImage": "avatar-v2/illustrated/rami/portrait.webp"
     },
     "amani": {
       "native": {
@@ -312,7 +322,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/amani-3d.png"
+      "image": "avatar-v2/illustrated/amani/full.webp",
+      "portraitImage": "avatar-v2/illustrated/amani/portrait.webp"
     },
     "jude": {
       "native": {
@@ -328,7 +339,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/jude-3d.png"
+      "image": "avatar-v2/illustrated/jude/full.webp",
+      "portraitImage": "avatar-v2/illustrated/jude/portrait.webp"
     },
     "zahra": {
       "native": {
@@ -345,7 +357,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/zahra-3d.png"
+      "image": "avatar-v2/illustrated/zahra/full.webp",
+      "portraitImage": "avatar-v2/illustrated/zahra/portrait.webp"
     },
     "hassan": {
       "native": {
@@ -364,7 +377,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/hassan-3d.png"
+      "image": "avatar-v2/illustrated/hassan/full.webp",
+      "portraitImage": "avatar-v2/illustrated/hassan/portrait.webp"
     },
     "mira": {
       "native": {
@@ -384,7 +398,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/mira-3d.png"
+      "image": "avatar-v2/illustrated/mira/full.webp",
+      "portraitImage": "avatar-v2/illustrated/mira/portrait.webp"
     },
     "tobi": {
       "native": {
@@ -401,7 +416,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/tobi-3d.png"
+      "image": "avatar-v2/illustrated/tobi/full.webp",
+      "portraitImage": "avatar-v2/illustrated/tobi/portrait.webp"
     },
     "rana": {
       "native": {
@@ -417,7 +433,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/rana-3d.png"
+      "image": "avatar-v2/illustrated/rana/full.webp",
+      "portraitImage": "avatar-v2/illustrated/rana/portrait.webp"
     },
     "leo": {
       "native": {
@@ -435,7 +452,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/leo-3d.png"
+      "image": "avatar-v2/illustrated/leo/full.webp",
+      "portraitImage": "avatar-v2/illustrated/leo/portrait.webp"
     },
     "ines": {
       "native": {
@@ -451,7 +469,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/ines-3d.png"
+      "image": "avatar-v2/illustrated/ines/full.webp",
+      "portraitImage": "avatar-v2/illustrated/ines/portrait.webp"
     },
     "sara": {
       "native": {
@@ -469,7 +488,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/sara-3d.png"
+      "image": "avatar-v2/illustrated/sara/full.webp",
+      "portraitImage": "avatar-v2/illustrated/sara/portrait.webp"
     },
     "ari": {
       "native": {
@@ -487,7 +507,8 @@
         262
       ],
       "model": "image",
-      "image": "characters/ari-3d.png"
+      "image": "avatar-v2/illustrated/ari/full.webp",
+      "portraitImage": "avatar-v2/illustrated/ari/portrait.webp"
     }
   },
   "scenes": {
