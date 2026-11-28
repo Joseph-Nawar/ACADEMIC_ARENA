@@ -5,8 +5,9 @@ import path from "node:path";
 const TYPES = { ".png": "image/png", ".jpg": "image/jpeg", ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".svg": "image/svg+xml", ".css": "text/css", ".webp": "image/webp" };
 export async function serve(root) {
   const server = createServer(async (req, res) => {
-    const file = path.join(root, decodeURIComponent(new URL(req.url, "http://x").pathname));
-    if (!file.startsWith(root)) { res.writeHead(403).end(); return; }
+    const pathname = decodeURIComponent(new URL(req.url, "http://x").pathname);
+    const file = path.join(root, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
+    if (file !== root && !file.startsWith(root + path.sep)) { res.writeHead(403).end(); return; }
     let body;
     try { body = await readFile(file); } catch { res.writeHead(404).end(); return; }
     res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream" }).end(body);

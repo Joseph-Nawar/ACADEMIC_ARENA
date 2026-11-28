@@ -2,6 +2,30 @@
 
 Keep short. Newest first.
 
+## 2026-11-28 — Illustrated V2: artwork intake for externally generated art (branch `art/illustrated-intake`)
+
+- **Owner decisions:**
+  - The production-art proof of concept (`art/production-asset-poc`, `a5ef79c`) is approved.
+  - Both art families are kept.
+  - The procedural directions (`art/character-v2-next`) are reference only.
+  - New art comes from the owner using ChatGPT; Claude integrates it.
+- **Specifications:**
+  - `docs/design/artwork-integration-spec.md`: delivery rules for new characters and for edits.
+  - `docs/design/character-cast-expansion.md`: audit of the 9 and 15 new concepts, for 24 in total.
+  - `docs/design/art-reference/`: style guides and prompt templates.
+- **Tools** (`scripts/art-intake/`, offline, Chromium canvas, no new packages):
+  - `check` and `character`: validate, remove a flat backdrop, normalise, cut portraits, register a candidate.
+  - `edit`: register an edit to the original, extract the layer, inspection page.
+  - `preview`: the real demo build with the candidates.
+  - `verify` and `promotion-draft`.
+  - All were self-tested on simulated deliveries made from production art.
+- **Workspace:** `art-intake/` (git-ignored): reference package, inbox, candidates, edits, preview.
+  - Rebuild the package with `node scripts/art-intake/reference-package.mjs`.
+- **Status:**
+  - No new art has been integrated yet.
+  - Production allowlists, migrations and reward semantics are unchanged.
+  - The outstanding B3 gates (hosted staging, review, PR) are still paused.
+
 ## 2026-11-27 — Release B2: persistence, verified rewards, shared public rendering (branch `release-b/character-studio-v2`)
 
 Status: built and tested locally with fictional data only. Not merged, not

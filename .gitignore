@@ -23,3 +23,6 @@ data/*
 !data/sample-approved-ranks.example.csv
 !data/ranking-upload.template.csv
 !data/ranking-upload.example.csv
+
+# Artwork intake workspace (reference copies, unreviewed generated art)
+/art-intake/
