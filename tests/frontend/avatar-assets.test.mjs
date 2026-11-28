@@ -14,6 +14,9 @@ const listFrom = (source, pattern) => {
 };
 
 const appIds = listFrom(read("assets/app.js"), /const characterIds = \[([^\]]+)\]/u);
+// 3D Cartoon first: characters whose Comic Original art is deferred ship the
+// two 3D files only, and the app shows their 3D art for the Comic family.
+const comicDeferred = new Set(listFrom(read("assets/app.js"), /const comicDeferred = new Set\(\[([^\]]+)\]/u));
 const appLabels = [.../const characterLabels = \[([^\]]+)\]/u.exec(read("assets/app.js"))[1].matchAll(/"([^"]+)"/gu)].map((item) => item[1]);
 const browserIds = listFrom(read("assets/data-access.js"), /const CHARACTER_IDS = new Set\(\[([^\]]+)\]/u);
 const serverIds = listFrom(read("functions/lib/validation.js"), /export const CHARACTER_IDS = new Set\(\[([^\]]+)\]/u);
@@ -93,6 +96,7 @@ test("the legacy CSV importer reuses the BFF allowlist instead of its own copy",
 test("every allowlisted character ships all four files in the delivery format", () => {
   for (const id of appIds) {
     for (const [suffix, parse, valid, maxKb] of FILES) {
+      if (comicDeferred.has(id) && (suffix === "-ink.png" || suffix === "-face.png")) continue;
       const path = new URL(`assets/characters/${id}${suffix}`, root);
       const buffer = readFileSync(path);
       const info = parse(buffer);
@@ -100,6 +104,11 @@ test("every allowlisted character ships all four files in the delivery format", 
       assert.ok(statSync(path).size <= maxKb * 1024, `${id}${suffix} is larger than ${maxKb} KB`);
     }
   }
+});
+
+test("Comic deferral is explicit: only new characters, and never for the original nine", () => {
+  for (const id of comicDeferred) assert.ok(appIds.includes(id), `${id} is allowlisted`);
+  for (const id of ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"]) assert.ok(!comicDeferred.has(id), `${id} keeps its Comic art`);
 });
 
 test("character labels describe a mood, never an identity", () => {

@@ -5,8 +5,8 @@
 //
 //   node scripts/art-intake/intake.mjs check <image> --family ink|cartoon3d
 //   node scripts/art-intake/intake.mjs character <key> --label MOOD [--ink <image>] [--3d <image>]
-//        [--portrait-ink cx,cy,size] [--portrait-3d cx,cy,size] [--force]
-//   node scripts/art-intake/intake.mjs edit <name> --original <production png> --edited <image> --mask <edit mask> [--grow 3]
+//        [--portrait-ink cx,cy,size] [--portrait-3d cx,cy,size] [--frame-3d 0.5] [--provenance text] [--force]
+//   node scripts/art-intake/intake.mjs edit <name> --original <production png> --edited <image> --mask <edit mask> [--grow 3] [--wide]
 //   node scripts/art-intake/intake.mjs preview            (candidates inside the real demo layouts)
 //   node scripts/art-intake/intake.mjs verify             (formats, allowlist safety, V2 + ownership compatibility)
 //   node scripts/art-intake/intake.mjs status <key> candidate|approved|rejected
@@ -64,7 +64,8 @@ async function prepareFamily(cv, key, family, source, override) {
   printReport(`${key} ${family} (${path.basename(source)})`, info, report);
   if (!report.ok && !flag("force")) fail(`${family} delivery rejected; fix the problems above (or pass --force to preview anyway)`);
   const canvasSize = deliveryCanvas(family, keyed.bbox.w / keyed.bbox.h);
-  const placed = await cv.call("place", src, canvasSize);
+  const frameTo = Number(opt(family === "ink" ? "frame-ink" : "frame-3d") ?? 1);
+  const placed = await cv.call("place", src, { ...canvasSize, frameTo });
   const dir = path.join(WORKSPACE, "candidates", key); mkdirSync(dir, { recursive: true });
   const full = path.join(dir, `${key}${f.suffix}`); writeDataUrl(full, placed.png);
   const out = await cv.call("analyze", placed.png);
@@ -73,6 +74,7 @@ async function prepareFamily(cv, key, family, source, override) {
   writeDataUrl(face, await cv.call("crop", placed.png, { ...window, out: f.face.size, backdrop: f.face.backdrop,
     type: f.face.backdrop ? "image/jpeg" : "image/png", quality: f.face.quality }));
   const notes = [...report.fixes, ...report.notes];
+  if (frameTo < 1) notes.push(`full-body delivery cut to the upper ${Math.round(frameTo * 100)} % of the figure (production upper-body framing)`);
   if (placed.upscaled) notes.push("the source was upscaled: deliver a larger image");
   if (placed.limitedBy !== "height") notes.push(`fitted by ${placed.limitedBy}`);
   for (const [file, max] of [[full, f.maxKb], [face, f.face.maxKb]]) if (kb(file) > max) notes.push(`${path.basename(file)} is ${kb(file)} KB (limit ${max} KB)`);
@@ -95,10 +97,13 @@ async function character() {
     entry.families[family] = await prepareFamily(cv, key, family, abs(sources[family]), parseWindow(opt(family === "ink" ? "portrait-ink" : "portrait-3d")));
   }
   await cv.close();
-  entry.complete = Boolean(entry.families.ink && entry.families.cartoon3d);
+  // 3D Cartoon first (owner direction, 2026-11-28): a character is complete
+  // with its 3D art; Comic Original expansion is deferred, not missing.
+  entry.complete = Boolean(entry.families.cartoon3d);
+  entry.comic = entry.families.ink ? "delivered" : "deferred";
   entry.provenance = opt("provenance") || registry[key]?.provenance || "external image tool; licence and human review to be recorded before approval";
   registry[key] = entry; writeRegistry(registry);
-  console.log(`\nRegistered candidate "${key}" (${entry.complete ? "both families" : "one family only: the other is still needed"}). Next: node scripts/art-intake/intake.mjs preview`);
+  console.log(`\nRegistered candidate "${key}" (${entry.complete ? `3D ready, Comic ${entry.comic}` : "3D art still needed"}). Next: node scripts/art-intake/intake.mjs preview`);
 }
 
 async function check() {
@@ -123,7 +128,7 @@ async function edit() {
     editedSrc = await cv.call("keyOut", editedSrc, { color: info.background.color });
     console.log(`~ removed the flat backdrop rgb(${info.background.color.join(",")})`);
   }
-  const result = await cv.call("registerEdit", dataUrl(abs(original)), editedSrc, dataUrl(abs(mask)), { grow: Number(opt("grow") ?? 3) });
+  const result = await cv.call("registerEdit", dataUrl(abs(original)), editedSrc, dataUrl(abs(mask)), { grow: Number(opt("grow") ?? 3), wide: flag("wide") });
   await cv.close();
   const dir = path.join(WORKSPACE, "edits", name); mkdirSync(dir, { recursive: true });
   cpSync(abs(original), path.join(dir, "1-original.png"));
@@ -173,8 +178,10 @@ async function preview() {
   fixture.students.forEach((student, i) => { if (i < keys.length * 2) { student.avatar = keys[i % keys.length]; student.style = i < keys.length ? "ink" : "cartoon3d"; delete student.v2; } });
   fixture.wins.forEach((win, i) => { win.avatar = keys[i % keys.length]; win.style = i % 2 ? "cartoon3d" : "ink"; });
   writeFileSync(fixturePath, JSON.stringify(fixture));
-  for (const key of keys) for (const family of ["ink", "cartoon3d"]) if (!registry[key].families[family]) {
-    for (const suffix of [FAMILIES[family].suffix, FAMILIES[family].face.suffix]) cpSync(path.join(root, "assets/characters", `omar${suffix}`), path.join(out, "assets/characters", `${key}${suffix}`));
+  // Comic deferred: the app shows the character's own 3D art in its place.
+  for (const key of keys) if (!registry[key].families.ink && registry[key].families.cartoon3d) {
+    cpSync(path.join(WORKSPACE, "candidates", key, `${key}-3d.png`), path.join(out, "assets/characters", `${key}-ink.png`));
+    cpSync(path.join(WORKSPACE, "candidates", key, `${key}-3d-face.jpg`), path.join(out, "assets/characters", `${key}-face.png`));
   }
   const { serve } = await import("../art-prep/serve.mjs");
   const { chromium } = await import("playwright");
@@ -230,7 +237,7 @@ async function verify() {
 function status() {
   const registry = readRegistry(); const key = positional; const value = rest.find((arg) => ["candidate", "approved", "rejected"].includes(arg));
   if (!registry[key] || !value) fail("usage: status <key> candidate|approved|rejected");
-  if (value === "approved" && !registry[key].complete) fail("a character needs both families before approval");
+  if (value === "approved" && !registry[key].complete) fail("a character needs its 3D art before approval");
   registry[key].status = value; writeRegistry(registry); console.log(`${key}: ${value}`);
 }
 

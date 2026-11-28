@@ -114,9 +114,17 @@ function pageLibrary() {
   // Trim to the figure and place it on the delivery canvas: bottom-aligned
   // (the figure is cut off at the thigh or hip, like the production art),
   // with the production top margin, centred on the figure box.
-  async function place(src, { width, height, topMargin }) {
+  // frameTo < 1 keeps only the top part of the figure (a full-body delivery is
+  // cut at the waist or hip to match the production upper-body framing).
+  async function place(src, { width, height, topMargin, frameTo = 1 }) {
     const { c: srcC, W, H, im } = await pixels(src); const d = im.data;
-    const box = bbox(d, W, H); if (!box) throw new Error("empty image");
+    const full = bbox(d, W, H); if (!full) throw new Error("empty image");
+    let box = full;
+    if (frameTo < 1) {
+      const y1 = Math.round(full.y0 + full.h * frameTo); let x0 = W; let x1 = -1;
+      for (let y = full.y0; y <= y1; y += 1) for (let x = 0; x < W; x += 1) if (d[(y * W + x) * 4 + 3] > 16) { if (x < x0) x0 = x; if (x > x1) x1 = x; }
+      box = { x0, y0: full.y0, x1, y1, w: x1 - x0 + 1, h: y1 - full.y0 + 1 };
+    }
     const byHeight = (height * (1 - topMargin)) / box.h; const byWidth = width / box.w;
     const k = Math.min(byHeight, byWidth);
     const [c, g] = canvas(width, height);
@@ -139,7 +147,7 @@ function pageLibrary() {
   // Register an edited image back onto the original (scale + offset), using
   // only the protected region (figure pixels outside the editable mask), then
   // extract the edited region as a layer in exact registration.
-  async function registerEdit(originalSrc, editedSrc, maskSrc, { grow = 3, threshold = 30 } = {}) {
+  async function registerEdit(originalSrc, editedSrc, maskSrc, { grow = 3, threshold = 30, wide = false } = {}) {
     const o = await pixels(originalSrc); const e = await pixels(editedSrc); const m = await pixels(maskSrc);
     const W = o.W; const H = o.H; const od = o.im.data; const ed = e.im.data;
     if (m.W !== W || m.H !== H) throw new Error(`mask is ${m.W}x${m.H}, original is ${W}x${H}`);
@@ -166,8 +174,13 @@ function pageLibrary() {
       }
       return sum / pick.length;
     };
-    let best = { s: s0, tx: tx0, ty: ty0, e: err(s0, tx0, ty0) };
-    for (const [ds, dt] of [[0.04, 8], [0.01, 2], [0.0025, 0.5]]) {
+    // Second starting point: the canvas ratio, for tools that keep the framing
+    // but change the silhouette (a shorter hairstyle moves the figure top, so the
+    // box-based guess is off). The better start wins.
+    const sc = W / e.W; const starts = [[s0, tx0, ty0], [sc, 0, H - e.H * sc]];
+    let best = starts.map(([s, tx, ty]) => ({ s, tx, ty, e: err(s, tx, ty) })).sort((a, b) => a.e - b.e)[0];
+    const stages = wide ? [[0.16, 24], [0.04, 8], [0.01, 2], [0.0025, 0.5]] : [[0.04, 8], [0.01, 2], [0.0025, 0.5]];
+    for (const [ds, dt] of stages) {
       const c0 = { ...best };
       for (let i = -4; i <= 4; i += 1) for (let jx = -4; jx <= 4; jx += 1) for (let jy = -4; jy <= 4; jy += 1) {
         const s = c0.s * (1 + i * ds / 4); const tx = c0.tx + jx * dt; const ty = c0.ty + jy * dt;
@@ -292,7 +305,122 @@ function pageLibrary() {
     return closeMask(out(c), originalSrc, radius);
   }
 
-  window.AA = { fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // ---- Slot composition (hair, torso and face regions of one base pose) ----
+  // A slot is a fixed region of the base canvas. Every variant fills the whole
+  // slot (transparency included, so a shorter hairstyle really is shorter),
+  // and the face core always comes from the original. Slots are disjoint, so
+  // any hair variant composes with any outfit variant.
+  const superellipse = (nx, ny, f) => Math.abs((nx - f.cx) / f.rx) ** f.p + Math.abs((ny - f.cy) / f.ry) ** f.p;
+  // Signed distance (px, positive inside) to the face core: a superellipse
+  // minus optional ellipses (e.g. a forelock of the original hair that falls
+  // over the forehead and must belong to the hair slot).
+  const faceSigned = (nx, ny, f, W, H) => {
+    let d = (1 - superellipse(nx, ny, f)) * Math.min(f.rx * W, f.ry * H) / f.p;
+    for (const m of f.minus || []) d = Math.min(d, (((nx - m.cx) / m.rx) ** 2 + ((ny - m.cy) / m.ry) ** 2 - 1) * Math.min(m.rx * W, m.ry * H) / 2);
+    return d;
+  };
+  // Soft mask (0..1): inside the slot spec, feathered by `feather` px.
+  function slotValues(W, H, spec, feather) {
+    const v = new Float32Array(W * H);
+    for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) {
+      const nx = x / W; const ny = y / H; let d = Infinity; // signed distance in px (positive inside)
+      if (spec.face) d = faceSigned(nx, ny, spec.face, W, H);
+      if (spec.above !== undefined) d = Math.min(d, (spec.above - ny) * H);
+      if (spec.below !== undefined) d = Math.min(d, (ny - spec.below) * H);
+      if (spec.notFace) d = Math.min(d, -faceSigned(nx, ny, spec.notFace, W, H));
+      // Rectangles removed from / added to the slot (signed distance, px).
+      const rect = (r) => Math.min(nx - (r.x0 ?? 0), (r.x1 ?? 1) - nx) * W < Math.min(ny - (r.y0 ?? 0), (r.y1 ?? 1) - ny) * H
+        ? Math.min(nx - (r.x0 ?? 0), (r.x1 ?? 1) - nx) * W : Math.min(ny - (r.y0 ?? 0), (r.y1 ?? 1) - ny) * H;
+      for (const r of spec.minusRects || []) d = Math.min(d, -rect(r));
+      for (const r of spec.plusRects || []) d = Math.max(d, Math.min(rect(r), spec.notFace ? -faceSigned(nx, ny, spec.notFace, W, H) : Infinity));
+      v[y * W + x] = feather ? Math.max(0, Math.min(1, 0.5 + d / (2 * feather))) : d >= 0 ? 1 : 0;
+    }
+    return v;
+  }
+  async function slotMask(W, H, spec, feather = 0) {
+    const v = slotValues(W, H, spec, feather); const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) { const k = Math.round(v[p] * 255); im.data.set([k, k, k, 255], p * 4); }
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // A slot layer from a registered variant: colour-matched to the original on
+  // the face core (a per-channel gain and offset, so a re-rendered variant's
+  // lighting matches the base), then clipped to the feathered slot.
+  async function slotLayer(originalSrc, registeredSrc, spec, faceSpec, feather = 3) {
+    const o = await pixels(originalSrc); const r = await pixels(registeredSrc); const W = o.W; const H = o.H;
+    const od = o.im.data; const rd = r.im.data; const face = slotValues(W, H, { face: faceSpec }, 0);
+    const fit = [0, 1, 2].map((k) => {
+      let n = 0; let sx = 0; let sy = 0; let sxx = 0; let sxy = 0;
+      for (let p = 0; p < W * H; p += 1) if (face[p] && od[p * 4 + 3] > 230 && rd[p * 4 + 3] > 230) { const x = rd[p * 4 + k]; const y = od[p * 4 + k]; n += 1; sx += x; sy += y; sxx += x * x; sxy += x * y; }
+      const gain = n ? Math.max(0.8, Math.min(1.25, (n * sxy - sx * sy) / Math.max(1, n * sxx - sx * sx))) : 1;
+      return { gain, offset: n ? (sy - gain * sx) / n : 0 };
+    });
+    let before = 0; let after = 0; let n = 0;
+    for (let p = 0; p < W * H; p += 1) if (face[p] && od[p * 4 + 3] > 230 && rd[p * 4 + 3] > 230) {
+      n += 1; before += Math.hypot(...[0, 1, 2].map((k) => od[p * 4 + k] - rd[p * 4 + k]));
+      after += Math.hypot(...[0, 1, 2].map((k) => od[p * 4 + k] - (rd[p * 4 + k] * fit[k].gain + fit[k].offset)));
+    }
+    const slot = slotValues(W, H, spec, feather); const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) {
+      if (!slot[p]) continue;
+      im.data.set([0, 1, 2].map((k) => Math.max(0, Math.min(255, rd[p * 4 + k] * fit[k].gain + fit[k].offset))), p * 4);
+      im.data[p * 4 + 3] = Math.round(rd[p * 4 + 3] * slot[p]);
+    }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), colourFit: fit.map((f) => [+f.gain.toFixed(3), +f.offset.toFixed(1)]), faceDeltaBefore: before / Math.max(1, n), faceDeltaAfter: after / Math.max(1, n) };
+  }
+  // Original hair pixels that fall inside the face core (curl tips on the
+  // forehead, behind the jaw): dark pixels inside the given zones, grown by `grow` px and feathered.
+  // White = belongs to the hair slot, not the face.
+  async function hairInFace(originalSrc, faceSpec, { zones, lumMax = 95, grow = 2 }) {
+    const o = await pixels(originalSrc); const W = o.W; const H = o.H; const d = o.im.data;
+    const face = faceSpec ? slotValues(W, H, { face: faceSpec }, 0) : null;
+    let v = new Float32Array(W * H);
+    const zoneAt = (x, y) => zones.find((z) => x >= (z.x0 ?? 0) * W && x <= (z.x1 ?? 1) * W && y >= (z.y0 ?? 0) * H && y <= (z.y1 ?? 1) * H);
+    for (let p = 0; p < W * H; p += 1) {
+      const z = (faceSpec === null || face[p]) && d[p * 4 + 3] > 8 ? zoneAt(p % W, Math.floor(p / W)) : null;
+      const chroma = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+      if (z && 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2] < (z.lumMax ?? lumMax) && chroma < (z.chromaMax ?? 255)) v[p] = 1;
+    }
+    for (let pass = 0; pass < grow; pass += 1) { const c = v.slice(); for (let p = W; p < W * H - W; p += 1) v[p] = Math.max(c[p], c[p - 1], c[p + 1], c[p - W], c[p + W]); }
+    const soft = v.slice(); for (let p = W; p < W * H - W; p += 1) soft[p] = (v[p] * 4 + v[p - 1] + v[p + 1] + v[p - W] + v[p + W]) / 8;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) { const k = Math.round(soft[p] * 255); im.data.set([k, k, k, 255], p * 4); }
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // Apply a cut mask to a layer: "remove" multiplies alpha by (1 - cut),
+  // "add" fills the cut area from `fillSrc` (so the layer covers it fully).
+  async function applyCut(layerSrc, cutSrc, mode, fillSrc) {
+    const l = await pixels(layerSrc); const c = await pixels(cutSrc); const f = fillSrc ? await pixels(fillSrc) : null;
+    const d = l.im.data;
+    for (let p = 0; p < l.W * l.H; p += 1) {
+      const k = c.im.data[p * 4] / 255; if (!k) continue;
+      if (mode === "remove") d[p * 4 + 3] = Math.round(d[p * 4 + 3] * (1 - k));
+      else { const a = d[p * 4 + 3] / 255; const na = Math.max(a, k);
+        for (let ch = 0; ch < 3; ch += 1) d[p * 4 + ch] = Math.round((d[p * 4 + ch] * a + f.im.data[p * 4 + ch] * (na - a)) / Math.max(1e-6, na));
+        d[p * 4 + 3] = Math.round(na * 255 * (f.im.data[p * 4 + 3] / 255)); }
+    }
+    l.g.putImageData(l.im, 0, 0); return out(l.c);
+  }
+  async function compose(srcs, W, H) {
+    const [c, g] = canvas(W, H);
+    for (const src of srcs) { const img = await load(src); g.drawImage(img, 0, 0, W, H); }
+    return out(c);
+  }
+
+  // Edge quality: share of opaque pixels on the 1 px image border (a figure
+  // cut off, or a backdrop left behind), and the share of the figure's edge
+  // pixels (partial alpha) that are very light (a white halo from background removal).
+  async function edgeStats(src) {
+    const { W, H, im } = await pixels(src); const d = im.data;
+    let border = 0; let opaque = 0;
+    const at = (x, y) => { border += 1; if (d[(y * W + x) * 4 + 3] > 200) opaque += 1; };
+    for (let x = 0; x < W; x += 1) { at(x, 0); at(x, H - 1); } for (let y = 1; y < H - 1; y += 1) { at(0, y); at(W - 1, y); }
+    let edge = 0; let light = 0;
+    for (let p = 0; p < W * H; p += 1) { const a = d[p * 4 + 3]; if (a > 20 && a < 235) { edge += 1; if (Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) > 225) light += 1; } }
+    return { opaqueBorder: opaque / border, lightHalo: edge ? light / edge : 0 };
+  }
+
+  window.AA = { edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

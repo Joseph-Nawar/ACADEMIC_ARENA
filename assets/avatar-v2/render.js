@@ -904,7 +904,7 @@
   }
 
   // Item colours: fixed for special editions, the student's choice otherwise.
-  const topColors = (ctx) => ({ varsity: ["#22355E", "#F1E6CC"], podiumjacket: ["#E9ECF1", "#C9CED6"], circuithoodie: ["#123B40", "#123B40"], vest: [ctx.c.top, "#F3F0E9"] }[ctx.config.top] || [ctx.c.top, ctx.c.top]);
+  const topColors = (ctx) => ({ varsity: ["#22355E", "#F1E6CC"], podiumjacket: ["#E9ECF1", "#C9CED6"], circuithoodie: ["#123B40", "#123B40"], vest: [ctx.c.top, "#F3F0E9"], college: [ctx.c.top, "#EADFC8"], puffer: [ctx.c.top, "#E8DCC4"] }[ctx.config.top] || [ctx.c.top, ctx.c.top]);
 
   function arms(ctx, sleeves) {
     const { c } = ctx;
@@ -987,6 +987,18 @@
         path(`M${pt(CX - 24, 262)} L${pt(CX + 24, 262)} L${pt(CX + 28, 280)} L${pt(CX - 28, 280)} Z`, ctx.shade("track-c", dark(bodyCol, 0.1)), edge, 2.4) +
         both(line(`M${pt(CX - b.sh + 4, 300)} L${pt(CX - b.waist + 2, 402)}`, light(bodyCol, 0.7), 4)) +
         path(`M${pt(CX - b.hip, 402)} Q${pt(CX, 410)} ${pt(CX + b.hip, 402)} L${pt(CX + b.hip, 416)} Q${pt(CX, 422)} ${pt(CX - b.hip, 416)} Z`, dark(bodyCol, 0.2), edge, 2); break;
+      case "college": body = torsoPath(ctx, 416, 0, "open"); extra = inner("#F3F0E9") + [308, 334, 360, 386].map((y) => circle(CX - 30, y, 3, "#EADFC8")).join("") +
+        path(`M${pt(CX - 26, 262)} L${pt(CX - 16, 280)} L${pt(CX + 16, 280)} L${pt(CX + 26, 262)}`, "none", "#EADFC8", 4) +
+        path(`M${pt(CX - b.hip - 2, 402)} Q${pt(CX, 410)} ${pt(CX + b.hip + 2, 402)} L${pt(CX + b.hip + 2, 416)} Q${pt(CX, 422)} ${pt(CX - b.hip - 2, 416)} Z`, dark(bodyCol, 0.12), edge, 2.4) +
+        line(`M${pt(CX - b.hip, 409)} Q${pt(CX, 415)} ${pt(CX + b.hip, 409)}`, "#EADFC8", 2.4); break;
+      case "denim": body = torsoPath(ctx, 414, 0, "open"); extra = inner("#F3F0E9") +
+        both(path(`M${pt(CX - 52, 300)} h24 v22 h-24 Z`, ctx.shade("denim-pocket", dark(bodyCol, 0.05)), seam, 2)) + both(line(`M${pt(CX - 52, 306)} h24`, seam, 2)) +
+        both(path(`M${pt(CX - 26, 262)} L${pt(CX - 14, 286)} L${pt(CX - 40, 292)} L${pt(CX - 46, 268)} Z`, ctx.shade("collar", light(bodyCol, 0.08)), edge, 2.4)) +
+        line(`M${pt(CX - b.hip, 396)} Q${pt(CX, 402)} ${pt(CX + b.hip, 396)}`, light(bodyCol, 0.35), 2, ' stroke-dasharray="3 3"') +
+        both(line(`M${pt(CX - 26, 270)} L${pt(CX - 24, 410)}`, light(bodyCol, 0.35), 1.6, ' stroke-dasharray="3 3"')); break;
+      case "puffer": body = torsoPath(ctx, 412, 2, "v"); extra = path(`M${pt(CX - 22, 266)} L${pt(CX, 300)} L${pt(CX + 22, 266)} Z`, "#E8DCC4", "#9A958B", 2) +
+        [312, 338, 364, 390].map((y) => line(`M${pt(CX - b.waist - 2, y)} Q${pt(CX, y + 6)} ${pt(CX + b.waist + 2, y)}`, seam, 3)).join("") +
+        line(`M${pt(CX, 300)} V410`, dark(bodyCol, 0.4), 3); break;
       case "varsity": body = torsoPath(ctx, 416, 0, "open"); extra = inner("#F3F0E9") + both(line(`M${pt(CX - 24, 270)} L${pt(CX - 22, 410)}`, "#E7B43C", 5)) + [308, 334, 360, 386].map((y) => circle(CX - 30, y, 3, "#F1E6CC")).join("") +
         path(`M${pt(CX - b.hip - 2, 402)} Q${pt(CX, 410)} ${pt(CX + b.hip + 2, 402)} L${pt(CX + b.hip + 2, 418)} Q${pt(CX, 424)} ${pt(CX - b.hip - 2, 418)} Z`, "#22355E", "#0E1A33", 2.4) + line(`M${pt(CX - b.hip, 410)} Q${pt(CX, 416)} ${pt(CX + b.hip, 410)}`, "#E7B43C", 2.4) +
         path(`M${pt(CX + 34, 300)} h30 v34 h-30 Z`, "#F1E6CC", "#E7B43C", 3) + `<text x="${CX + 49}" y="326" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-size="24" fill="#22355E">A</text>`; break;

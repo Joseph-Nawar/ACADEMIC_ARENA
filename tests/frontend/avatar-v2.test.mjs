@@ -70,9 +70,16 @@ test("the default look validates and every field is required", () => {
     const config = base();
     delete config[field];
     const result = C.validateConfig(config);
+    if (C.OPTIONAL_FIELDS.includes(field)) {
+      // Added after the first V2 looks were saved: omitted means its default.
+      assert.equal(result.ok, true, field);
+      assert.equal(result.config[field], C.DEFAULT_CONFIG[field], field);
+      continue;
+    }
     assert.equal(result.ok, false, field);
     assert.ok(result.errors.some((error) => error.field === field && error.code === "missing"));
   }
+  assert.deepEqual(C.OPTIONAL_FIELDS, ["character"], "only the illustrated character field may be omitted");
 });
 
 test("validation rejects unknown fields, wrong types, bad colours and oversize input", () => {

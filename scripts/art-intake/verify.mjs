@@ -55,14 +55,16 @@ export default async function verifyCandidates(registry, workspace) {
   const report = (ok, message) => { console.log(`${ok ? "✓" : "✗"} ${message}`); if (!ok) failures += 1; };
   const app = readFileSync(path.join(root, "assets/app.js"), "utf8");
   const shipped = [.../const characterIds = \[([^\]]+)\]/u.exec(app)[1].matchAll(/"([a-z0-9]+)"/gu)].map((m) => m[1]);
-  report(JSON.stringify(shipped) === JSON.stringify(PRODUCTION_KEYS), "production allowlist unchanged by the intake workspace");
+  report(JSON.stringify(shipped.slice(0, 9)) === JSON.stringify(PRODUCTION_KEYS), "the original nine stay first and unchanged in the allowlist");
   for (const [key, entry] of Object.entries(registry)) {
     console.log(`\n${key} (${entry.status}, ${entry.label})`);
     for (const e of keyErrors(key, { ...registry, [key]: { ...entry, status: "candidate" } })) report(false, e);
     for (const e of labelErrors(entry.label)) report(false, e);
-    report(!shipped.includes(key), "not yet in any production allowlist (promotion is a separate PR)");
-    report(Boolean(entry.complete), "both art families delivered");
+    console.log(shipped.includes(key) ? "· integrated on this branch (allowlists + migration 202611280001); not released" : "· candidate only (not in any allowlist)");
+    report(Boolean(entry.complete), "3D Cartoon art delivered");
+    if (entry.comic === "deferred") console.log("· Comic Original deferred (owner direction): the app shows the 3D art in its place");
     for (const [suffix, parse, valid, maxKb] of FILE_RULES) {
+      if (entry.comic === "deferred" && (suffix === "-ink.png" || suffix === "-face.png")) continue;
       const file = path.join(workspace, "candidates", key, `${key}${suffix}`);
       if (!existsSync(file)) { report(false, `${key}${suffix} missing`); continue; }
       const info = parse(readFileSync(file));

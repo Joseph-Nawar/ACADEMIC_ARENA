@@ -12,7 +12,7 @@ const shipped = [.../const characterIds = \[([^\]]+)\]/u.exec(app)[1].matchAll(/
 const info = (over = {}) => ({ width: 1024, height: 1536, transparent: 0.6, partial: 0.02, bbox: { x0: 100, y0: 60, x1: 900, y1: 1535, w: 801, h: 1476 },
   background: { transparentBorder: 1, checker: false, solid: false, color: null }, ...over });
 
-test("the intake knows exactly the production cast", () => assert.deepEqual([...PRODUCTION_KEYS], shipped));
+test("the original nine stay first and unchanged in the allowlist", () => assert.deepEqual(shipped.slice(0, 9), [...PRODUCTION_KEYS]));
 
 test("candidate keys are new, safe identifiers", () => {
   assert.deepEqual(keyErrors("zahra"), []);
@@ -36,6 +36,10 @@ test("deliveries: transparent passes; checkerboard and unkeyable backdrops are r
   assert.equal(keyed.ok, true); assert.match(keyed.fixes[0], /backdrop/u);
   const cut = info({ bbox: { x0: 0, y0: 60, x1: 900, y1: 1535, w: 901, h: 1476 } });
   assert.equal(deliveryReport(cut, cut, "ink").ok, false, "a figure cut at the side is refused");
+  const clippedTop = info({ bbox: { x0: 100, y0: 0, x1: 900, y1: 1535, w: 801, h: 1536 } });
+  assert.equal(deliveryReport(clippedTop, clippedTop, "ink").ok, false, "a head cut at the top is refused");
+  const tight = info({ bbox: { x0: 100, y0: 3, x1: 900, y1: 1535, w: 801, h: 1533 } });
+  assert.equal(deliveryReport(tight, tight, "ink").ok, true, "a tight but unclipped top margin is accepted");
   const small = info({ bbox: { x0: 100, y0: 900, x1: 500, y1: 1535, w: 401, h: 636 } });
   assert.equal(deliveryReport(small, small, "ink").ok, false, "a figure too small to downscale cleanly is refused");
 });

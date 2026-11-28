@@ -4,6 +4,7 @@
 // candidate never touches the production allowlists or migrations. Promotion
 // is a separate, reviewed PR (see docs/design/artwork-integration-spec.md).
 
+// The original production cast (the baseline that edits are registered to).
 export const PRODUCTION_KEYS = Object.freeze(["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"]);
 
 // Delivery geometry, measured from the production art (scripts/art-intake/measure.mjs).
@@ -58,8 +59,12 @@ export function deliveryReport(info, usable, family) {
   if (info.transparent < 0.02) fixes.push(`no transparency: the flat backdrop rgb(${bg.color.join(",")}) was removed (check the edges in the preview)`);
   const box = usable.bbox;
   if (!box) { problems.push("the image is empty"); return { ok: false, problems, fixes, notes }; }
-  if (box.y0 < usable.height * 0.005) problems.push("the head touches the top edge: leave a transparent margin above the hair or headwear");
-  if (box.x0 < usable.width * 0.005 || box.x1 > usable.width * 0.995) problems.push("the figure touches a side edge (an arm or bag is cut off): ask for a little more space at the sides");
+  // Opaque pixels on the edge row/column mean the art is cut off; a merely
+  // tight margin is fine (the placer adds the production headroom).
+  if (box.y0 === 0) problems.push("the head is cut off at the top edge: ask for a transparent margin above the hair or headwear");
+  else if (box.y0 < usable.height * 0.005) notes.push("very little space above the head (not clipped): headroom is added when the figure is placed");
+  if (box.x0 === 0 || box.x1 === usable.width - 1) problems.push("the figure is cut off at a side edge (an arm or bag): ask for a little more space at the sides");
+  else if (box.x0 < usable.width * 0.005 || box.x1 > usable.width * 0.995) notes.push("the figure almost touches a side edge (not clipped)");
   const min = MIN_SOURCE_FIGURE_HEIGHT[family];
   if (box.h < min) problems.push(`the figure is only ${box.h} px tall; at least ${min} px is needed for a clean downscale`);
   if (usable.height - 1 - box.y1 > usable.height * 0.02) notes.push("the figure does not reach the bottom edge: it will be bottom-aligned (production figures are cut at the thigh or hip)");

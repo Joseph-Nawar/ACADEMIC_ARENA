@@ -150,9 +150,13 @@
 
   // ---- Board characters (staff-reviewed defaults, 3D family)
   const CHARACTERS = [["omar", "Wave"], ["mariam", "Bold"], ["youssef", "Chill"], ["amara", "Spark"], ["tariq", "Casual"],
-    ["habiba2", "Brave"], ["malek", "Sunny"], ["nour2", "Creative"], ["zein", "Calm"]];
+    ["habiba2", "Brave"], ["malek", "Sunny"], ["nour2", "Creative"], ["zein", "Calm"],
+    ["kofi", "Dreamy"], ["salwa", "Driven"], ["dina", "Cheerful"], ["rami", "Steady"], ["amani", "Playful"], ["jude", "Witty"],
+    ["zahra", "Daring"], ["hassan", "Warm"], ["mira", "Curious"], ["tobi", "Lively"], ["rana", "Clever"], ["leo", "Cool"],
+    ["ines", "Bright"], ["sara", "Kind"], ["ari", "Gentle"]];
   // Visible traits staff must know before choosing; the face-only preview hides them.
-  const CHARACTER_NOTES = { habiba2: "headscarf", zein: "wheelchair user" };
+  const CHARACTER_NOTES = { habiba2: "headscarf", zein: "wheelchair user", salwa: "headscarf", amani: "head wrap", rana: "headscarf",
+    sara: "headscarf", zahra: "wheelchair user", hassan: "cane", ari: "forearm crutches", ines: "prosthetic hand", rami: "hearing aid" };
   let artworkPublication = "";
   let artworkRows = [];
 

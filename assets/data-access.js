@@ -6,7 +6,8 @@
 })(globalThis, function createModule(root) {
   "use strict";
 
-  const CHARACTER_IDS = new Set(["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"]);
+  const CHARACTER_IDS = new Set(["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein",
+    "kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"]);
   const AVATAR_STYLES = new Set(["ink", "cartoon3d"]);
   const TONES = new Set(["mint", "coral", "gold", "paper", "blue", "lilac"]);
   const BADGES = new Set(["✦", "⚡", "♥", "★", ""]);

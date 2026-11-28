@@ -4,13 +4,19 @@
   const $ = (id) => document.getElementById(id);
   const api = window.AcademicArenaDataAccess.createArenaDataAccess();
   const mode = api.mode;
-  const characterIds = ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"];
-  const characterLabels = ["WAVE", "BOLD", "CHILL", "SPARK", "CASUAL", "BRAVE", "SUNNY", "CREATIVE", "CALM"];
+  const characterIds = ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein",
+    "kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"];
+  const characterLabels = ["WAVE", "BOLD", "CHILL", "SPARK", "CASUAL", "BRAVE", "SUNNY", "CREATIVE", "CALM",
+    "DREAMY", "DRIVEN", "CHEERFUL", "STEADY", "PLAYFUL", "WITTY", "DARING", "WARM", "CURIOUS", "LIVELY", "CLEVER", "COOL", "BRIGHT", "KIND", "GENTLE"];
+  // 3D Cartoon first (owner direction, 2026-11-28): these characters have no
+  // Comic Original art yet, so the Comic family shows their 3D art instead.
+  const comicDeferred = new Set(["kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"]);
+  const familyFor = (base, style) => (style === "cartoon3d" || comicDeferred.has(base) ? "cartoon3d" : "ink");
   const styles = { ink: "COMIC ORIGINAL", cartoon3d: "3D CARTOON" };
   const tones = ["mint", "coral", "gold", "paper", "blue", "lilac"];
   const badges = ["✦", "⚡", "♥", "★", ""];
-  const artwork = (base, style = "ink") => `assets/characters/${base}-${style === "cartoon3d" ? "3d" : "ink"}.png`;
-  const faceArtwork = (base, style = "ink") => `assets/characters/${base}-${style === "cartoon3d" ? "3d-face.jpg" : "face.png"}`;
+  const artwork = (base, style = "ink") => `assets/characters/${base}-${familyFor(base, style) === "cartoon3d" ? "3d" : "ink"}.png`;
+  const faceArtwork = (base, style = "ink") => `assets/characters/${base}-${familyFor(base, style) === "cartoon3d" ? "3d-face.jpg" : "face.png"}`;
   // Board artwork: a linked, opted-in student's own character in the style,
   // backdrop and sticker they saved; otherwise the 3D character staff approved
   // for that publication row; with neither, a neutral illustration (never a

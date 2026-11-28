@@ -137,6 +137,9 @@
     "top.thobe": { slot: "top", label: "Thobe", collection: E, rarity: "common", colorable: true, covers: ["bottom"] },
     "top.vest": { slot: "top", label: "Sweater vest", collection: E, rarity: "common", colorable: true },
     "top.track": { slot: "top", label: "Track jacket", collection: E, rarity: "common", colorable: true },
+    "top.college": { slot: "top", label: "College jacket", collection: E, rarity: "common", colorable: true },
+    "top.denim": { slot: "top", label: "Denim jacket", collection: E, rarity: "common", colorable: true },
+    "top.puffer": { slot: "top", label: "Puffer vest", collection: E, rarity: "common", colorable: true },
     "top.varsity": { slot: "top", label: "Elite varsity jacket", collection: "elite", rarity: "rare" },
     "top.podiumjacket": { slot: "top", label: "Podium track jacket", collection: "podium", rarity: "epic" },
     "top.circuithoodie": { slot: "top", label: "Circuit hoodie", collection: "seasonal", rarity: "epic" },
@@ -221,6 +224,16 @@
     { maxPosition: 1, collections: ["elite", "podium", "champion"] },
   ];
 
+  // Illustrated 3D base characters (the same keys as the classic character
+  // allowlist), stored in the "character" field. (Not "base": a classic V1
+  // look already uses that key, and a V1 look is never read as V2.) "none"
+  // draws the code-built figure from the other fields; a character draws that
+  // illustrated person, and the wardrobe fields select the
+  // fitted artwork prepared for it (assets/avatar-v2/illustrated-manifest.js).
+  // Choosing a person is identity: always free.
+  const bases = ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein",
+    "kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"];
+
   // Every config key, its kind and allowed values. Order is the canonical order.
   const fields = {
     skin: { kind: "enum", values: skin.map((_, index) => "s" + String(index + 1).padStart(2, "0")) },
@@ -257,6 +270,7 @@
     backColor: { kind: "enum", values: Object.keys(clothColors) },
     backdrop: { kind: "item", slot: "backdrop" },
     sticker: { kind: "item", slot: "sticker" },
+    character: { kind: "enum", values: ["none", ...bases] },
   };
   for (const field of Object.values(fields)) {
     if (field.kind === "item") field.values = Object.keys(items).filter((key) => items[key].slot === field.slot).map((key) => key.split(".")[1]);
@@ -272,8 +286,10 @@
     hearing: "none", mobility: "none", earrings: "none",
     top: "hoodie", topColor: "c11", bottom: "jeans", bottomColor: "c16", shoes: "sneakers", shoesColor: "c03",
     neck: "none", neckColor: "c05", back: "none", backColor: "c05",
-    backdrop: "mint", sticker: "spark",
+    backdrop: "mint", sticker: "spark", character: "none",
   });
+  // Fields a look saved before they existed may omit (read as their default).
+  const OPTIONAL_FIELDS = Object.freeze(["character"]);
 
   const MAX_CONFIG_BYTES = 1024;
   const itemKey = (field, value) => `${fields[field].slot}.${value}`;
@@ -300,8 +316,8 @@
     for (const key of Object.keys(input)) if (key !== "v" && !Object.hasOwn(fields, key)) errors.push({ field: key, code: "unknown_field" });
     const config = { v: SCHEMA_VERSION };
     for (const [key, field] of Object.entries(fields)) {
-      const value = input[key];
-      if (!Object.hasOwn(input, key)) { errors.push({ field: key, code: "missing" }); continue; }
+      const value = Object.hasOwn(input, key) || !OPTIONAL_FIELDS.includes(key) ? input[key] : DEFAULT_CONFIG[key];
+      if (!Object.hasOwn(input, key) && !OPTIONAL_FIELDS.includes(key)) { errors.push({ field: key, code: "missing" }); continue; }
       if (field.kind === "set") {
         if (!Array.isArray(value) || value.length > field.max || new Set(value).size !== value.length ||
           !value.every((entry) => typeof entry === "string" && field.values.includes(entry))) {
@@ -356,7 +372,7 @@
   });
 
   root.AcademicArenaAvatarCatalog = Object.freeze({
-    SCHEMA_VERSION, MAX_CONFIG_BYTES, DEFAULT_CONFIG, PROVENANCE,
+    SCHEMA_VERSION, MAX_CONFIG_BYTES, DEFAULT_CONFIG, PROVENANCE, OPTIONAL_FIELDS, bases,
     palettes: { skin, hairColors, eyeColors, clothColors, lipColors, frameColors },
     options: { faceShapes, builds, hairstyles, eyeShapes, brows, noses, mouths, facialHair, blush, liner, details },
     items, collections, rarities, rankRewards, fields,
