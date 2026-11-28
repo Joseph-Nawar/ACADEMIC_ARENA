@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+// Screenshots of the illustrated Character Studio in the real (fictional
+// demo) build, desktop and phone: the character picker, hair, outfit, scene,
+// wardrobe states (locked, owned after a fictional verified finish, equipped),
+// and customised characters on the podium, the top ten and Campus Wins.
+// Fictional data only; the board looks are patched into the throwaway build.
+//   node scripts/art-intake/screens.mjs   → test-results/illustrated/*.png
+import { execFileSync } from "node:child_process";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+import "../../assets/avatar-v2/catalog.js";
+import { serve } from "../art-prep/serve.mjs";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const C = globalThis.AcademicArenaAvatarCatalog;
+const out = path.join(root, ".test-build-illustrated");
+const shots = path.join(root, "test-results/illustrated"); mkdirSync(shots, { recursive: true });
+execFileSync(process.execPath, [path.join(root, "scripts/build.mjs"), "--mode", "demo", "--allow-demo-output", "--out-dir", out], { stdio: "ignore" });
+
+// Fictional board: illustrated V2 looks for the podium, two top-ten rows and two wins.
+const look = (changes) => ({ ...C.DEFAULT_CONFIG, details: [], ...changes });
+const fixturePath = path.join(out, "fixtures/demo/academic-arena.json");
+const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+const LOOKS = [
+  look({ character: "omar", hair: "crop", hairColor: "h06", top: "hoodie", topColor: "c13", backdrop: "hall", sticker: "trophy" }),
+  look({ character: "zahra", top: "puffer", topColor: "c15", hair: "braids", mobility: "wheelchair", backdrop: "podium", sticker: "podium" }),
+  look({ character: "tobi", hair: "afro", top: "track", topColor: "c13", backdrop: "spotlight", sticker: "elite" }),
+  look({ character: "sara", headwear: "draped", headwearColor: "c11", glasses: "cateye", top: "cardigan", topColor: "c04", backdrop: "campus", sticker: "star" }),
+  look({ character: "omar", hair: "sidepart", hairColor: "h09", top: "denim", topColor: "c16", backdrop: "night", sticker: "spark" }),
+];
+fixture.students.forEach((student, index) => { if (LOOKS[index]) student.v2 = LOOKS[index]; });
+fixture.wins.forEach((win, index) => { if (index < 2) { win.v2 = LOOKS[index === 0 ? 4 : 1]; } });
+writeFileSync(fixturePath, JSON.stringify(fixture));
+
+const s = await serve(out);
+const browser = await chromium.launch();
+const made = [];
+const snap = async (page, name, full = true) => { await page.waitForTimeout(250); await page.screenshot({ path: path.join(shots, name), fullPage: full }); made.push(name); };
+const loaded = (page) => page.waitForFunction(() => [...document.querySelectorAll("svg.aa-illustrated image")].every((img) => {
+  const probe = new Image(); probe.src = img.getAttribute("href"); return probe.complete;
+}));
+for (const [device, viewport] of [["desktop", { width: 1440, height: 900 }], ["phone", { width: 390, height: 844 }]]) {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 2 });
+  const errors = []; page.on("pageerror", (e) => errors.push(e.message)); page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  await page.goto(s.url); await page.waitForFunction(() => document.documentElement.dataset.appReady === "true");
+  await loaded(page); await snap(page, `${device}-leaderboard.png`);
+  await page.locator('.nav-link[data-page="wins"]').click();
+  await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length > 0); await loaded(page);
+  await snap(page, `${device}-campus-wins.png`);
+  await page.locator('.nav-link[data-page="avatar"]').click();
+  await page.locator('[data-look="v2"]').click();
+  await page.locator("#v2-cat-character").click(); await loaded(page);
+  await snap(page, `${device}-studio-characters.png`);
+  await page.locator('#v2-options button[aria-label^="Wave"]').click(); await loaded(page);
+  await page.locator("#v2-cat-hair").click(); await page.locator('#v2-options button[aria-label^="Textured crop"]').click();
+  await page.locator('#v2-options button[aria-label="Copper"]').click(); await loaded(page);
+  await snap(page, `${device}-studio-hair.png`);
+  await page.locator("#v2-cat-top").click(); await page.locator('#v2-options button[aria-label^="Hoodie"]').click();
+  await page.locator('#v2-options button[aria-label="Navy"]').click(); await loaded(page);
+  await snap(page, `${device}-studio-outfit.png`);
+  // Wardrobe before any reward: earned items are locked.
+  await page.locator("#v2-tab-wardrobe").click(); await page.locator('[data-wcollection="champion"]').click(); await loaded(page);
+  await snap(page, `${device}-wardrobe-locked.png`);
+  // A fictional verified 1st place grants Elite, Podium and Champion.
+  await page.locator("#v2-simulate").selectOption("1");
+  await page.waitForSelector("#v2-celebrate:not([hidden])"); await snap(page, `${device}-reward-unlocked.png`, false);
+  await page.locator("#v2-celebrate-close").click();
+  await page.locator("#v2-tab-create").click(); await page.locator("#v2-cat-scene").click();
+  await page.locator('#v2-options button[aria-label^="Champion hall"]').click();
+  await page.locator('#v2-options button[aria-label^="Champion trophy"]').click(); await loaded(page);
+  await page.locator('[data-frame="board"]').click(); await loaded(page);
+  await snap(page, `${device}-studio-champion-on-board.png`);
+  await page.locator("#v2-tab-wardrobe").click(); await page.locator('[data-wcollection="champion"]').click(); await loaded(page);
+  await snap(page, `${device}-wardrobe-owned-equipped.png`);
+  if (errors.length) console.log(`! ${device}: ${errors.join(" | ")}`);
+  await page.close();
+}
+await browser.close(); s.close();
+console.log(`Screens in ${path.relative(root, shots)}: ${made.join(", ")}`);

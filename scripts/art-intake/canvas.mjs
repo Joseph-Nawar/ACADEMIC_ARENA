@@ -420,7 +420,50 @@ function pageLibrary() {
     return { opaqueBorder: opaque / border, lightHalo: edge ? light / edge : 0 };
   }
 
-  window.AA = { edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Offline colourway: recolours the pixels of a layer that match a material
+  // (hue window or "dark hair"), keeping the original shading: hue and
+  // saturation move to the target, lightness keeps its structure around the
+  // material's own mean (scaled by `contrast`). Everything else is untouched.
+  async function recolorLayer(src, { match, target, contrast = 1 }) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data;
+    const hsl = (r, gg, b) => { r /= 255; gg /= 255; b /= 255; const mx = Math.max(r, gg, b); const mn = Math.min(r, gg, b); const l = (mx + mn) / 2; const dd = mx - mn;
+      if (!dd) return [0, 0, l]; const sat = dd / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((gg - b) / dd) % 6 : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; return [(h * 60 + 360) % 360, sat, l]; };
+    const rgb = (h, sat, l) => { const k = (n) => (n + h / 30) % 12; const a = sat * Math.min(l, 1 - l); const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1))); return [f(0) * 255, f(8) * 255, f(4) * 255]; };
+    const smooth = (e0, e1, x) => { const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t); };
+    const hueDist = (a, b) => { const x = Math.abs(a - b) % 360; return x > 180 ? 360 - x : x; };
+    const n = parseInt(target.slice(1), 16); const [th, ts, tl] = hsl(n >> 16, (n >> 8) & 255, n & 255);
+    const M = new Float32Array(W * H); const L = new Float32Array(W * H); const S = new Float32Array(W * H);
+    let w = 0; let sl = 0; let ss = 0;
+    for (let p = 0; p < W * H; p += 1) {
+      if (d[p * 4 + 3] < 8) continue;
+      const [h, sat, l] = hsl(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); L[p] = l; S[p] = sat;
+      const chroma = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+      let m;
+      if (match.dark) m = (1 - smooth(match.lMax - 0.06, match.lMax + 0.04, l)) * (1 - smooth(match.chromaMax - 12, match.chromaMax + 10, chroma));
+      else m = (1 - smooth(match.width, match.width + (match.soft ?? 8), hueDist(h, match.hue))) * smooth(match.satMin - 0.05, match.satMin + 0.05, sat) * smooth((match.lMin ?? 0.04) - 0.03, (match.lMin ?? 0.04) + 0.03, l) * (1 - smooth((match.lMax ?? 0.97) - 0.03, (match.lMax ?? 0.97) + 0.03, l));
+      M[p] = m; w += m; sl += m * l; ss += m * sat;
+    }
+    const meanL = sl / Math.max(1e-6, w); const meanS = ss / Math.max(1e-6, w);
+    for (let p = 0; p < W * H; p += 1) {
+      const m = M[p]; if (m <= 0.01) continue;
+      const sat = Math.max(0, Math.min(1, ts * Math.pow(Math.max(1e-4, S[p]) / Math.max(1e-4, meanS), 0.5)));
+      const l = Math.max(0, Math.min(1, tl + (L[p] - meanL) * contrast));
+      const [r, gg, b] = rgb(th, sat, l);
+      d[p * 4] = d[p * 4] * (1 - m) + r * m; d[p * 4 + 1] = d[p * 4 + 1] * (1 - m) + gg * m; d[p * 4 + 2] = d[p * 4 + 2] * (1 - m) + b * m;
+    }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), coverage: w / (W * H), meanL, meanS };
+  }
+  // Re-encode (optionally resized/cropped to cover) as WebP or JPEG.
+  async function encode(src, { type = "image/webp", quality = 0.9, width, height, cover = false }) {
+    const img = await load(src); const W = width || img.width; const H = height || img.height; const [c, g] = canvas(W, H);
+    g.imageSmoothingQuality = "high";
+    if (cover) { const k = Math.max(W / img.width, H / img.height); const w = img.width * k; const h = img.height * k; g.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); }
+    else g.drawImage(img, 0, 0, W, H);
+    return out(c, type, quality);
+  }
+
+  window.AA = { recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

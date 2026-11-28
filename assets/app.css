@@ -419,3 +419,21 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .v2-confetti{z-index:2}
 @media (max-width:900px){.v2-celebrate{inset:auto 12px 12px 12px;width:auto}.v2-celebrate-items{display:none}}
 #look-use-classic{background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:4px 0;min-height:32px;font-size:12px}
+
+/* ---- Illustrated 3D characters (assets/avatar-v2/illustrated.js) ---- */
+.v2-base-grid { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+.v2-base-grid .v2-option-art { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--paper-deep, #EFE9DD); }
+.v2-base-grid .v2-option-art svg { width: 100%; height: 100%; display: block; }
+.v2-item-art-missing { display: grid; place-items: center; font: 800 11px/1.2 system-ui, sans-serif; letter-spacing: .08em; color: #7A746A;
+  background: repeating-linear-gradient(135deg, #F4EFE6 0 8px, #ECE5D8 8px 16px); }
+.v2-item[data-fits="false"] { opacity: .72; }
+.v2-coming { margin-top: 8px; }
+.aa-illustrated image.ill-frame-champion { animation: ill-champion-glow 3.2s ease-in-out infinite; }
+.aa-illustrated image.ill-frame-elite { animation: ill-elite-glint 4s ease-in-out infinite; }
+@keyframes ill-champion-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(242, 199, 90, 0)); } 50% { filter: drop-shadow(0 0 6px rgba(242, 199, 90, .85)); } }
+@keyframes ill-elite-glint { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.18); } }
+@media (prefers-reduced-motion: reduce) {
+  .aa-illustrated image.ill-frame-champion, .aa-illustrated image.ill-frame-elite { animation: none; }
+}
+/* An illustrated figure uses the same square frame as the classic 3D podium art. */
+.champion-v2:has(> svg.aa-illustrated){aspect-ratio:1}

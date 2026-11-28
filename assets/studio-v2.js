@@ -54,7 +54,7 @@
   let draft = startLook();
   let history = [clone(draft)];
   let cursor = 0;
-  let category = "body";
+  let category = "character";
   let section = "create";
   let frame = "full";
   let wardrobeFilter = "all";
@@ -71,7 +71,20 @@
 
   // ---------- categories ----------
   const S = (field, kind, extra = {}) => ({ field, kind, ...extra });
+  // Illustrated 3D characters (character != "none"): the person is chosen as a
+  // whole (free), and only wardrobe fields with fitted artwork are offered.
+  const I = R.illustrated || null;
+  const illustratedMode = (config = draft) => Boolean(I && config.character && config.character !== "none");
+  const characterCategory = { id: "character", label: "Character", sections: [S("character", "base", { title: "Choose your character" })] };
+  const illustratedCategories = [
+    characterCategory,
+    { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "portrait" }), S("hairColor", "swatch", { title: "Hair colour" })] },
+    { id: "top", label: "Outfit", sections: [S("top", "thumb", { title: "Outfit", context: "torso" }), S("topColor", "swatch", { title: "Colour" })] },
+    { id: "headwear", label: "Head covering", sections: [S("headwearColor", "swatch", { title: "Colour" })] },
+    { id: "scene", label: "Scene & badge", sections: [S("backdrop", "thumb", { title: "Scene", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Badge & portrait frame", context: "portrait", sticker: true })] },
+  ];
   const categories = [
+    characterCategory,
     { id: "body", label: "Body", sections: [S("skin", "swatch", { title: "Skin tone" }), S("face", "thumb", { title: "Face shape", context: "portrait" }), S("build", "thumb", { title: "Build", context: "full" })] },
     { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "portrait" }), S("hairColor", "swatch", { title: "Hair colour" })] },
     { id: "eyes", label: "Eyes", sections: [S("eyes", "thumb", { title: "Eye shape", context: "face" }), S("eyeColor", "swatch", { title: "Eye colour" })] },
@@ -90,7 +103,18 @@
     { id: "extras", label: "Extras", sections: [S("neck", "thumb", { title: "Neck", context: "torso" }), S("neckColor", "swatch", { title: "Neck item colour" }), S("back", "thumb", { title: "Bags & capes", context: "full" }), S("backColor", "swatch", { title: "Bag colour" }), S("earrings", "thumb", { title: "Earrings", context: "portrait" })] },
     { id: "scene", label: "Scene", sections: [S("backdrop", "thumb", { title: "Backdrop", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Sticker", context: "full", sticker: true })] },
   ];
+  const visibleCategories = () => {
+    if (!illustratedMode()) return categories;
+    // A category appears only when something in it works for this character.
+    return illustratedCategories.filter((cat) => cat.id === "character" || cat.id === "scene" ||
+      cat.sections.some((sec) => C.fields[sec.field].values.filter((value) => I.available(draft.character, sec.field, value, draft)).length > 1));
+  };
+  // Mood words only (never identity): the same labels as the classic picker.
+  const MOODS = { omar: "Wave", mariam: "Bold", youssef: "Chill", amara: "Spark", tariq: "Casual", habiba2: "Brave", malek: "Sunny", nour2: "Creative", zein: "Calm",
+    kofi: "Dreamy", salwa: "Driven", dina: "Cheerful", rami: "Steady", amani: "Playful", jude: "Witty", zahra: "Daring", hassan: "Warm", mira: "Curious",
+    tobi: "Lively", rana: "Clever", leo: "Cool", ines: "Bright", sara: "Kind", ari: "Gentle" };
   const optionLabel = (field, value) => {
+    if (field === "character") return value === "none" ? "Build your own" : MOODS[value] || value;
     const f = C.fields[field];
     if (f.kind === "item") return C.items[`${f.slot}.${value}`].label;
     const O = C.options;
@@ -139,7 +163,9 @@
   const itemKeyFor = (field, value) => (C.fields[field].kind === "item" ? `${C.fields[field].slot}.${value}` : null);
   const lockedItems = (config) => Object.entries(C.fields).filter(([, f]) => f.kind === "item")
     .map(([field]) => itemKeyFor(field, config[field])).filter((key) => !isOwned(key));
-  const describe = (config) => `Custom character: ${optionLabel("skin", config.skin).toLowerCase()}, ${optionLabel("hair", config.hair).toLowerCase()} hair, ${optionLabel("mouth", config.mouth).toLowerCase()} expression, wearing ${optionLabel("top", config.top).toLowerCase()}.`;
+  const describe = (config) => illustratedMode(config)
+    ? `Illustrated character (${optionLabel("character", config.character).toLowerCase()}): ${optionLabel("hair", I.drawn(config, "hair") || config.hair).toLowerCase()} hair, wearing ${optionLabel("top", I.drawn(config, "top") || config.top).toLowerCase()}.`
+    : `Custom character: ${optionLabel("skin", config.skin).toLowerCase()}, ${optionLabel("hair", config.hair).toLowerCase()} hair, ${optionLabel("mouth", config.mouth).toLowerCase()} expression, wearing ${optionLabel("top", config.top).toLowerCase()}.`;
 
   // ---------- edits, history ----------
   function commit(next, message = "") {
@@ -157,7 +183,23 @@
     toast = message;
     renderAll();
   }
+  function setCharacter(value) {
+    const next = { ...clone(draft), character: value };
+    if (value !== "none") {
+      const own = I.nativeLook(value);
+      // Reset the fields a character's illustration decides, then apply its own.
+      for (const field of ["hair", "hairColor", "headwear", "headwearColor", "glasses", "hearing", "mobility", "earrings", "top", "topColor", "neck", "back", "facialHair"]) next[field] = C.DEFAULT_CONFIG[field];
+      next.headwear = "none"; next.glasses = "none"; next.hearing = "none"; next.mobility = "none"; next.earrings = "none"; next.neck = "none"; next.back = "none"; next.facialHair = "none";
+      next.details = [];
+      Object.assign(next, own);
+      next.details = Array.isArray(own.details) ? [...own.details] : [];
+      // Keep the student's earlier hair/outfit choice where it fits this character.
+      for (const field of ["hair", "hairColor", "top", "topColor"]) if (I.available(value, field, draft[field], next)) next[field] = draft[field];
+    }
+    commit(next, value === "none" ? "Building your own: every feature is yours to choose." : "");
+  }
   function setField(field, value) {
+    if (field === "character") { setCharacter(value); return; }
     const next = clone(draft);
     if (C.fields[field].kind === "set") {
       const list = new Set(next.details);
@@ -184,6 +226,16 @@
         if (f.kind === "item") values = values.filter((value) => isOwned(`${f.slot}.${value}`));
         const some = values.filter((value) => value !== "none");
         next[field] = none[field] && (Math.random() < none[field] || !some.length) ? "none" : pick(none[field] ? some : values);
+      }
+      if (illustratedMode(next)) {
+        const chosen = next.character;
+        Object.assign(next, I.nativeLook(chosen));
+        next.details = Array.isArray(next.details) ? next.details.filter((d) => (I.nativeLook(chosen).details || []).includes(d)) : [];
+        for (const field of ["hair", "top", "hairColor", "topColor", "headwearColor"]) {
+          const options = C.fields[field].values.filter((value) => I.available(chosen, field, value, next));
+          if (options.length) next[field] = pick(options);
+        }
+        for (const field of ["headwear", "glasses", "hearing", "mobility", "earrings", "neck", "back", "facialHair"]) next[field] = I.nativeLook(chosen)[field] || "none";
       }
       if (C.validateConfig(next, { ownedItems: owned() }).ok) return commit(next, "Shuffled! Undo brings back the last look.");
     }
@@ -288,8 +340,12 @@
   // ---------- DOM: create ----------
   function renderCategories() {
     const bar = $("v2-cats");
+    const cats = visibleCategories();
+    if (!cats.some((cat) => cat.id === category)) category = "character";
+    const mode = cats.map((cat) => cat.id).join(",");
+    if (bar.dataset.mode !== mode) { bar.replaceChildren(); bar.dataset.mode = mode; bar.dataset.scrolled = ""; }
     if (!bar.childElementCount) {
-      for (const cat of categories) {
+      for (const cat of cats) {
         const button = document.createElement("button");
         button.type = "button";
         button.role = "tab";
@@ -301,15 +357,17 @@
         button.addEventListener("click", () => { category = cat.id; toast = ""; renderAll(); });
         bar.append(button);
       }
-      bar.addEventListener("keydown", (event) => {
+      if (!bar.dataset.keys) bar.addEventListener("keydown", (event) => {
         if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) return;
         event.preventDefault();
-        const index = categories.findIndex((cat) => cat.id === category);
-        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? categories.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + categories.length) % categories.length;
-        category = categories[nextIndex].id;
+        const list = visibleCategories();
+        const index = list.findIndex((cat) => cat.id === category);
+        const nextIndex = event.key === "Home" ? 0 : event.key === "End" ? list.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + list.length) % list.length;
+        category = list[nextIndex].id;
         renderAll();
         $(`v2-cat-${category}`).focus();
       });
+      bar.dataset.keys = "1";
     }
     for (const button of bar.children) {
       const active = button.dataset.cat === category;
@@ -368,9 +426,11 @@
   function renderOptions() {
     const container = $("v2-options");
     container.replaceChildren();
-    const cat = categories.find((entry) => entry.id === category);
+    const cat = visibleCategories().find((entry) => entry.id === category);
+    const illustrated = illustratedMode();
     for (const sec of cat.sections) {
-      if (sec.kind === "swatch" && !colorApplies(sec.field, draft)) continue;
+      if (sec.kind === "base") { container.append(baseSection()); continue; }
+      if (sec.kind === "swatch" && !colorApplies(sec.field, draft) && !(illustrated && I.available(draft.character, sec.field, draft[sec.field], draft))) continue;
       const block = document.createElement("div");
       block.className = "v2-section";
       const head = document.createElement("h3");
@@ -380,7 +440,12 @@
       grid.setAttribute("role", "group");
       grid.setAttribute("aria-label", sec.title);
       const field = C.fields[sec.field];
-      for (const value of field.values) {
+      // Illustrated characters: only values with fitted artwork are offered.
+      const values = illustrated && !["backdrop", "sticker"].includes(sec.field)
+        ? field.values.filter((value) => I.available(draft.character, sec.field, value, draft)) : field.values;
+      const missing = field.values.length - values.length;
+      if (illustrated && values.length <= 1 && !["backdrop", "sticker"].includes(sec.field)) continue;
+      for (const value of values) {
         const itemKey = itemKeyFor(sec.field, value);
         if (sec.kind === "swatch") {
           grid.append(optionButton({ selected: draft[sec.field] === value, label: optionLabel(sec.field, value), swatch: { color: swatchColor(sec.field, value) }, onClick: () => setField(sec.field, value) }));
@@ -396,13 +461,41 @@
         grid.append(optionButton({
           selected, label, locked, unlock: itemKey ? C.collections[C.items[itemKey].collection] : null,
           disabled: incompatible, reason: "doesn't fit over this hairstyle",
-          svg: thumb(incompatible ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false }),
+          svg: thumb(incompatible ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false, frame: sec.field !== "backdrop" }),
           onClick: () => setField(sec.field, value),
         }));
       }
       block.append(head, grid);
+      if (illustrated && missing > 0 && !["backdrop", "sticker"].includes(sec.field)) {
+        const note = document.createElement("p");
+        note.className = "v2-fineprint v2-coming";
+        note.textContent = `Showing what's ready for this character. ${missing} more ${sec.kind === "swatch" ? "colours" : "styles"} are in the catalogue but not drawn for this character yet.`;
+        block.append(note);
+      }
       container.append(block);
     }
+  }
+
+  // The 24 illustrated characters (identity: always free) and "build your own".
+  function baseSection() {
+    const block = document.createElement("div");
+    block.className = "v2-section v2-bases";
+    const head = document.createElement("h3");
+    head.textContent = "Choose your character";
+    const note = document.createElement("p");
+    note.className = "v2-fineprint";
+    note.textContent = "Every character is free. Pick the person who feels like you, then change their hair, outfit and scene where artwork is ready.";
+    const grid = document.createElement("div");
+    grid.className = "v2-grid v2-base-grid";
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", "Characters");
+    for (const value of C.fields.character.values) {
+      const preview = value === "none" ? { ...clone(draft), character: "none" } : { ...clone(draft), ...I.nativeLook(value), character: value, details: [] };
+      grid.append(optionButton({ selected: draft.character === value, label: optionLabel("character", value), locked: false,
+        svg: thumb(preview, { context: "portrait", backdrop: false, sticker: false }), onClick: () => setField("character", value) }));
+    }
+    block.append(head, note, grid);
+    return block;
   }
 
   // ---------- DOM: wardrobe ----------
@@ -441,7 +534,12 @@
       art.className = "v2-item-art";
       const preview = { ...clone(draft), [field]: value };
       if (C.compatibilityErrors(preview).length) preview.hair = "crop";
-      svgInto(art, thumb(preview, { context: slotContext[item.slot], backdrop: item.slot === "backdrop", sticker: item.slot === "sticker" }));
+      // An illustrated character only wears what is drawn for them: anything
+      // else is shown as not available, never as a misleading preview.
+      const fits = !illustratedMode() || I.available(draft.character, field, value, draft);
+      card.dataset.fits = String(fits);
+      if (fits) svgInto(art, thumb(preview, { context: slotContext[item.slot], backdrop: item.slot === "backdrop", sticker: item.slot === "sticker" }));
+      else { art.classList.add("v2-item-art-missing"); art.textContent = "ART COMING"; }
       const name = document.createElement("h4");
       name.textContent = item.label;
       const meta = document.createElement("p");
@@ -450,12 +548,13 @@
       meta.textContent = `${{ common: "○", rare: "◆", epic: "✦", legendary: "★" }[item.rarity]} ${C.rarities[item.rarity]} · ${C.collections[item.collection].label}`;
       const status = document.createElement("p");
       status.className = "v2-item-status";
-      status.textContent = equipped ? "EQUIPPED" : ownedItem ? "OWNED" : `🔒 ${C.collections[item.collection].rule}`;
+      status.textContent = (equipped ? "EQUIPPED" : ownedItem ? "OWNED" : `🔒 ${C.collections[item.collection].rule}`) + (fits ? "" : " · not drawn for this character yet");
       const button = document.createElement("button");
       button.type = "button";
       button.className = ownedItem ? "button-solid v2-item-action" : "v2-item-action v2-try";
       button.textContent = equipped ? "WEARING" : ownedItem ? "EQUIP" : "TRY ON";
-      button.disabled = equipped;
+      button.disabled = equipped || !fits;
+      if (!fits) button.textContent = "NOT YET";
       button.setAttribute("aria-label", `${button.textContent} ${item.label}${ownedItem ? "" : " (locked, preview only)"}`);
       button.addEventListener("click", () => {
         const next = { ...clone(draft), [field]: value };
