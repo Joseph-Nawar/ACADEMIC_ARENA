@@ -149,7 +149,7 @@ in `artwork-inventory-2026-11-28.json`, produced by
 | Browser smoke, WebKit | PASS |
 | `npm run check:security` | PASS |
 | pgTAP | 14 files, 558 tests PASS, including the new `v19_character_library_3d.test.sql` |
-| Live M2+M3 suite | See `docs/progress.md` |
+| Live M2+M3 suite (`npm run test:m2:local`) | 50/50 PASS (49 integration, including Release A sync and B2 V2/rewards, plus the lifecycle gate) |
 
 No security test was weakened. Three tests were updated to read the newest
 definitions:

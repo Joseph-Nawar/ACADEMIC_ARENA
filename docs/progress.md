@@ -27,6 +27,8 @@ Keep short. Newest first.
   - Nothing is applied to any hosted database.
 - **Performance:** demo board load 8.1 MB → 1.1 MB; the classic picker is
   now lazy.
+- **Local regression:** unit 150/150, browser smoke PASS on Chromium and
+  WebKit, `check:security` PASS, pgTAP 558/558, live M2+M3 50/50.
 - **Status and next steps:**
   - Full report: `docs/design/illustrated-catalogue-status.md`.
   - Next artwork: `docs/design/artwork-request-2.md` (reward garments,
