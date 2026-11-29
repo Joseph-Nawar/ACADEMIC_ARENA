@@ -71,25 +71,46 @@ const save = async (rel, src, opts = {}) => {
 };
 const layer = (name) => dataUrl(path.join(inter, "layers", name));
 
-// --- Omar: slot model (face core + hair slot + outfit slot) ---
-const omar = { model: "slots", face: await save("omar/face.webp", layer("face.png")), hair: {}, top: {} };
-const hairSources = { curltop: "hair-original.png", crop: "hair-textured-crop.png", sidepart: "hair-swept-waves.png" };
+// --- Omar: slot model (face core + hair slot + outfit slot + fitted extras) ---
+// Layer order (illustrated.js): top, neck, hat underlay, hair, face, front
+// hair, earrings, glasses, headwear. Every item below passed artwork request 2
+// intake (docs/design/batch-3-intake.md); rejected candidates are not built.
+const omar = { model: "slots", face: await save("omar/face.webp", layer("face.png")), hair: {}, hairFront: {}, top: {}, glasses: {}, earrings: {}, neck: {}, headwear: {} };
+const HAIR_MATCH = { dark: true, lMax: 0.42, chromaMax: 62 };
+const recolourHair = async (src, color) => {
+  if (color === "h01") return src;
+  const light = C.palettes.hairColors[color][1];
+  const lum = (parseInt(light.slice(1, 3), 16) + parseInt(light.slice(3, 5), 16) + parseInt(light.slice(5, 7), 16)) / 765;
+  return (await cv.call("recolorLayer", src, { match: HAIR_MATCH, target: hairHex(color), contrast: lum > 0.5 ? 1.5 : 1.15 })).png;
+};
+const hairSources = { curltop: "hair-original.png", crop: "hair-textured-crop.png", sidepart: "hair-swept-waves.png",
+  afro: "hair-afro.png", locs: "hair-locs.png", braids: "hair-braids.png", cornrows: "hair-cornrows.png", buzz: "hair-buzz.png", bun: "hair-bun.png", wavylong: "hair-wavylong.png", fade: "hair-fade.png" };
+const FRONT = ["locs", "braids", "wavylong"];
 for (const [style, file] of Object.entries(hairSources)) {
   omar.hair[style] = {};
+  if (FRONT.includes(style)) omar.hairFront[style] = {};
   for (const color of HAIR_COLORS) {
-    let src = layer(file);
-    if (color !== "h01") {
-      const light = C.palettes.hairColors[color][1];
-      const lum = (parseInt(light.slice(1, 3), 16) + parseInt(light.slice(3, 5), 16) + parseInt(light.slice(5, 7), 16)) / 765;
-      src = (await cv.call("recolorLayer", src, { match: { dark: true, lMax: 0.42, chromaMax: 62 }, target: hairHex(color), contrast: lum > 0.5 ? 1.5 : 1.15 })).png;
-    }
-    omar.hair[style][color] = await save(`omar/hair-${style}-${color}.webp`, src);
+    omar.hair[style][color] = await save(`omar/hair-${style}-${color}.webp`, await recolourHair(layer(file), color));
+    if (FRONT.includes(style)) omar.hairFront[style][color] = await save(`omar/hairfront-${style}-${color}.webp`, await recolourHair(layer(`hair-${style}-front.png`), color));
   }
 }
+// The black satin cannot be told from the black backpack by colour, so the
+// bomber ships in its drawn colour only (recolours tinted the backpack).
+const BOMBER_COLORS = ["c01"];
+const CARDIGAN_COLORS = ["c04", "c09", "c14", "c08"];
+const PUFFER_COLORS = ["c15", "c13", "c10", "c05", "c02", "c08"];
+const TEE_COLORS = ["c02", "c03", "c13", "c11", "c06", "c14"];
 const topSources = {
   college: ["outfit-original.png", COLLEGE_COLORS, "c11", { hue: 188, width: 34, soft: 16, satMin: 0.045, lMin: 0.0, lMax: 0.55 }],
   denim: ["outfit-denim-jacket.png", DENIM_COLORS, "c16", { hue: 212, width: 18, satMin: 0.2, lMin: 0.1, lMax: 0.8 }],
   hoodie: ["outfit-sage-hoodie.png", HOODIE_COLORS, "c09", { hue: 100, width: 26, satMin: 0.08, lMin: 0.12, lMax: 0.85 }],
+  // Black satin: neutral and darker than the backpack's warm brown.
+  track: ["outfit-bomber.png", BOMBER_COLORS, "c01", { dark: true, lMax: 0.3, chromaMax: 14 }],
+  cardigan: ["outfit-cardigan.png", CARDIGAN_COLORS, "c04", { hue: 40, width: 14, soft: 6, satMin: 0.13, lMin: 0.55, lMax: 0.96 }],
+  puffer: ["outfit-puffer.png", PUFFER_COLORS, "c15", { hue: 322, width: 30, soft: 12, satMin: 0.15, lMin: 0.05, lMax: 0.8 }],
+  // Heather grey: neutral mid-tones; the backpack (flood-filled from seeds
+  // through its dark pixels) is protected.
+  tee: ["outfit-tee.png", TEE_COLORS, "c02", { dark: true, lMin: 0.14, lMax: 0.8, chromaMax: 16, protectSeeds: [[110, 280], [100, 330], [95, 360], [150, 160]], protectLumMax: 80, protectWithin: [{ x1: 200, y1: 255 }, { x1: 158, y0: 255 }] }],
 };
 for (const [item, [file, colors, native, match]] of Object.entries(topSources)) {
   omar.top[item] = {};
@@ -98,6 +119,55 @@ for (const [item, [file, colors, native, match]] of Object.entries(topSources)) 
     omar.top[item][color] = await save(`omar/top-${item}-${color}.webp`, src);
   }
 }
+// Achievement garments keep their material colours (one "fixed" colourway).
+omar.top.varsity = { fixed: await save("omar/top-varsity.webp", layer("outfit-elite-varsity.png")) };
+omar.top.podiumjacket = { fixed: await save("omar/top-podiumjacket.webp", layer("outfit-podium-jacket.png")) };
+// The Champion cape is drawn with its ceremonial coat: it replaces the top.
+omar.backTop = { cape: await save("omar/back-cape.webp", layer("outfit-champion-coat.png")) };
+// Glasses: black frames (catalogue frame colour f01).
+const FRAME_MATCH = { dark: true, lMax: 0.5, chromaMax: 70 };
+for (const style of ["round", "square", "cateye", "half", "shades"]) {
+  omar.glasses[style] = {};
+  // Drawn colour only: a frame recolour also tinted the redrawn brows and eyes
+  // the layer carries (batch-3-intake.md §3).
+  for (const color of ["f01"]) {
+    const src = color === "f01" ? layer(`acc-glasses-${style}.png`) : (await cv.call("recolorLayer", layer(`acc-glasses-${style}.png`), { match: FRAME_MATCH, target: C.palettes.frameColors[color][1], contrast: 1.2 })).png;
+    omar.glasses[style][color] = await save(`omar/glasses-${style}-${color}.webp`, src);
+  }
+}
+omar.earrings.studs = await save("omar/earrings-studs.webp", layer("acc-earrings-studs.png"));
+omar.neck.headphones = await save("omar/neck-headphones.webp", layer("acc-headphones.png"));
+omar.neck.medal = await save("omar/neck-medal.webp", layer("acc-podium-medal.png"));
+// Headwear: per hairstyle it fits (visual inspection, batch-3-intake.md §3).
+// Fitted hats never sit over big hair (also a catalogue rule); the beanie
+// leaves cornrow partings under its brim, so it is not offered with them.
+const ALL_HAIR = Object.keys(hairSources);
+const notBig = ALL_HAIR.filter((s) => C.options.hairstyles?.[s]?.volume !== "big" && !["afro", "bun"].includes(s));
+const hats = {
+  // Hats ship in their drawn colour: the crown is partly in the underlay, which
+  // also carries hair, so a recolour cannot reach it safely.
+  cap: ["acc-cap.png", ["c04"], "c04", { hue: 32, width: 16, soft: 8, satMin: 0.18, lMin: 0.4, lMax: 0.92 }, notBig],
+  beanie: ["acc-beanie.png", ["c06"], "c06", { hue: 350, width: 22, soft: 10, satMin: 0.2, lMin: 0.08, lMax: 0.7 }, notBig.filter((s) => s !== "cornrows")],
+  eliteband: ["acc-elite-cap.png", null, null, null, notBig],
+};
+for (const [item, [file, colors, native, match, fits]] of Object.entries(hats)) {
+  const variants = {};
+  for (const color of colors || ["fixed"]) {
+    const src = !colors || color === native ? layer(file) : (await cv.call("recolorLayer", layer(file), { match, target: cloth(color), contrast: 1 })).png;
+    variants[color] = await save(`omar/headwear-${item}-${color}.webp`, src);
+  }
+  const under = await save(`omar/headwear-${item}-under.webp`, layer(file.replace(".png", "-under.png")));
+  omar.headwear[item] = { under, layers: Object.fromEntries(fits.map((style) => [style, variants])) };
+}
+// The Champion laurel was drawn on three hairstyles; each other style uses the
+// version that sits at its height (all 11 inspected).
+const laurel = { curltop: "curltop", crop: "crop", sidepart: "sidepart", afro: "curltop", locs: "sidepart", braids: "sidepart", cornrows: "crop", buzz: "crop", bun: "sidepart", wavylong: "sidepart", fade: "crop" };
+const laurelFiles = {};
+for (const v of ["curltop", "crop", "sidepart"]) laurelFiles[v] = await save(`omar/headwear-laurel-${v}.webp`, layer(`acc-laurel-${v}.png`));
+omar.headwear.laurel = { under: null, layers: Object.fromEntries(Object.entries(laurel).map(([style, v]) => [style, { fixed: laurelFiles[v] }])) };
+// Display names for the illustrated drawings where the catalogue label
+// describes the code-built figure's version of the same logical item.
+const labels = { "headwear.eliteband": "Elite cap", "top.track": "Bomber jacket", "back.cape": "Champion coat & cape" };
 
 // --- Overlay model: the production image plus prepared colourways (approved PoC) ---
 const poc = (name) => dataUrl(path.join(root, "poc/illustrated/layers", name));
@@ -138,7 +208,7 @@ const frames = {};
 for (const name of ["elite", "podium", "champion"]) frames[name] = await save(`frames/${name}.webp`, dataUrl(path.join(handoff, "frames", `${name}.png`)), { width: 320, height: 320, quality: 0.9 });
 await cv.close();
 
-const manifest = { version: 1, canvas: 418, generated: "scripts/art-intake/build-illustrated.mjs", bases, scenes, frames };
+const manifest = { version: 2, canvas: 418, generated: "scripts/art-intake/build-illustrated.mjs", labels, bases, scenes, frames };
 const js = `// GENERATED by scripts/art-intake/build-illustrated.mjs — do not edit by hand.
 // The trusted map from V2 catalogue keys to prepared illustrated 3D artwork.
 // Paths are relative to /assets/. Only files listed here are ever drawn.

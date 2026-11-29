@@ -35,6 +35,12 @@
 
   const supports = (config) => Object.hasOwn(manifest.bases, config?.character);
 
+  // Fields a slot-model character can change with fitted layers.
+  const EXTRAS = ["glasses", "earrings", "neck"];
+  const first = (map) => Object.keys(map || {})[0];
+  // The hat or crown fitted to a hairstyle (null when it is not drawn for it).
+  const headwearFor = (entry, item, style) => entry.headwear?.[item]?.layers?.[style] || null;
+
   // The value actually drawn for a field (the student's, if prepared art
   // exists for this character, otherwise the character's own).
   function drawn(entry, config, field) {
@@ -42,39 +48,80 @@
     if (entry.model !== "slots") return native;
     if (field === "hair") return entry.hair[config.hair] ? config.hair : native;
     if (field === "top") return entry.top[config.top] ? config.top : native;
-    if (field === "hairColor") { const style = drawn(entry, config, "hair"); return entry.hair[style][config.hairColor] ? config.hairColor : (entry.hair[style][native] ? native : Object.keys(entry.hair[style])[0]); }
-    if (field === "topColor") { const item = drawn(entry, config, "top"); return entry.top[item][config.topColor] ? config.topColor : (entry.top[item][native] ? native : Object.keys(entry.top[item])[0]); }
+    if (field === "hairColor") { const style = drawn(entry, config, "hair"); return entry.hair[style][config.hairColor] ? config.hairColor : (entry.hair[style][native] ? native : first(entry.hair[style])); }
+    if (field === "topColor") { const item = drawn(entry, config, "top"); return entry.top[item][config.topColor] ? config.topColor : (entry.top[item][native] ? native : first(entry.top[item])); }
+    if (field === "back") return entry.backTop?.[config.back] ? config.back : native;
+    if (EXTRAS.includes(field)) return entry[field]?.[config[field]] ? config[field] : (native || "none");
+    if (field === "glassesColor") { const item = drawn(entry, config, "glasses"); return item === "none" ? native : (entry.glasses[item][config.glassesColor] ? config.glassesColor : first(entry.glasses[item])); }
+    if (field === "headwear") return headwearFor(entry, config.headwear, drawn(entry, config, "hair")) ? config.headwear : (native || "none");
+    if (field === "headwearColor") {
+      const map = headwearFor(entry, drawn(entry, config, "headwear"), drawn(entry, config, "hair"));
+      return map ? (map[config.headwearColor] ? config.headwearColor : first(map)) : native;
+    }
     return native;
   }
 
-  // Whether choosing `value` for `field` changes what is drawn for this
-  // character (true for its own value). Used by the studio to show only
-  // working options; anything else is "not available for this character".
-  function available(character, field, value, config = {}) {
+  // Whether `value` for `field` is drawn for this character: "fits"; "hairstyle"
+  // (drawn for this character, but not over the hairstyle in `config`); or
+  // "none" (not drawn for this character at all). Used by the studio to say
+  // honestly why an item cannot be worn, rather than show a mismatched layer.
+  function fit(character, field, value, config = {}) {
     const entry = manifest.bases[character];
-    if (!entry) return false;
-    if (["backdrop", "sticker"].includes(field)) return true;
-    if (entry.native[field] === value) return true;
+    if (!entry) return "none";
+    if (["backdrop", "sticker"].includes(field)) return "fits";
+    if (entry.native[field] === value) return "fits";
     if (entry.model === "slots") {
-      if (field === "hair") return Boolean(entry.hair[value]);
-      if (field === "top") return Boolean(entry.top[value]);
-      if (field === "hairColor") return Boolean(entry.hair[drawn(entry, { ...config, character }, "hair")]?.[value]);
-      if (field === "topColor") return Boolean(entry.top[drawn(entry, { ...config, character }, "top")]?.[value]);
+      const look = { ...config, character };
+      if (field === "hair") return entry.hair[value] ? "fits" : "none";
+      if (field === "top") return entry.top[value] ? "fits" : "none";
+      if (field === "hairColor") return entry.hair[drawn(entry, look, "hair")]?.[value] ? "fits" : "none";
+      if (field === "topColor") return entry.top[drawn(entry, look, "top")]?.[value] ? "fits" : "none";
+      if (field === "back") return entry.backTop?.[value] ? "fits" : "none";
+      if (EXTRAS.includes(field)) return value === "none" || entry[field]?.[value] ? "fits" : "none";
+      if (field === "glassesColor") { const item = drawn(entry, look, "glasses"); return item !== "none" && entry.glasses[item]?.[value] ? "fits" : "none"; }
+      if (field === "headwear") {
+        if (value === "none") return "fits";
+        if (!entry.headwear?.[value]) return "none";
+        return headwearFor(entry, value, drawn(entry, look, "hair")) ? "fits" : "hairstyle";
+      }
+      if (field === "headwearColor") return headwearFor(entry, drawn(entry, look, "headwear"), drawn(entry, look, "hair"))?.[value] ? "fits" : "none";
     }
-    if (entry.model === "overlay" && entry.overlays[field]) return Boolean(entry.overlays[field][value]);
-    return false;
+    if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] ? "fits" : "none";
+    return "none";
   }
+  // Whether choosing `value` for `field` changes what is drawn for this
+  // character (true for its own value). The studio offers only these.
+  const available = (character, field, value, config = {}) => fit(character, field, value, config) === "fits";
 
   // The fields a character's look depends on, with the values to store when
   // the character is chosen (its own clothes, hair and aids).
   const nativeLook = (character) => ({ ...(manifest.bases[character]?.native || {}) });
 
+  // Slot order: top (or the Champion coat), neck, hat underlay, hair, face,
+  // hair that falls in front of the outfit, earrings, glasses, headwear.
   function layers(config) {
     const entry = manifest.bases[config.character];
     if (entry.model === "slots") {
       const hair = drawn(entry, config, "hair");
-      const top = drawn(entry, config, "top");
-      return [entry.top[top][drawn(entry, config, "topColor")], entry.hair[hair][drawn(entry, config, "hairColor")], entry.face];
+      const back = drawn(entry, config, "back");
+      const top = entry.backTop?.[back] || entry.top[drawn(entry, config, "top")][drawn(entry, config, "topColor")];
+      const neck = drawn(entry, config, "neck");
+      const headwear = drawn(entry, config, "headwear");
+      const hw = headwear && headwear !== "none" ? entry.headwear?.[headwear] : null;
+      const glasses = drawn(entry, config, "glasses");
+      const earrings = drawn(entry, config, "earrings");
+      const hairColor = drawn(entry, config, "hairColor");
+      return [
+        top,
+        neck !== "none" ? entry.neck?.[neck] : null,
+        hw?.under || null,
+        entry.hair[hair][hairColor],
+        entry.face,
+        entry.hairFront?.[hair]?.[hairColor] || null,
+        earrings !== "none" ? entry.earrings?.[earrings] : null,
+        glasses !== "none" ? entry.glasses?.[glasses]?.[drawn(entry, config, "glassesColor")] : null,
+        hw ? headwearFor(entry, headwear, hair)[drawn(entry, config, "headwearColor")] : null,
+      ].filter(Boolean);
     }
     const out = [entry.image];
     if (entry.model === "overlay") {
@@ -154,13 +201,22 @@
       if (entry.image) list.add(entry.image);
       if (entry.portraitImage) list.add(entry.portraitImage);
       if (entry.face) list.add(entry.face);
-      for (const group of [entry.hair, entry.top, entry.overlays]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
+      for (const group of [entry.hair, entry.hairFront, entry.top, entry.overlays, entry.glasses]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
+      for (const group of [entry.backTop, entry.neck, entry.earrings]) for (const rel of Object.values(group || {})) list.add(rel);
+      for (const hw of Object.values(entry.headwear || {})) {
+        if (hw.under) list.add(hw.under);
+        for (const map of Object.values(hw.layers)) for (const rel of Object.values(map)) list.add(rel);
+      }
     }
     for (const rel of [...Object.values(manifest.scenes), ...Object.values(manifest.frames)]) list.add(rel);
     return [...list];
   }
 
-  const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, nativeLook, drawn: (input, field) => {
+  // The illustrated drawing's own name for an item, where it differs from the
+  // catalogue label written for the code-built figure (null otherwise).
+  const label = (itemKey) => (Object.hasOwn(manifest.labels || {}, itemKey) ? manifest.labels[itemKey] : null);
+
+  const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, drawn: (input, field) => {
     const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? drawn(entry, config, field) : null;
   }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files });
 

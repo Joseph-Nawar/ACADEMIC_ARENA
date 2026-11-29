@@ -80,7 +80,9 @@
     characterCategory,
     { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "portrait" }), S("hairColor", "swatch", { title: "Hair colour" })] },
     { id: "top", label: "Outfit", sections: [S("top", "thumb", { title: "Outfit", context: "torso" }), S("topColor", "swatch", { title: "Colour" })] },
-    { id: "headwear", label: "Head covering", sections: [S("headwearColor", "swatch", { title: "Colour" })] },
+    { id: "headwear", label: "Headwear", sections: [S("headwear", "thumb", { title: "Hats & crowns", context: "portrait" }), S("headwearColor", "swatch", { title: "Colour" })] },
+    { id: "glasses", label: "Glasses", sections: [S("glasses", "thumb", { title: "Glasses", context: "face" })] },
+    { id: "extras", label: "Extras", sections: [S("neck", "thumb", { title: "Around the neck", context: "torso" }), S("earrings", "thumb", { title: "Earrings", context: "portrait" }), S("back", "thumb", { title: "Back & cape", context: "torso" })] },
     { id: "scene", label: "Scene & badge", sections: [S("backdrop", "thumb", { title: "Scene", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Badge & portrait frame", context: "portrait", sticker: true })] },
   ];
   const categories = [
@@ -116,7 +118,7 @@
   const optionLabel = (field, value) => {
     if (field === "character") return value === "none" ? "Build your own" : MOODS[value] || value;
     const f = C.fields[field];
-    if (f.kind === "item") return C.items[`${f.slot}.${value}`].label;
+    if (f.kind === "item") return (illustratedMode() && I.label(`${f.slot}.${value}`)) || C.items[`${f.slot}.${value}`].label;
     const O = C.options;
     const P = C.palettes;
     const tables = { face: O.faceShapes, build: O.builds, eyes: O.eyeShapes, brows: O.brows, nose: O.noses, mouth: O.mouths, facialHair: O.facialHair, blush: O.blush, liner: O.liner };
@@ -173,6 +175,9 @@
     if (compat.length) {
       next.headwear = "none";
       message = "Hat removed: it doesn't fit over this hairstyle.";
+    } else if (illustratedMode(next) && next.headwear !== "none" && I.fit(next.character, "headwear", next.headwear, next) === "hairstyle") {
+      next.headwear = "none";
+      message = "Hat removed: it isn't drawn for this hairstyle.";
     }
     if (same(next, draft)) return;
     draft = next;
@@ -194,7 +199,7 @@
       Object.assign(next, own);
       next.details = Array.isArray(own.details) ? [...own.details] : [];
       // Keep the student's earlier hair/outfit choice where it fits this character.
-      for (const field of ["hair", "hairColor", "top", "topColor"]) if (I.available(value, field, draft[field], next)) next[field] = draft[field];
+      for (const field of ["hair", "hairColor", "top", "topColor", "glasses", "glassesColor", "earrings", "neck", "back", "headwear", "headwearColor"]) if (draft[field] !== undefined && I.available(value, field, draft[field], next)) next[field] = draft[field];
     }
     commit(next, value === "none" ? "Building your own: every feature is yours to choose." : "");
   }
@@ -445,7 +450,7 @@
       const field = C.fields[sec.field];
       // Illustrated characters: only values with fitted artwork are offered.
       const values = illustrated && !["backdrop", "sticker"].includes(sec.field)
-        ? field.values.filter((value) => I.available(draft.character, sec.field, value, draft)) : field.values;
+        ? field.values.filter((value) => I.fit(draft.character, sec.field, value, draft) !== "none") : field.values;
       const missing = field.values.length - values.length;
       if (illustrated && values.length <= 1 && !["backdrop", "sticker"].includes(sec.field)) continue;
       for (const value of values) {
@@ -457,13 +462,14 @@
         const preview = clone(draft);
         if (sec.kind === "toggles") preview.details = draft.details.includes(value) ? draft.details : [...draft.details, value].slice(-3);
         else preview[sec.field] = value;
-        const incompatible = C.compatibilityErrors(preview).length > 0;
+        const notForHair = illustrated && I.fit(draft.character, sec.field, value, draft) === "hairstyle";
+        const incompatible = C.compatibilityErrors(preview).length > 0 || notForHair;
         const locked = itemKey ? !isOwned(itemKey) : false;
         const selected = sec.kind === "toggles" ? draft.details.includes(value) : draft[sec.field] === value;
         const label = sec.kind === "toggles" ? C.options.details[value] : optionLabel(sec.field, value);
         grid.append(optionButton({
           selected, label, locked, unlock: itemKey ? C.collections[C.items[itemKey].collection] : null,
-          disabled: incompatible, reason: "doesn't fit over this hairstyle",
+          disabled: incompatible, reason: notForHair ? "not drawn for this hairstyle; try a shorter style" : "doesn't fit over this hairstyle",
           svg: thumb(incompatible ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false, frame: sec.field !== "backdrop" }),
           onClick: () => setField(sec.field, value),
         }));
@@ -539,25 +545,26 @@
       if (C.compatibilityErrors(preview).length) preview.hair = "crop";
       // An illustrated character only wears what is drawn for them: anything
       // else is shown as not available, never as a misleading preview.
-      const fits = !illustratedMode() || I.available(draft.character, field, value, draft);
+      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "fits";
+      const fits = fitness === "fits";
       card.dataset.fits = String(fits);
       if (fits) svgInto(art, thumb(preview, { context: slotContext[item.slot], backdrop: item.slot === "backdrop", sticker: item.slot === "sticker" }));
-      else { art.classList.add("v2-item-art-missing"); art.textContent = "ART COMING"; }
+      else { art.classList.add("v2-item-art-missing"); art.textContent = fitness === "hairstyle" ? "OTHER HAIRSTYLE" : "NOT DRAWN"; }
       const name = document.createElement("h4");
-      name.textContent = item.label;
+      name.textContent = (illustratedMode() && I.label(key)) || item.label;
       const meta = document.createElement("p");
       meta.className = "v2-item-meta";
       // Rarity and ownership are always spelled out, never colour alone.
       meta.textContent = `${{ common: "○", rare: "◆", epic: "✦", legendary: "★" }[item.rarity]} ${C.rarities[item.rarity]} · ${C.collections[item.collection].label}`;
       const status = document.createElement("p");
       status.className = "v2-item-status";
-      status.textContent = (equipped ? "EQUIPPED" : ownedItem ? "OWNED" : `🔒 ${C.collections[item.collection].rule}`) + (fits ? "" : " · not drawn for this character yet");
+      status.textContent = (equipped ? "EQUIPPED" : ownedItem ? "OWNED" : `🔒 ${C.collections[item.collection].rule}`) + (fits ? "" : fitness === "hairstyle" ? " · not drawn for this hairstyle" : " · not drawn for this character yet");
       const button = document.createElement("button");
       button.type = "button";
       button.className = ownedItem ? "button-solid v2-item-action" : "v2-item-action v2-try";
       button.textContent = equipped ? "WEARING" : ownedItem ? "EQUIP" : "TRY ON";
       button.disabled = equipped || !fits;
-      if (!fits) button.textContent = "NOT YET";
+      if (!fits) button.textContent = fitness === "hairstyle" ? "CHANGE HAIR" : "NOT YET";
       button.setAttribute("aria-label", `${button.textContent} ${item.label}${ownedItem ? "" : " (locked, preview only)"}`);
       button.addEventListener("click", () => {
         const next = { ...clone(draft), [field]: value };

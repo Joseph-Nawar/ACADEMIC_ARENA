@@ -90,14 +90,14 @@ test("Omar: 3 hairstyles × 3 outfits compose independently from fitted layers",
 
 test("compatibility: only prepared options are available; others draw the character's own", () => {
   assert.equal(I.available("omar", "hair", "crop"), true);
-  assert.equal(I.available("omar", "hair", "afro"), false);
+  assert.equal(I.available("omar", "hair", "puff"), false, "a style with no fitted art for Omar");
   assert.equal(I.available("kofi", "hair", "crop"), false, "no fitted hair for kofi yet");
   assert.equal(I.available("kofi", "hair", "locs"), true, "a character's own value is always available");
   assert.equal(I.available("habiba2", "headwearColor", "c14"), true);
   assert.equal(I.available("habiba2", "headwearColor", "c02"), false);
   // An unprepared choice never fakes art: it draws the character's own.
   assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "hoodie" })), ["avatar-v2/illustrated/kofi/full.webp"]);
-  assert.equal(I.drawn(look({ character: "omar", hair: "afro" }), "hair"), "curltop");
+  assert.equal(I.drawn(look({ character: "omar", hair: "puff" }), "hair"), "curltop");
   for (const field of ["backdrop", "sticker"]) for (const character of C.bases) assert.equal(I.available(character, field, "mint"), true);
 });
 

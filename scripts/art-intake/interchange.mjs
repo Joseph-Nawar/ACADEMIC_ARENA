@@ -11,6 +11,10 @@ import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const inbox = "art-intake/inbox/Academic_Arena_Artwork_Handoff/inbox";
+// Artwork request 2 deliveries, copied under their requested names
+// (art-intake/inbox/batch-3; mapping in docs/design/batch-3-intake.md).
+const b3 = "art-intake/inbox/batch-3";
+const B3HAIR = ["afro", "locs", "braids", "cornrows", "buzz", "bun", "wavylong", "fade"];
 const DEFAULT = {
   name: "omar-3d", original: "assets/characters/omar-3d.png", size: 418,
   // Measured on omar-3d.png (fractions of the canvas): brows to chin, cheek to cheek.
@@ -19,7 +23,7 @@ const DEFAULT = {
   // Original hair inside the face core (curl tips above the brows, curls behind the
   // left jaw): these pixels go to the hair slot.
   // Original curl tips above the brows (dark pixels) belong to the hair slot.
-  hairInFace: { zones: [{ y1: 0.147 }], lumMax: 125, grow: 3 },
+  hairInFace: { zones: [{ y1: 0.147 }, { halo: true, x0: 0.6, y0: 0.24, y1: 0.36 }, { halo: true, x1: 0.4, y0: 0.24, y1: 0.36 }], lumMax: 125, grow: 3 },
   // Per outfit item: the area beside the neck, above that garment's own collar,
   // where every source image still shows Omar's original curls. It belongs to
   // the hair slot (fitting metadata a real catalogue item carries).
@@ -28,9 +32,30 @@ const DEFAULT = {
     "denim-jacket": [{ x1: 0.445, y0: 0.29, y1: 0.352 }],
     "sage-hoodie": [{ x1: 0.445, y0: 0.29, y1: 0.338 }],
   },
-  hair: { original: null, "textured-crop": `${inbox}/omar-3d__textured-crop__v01.png`, "swept-waves": `${inbox}/omar-3d__swept-waves__v01.png` },
-  outfit: { original: null, "denim-jacket": `${inbox}/omar-3d__denim-jacket__v01.png`, "sage-hoodie": `${inbox}/omar-3d__sage-hoodie__v01.png` },
-  rejected: { "elite-varsity": `${inbox}/omar-3d__elite-varsity__v01.png`, "elite-varsity-alt": `${inbox}/omar-3d__elite-varsity-alt__v01.png`, "elite-varsity-alt2": `${inbox}/omar-3d__elite-varsity-alt2__v01.png`, "podium-outfit": `${inbox}/omar-3d__podium-outfit__v01.png` },
+  hair: { original: null, "textured-crop": `${inbox}/omar-3d__textured-crop__v01.png`, "swept-waves": `${inbox}/omar-3d__swept-waves__v01.png`,
+    ...Object.fromEntries(B3HAIR.map((s) => [s, `${b3}/omar-3d__hair-${s}__v01.png`])) },
+  // Long styles fall over the shoulders: a second hair layer drawn above the
+  // outfit (pixels below the chin that changed and look like hair).
+  hairFront: { locs: { y0: 0.3, y1: 0.62, x0: 0.18, x1: 0.82 }, braids: { y0: 0.3, y1: 0.62, x0: 0.18, x1: 0.82 }, wavylong: { y0: 0.3, y1: 0.6, x0: 0.18, x1: 0.82 } },
+  outfit: { original: null, "denim-jacket": `${inbox}/omar-3d__denim-jacket__v01.png`, "sage-hoodie": `${inbox}/omar-3d__sage-hoodie__v01.png`,
+    bomber: `${b3}/omar-3d__bomber__v01.png`, cardigan: `${b3}/omar-3d__cardigan__v01.png`, puffer: `${b3}/omar-3d__puffer__v01.png`, tee: `${b3}/omar-3d__tee__v01.png`,
+    "elite-varsity": `${b3}/omar-3d__elite-varsity__v02.png`, "podium-jacket": `${b3}/omar-3d__podium-jacket__v02.png`, "champion-coat": `${b3}/omar-3d__champion-coat__v02.png` },
+  // Accessories: the difference between a registered edit and its reference
+  // (the original, or the registered hairstyle it was drawn on), inside a box.
+  accessories: {
+    ...Object.fromEntries(["round", "square", "cateye", "half", "shades"].map((s) => [`glasses-${s}`, { file: `${b3}/omar-3d__glasses-${s}__v01.png`, ref: "original", mask: "face", box: { x0: 0.388, x1: 0.78, y0: 0.15, y1: 0.3 }, threshold: 44 }])),
+    "earrings-studs": { require: { lumMin: 105, chromaMax: 45 }, file: `${b3}/omar-3d__earrings-studs__v01.png`, ref: "original", mask: "face", box: { x0: 0.37, x1: 0.47, y0: 0.25, y1: 0.34 }, threshold: 44, minIsland: 6 },
+    headphones: { fillHoles: true, grow: 3, require: { chromaMax: 26, lumMax: 150, coolMax: 5 }, file: `${b3}/omar-3d__headphones__v01.png`, ref: "original", mask: "outfit", box: { x0: 0.38, x1: 0.74, y0: 0.27, y1: 0.53 }, threshold: 22, soft: 8, minIsland: 200 },
+    "podium-medal": { file: `${b3}/omar-3d__podium-medal__v02.png`, ref: "original", mask: "outfit", box: { x0: 0.3, x1: 0.72, y0: 0.3, y1: 0.62 }, threshold: 30 },
+    beanie: { fillHoles: true, require: { chromaMin: 16, blueOverGreen: -2 }, file: `${b3}/omar-3d__beanie__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.24 }, threshold: 48 },
+    cap: { fillHoles: true, file: `${b3}/omar-3d__cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.24 }, threshold: 48 },
+    "elite-cap": { fillHoles: true, include: { blueOverRed: 6, lumMax: 120 }, file: `${b3}/omar-3d__elite-cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.24 }, threshold: 48 },
+    "laurel-curltop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-curltop__v01.png`, ref: "original", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.24 }, threshold: 40 },
+    "laurel-crop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-crop__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.24 }, threshold: 40 },
+    "laurel-sidepart": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-sidepart__v01.png`, ref: "swept-waves", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.24 }, threshold: 40 },
+  },
+  rejected: { "elite-varsity": `${inbox}/omar-3d__elite-varsity__v01.png`, "elite-varsity-alt": `${inbox}/omar-3d__elite-varsity-alt__v01.png`, "elite-varsity-alt2": `${inbox}/omar-3d__elite-varsity-alt2__v01.png`, "podium-outfit": `${inbox}/omar-3d__podium-outfit__v01.png`,
+    blazer: `${b3}/omar-3d__blazer__v01.png`, overshirt: `${b3}/omar-3d__overshirt__v01.png` },
   out: "art-intake/interchange/omar-3d",
 };
 const cfg = process.argv[2] ? { ...DEFAULT, ...JSON.parse(readFileSync(process.argv[2], "utf8")) } : DEFAULT;
@@ -46,7 +71,9 @@ const SLOTS = {
   hair: { above: cfg.hairBelow, notFace: faceUnder },
   outfit: { below: cfg.torsoFrom, notFace: faceUnder },
 };
-const slotFor = (slot, id) => (slot === "outfit" && cfg.outfitExclude?.[id] ? { ...SLOTS.outfit, minusRects: cfg.outfitExclude[id] } : SLOTS[slot]);
+// Every outfit edit still shows Omar's original curls beside the neck; that
+// area belongs to the hair slot unless the item states its own exclusion.
+const slotFor = (slot, id) => (slot === "outfit" ? { ...SLOTS.outfit, minusRects: cfg.outfitExclude?.[id] || cfg.outfitExclude?.original || [] } : SLOTS[slot]);
 const cv = await openCanvas();
 const original = dataUrl(path.join(root, cfg.original));
 const write = (rel, url) => { writeDataUrl(path.join(out, rel), url); return rel; };
@@ -84,6 +111,27 @@ const prepare = async (slot, id, file) => {
 };
 for (const [id, file] of Object.entries(cfg.hair)) await prepare("hair", id, file);
 for (const [id, file] of Object.entries(cfg.outfit)) await prepare("outfit", id, file);
+results.front = {};
+for (const [id, zone] of Object.entries(cfg.hairFront || {})) {
+  const png = await cv.call("frontHair", original, dataUrl(path.join(out, `layers/hair-${id}.registered.png`)), zone);
+  results.front[id] = write(`layers/hair-${id}-front.png`, png);
+}
+results.accessories = {};
+const KIT = path.join(root, "art-intake/reference-package/07-fitted-requests");
+for (const [id, a] of Object.entries(cfg.accessories || {})) {
+  const ref = a.ref === "original" ? original : dataUrl(path.join(out, `layers/hair-${a.ref}.registered.png`));
+  const reg = await cv.call("registerEdit", ref, dataUrl(path.join(root, a.file)), dataUrl(path.join(KIT, `omar-3d.${a.mask}.edit-mask.png`)), { grow: 2, wide: true });
+  write(`layers/acc-${id}.registered.png`, reg.registered);
+  const layer = await cv.call("deltaLayer", ref, reg.registered, null, { box: a.box, threshold: a.threshold, minIsland: a.minIsland ?? 40, fillHoles: Boolean(a.fillHoles), require: a.require, include: a.include, grow: a.grow ?? 1, soft: a.soft ?? 14 });
+  // A fitted hat also ships the short hair it was drawn over (its hair slot),
+  // drawn beneath the chosen hairstyle, so a slimmer style leaves no gap.
+  if (a.fillHoles && a.mask === "hair") {
+    const under = await cv.call("slotLayer", original, reg.registered, SLOTS.hair, cfg.face, 3);
+    write(`layers/acc-${id}-under.png`, under.png);
+  }
+  results.accessories[id] = { source: a.file, reference: a.ref, layer: write(`layers/acc-${id}.png`, layer.png), residual: +reg.residual.toFixed(2), pixels: layer.pixels, colourFit: layer.colourFit,
+    transform: Object.fromEntries(Object.entries(reg.transform).map(([k, v]) => [k, +v.toFixed(4)])) };
+}
 // Variants that are not candidates for a slot are still measured, so the
 // report states why they were excluded.
 for (const [id, file] of Object.entries(cfg.rejected || {})) {
@@ -93,7 +141,7 @@ for (const [id, file] of Object.entries(cfg.rejected || {})) {
 // Every combination: outfit slot, hair slot, then the face core on top.
 const combos = [];
 for (const hair of Object.keys(cfg.hair)) for (const outfit of Object.keys(cfg.outfit)) {
-  const srcs = [results.outfit[outfit].layer, results.hair[hair].layer, face].map((rel) => dataUrl(path.join(out, rel)));
+  const srcs = [results.outfit[outfit].layer, results.hair[hair].layer, face, results.front[hair]].filter(Boolean).map((rel) => dataUrl(path.join(out, rel)));
   const png = await cv.call("compose", srcs, W, H);
   const file = write(`combos/${hair}__${outfit}.png`, png);
   // Production 3D portrait window (create_3d_assets.py), on the portrait cream.

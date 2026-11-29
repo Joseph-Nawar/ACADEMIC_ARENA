@@ -379,7 +379,11 @@ function pageLibrary() {
     for (let p = 0; p < W * H; p += 1) {
       const z = (faceSpec === null || face[p]) && d[p * 4 + 3] > 8 ? zoneAt(p % W, Math.floor(p / W)) : null;
       const chroma = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
-      if (z && 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2] < (z.lumMax ?? lumMax) && chroma < (z.chromaMax ?? 255)) v[p] = 1;
+      const lum = 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+      // halo zones: the production original's light, desaturated or
+      // semi-transparent edge pixels (background removal) beside the jaw.
+      if (z && z.halo) { if (d[p * 4 + 3] < 235 || (chroma < (z.chromaMax ?? 30) && lum > (z.lumMin ?? 120))) v[p] = 1; } else
+      if (z && lum < (z.lumMax ?? lumMax) && chroma < (z.chromaMax ?? 255)) v[p] = 1;
     }
     for (let pass = 0; pass < grow; pass += 1) { const c = v.slice(); for (let p = W; p < W * H - W; p += 1) v[p] = Math.max(c[p], c[p - 1], c[p + 1], c[p - W], c[p + W]); }
     const soft = v.slice(); for (let p = W; p < W * H - W; p += 1) soft[p] = (v[p] * 4 + v[p - 1] + v[p + 1] + v[p - W] + v[p + W]) / 8;
@@ -433,13 +437,35 @@ function pageLibrary() {
     const hueDist = (a, b) => { const x = Math.abs(a - b) % 360; return x > 180 ? 360 - x : x; };
     const n = parseInt(target.slice(1), 16); const [th, ts, tl] = hsl(n >> 16, (n >> 8) & 255, n & 255);
     const M = new Float32Array(W * H); const L = new Float32Array(W * H); const S = new Float32Array(W * H);
+    // Warm/cool signal (blue minus red) averaged over 9×9 opaque pixels, so a
+    // textured fabric is judged by its overall cast, not pixel noise.
+    // Protected objects (a backpack beside a dark garment): flood-filled from
+    // seed points through dark pixels, grown and feathered, never recoloured.
+    let keep = null;
+    if (match.protectSeeds) {
+      keep = new Float32Array(W * H); const st = match.protectSeeds.map(([x, y]) => y * W + x);
+      const lumAt = (p) => 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+      while (st.length) { const p = st.pop(); if (p < 0 || p >= W * H || keep[p] || d[p * 4 + 3] < 8 || lumAt(p) > (match.protectLumMax ?? 70)) continue;
+        if (match.protectWithin && !match.protectWithin.some((r) => (p % W) >= (r.x0 ?? 0) && (p % W) <= (r.x1 ?? W) && Math.floor(p / W) >= (r.y0 ?? 0) && Math.floor(p / W) <= (r.y1 ?? H))) continue; keep[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+      for (let pass = 0; pass < 3; pass += 1) { const c = keep.slice(); for (let p = W; p < W * H - W; p += 1) keep[p] = Math.max(c[p], (c[p - 1] + c[p + 1] + c[p - W] + c[p + W]) / 4 > 0.24 ? Math.max(c[p - 1], c[p + 1], c[p - W], c[p + W]) * 0.8 : 0); }
+    }
+    let cool = null;
+    if (match.coolMin !== undefined) {
+      const raw = new Float32Array(W * H); const has = new Float32Array(W * H);
+      for (let p = 0; p < W * H; p += 1) if (d[p * 4 + 3] > 8) { raw[p] = d[p * 4 + 2] - d[p * 4]; has[p] = 1; }
+      const box = (src) => { const r = 4; const a = new Float32Array(W * H); const b = new Float32Array(W * H);
+        for (let y = 0; y < H; y += 1) { let acc = 0; for (let x = -r; x < W; x += 1) { if (x + r < W) acc += src[y * W + x + r]; if (x - r - 1 >= 0) acc -= src[y * W + x - r - 1]; if (x >= 0) a[y * W + x] = acc; } }
+        for (let x = 0; x < W; x += 1) { let acc = 0; for (let y = -r; y < H; y += 1) { if (y + r < H) acc += a[(y + r) * W + x]; if (y - r - 1 >= 0) acc -= a[(y - r - 1) * W + x]; if (y >= 0) b[y * W + x] = acc; } } return b; };
+      const sum = box(raw); const cnt = box(has); cool = new Float32Array(W * H);
+      for (let p = 0; p < W * H; p += 1) cool[p] = cnt[p] ? sum[p] / cnt[p] : 0;
+    }
     let w = 0; let sl = 0; let ss = 0;
     for (let p = 0; p < W * H; p += 1) {
       if (d[p * 4 + 3] < 8) continue;
       const [h, sat, l] = hsl(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); L[p] = l; S[p] = sat;
       const chroma = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
       let m;
-      if (match.dark) m = (1 - smooth(match.lMax - 0.06, match.lMax + 0.04, l)) * (1 - smooth(match.chromaMax - 12, match.chromaMax + 10, chroma));
+      if (match.dark) m = (1 - smooth(match.lMax - 0.06, match.lMax + 0.04, l)) * (1 - smooth(match.chromaMax - 12, match.chromaMax + 10, chroma)) * (match.lMin ? smooth(match.lMin - 0.04, match.lMin + 0.04, l) : 1) * (cool ? smooth(match.coolMin - 2, match.coolMin + 1, cool[p]) : 1) * (keep ? 1 - keep[p] : 1);
       else m = (1 - smooth(match.width, match.width + (match.soft ?? 8), hueDist(h, match.hue))) * smooth(match.satMin - 0.05, match.satMin + 0.05, sat) * smooth((match.lMin ?? 0.04) - 0.03, (match.lMin ?? 0.04) + 0.03, l) * (1 - smooth((match.lMax ?? 0.97) - 0.03, (match.lMax ?? 0.97) + 0.03, l));
       M[p] = m; w += m; sl += m * l; ss += m * sat;
     }
@@ -463,7 +489,93 @@ function pageLibrary() {
     return out(c, type, quality);
   }
 
-  window.AA = { recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Accessory layer: the pixels of a registered edit that differ from its
+  // reference (a hat, glasses, a medal), inside a region mask. The edit is
+  // first colour-matched to the reference on unchanged pixels, so a re-render's
+  // lighting shift is not mistaken for the accessory. Small islands (noise from
+  // redrawn curls or skin) are dropped; the edge is feathered by the delta.
+  async function deltaLayer(refSrc, registeredSrc, maskSrc, { threshold = 48, soft = 14, minIsland = 40, grow = 1, keepAlpha = true, box, fillHoles = false, require, include } = {}) {
+    const o = await pixels(refSrc); const r = await pixels(registeredSrc); const m = maskSrc ? await pixels(maskSrc) : null;
+    const W = o.W; const H = o.H; const od = o.im.data; const rd = r.im.data;
+    const inMask = (p) => (!m || m.im.data[p * 4] > 127) && (!box || ((p % W) >= box.x0 * W && (p % W) <= box.x1 * W && Math.floor(p / W) >= box.y0 * H && Math.floor(p / W) <= box.y1 * H));
+    const fit = [0, 1, 2].map((k) => {
+      let n = 0; let sx = 0; let sy = 0; let sxx = 0; let sxy = 0;
+      for (let p = 0; p < W * H; p += 1) if (inMask(p) && od[p * 4 + 3] > 230 && rd[p * 4 + 3] > 230) { const x = rd[p * 4 + k]; const y = od[p * 4 + k]; if (Math.abs(x - y) > 40) continue; n += 1; sx += x; sy += y; sxx += x * x; sxy += x * y; }
+      const gain = n ? Math.max(0.85, Math.min(1.18, (n * sxy - sx * sy) / Math.max(1, n * sxx - sx * sx))) : 1;
+      return { gain, offset: n ? (sy - gain * sx) / n : 0 };
+    });
+    const adj = (p, k) => Math.max(0, Math.min(255, rd[p * 4 + k] * fit[k].gain + fit[k].offset));
+    let a = new Float32Array(W * H);
+    for (let p = 0; p < W * H; p += 1) {
+      if (!inMask(p) || rd[p * 4 + 3] < 24) continue;
+      const delta = Math.hypot(...[0, 1, 2].map((k) => od[p * 4 + k] - adj(p, k))) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9;
+      const t = Math.max(0, Math.min(1, (delta - (threshold - soft)) / (2 * soft)));
+      a[p] = t * t * (3 - 2 * t);
+      // Material rules: `require` keeps only accessory-like pixels (dark, low
+      // chroma ear cups), `include` adds pixels of the accessory's own colour
+      // even where the reference is similar (a navy cap over dark hair).
+      const R = rd[p * 4]; const G = rd[p * 4 + 1]; const Bc = rd[p * 4 + 2];
+      const lum = 0.3 * R + 0.59 * G + 0.11 * Bc; const chroma = Math.max(R, G, Bc) - Math.min(R, G, Bc);
+      if (require && !(lum <= (require.lumMax ?? 255) && lum >= (require.lumMin ?? 0) && chroma >= (require.chromaMin ?? 0) && chroma <= (require.chromaMax ?? 255) && Math.min(G, Bc) - R <= (require.coolMax ?? 255) && Bc - G >= (require.blueOverGreen ?? -255) && R - Bc >= (require.redOverBlue ?? -255))) a[p] = 0;
+      if (include && Bc - R >= (include.blueOverRed ?? 1e9) && lum <= (include.lumMax ?? 255)) a[p] = 1;
+    }
+    // Drop islands smaller than minIsland pixels (4-connected, alpha > 0.5).
+    const seen = new Uint8Array(W * H); const stack = [];
+    for (let s = 0; s < W * H; s += 1) {
+      if (seen[s] || a[s] <= 0.5) continue;
+      const comp = []; stack.push(s); seen[s] = 1;
+      while (stack.length) { const p = stack.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && !seen[q] && a[q] > 0.5) { seen[q] = 1; stack.push(q); } }
+      if (comp.length < minIsland) for (const p of comp) a[p] = 0;
+    }
+    // Close pinholes inside the accessory (grow then keep original soft edge).
+    for (let pass = 0; pass < grow; pass += 1) { const c = a.slice(); for (let p = W; p < W * H - W; p += 1) { const nb = [c[p - 1], c[p + 1], c[p - W], c[p + W]]; if (nb.filter((v) => v > 0.6).length >= 3) a[p] = Math.max(c[p], Math.min(...nb.filter((v) => v > 0.6))); } }
+    // Solid accessories (hats, ear cups): anything the accessory encloses
+    // belongs to it, even where its colour happens to match the reference
+    // (a navy cap over dark hair). Flood from the box border through
+    // low-alpha pixels; whatever is not reached is filled.
+    if (fillHoles) {
+      const bx0 = Math.floor((box?.x0 ?? 0) * W); const bx1 = Math.min(W - 1, Math.ceil((box?.x1 ?? 1) * W)); const by0 = Math.floor((box?.y0 ?? 0) * H); const by1 = Math.min(H - 1, Math.ceil((box?.y1 ?? 1) * H));
+      const out2 = new Uint8Array(W * H); const st = [];
+      for (let x = bx0; x <= bx1; x += 1) for (const y of [by0, by1]) st.push(y * W + x);
+      for (let y = by0; y <= by1; y += 1) for (const x of [bx0, bx1]) st.push(y * W + x);
+      while (st.length) { const p = st.pop(); if (out2[p] || a[p] > 0.5) continue; const x = p % W; const y = Math.floor(p / W); if (x < bx0 || x > bx1 || y < by0 || y > by1) continue; out2[p] = 1; st.push(p - 1, p + 1, p - W, p + W); }
+      for (let y = by0; y <= by1; y += 1) for (let x = bx0; x <= bx1; x += 1) { const p = y * W + x; if (!out2[p] && a[p] <= 0.5 && rd[p * 4 + 3] > 24) a[p] = 1; }
+    }
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+    for (let p = 0; p < W * H; p += 1) {
+      if (a[p] <= 0.02) continue; n += 1;
+      im.data.set([adj(p, 0), adj(p, 1), adj(p, 2)], p * 4);
+      im.data[p * 4 + 3] = Math.round(a[p] * (keepAlpha ? rd[p * 4 + 3] : 255));
+    }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), pixels: n, colourFit: fit.map((f) => [+f.gain.toFixed(3), +f.offset.toFixed(1)]) };
+  }
+  // Long hair that falls in front of the outfit: below the chin, pixels of the
+  // registered hair variant that changed from the original and look like hair
+  // (dark, low chroma), or that extend past the original silhouette.
+  async function frontHair(originalSrc, registeredSrc, { y0, y1, x0 = 0, x1 = 1, lumMax = 120, chromaMax = 70, threshold = 40, minIsland = 60 }) {
+    const o = await pixels(originalSrc); const r = await pixels(registeredSrc); const W = o.W; const H = o.H; const od = o.im.data; const rd = r.im.data;
+    const a = new Float32Array(W * H);
+    for (let y = Math.floor(y0 * H); y < Math.min(H, Math.ceil(y1 * H)); y += 1) for (let x = Math.floor(x0 * W); x < Math.ceil(x1 * W); x += 1) {
+      const p = y * W + x; const i = p * 4; if (rd[i + 3] < 24) continue;
+      const lum = 0.3 * rd[i] + 0.59 * rd[i + 1] + 0.11 * rd[i + 2]; const chroma = Math.max(rd[i], rd[i + 1], rd[i + 2]) - Math.min(rd[i], rd[i + 1], rd[i + 2]);
+      const delta = Math.hypot(od[i] - rd[i], od[i + 1] - rd[i + 1], od[i + 2] - rd[i + 2]) * (od[i + 3] / 255) + (255 - od[i + 3]);
+      if (delta > threshold && lum < lumMax && chroma < chromaMax) a[p] = 1;
+    }
+    // Fade in over the first rows so the join with the hair slot is invisible.
+    const seen = new Uint8Array(W * H); const stack = [];
+    for (let s = 0; s < W * H; s += 1) {
+      if (seen[s] || !a[s]) continue; const comp = []; stack.push(s); seen[s] = 1;
+      while (stack.length) { const p = stack.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && !seen[q] && a[q]) { seen[q] = 1; stack.push(q); } }
+      if (comp.length < minIsland) for (const p of comp) a[p] = 0;
+    }
+    const soft = a.slice(); for (let p = W; p < W * H - W; p += 1) if (a[p]) soft[p] = (a[p] * 4 + a[p - 1] + a[p + 1] + a[p - W] + a[p + W]) / 8;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) if (soft[p] > 0.02) { im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(soft[p] * rd[p * 4 + 3])], p * 4); }
+    g.putImageData(im, 0, 0); return out(c);
+  }
+
+  window.AA = { deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
