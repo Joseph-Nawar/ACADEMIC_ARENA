@@ -84,9 +84,24 @@ const sheets = {
   // Close inspection: PICK="top:colour,top:colour" at 2× (torso).
   zoom: () => ({ cols: 4, size: 420, cells: (process.env.PICK || "college:c11").split(",").map((pair) => { const [top, topColor] = pair.split(":"); return { text: `${top} ${topColor}`, config: look({ top, topColor }), context: "torso" }; }) }),
   zoomhead: () => ({ cols: 3, size: 400, cells: (process.env.PICK || "curltop:none").split(",").map((pair) => { const [hair, headwear, hairColor = "h01"] = pair.split(":"); return { text: pair, config: look({ hair, headwear, hairColor }), context: "head" }; }) }),
+  // Looks saved with the code-built figure (character "none") still render.
+  legacy: () => {
+    const base = { ...C.normalizeForRender(C.DEFAULT_CONFIG), details: [] };
+    const looks = [base, { ...base, hair: "afro", headwear: "wrap", skin: "s10" }, { ...base, hair: "braids", top: "hoodie", topColor: "c11", glasses: "round" },
+      { ...base, hair: "bun", skin: "s03", top: "track", topColor: "c06", mobility: "wheelchair" }, { ...base, headwear: "khimar", headwearColor: "c13", skin: "s07", back: "cape" }];
+    return { cols: 5, size: 220, cells: looks.flatMap((config, i) => [{ text: `legacy ${i + 1} full`, config, context: "full" }, { text: `legacy ${i + 1} portrait`, config, context: "portrait" }]) };
+  },
   scenes: () => {
     const cells = [];
-    for (const backdrop of C.fields.backdrop.values) for (const context of ["full", "portrait"]) cells.push({ text: `${backdrop} ${context}`, config: look({ backdrop, hair: "locs", top: "tee", topColor: "c13" }), context });
+    // Full (studio stage), Portrait, and On the Board (podium figure without a
+    // scene, plus the rank thumbnail with it).
+    for (const backdrop of C.fields.backdrop.values) {
+      const config = look({ backdrop, hair: "locs", top: "tee", topColor: "c13", headwear: "laurel", sticker: "trophy" });
+      cells.push({ text: `${backdrop} full`, config, context: "full" });
+      cells.push({ text: `${backdrop} portrait`, config, context: "portrait" });
+      cells.push({ text: `${backdrop} board podium`, config, context: "full", backdrop: false });
+      cells.push({ text: `${backdrop} board rank 56px`, config, context: "portrait", px: 56 });
+    }
     return { cols: 8, size: 170, cells };
   },
 };
@@ -97,7 +112,7 @@ for (const name of wanted.length ? wanted : Object.keys(sheets)) {
   const { cols, size, cells } = sheets[name]();
   const html = cells.map((c) => {
     if (!c.config) return `<figure class="off" style="width:${size}px"><div style="height:${size}px"></div><figcaption>${c.text}</figcaption></figure>`;
-    const svg = globalThis.AcademicArenaAvatarRenderer.render(c.config, { context: c.context || "full", decorative: true });
+    const svg = globalThis.AcademicArenaAvatarRenderer.render(c.config, { context: c.context || "full", decorative: true, ...(c.backdrop === false ? { backdrop: false } : {}) });
     const px = c.px || size;
     return `<figure style="width:${size}px"><div class="art" style="height:${size}px"><div style="width:${px}px;height:${px}px">${svg}</div></div><figcaption>${c.text}</figcaption></figure>`;
   }).join("");
