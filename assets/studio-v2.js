@@ -31,6 +31,12 @@
   // A new look starts from an illustrated character (owner decision,
   // 2026-11-29: the illustrated roster is the creation experience; the
   // code-built figure stays only for looks already saved with it).
+  // Arena Pass is frozen (owner decision, 2026-11-29): no tab, no entry point,
+  // no Seasonal (Arena Pass) items in the Wardrobe. The implementation stays;
+  // the build's ARENA_CONFIG.arenaPass switch brings it back.
+  const PASS_ENABLED = window.ARENA_CONFIG?.arenaPass === true;
+  const SECTIONS = PASS_ENABLED ? ["create", "wardrobe", "pass"] : ["create", "wardrobe"];
+  const listedItem = (key) => PASS_ENABLED || C.items[key].collection !== "seasonal";
   const startLook = () => {
     const base = clone(C.normalizeForRender(C.DEFAULT_CONFIG));
     const I0 = R.illustrated;
@@ -84,10 +90,6 @@
   // whole (free), and only wardrobe fields with fitted artwork are offered.
   const I = R.illustrated || null;
   const illustratedMode = (config = draft) => Boolean(I && config.character && config.character !== "none");
-  // A student whose saved look uses the code-built figure keeps it, can still
-  // edit it, and can switch to an illustrated character when they choose.
-  // Nobody else is offered the code-built figure for a new look.
-  const legacyBuilder = () => Boolean(saved && !illustratedMode(saved)) || !illustratedMode();
   const characterCategory = { id: "character", label: "Character", sections: [S("character", "base", { title: "Choose your character" })] };
   const illustratedCategories = [
     characterCategory,
@@ -119,7 +121,9 @@
     { id: "scene", label: "Scene", sections: [S("backdrop", "thumb", { title: "Backdrop", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Sticker", context: "full", sticker: true })] },
   ];
   const visibleCategories = () => {
-    if (!illustratedMode()) return categories;
+    // A look saved with the retired code-built figure is never drawn: its
+    // owner sees the neutral trophy and chooses an illustrated character.
+    if (!illustratedMode()) return [characterCategory];
     // A category appears only when something in it works for this character.
     return illustratedCategories.filter((cat) => cat.id === "character" || cat.id === "scene" ||
       cat.sections.some((sec) => C.fields[sec.field].values.filter((value) => I.available(draft.character, sec.field, value, draft)).length > 1));
@@ -197,7 +201,7 @@
     .map(([field]) => itemKeyFor(field, config[field])).filter((key) => !isOwned(key));
   const describe = (config) => illustratedMode(config)
     ? `Illustrated character (${optionLabel("character", config.character).toLowerCase()}): ${optionLabel("hair", I.drawn(config, "hair") || config.hair).toLowerCase()} hair, wearing ${optionLabel("top", I.drawn(config, "top") || config.top).toLowerCase()}.`
-    : `Custom character: ${optionLabel("skin", config.skin).toLowerCase()}, ${optionLabel("hair", config.hair).toLowerCase()} hair, ${optionLabel("mouth", config.mouth).toLowerCase()} expression, wearing ${optionLabel("top", config.top).toLowerCase()}.`;
+    : "Saved custom figure (retired and not shown): a neutral trophy stands in. Choose an illustrated character.";
 
   // ---------- edits, history ----------
   function commit(next, message = "") {
@@ -264,7 +268,7 @@
       }
       // Stay in the current mode: shuffle the code-built figure, or shuffle
       // among the illustrated characters and their fitted options.
-      next.character = illustratedMode() || !legacyBuilder() ? pick(C.bases) : "none";
+      next.character = pick(C.bases);
       if (illustratedMode(next)) {
         const chosen = next.character;
         Object.assign(next, I.nativeLook(chosen));
@@ -528,13 +532,15 @@
     head.textContent = "Choose your character";
     const note = document.createElement("p");
     note.className = "v2-fineprint";
-    note.textContent = "Every character is free. Pick the person who feels like you, then change their hair, outfit and scene where artwork is ready.";
+    note.textContent = illustratedMode()
+      ? "Every character is free. Pick the person who feels like you, then change their hair, outfit and scene where artwork is ready."
+      : "Your saved custom figure has been retired and is no longer shown anywhere; a neutral trophy appears in its place, and your saved settings are kept. Choose an illustrated character when you're ready, then save to use it.";
     const grid = document.createElement("div");
     grid.className = "v2-grid v2-base-grid";
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "Characters");
     for (const value of C.fields.character.values) {
-      if (value === "none" && !legacyBuilder()) continue;
+      if (value === "none") continue;
       const preview = value === "none" ? { ...clone(draft), character: "none" } : { ...clone(draft), ...I.nativeLook(value), character: value, details: [] };
       grid.append(optionButton({ selected: draft.character === value, label: optionLabel("character", value), locked: false,
         svg: thumb(preview, { context: "portrait", backdrop: false, sticker: false }), onClick: () => setField("character", value) }));
@@ -550,7 +556,7 @@
     const grid = $("v2-wardrobe-grid");
     grid.replaceChildren();
     const ownedSet = owned();
-    const keys = Object.keys(C.items).filter((key) => !key.endsWith(".none"))
+    const keys = Object.keys(C.items).filter((key) => !key.endsWith(".none") && listedItem(key))
       .filter((key) => wardrobeCollection === "all" || C.items[key].collection === wardrobeCollection)
       .filter((key) => {
         const ownedItem = C.items[key].collection === "essentials" || ownedSet.has(key);
@@ -559,7 +565,7 @@
       })
       .sort((a, b) => C.collections[C.items[a].collection].order - C.collections[C.items[b].collection].order);
     const counts = { all: 0, owned: 0, locked: 0 };
-    for (const key of Object.keys(C.items).filter((entry) => !entry.endsWith(".none"))) {
+    for (const key of Object.keys(C.items).filter((entry) => !entry.endsWith(".none") && listedItem(entry))) {
       counts.all += 1;
       if (C.items[key].collection === "essentials" || ownedSet.has(key)) counts.owned += 1; else counts.locked += 1;
     }
@@ -581,11 +587,11 @@
       if (C.compatibilityErrors(preview).length) preview.hair = "crop";
       // An illustrated character only wears what is drawn for them: anything
       // else is shown as not available, never as a misleading preview.
-      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "fits";
+      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "choose";
       const fits = fitness === "fits";
       card.dataset.fits = String(fits);
       if (fits) svgInto(art, thumb(preview, { context: slotContext[item.slot], backdrop: item.slot === "backdrop", sticker: item.slot === "sticker" }));
-      else { art.classList.add("v2-item-art-missing"); art.textContent = fitness === "hairstyle" ? "OTHER HAIRSTYLE" : "NOT DRAWN"; }
+      else { art.classList.add("v2-item-art-missing"); art.textContent = fitness === "hairstyle" ? "OTHER HAIRSTYLE" : fitness === "choose" ? "CHOOSE A CHARACTER" : "NOT DRAWN"; }
       const name = document.createElement("h4");
       name.textContent = (illustratedMode() && I.label(key)) || item.label;
       const meta = document.createElement("p");
@@ -694,7 +700,7 @@
     const groups = { wear: [], display: [], other: [], later: [] };
     for (const key of items) {
       const item = C.items[key]; const field = slotField(item.slot); const value = key.split(".")[1];
-      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "fits";
+      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "none";
       if (["backdrop", "sticker"].includes(item.slot)) groups.display.push(key);
       else if (fitness === "fits") groups.wear.push(key);
       else if (fitness === "hairstyle") groups.other.push(key);
@@ -705,12 +711,12 @@
     if (groups.wear.length) parts.push(`${groups.wear.length} to wear on ${who} now`);
     if (groups.display.length) parts.push(`${groups.display.length} scenes, badges and frames for any character`);
     if (groups.other.length) parts.push(`${groups.other.length} for a different hairstyle`);
-    if (groups.later.length) parts.push(`${groups.later.length} not drawn for ${who} yet`);
+    if (groups.later.length) parts.push(illustratedMode() ? `${groups.later.length} not drawn for ${who} yet` : `${groups.later.length} to wear once you choose an illustrated character`);
     $("v2-celebrate-text").textContent = `${newCollections.map((name) => C.collections[name].label).join(" + ")}: ${parts.join("; ")}. Rewards you earn stay yours.`;
     const row = $("v2-celebrate-items");
     row.replaceChildren();
     const rank = { legendary: 0, epic: 1, rare: 2, common: 3 };
-    const headline = [...groups.wear, ...groups.display].sort((a, b) => rank[C.items[a].rarity] - rank[C.items[b].rarity]);
+    const headline = (illustratedMode() ? [...groups.wear, ...groups.display] : []).sort((a, b) => rank[C.items[a].rarity] - rank[C.items[b].rarity]);
     for (const key of headline.slice(0, 5)) {
       const item = C.items[key];
       const cell = document.createElement("span");
@@ -759,7 +765,10 @@
 
   // ---------- section switching ----------
   function renderSections() {
-    for (const name of ["create", "wardrobe", "pass"]) {
+    if (!SECTIONS.includes(section)) section = "create";
+    $("v2-tab-pass").hidden = !PASS_ENABLED;
+    if (!PASS_ENABLED) $("v2-pass").hidden = true;
+    for (const name of SECTIONS) {
       const tab = $(`v2-tab-${name}`);
       tab.setAttribute("aria-selected", String(section === name));
       tab.tabIndex = section === name ? 0 : -1;
@@ -772,7 +781,7 @@
     renderPreview();
     if (section === "create") { renderCategories(); renderOptions(); }
     if (section === "wardrobe") renderWardrobe();
-    if (section === "pass") renderPass();
+    if (section === "pass" && PASS_ENABLED) renderPass();
     if (section !== "wardrobe") {
       $("v2-new-count").hidden = newItems.length === 0;
       $("v2-new-count").textContent = String(newItems.length);
@@ -1010,11 +1019,11 @@
       if (button.dataset.look === "v2") renderAll();
     }));
     $("look-use-classic").addEventListener("click", () => void useClassic());
-    for (const name of ["create", "wardrobe", "pass"]) $(`v2-tab-${name}`).addEventListener("click", () => { section = name; toast = ""; renderAll(); });
+    for (const name of SECTIONS) $(`v2-tab-${name}`).addEventListener("click", () => { section = name; toast = ""; renderAll(); });
     $("v2-sections").addEventListener("keydown", (event) => {
       if (!["ArrowRight", "ArrowLeft"].includes(event.key)) return;
-      const order = ["create", "wardrobe", "pass"];
-      section = order[(order.indexOf(section) + (event.key === "ArrowRight" ? 1 : 2)) % 3];
+      const order = SECTIONS;
+      section = order[(order.indexOf(section) + (event.key === "ArrowRight" ? 1 : order.length - 1)) % order.length];
       renderAll();
       $(`v2-tab-${section}`).focus();
     });
@@ -1031,7 +1040,7 @@
     });
     document.querySelectorAll("[data-wfilter]").forEach((button) => button.addEventListener("click", () => { wardrobeFilter = button.dataset.wfilter; renderWardrobe(); }));
     const collectionBar = $("v2-collections");
-    for (const [name, info] of [["all", { label: "All collections" }], ...Object.entries(C.collections).sort((a, b) => a[1].order - b[1].order)]) {
+    for (const [name, info] of [["all", { label: "All collections" }], ...Object.entries(C.collections).filter(([name]) => PASS_ENABLED || name !== "seasonal").sort((a, b) => a[1].order - b[1].order)]) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "v2-chip";

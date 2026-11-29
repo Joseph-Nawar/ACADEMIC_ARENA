@@ -95,7 +95,46 @@ async function pixelChecks(page) {
   });
 }
 
+// No code-built figure on any visible surface (owner decision, 2026-11-29).
+// The fictional board includes looks saved with the retired figure, so this
+// also exercises the fallback (approved default or the neutral trophy).
+async function noCodeBuiltArt(browser, baseUrl, root, viewport, tag) {
+  const context = await browser.newContext({ viewport });
+  const page = await context.newPage();
+  await page.goto(baseUrl);
+  await page.waitForFunction(() => document.documentElement.dataset.appReady === "true", null, { timeout: 5000 });
+  const scan = (where) => page.evaluate((label) => {
+    const codeBuilt = document.querySelectorAll("svg.aa-avatar:not(.aa-illustrated):not(.aa-neutral)").length;
+    const generated = [...document.images].filter((image) => /competitors\//u.test(image.getAttribute("src") || "")).length;
+    const broken = [...document.images].filter((image) => image.getBoundingClientRect().width > 0 && image.complete && image.naturalWidth === 0).map((image) => image.getAttribute("src"));
+    return { label, codeBuilt, generated, broken };
+  }, where);
+  const results = [];
+  for (const level of ["4", "5", "6"]) {
+    await page.click(`[data-level="${level}"]`).catch(() => {});
+    await page.waitForTimeout(400);
+    results.push(await scan(`leaderboard level ${level}`));
+    if (level === "4") await page.screenshot({ path: join(root, "test-results", `illustrated-only-board-${tag}.png`), fullPage: true });
+  }
+  await page.click("[data-page=wins]");
+  await page.waitForTimeout(400);
+  results.push(await scan("campus wins"));
+  await page.click("[data-page=avatar]");
+  await page.waitForSelector("#v2-stage svg");
+  results.push(await scan("studio create"));
+  await page.click("#v2-tab-wardrobe");
+  results.push(await scan("studio wardrobe"));
+  for (const r of results) {
+    assert.equal(r.codeBuilt, 0, `${tag} ${r.label}: no code-built figure`);
+    assert.equal(r.generated, 0, `${tag} ${r.label}: no code-generated competitor art`);
+    assert.deepEqual(r.broken, [], `${tag} ${r.label}: no broken artwork`);
+  }
+  await context.close();
+}
+
 export async function runIllustratedWardrobeTests(browser, baseUrl, root) {
+  await noCodeBuiltArt(browser, baseUrl, root, { width: 1440, height: 900 }, "desktop");
+  await noCodeBuiltArt(browser, baseUrl, root, { width: 390, height: 844 }, "mobile");
   {
     const { context, page, errors, failed } = await open(browser, baseUrl, { viewport: { width: 1440, height: 900 } });
     const cats = await page.locator(".v2-cat").allTextContents();

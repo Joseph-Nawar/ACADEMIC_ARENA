@@ -41,7 +41,9 @@ await cp(sourceAssets, targetAssets, {
   filter(source) {
     const relative = source.slice(sourceAssets.length + 1).split(sep).join("/");
     return !relative || relative === "characters" || relative.startsWith("characters/") ||
-      relative === "competitors" || relative.startsWith("competitors/") || relative === "avatar-v2" ||
+      // assets/competitors/ (code-generated anonymous figures) is no longer
+      // shipped: the neutral fallback is illustrated (avatar-v2/illustrated/neutral).
+      relative === "avatar-v2" ||
       relative === "avatar-v2/illustrated" || relative.startsWith("avatar-v2/illustrated/") ||
       packagedRootAssets.has(relative);
   },
@@ -49,7 +51,9 @@ await cp(sourceAssets, targetAssets, {
 await writeFile(
   join(targetAssets, "runtime-config.js"),
   "window.ARENA_CONFIG = Object.freeze(" +
-    JSON.stringify({ mode, apiBase: "/api" }) +
+    // arenaPass: release switch for the Arena Pass UI (frozen 2026-11-29; see
+    // docs/operations/arena-pass-freeze.md). XP earning stays off server-side.
+    JSON.stringify({ mode, apiBase: "/api", arenaPass: false }) +
     ");\n",
   "utf8",
 );

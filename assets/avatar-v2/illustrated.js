@@ -234,7 +234,7 @@
         for (const map of Object.values(hw.layers)) for (const rel of Object.values(map)) list.add(rel);
       }
     }
-    for (const rel of [...Object.values(manifest.scenes), ...Object.values(manifest.frames)]) list.add(rel);
+    for (const rel of [...Object.values(manifest.scenes), ...Object.values(manifest.frames), ...Object.values(manifest.neutral || {})]) list.add(rel);
     return [...list];
   }
 
@@ -246,9 +246,24 @@
     const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? drawn(entry, config, field) : null;
   }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files, hatCut: (input) => { const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? hatCut(entry, config) : null; } });
 
+  // A look saved with the retired code-built figure (character "none") is
+  // never drawn (owner decision, 2026-11-29): every surface shows the neutral
+  // illustrated trophy instead. The saved configuration is kept untouched, and
+  // the student chooses an illustrated character in the studio when they wish.
+  function neutral(options = {}) {
+    const context = ["full", "torso", "legs"].includes(options.context) ? "full" : "portrait";
+    const href = asset(manifest.neutral?.[context] || "");
+    const title = options.title ? `<title>${escapeText(options.title)}</title>` : "";
+    const role = options.decorative ? ' aria-hidden="true" focusable="false"' : ` role="img"${options.title ? "" : ' aria-label="Character not shown"'}`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" class="aa-avatar aa-${context} aa-neutral"${role}>${title}${href ? `<image href="${href}" x="0" y="0" width="100" height="100" preserveAspectRatio="xMidYMid slice"/>` : ""}</svg>`;
+  }
+
   root.AcademicArenaAvatarRenderer = Object.freeze({
     ...base,
-    render: (input, options) => (supports(catalog.normalizeForRender(input)) ? render(input, options) : base.render(input, options)),
+    // The code-built renderer stays available to code (tests, recovery
+    // tooling) as codeBuilt; nothing user-facing calls it.
+    codeBuilt: base.render,
+    render: (input, options) => (supports(catalog.normalizeForRender(input)) ? render(input, options) : neutral(options)),
     illustrated,
   });
 })(typeof window !== "undefined" ? window : globalThis);

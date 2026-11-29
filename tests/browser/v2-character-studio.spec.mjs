@@ -97,9 +97,16 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
     assert.equal(stored.back, "cape");
     await shot(page, errors, { path: join(root, "test-results", "v2-desktop-wardrobe.png") });
-    await page.click("#v2-tab-pass");
-    assert.ok(await page.locator(".v2-tier").count() >= 6);
-    assert.match(await page.locator("#v2-pass-banner").textContent(), /isn't switched on/);
+    // Arena Pass is frozen: no tab, no panel, and the section keys only cycle
+    // Create and Wardrobe; no Seasonal (Arena Pass) item is listed.
+    assert.equal(await page.locator("#v2-tab-pass").isHidden(), true, "no Arena Pass tab");
+    assert.equal(await page.locator("#v2-pass").isHidden(), true, "no Arena Pass panel");
+    assert.equal(await page.locator("[data-wcollection=seasonal]").count(), 0, "no Arena Pass collection filter");
+    assert.equal(await page.locator("#v2-wardrobe").getByText(/Arena Pass reward|ARENA PASS/u).count(), 0, "no Arena Pass wording in the Wardrobe");
+    await page.focus("#v2-tab-wardrobe");
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator("#v2-pass").isHidden(), true, "keyboard navigation never opens the frozen section");
+    assert.equal(await page.locator("#v2-create").isVisible(), true, "the section keys wrap to Create");
     // Classic look stays available.
     await page.click("[data-look=classic]");
     assert.equal(await page.locator("#studio-classic").isVisible(), true);
@@ -131,9 +138,10 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     assert.deepEqual(errors, []);
     await context.close();
   }
-  // Legacy: a student whose saved look uses the code-built figure keeps it
-  // (never migrated), can still edit it with every procedural category, and
-  // can switch to an illustrated character only by choosing one.
+  // Legacy: a student whose saved look uses the retired code-built figure
+  // keeps the saved configuration (never migrated), never sees the figure
+  // (neutral trophy instead, everywhere), and switches only by choosing an
+  // illustrated character and saving.
   {
     const { context, page, errors } = await openStudio(browser, baseUrl, { viewport: { width: 1440, height: 900 } });
     const legacy = await page.evaluate(() => {
@@ -146,26 +154,25 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     await ready(page);
     await page.click("[data-page=avatar]");
     await page.waitForSelector("#v2-stage svg");
-    assert.equal(await page.locator("#v2-stage svg").getAttribute("data-character"), null, "the saved code-built look still renders");
-    assert.equal(await page.locator("#v2-stage").getAttribute("data-illustrated"), "false");
+    assert.equal(await page.locator("#v2-stage svg.aa-neutral").count(), 1, "the retired figure is replaced by the neutral trophy");
     assert.equal(await page.locator("#v2-dirty").textContent().then((text) => /NOT SAVED/.test(text)), false, "nothing is changed on load");
-    await page.click("#v2-cat-character");
-    assert.equal(await page.getByRole("button", { name: /^Your saved custom figure/ }).count(), 1, "the legacy figure stays available to its owner");
-    // Procedural editing still works for the legacy look.
-    await page.click("#v2-cat-hair");
-    await page.getByRole("button", { name: "Afro", exact: true }).click();
-    await page.click("#v2-cat-headwear");
-    await page.getByRole("button", { name: "Wrapped headscarf" }).click();
-    await page.click("#v2-save");
+    assert.deepEqual(await page.locator(".v2-cat").allTextContents(), ["Character"], "only the character choice is offered");
+    assert.match(await page.locator(".v2-bases .v2-fineprint").textContent(), /retired and is no longer shown anywhere/u);
+    assert.equal(await page.getByRole("button", { name: /saved custom figure|Build your own/u }).count(), 0, "the code-built figure is never offered");
+    // No code-built art anywhere on the page, in the studio or its wardrobe.
+    const codeBuilt = () => page.locator("svg.aa-avatar:not(.aa-illustrated):not(.aa-neutral)").count();
+    assert.equal(await codeBuilt(), 0);
+    await page.click("#v2-tab-wardrobe");
+    assert.equal(await codeBuilt(), 0, "wardrobe thumbnails never draw the retired figure");
+    await page.click("#v2-tab-create");
     let stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
-    assert.deepEqual([stored.character, stored.hair, stored.headwear], ["none", "afro", "wrap"]);
+    assert.deepEqual(stored, legacy, "the saved configuration is untouched");
     // Voluntary switch to the illustrated roster.
     await page.click("#v2-cat-character");
-    await page.getByRole("button", { name: /^Kind/ }).click();
+    await page.getByRole("button", { name: /^Kind/u }).click();
     await page.click("#v2-save");
     stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
     assert.equal(stored.character, "sara");
-    assert.ok(legacy.character === "none");
     assert.deepEqual(errors, []);
     await context.close();
   }

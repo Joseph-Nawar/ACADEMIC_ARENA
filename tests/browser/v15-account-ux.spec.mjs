@@ -184,7 +184,7 @@ async function studentJourney(browser, baseUrl, viewport) {
   await page.locator("#logout-btn").click();
   await page.locator("#login-form").waitFor({ state: "visible" });
   assert.equal(await header(page), "SIGN IN");
-  assert.match(await page.locator("#nav-portrait").getAttribute("src"), /competitors\/thumb-a\.svg$/);
+  assert.match(await page.locator("#nav-portrait").getAttribute("src"), /neutral\/portrait\.webp$/);
   assert.match(await page.locator("#studio-art").getAttribute("src"), /amara/);
   assert.equal(await page.locator("#save-note").textContent(), "Sign in with your Arena account to save.");
   await page.reload();

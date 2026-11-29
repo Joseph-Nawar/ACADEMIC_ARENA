@@ -19,11 +19,20 @@ const look = (changes = {}) => ({ ...C.normalizeForRender(C.DEFAULT_CONFIG), ...
 const allItems = new Set(Object.keys(C.items));
 const hrefs = (svg) => [...svg.matchAll(/href="([^"]+)"/gu)].map((m) => m[1]);
 
-test("the illustrated renderer wraps, never replaces, the code-drawn one", () => {
+test("the illustrated renderer wraps the code-drawn one; a code-built look is never drawn", () => {
   assert.ok(I, "illustrated API is attached");
   const plain = look();
   assert.equal(plain.character, "none");
-  assert.equal(R.render(plain).replace(/aa\d+-/gu, ""), codeDrawn.render(plain).replace(/aa\d+-/gu, ""), "character none draws the code-built figure");
+  // Owner decision (2026-11-29): the retired code-built figure is never shown.
+  // A look saved with it draws the neutral illustrated trophy in every context.
+  for (const context of ["full", "portrait", "face", "torso", "head"]) {
+    const svg = R.render(plain, { context, title: "Fictional" });
+    assert.match(svg, /class="aa-avatar aa-(full|portrait) aa-neutral"/u, context);
+    assert.match(svg, /href="assets\/avatar-v2\/illustrated\/neutral\/(full|portrait)\.webp"/u, context);
+    assert.doesNotMatch(svg, /<path|<circle|<ellipse/u, `${context}: no code-drawn shapes`);
+  }
+  // The code-built renderer itself is kept, unchanged, for compatibility.
+  assert.equal(R.codeBuilt(plain).replace(/aa\d+-/gu, ""), codeDrawn.render(plain).replace(/aa\d+-/gu, ""));
   assert.match(R.render(look({ character: "kofi" })), /class="aa-avatar aa-full aa-illustrated"/u);
 });
 

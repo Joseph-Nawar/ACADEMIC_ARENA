@@ -351,7 +351,7 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
   assert.equal(await welcomePage.locator("#art-2").getAttribute("alt"), "Illustrated character for rank 2");
   assert.equal(await welcomePage.locator("#art-2").getAttribute("src"), "assets/characters/omar-3d.png", "staff-approved default, always 3D");
   assert.equal(await welcomePage.locator("#art-3").getAttribute("alt"), "Neutral illustration for rank 3");
-  assert.match(await welcomePage.locator("#art-3").getAttribute("src"), /^assets\/competitors\/podium-3\.svg$/u, "no approved character: neutral fallback");
+  assert.match(await welcomePage.locator("#art-3").getAttribute("src"), /^assets\/avatar-v2\/illustrated\/neutral\/full\.webp$/u, "no approved character: neutral illustrated fallback");
   assert.equal(await welcomePage.locator("#art-1").getAttribute("src"), "assets/characters/zein-3d.png", "the student's own character, in 3D");
   assert.equal(await welcomePage.locator(".artwork-note").count(), 0, "no 'illustrative' caption under the podium");
   await welcomePage.evaluate(() => localStorage.clear());

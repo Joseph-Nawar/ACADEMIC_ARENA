@@ -73,7 +73,9 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
     ] });
     if (path === "/api/public/campus-wins") return json(route, 200, { posts: [
       { id: "11111111-1111-4111-8111-111111111111", author: "Fictional Private", type: "workshop", created: "27 Nov", counts: [1, 0, 0] },
-      { id: "22222222-2222-4222-8222-222222222222", author: "Fictional Consented", type: "project", created: "27 Nov", counts: [0, 2, 0], v2: v2Look({ hair: "afro", headwear: "wrap" }) },
+      { id: "22222222-2222-4222-8222-222222222222", author: "Fictional Consented", type: "project", created: "27 Nov", counts: [0, 2, 0], v2: v2Look({ character: "kofi", hair: "locs", top: "cardigan", topColor: "c04", back: "backpack", glasses: "none" }) },
+      // A consented look saved with the retired code-built figure: never drawn.
+      { id: "33333333-3333-4333-8333-333333333333", author: "Fictional Legacy", type: "helped", created: "27 Nov", counts: [0, 0, 1], v2: v2Look({ hair: "afro", headwear: "wrap" }) },
     ] });
     return json(route, 404, { error: "not_found" });
   });
@@ -117,11 +119,10 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
   assert.equal(await page.locator(".mini-photo .mini-v2 svg").count(), 1, "the header portrait uses the shared renderer");
   assert.equal(await page.locator("#look-use-classic").isVisible(), true);
   await page.screenshot({ path: join(root, "test-results", "b2-server-studio.png") });
-  // Production: the fictional Arena Pass track never renders as progress.
-  await page.click("#v2-tab-pass");
+  // Production: Arena Pass is frozen; it has no entry point and never renders.
+  assert.equal(await page.locator("#v2-tab-pass").isHidden(), true, "no Arena Pass tab");
+  assert.equal(await page.locator("#v2-pass").isHidden(), true, "no Arena Pass panel");
   assert.equal(await page.locator(".v2-tier").count(), 0, "no pass tiers in production");
-  assert.equal(await page.locator("#v2-pass-level").textContent(), "NOT ACTIVE YET");
-  assert.doesNotMatch(await page.locator("#v2-pass").textContent(), /SEASON 0|XP TO TIER|EARNED \(DEMO\)/);
   assert.equal(await page.locator("#v2-demo-tools").textContent(), "", "no fictional demo tools");
   await page.click("#v2-tab-wardrobe");
 
@@ -148,8 +149,9 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
   // Campus Wins: the consented V2 look or a neutral figure, never a default person.
   await page.click("[data-page=wins]");
   await page.waitForSelector(".win-post");
-  assert.equal(await page.locator(".win-avatar .win-v2 svg").count(), 1);
-  assert.equal(await page.locator('.win-avatar[data-art="neutral"] img').count(), 1);
+  assert.equal(await page.locator(".win-avatar .win-v2 svg.aa-illustrated").count(), 1, "the consented illustrated look");
+  assert.equal(await page.locator('.win-avatar[data-art="neutral"] img').count(), 2, "private post and retired code-built look: the neutral trophy");
+  assert.equal(await page.locator("svg.aa-avatar:not(.aa-illustrated):not(.aa-neutral)").count(), 0, "no code-built figure");
 
   // Sign out while a character load is still in flight: nothing lands afterwards.
   let release;

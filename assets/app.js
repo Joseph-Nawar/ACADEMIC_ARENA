@@ -22,8 +22,11 @@
   // for that publication row; with neither, a neutral illustration (never a
   // guess from a name, rank, or record).
   const boardStyle = (row) => (row.personalized ? row.style : "cartoon3d");
-  const boardArtwork = (row) => (row.avatar ? artwork(row.avatar, boardStyle(row)) : `assets/competitors/podium-${row.position}.svg`);
-  const boardThumbnail = (row) => (row.avatar ? faceArtwork(row.avatar, boardStyle(row)) : `assets/competitors/thumb-${"abc"[(row.position - 4) % 3]}.svg`);
+  // Neutral illustrated fallback (the trophy; no person, no identity implied).
+  const NEUTRAL_FULL = "assets/avatar-v2/illustrated/neutral/full.webp";
+  const NEUTRAL_THUMB = "assets/avatar-v2/illustrated/neutral/portrait.webp";
+  const boardArtwork = (row) => (row.avatar ? artwork(row.avatar, boardStyle(row)) : NEUTRAL_FULL);
+  const boardThumbnail = (row) => (row.avatar ? faceArtwork(row.avatar, boardStyle(row)) : NEUTRAL_THUMB);
   const artKind = (row) => (row.personalized ? "personal" : row.avatar ? "default" : "neutral");
   // Character V2 rows are drawn by the shared renderer (the same one the studio
   // uses), inline: the strict CSP allows no data: images. The SVG is built only
@@ -32,7 +35,10 @@
   function setV2Art(host, className, row, context, label) {
     let art = host.querySelector(`:scope > .${className}`);
     const renderer = window.AcademicArenaAvatarRenderer;
-    if (!row?.v2 || !renderer) {
+    // Only illustrated looks are drawn; a look saved with the retired
+    // code-built figure falls back to the row's approved default or the
+    // neutral trophy (its saved configuration is untouched).
+    if (!row?.v2 || !renderer || !renderer.illustrated?.supports(row.v2)) {
       art?.remove();
       return false;
     }
@@ -662,7 +668,7 @@
 
   // Back to the anonymous header portrait (e.g. after sign-out on a shared device).
   function resetPortrait() {
-    $("nav-portrait").src = "assets/competitors/thumb-a.svg";
+    $("nav-portrait").src = NEUTRAL_THUMB;
     const frame = document.querySelector(".mini-photo");
     frame.dataset.art = "anonymous";
     delete frame.dataset.tone;
@@ -833,7 +839,7 @@
     // their classic face), otherwise a neutral figure: never a default person.
     if (!setV2Art(avatar, "win-v2", post.v2 ? post : null, "portrait", "")) {
       const image = document.createElement("img");
-      image.src = post.avatar ? faceArtwork(post.avatar, post.style) : "assets/competitors/thumb-a.svg";
+      image.src = post.avatar ? faceArtwork(post.avatar, post.style) : NEUTRAL_THUMB;
       image.alt = "";
       avatar.dataset.art = post.avatar ? "personal" : "neutral";
       avatar.append(image);

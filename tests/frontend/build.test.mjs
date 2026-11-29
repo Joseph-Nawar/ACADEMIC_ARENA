@@ -45,7 +45,7 @@ test("production_build_excludes_fixtures_and_pilot_backend", () => {
   }
 });
 
-test("pages_bundle_includes_eue_branding_anonymous_competitors_and_both_character_families", () => {
+test("pages_bundle_includes_eue_branding_the_illustrated_neutral_fallback_and_both_character_families", () => {
   const result = build("production");
   try {
     const page = readFileSync(join(result.outDir, "index.html"), "utf8");
@@ -59,17 +59,16 @@ test("pages_bundle_includes_eue_branding_anonymous_competitors_and_both_characte
     assert.equal(existsSync(join(result.outDir, "assets/eue-wordmark-draft.svg")), false, "the draft wordmark is not shipped");
     for (const file of [
       "assets/character-suggestions.js",
-      "assets/competitors/podium-1.svg",
-      "assets/competitors/podium-2.svg",
-      "assets/competitors/podium-3.svg",
-      "assets/competitors/thumb-a.svg",
-      "assets/competitors/thumb-b.svg",
-      "assets/competitors/thumb-c.svg",
+      "assets/avatar-v2/illustrated/neutral/full.webp",
+      "assets/avatar-v2/illustrated/neutral/portrait.webp",
       "assets/characters/amara-ink.png",
       "assets/characters/amara-3d.png",
       "assets/characters/amara-face.png",
       "assets/characters/amara-3d-face.jpg",
     ]) assert.equal(existsSync(join(result.outDir, file)), true, file + " must be in the Pages bundle");
+    // The retired code-generated figures are never shipped or referenced.
+    assert.equal(existsSync(join(result.outDir, "assets/competitors")), false, "no code-generated competitor figures in the bundle");
+    assert.doesNotMatch(page, /competitors\//u, "the page references no code-generated figure");
   } finally {
     rmSync(result.outDir, { recursive: true, force: true });
   }
@@ -91,7 +90,8 @@ test("build_modes_write_explicit_runtime_config", () => {
   for (const mode of ["demo", "production"]) {
     const result = build(mode, { allowDemo: mode === "demo" });
     try {
-      assert.deepEqual(result.config(), { mode, apiBase: "/api" });
+      // arenaPass: the Arena Pass UI stays frozen in every build until re-enabled.
+      assert.deepEqual(result.config(), { mode, apiBase: "/api", arenaPass: false });
     } finally {
       rmSync(result.outDir, { recursive: true, force: true });
     }

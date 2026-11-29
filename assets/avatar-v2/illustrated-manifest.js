@@ -888,6 +888,10 @@
     "elite": "avatar-v2/illustrated/frames/elite.webp",
     "podium": "avatar-v2/illustrated/frames/podium.webp",
     "champion": "avatar-v2/illustrated/frames/champion.webp"
+  },
+  "neutral": {
+    "portrait": "avatar-v2/illustrated/neutral/portrait.webp",
+    "full": "avatar-v2/illustrated/neutral/full.webp"
   }
 });
 })(typeof window !== "undefined" ? window : globalThis);

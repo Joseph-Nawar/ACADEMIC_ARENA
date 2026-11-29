@@ -225,7 +225,7 @@ async function studioRaces(browser, baseUrl) {
   server.hold();
   await saved;
   await page.waitForTimeout(150);
-  assert.match(await page.locator("#nav-portrait").getAttribute("src"), /competitors\/thumb-a\.svg$/u, "a late save never paints the previous student's portrait");
+  assert.match(await page.locator("#nav-portrait").getAttribute("src"), /neutral\/portrait\.webp$/u, "a late save never paints the previous student's portrait");
   assert.equal(await page.locator("#publication-state").isHidden(), true);
   assert.equal(await page.locator("#save-status").textContent(), "");
   await context.close();
