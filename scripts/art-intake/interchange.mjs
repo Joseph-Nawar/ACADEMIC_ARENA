@@ -47,9 +47,9 @@ const DEFAULT = {
     "earrings-studs": { require: { lumMin: 105, chromaMax: 45 }, file: `${b3}/omar-3d__earrings-studs__v01.png`, ref: "original", mask: "face", box: { x0: 0.37, x1: 0.47, y0: 0.25, y1: 0.34 }, threshold: 44, minIsland: 6 },
     headphones: { fillHoles: true, grow: 3, require: { chromaMax: 26, lumMax: 150, coolMax: 5 }, file: `${b3}/omar-3d__headphones__v01.png`, ref: "original", mask: "outfit", box: { x0: 0.38, x1: 0.74, y0: 0.27, y1: 0.53 }, threshold: 22, soft: 8, minIsland: 200 },
     "podium-medal": { file: `${b3}/omar-3d__podium-medal__v02.png`, ref: "original", mask: "outfit", box: { x0: 0.3, x1: 0.72, y0: 0.3, y1: 0.62 }, threshold: 30 },
-    beanie: { fillHoles: true, require: { chromaMin: 16, blueOverGreen: -2 }, file: `${b3}/omar-3d__beanie__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.185 }, threshold: 48 },
-    cap: { fillHoles: true, file: `${b3}/omar-3d__cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
-    "elite-cap": { fillHoles: true, include: { blueOverRed: 6, lumMax: 120 }, file: `${b3}/omar-3d__elite-cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
+    beanie: { underlay: true, require: { chromaMin: 16, blueOverGreen: -2 }, file: `${b3}/omar-3d__beanie__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.185 }, threshold: 48 },
+    cap: { underlay: true, require: { greenRatio: 0.75 }, file: `${b3}/omar-3d__cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
+    "elite-cap": { underlay: true, fillHoles: true, require: { greenRatio: 0.75 }, include: { blueOverRed: 6, lumMax: 120 }, file: `${b3}/omar-3d__elite-cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
     "laurel-curltop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-curltop__v01.png`, ref: "original", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
     "laurel-crop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-crop__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
     "laurel-sidepart": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-sidepart__v01.png`, ref: "swept-waves", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
@@ -125,7 +125,7 @@ for (const [id, a] of Object.entries(cfg.accessories || {})) {
   const layer = await cv.call("deltaLayer", ref, reg.registered, null, { box: a.box, threshold: a.threshold, minIsland: a.minIsland ?? 40, fillHoles: Boolean(a.fillHoles), require: a.require, include: a.include, grow: a.grow ?? 1, soft: a.soft ?? 14 });
   // A fitted hat also ships the short hair it was drawn over (its hair slot),
   // drawn beneath the chosen hairstyle, so a slimmer style leaves no gap.
-  if (a.fillHoles && a.mask === "hair") {
+  if (a.underlay) {
     const under = await cv.call("slotLayer", original, reg.registered, SLOTS.hair, cfg.face, 3);
     write(`layers/acc-${id}-under.png`, under.png);
   }

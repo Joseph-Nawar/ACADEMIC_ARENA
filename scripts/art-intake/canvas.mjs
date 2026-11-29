@@ -516,7 +516,7 @@ function pageLibrary() {
       // even where the reference is similar (a navy cap over dark hair).
       const R = rd[p * 4]; const G = rd[p * 4 + 1]; const Bc = rd[p * 4 + 2];
       const lum = 0.3 * R + 0.59 * G + 0.11 * Bc; const chroma = Math.max(R, G, Bc) - Math.min(R, G, Bc);
-      if (require && !(lum <= (require.lumMax ?? 255) && lum >= (require.lumMin ?? 0) && chroma >= (require.chromaMin ?? 0) && chroma <= (require.chromaMax ?? 255) && Math.min(G, Bc) - R <= (require.coolMax ?? 255) && Bc - G >= (require.blueOverGreen ?? -255) && R - Bc >= (require.redOverBlue ?? -255))) a[p] = 0;
+      if (require && !(lum <= (require.lumMax ?? 255) && lum >= (require.lumMin ?? 0) && chroma >= (require.chromaMin ?? 0) && chroma <= (require.chromaMax ?? 255) && Math.min(G, Bc) - R <= (require.coolMax ?? 255) && Bc - G >= (require.blueOverGreen ?? -255) && R - Bc >= (require.redOverBlue ?? -255) && G >= (require.greenRatio ?? 0) * R)) a[p] = 0;
       if (include && Bc - R >= (include.blueOverRed ?? 1e9) && lum <= (include.lumMax ?? 255)) a[p] = 1;
     }
     // Drop islands smaller than minIsland pixels (4-connected, alpha > 0.5).
@@ -539,7 +539,7 @@ function pageLibrary() {
       for (let x = bx0; x <= bx1; x += 1) for (const y of [by0, by1]) st.push(y * W + x);
       for (let y = by0; y <= by1; y += 1) for (const x of [bx0, bx1]) st.push(y * W + x);
       while (st.length) { const p = st.pop(); if (out2[p] || a[p] > 0.5) continue; const x = p % W; const y = Math.floor(p / W); if (x < bx0 || x > bx1 || y < by0 || y > by1) continue; out2[p] = 1; st.push(p - 1, p + 1, p - W, p + W); }
-      for (let y = by0; y <= by1; y += 1) for (let x = bx0; x <= bx1; x += 1) { const p = y * W + x; if (!out2[p] && a[p] <= 0.5 && rd[p * 4 + 3] > 24) a[p] = 1; }
+      for (let y = by0; y <= by1; y += 1) for (let x = bx0; x <= bx1; x += 1) { const p = y * W + x; if (!out2[p] && a[p] <= 0.5 && rd[p * 4 + 3] > 24 && rd[p * 4] - rd[p * 4 + 2] < 50) a[p] = 1; }
     }
     const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
     for (let p = 0; p < W * H; p += 1) {

@@ -2,6 +2,44 @@
 
 Keep short. Newest first.
 
+## 2026-11-29 — Character Studio V2 release candidate: artwork request 2 (branch `art/illustrated-intake`, local)
+
+- **Artwork:** 33 of 35 candidates accepted (residual limit 15 unchanged).
+  - Rejected: blazer (19.7) and overshirt (21.8).
+  - 24 descriptive filenames were mapped by inspection.
+  - Record: `docs/design/batch-3-intake.md`; evidence in
+    `docs/design/evidence/rc-2026-11-29/`.
+- **Omar (template A):**
+  - 11 hairstyles × 8 colours (long styles have a front layer).
+  - 9 tops with colourways; Elite and Podium jackets fixed.
+  - Champion coat via the cape.
+  - Cap, beanie, Elite cap; laurel on every style.
+  - 5 glasses, studs, headphones, Podium medal.
+  - All 110 hair × outfit combinations inspected. The default look is
+    pixel-identical.
+- **Roster (bounded):**
+  - Laurel on 11 more characters, Elite cap on 8 (eye-anchored transfer,
+    inspected).
+  - Glasses transfer rejected.
+  - No headwear for headscarf characters (one slot).
+  - Cast corrections: Salwa, Amani, Ines, Ari v02 (Ari's identity: owner
+    to confirm).
+- **Studio:**
+  - Headwear, Glasses and Extras categories.
+  - Head-only thumbnails; rarity frames.
+  - Hats that don't fit the hairstyle are shown disabled with the reason.
+  - Matrix: `illustrated-catalogue-status.md`.
+- **No migration added:** catalogue keys, collections and ownership are
+  unchanged. Runbook: `docs/operations/release-character-studio-rc.md`.
+- **Tests:**
+  - unit 161/161 (11 new);
+  - browser Chromium + WebKit PASS (new wardrobe spec);
+  - `check:security` PASS;
+  - pgTAP 558/558;
+  - live M2+M3 50/50 (49 integration + lifecycle gate).
+- **Next:** owner review of the art, the Ari identity and licences. Then the
+  Release B staging gate, plus the RC acceptance steps in the runbook.
+
 ## 2026-11-28 — Illustrated Character Studio V2: first artwork cycle integrated (branch `art/illustrated-intake`, local)
 
 - **Handoff audited:** 126 images, classified in
