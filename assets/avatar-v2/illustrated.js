@@ -45,6 +45,7 @@
   // exists for this character, otherwise the character's own).
   function drawn(entry, config, field) {
     const native = entry.native[field];
+    if (field === "headwear" && entry.extras?.headwear?.[config.headwear]) return config.headwear;
     if (entry.model !== "slots") return native;
     if (field === "hair") return entry.hair[config.hair] ? config.hair : native;
     if (field === "top") return entry.top[config.top] ? config.top : native;
@@ -87,6 +88,8 @@
       if (field === "headwearColor") return headwearFor(entry, drawn(entry, look, "headwear"), drawn(entry, look, "hair"))?.[value] ? "fits" : "none";
     }
     if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] ? "fits" : "none";
+    // Crown items drawn for this character (one catalogue item, many fits).
+    if (field === "headwear" && entry.extras?.headwear) return value === "none" || entry.extras.headwear[value] ? "fits" : "none";
     return "none";
   }
   // Whether choosing `value` for `field` changes what is drawn for this
@@ -127,6 +130,7 @@
     if (entry.model === "overlay") {
       for (const [field, map] of Object.entries(entry.overlays)) if (config[field] !== entry.native[field] && map[config[field]]) out.push(map[config[field]]);
     }
+    if (entry.extras?.headwear?.[config.headwear]) out.push(entry.extras.headwear[config.headwear]);
     return out;
   }
 
@@ -135,6 +139,8 @@
     const box = (x, y, w, h) => [x, y, w, h].map((v) => Math.round(v * 10) / 10).join(" ");
     if (context === "portrait") return box(cx - size / 2, cy - size / 2, size, size);
     if (context === "face") return box(cx - size * 0.36, cy - size * 0.4, size * 0.72, size * 0.72);
+    // Studio thumbnails for hair, hats, glasses and earrings: the head only.
+    if (context === "head") return box(cx - size * 0.27, cy - size * 0.5, size * 0.54, size * 0.54);
     if (context === "torso" || context === "legs") return box(44, 140, 330, 278);
     return box(0, 0, SIZE, SIZE);
   }
@@ -152,7 +158,7 @@
   function render(input, options = {}) {
     const config = catalog.normalizeForRender(input);
     const entry = manifest.bases[config.character];
-    const context = ["full", "portrait", "torso", "face", "legs"].includes(options.context) ? options.context : "full";
+    const context = ["full", "portrait", "torso", "face", "legs", "head"].includes(options.context) ? options.context : "full";
     const id = `ill${(counter += 1)}`;
     const vb = viewBox(entry, context);
     const rect = vb.split(" ").map(Number);
@@ -161,7 +167,8 @@
     // A character without layers uses its small portrait crop for portraits
     // (the picker and the top ten), which is a fraction of the full figure.
     const [cx, cy, size] = entry.portrait;
-    if (entry.portraitImage && (context === "portrait" || context === "face")) {
+    const plain = !entry.extras?.headwear?.[config.headwear];
+    if (entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head")) {
       const href = asset(entry.portraitImage);
       if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
     } else {
@@ -171,7 +178,7 @@
       }
     }
     const frame = FRAME_FOR_STICKER[config.sticker];
-    if (frame && (context === "portrait" || context === "face") && options.frame !== false) {
+    if (frame && (context === "portrait" || context === "face" || context === "head") && options.frame !== false) {
       const href = asset(manifest.frames[frame]);
       if (href) parts.push(`<image class="ill-frame ill-frame-${frame}" href="${href}" x="${rect[0]}" y="${rect[1]}" width="${rect[2]}" height="${rect[3]}"/>`);
     }
@@ -202,7 +209,7 @@
       if (entry.portraitImage) list.add(entry.portraitImage);
       if (entry.face) list.add(entry.face);
       for (const group of [entry.hair, entry.hairFront, entry.top, entry.overlays, entry.glasses]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
-      for (const group of [entry.backTop, entry.neck, entry.earrings]) for (const rel of Object.values(group || {})) list.add(rel);
+      for (const group of [entry.backTop, entry.neck, entry.earrings, entry.extras?.headwear]) for (const rel of Object.values(group || {})) list.add(rel);
       for (const hw of Object.values(entry.headwear || {})) {
         if (hw.under) list.add(hw.under);
         for (const map of Object.values(hw.layers)) for (const rel of Object.values(map)) list.add(rel);

@@ -78,11 +78,11 @@
   const characterCategory = { id: "character", label: "Character", sections: [S("character", "base", { title: "Choose your character" })] };
   const illustratedCategories = [
     characterCategory,
-    { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "portrait" }), S("hairColor", "swatch", { title: "Hair colour" })] },
+    { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "head" }), S("hairColor", "swatch", { title: "Hair colour" })] },
     { id: "top", label: "Outfit", sections: [S("top", "thumb", { title: "Outfit", context: "torso" }), S("topColor", "swatch", { title: "Colour" })] },
-    { id: "headwear", label: "Headwear", sections: [S("headwear", "thumb", { title: "Hats & crowns", context: "portrait" }), S("headwearColor", "swatch", { title: "Colour" })] },
-    { id: "glasses", label: "Glasses", sections: [S("glasses", "thumb", { title: "Glasses", context: "face" })] },
-    { id: "extras", label: "Extras", sections: [S("neck", "thumb", { title: "Around the neck", context: "torso" }), S("earrings", "thumb", { title: "Earrings", context: "portrait" }), S("back", "thumb", { title: "Back & cape", context: "torso" })] },
+    { id: "headwear", label: "Headwear", sections: [S("headwear", "thumb", { title: "Hats & crowns", context: "head" }), S("headwearColor", "swatch", { title: "Colour" })] },
+    { id: "glasses", label: "Glasses", sections: [S("glasses", "thumb", { title: "Glasses", context: "head" })] },
+    { id: "extras", label: "Extras", sections: [S("neck", "thumb", { title: "Around the neck", context: "torso" }), S("earrings", "thumb", { title: "Earrings", context: "head" }), S("back", "thumb", { title: "Back & cape", context: "torso" })] },
     { id: "scene", label: "Scene & badge", sections: [S("backdrop", "thumb", { title: "Scene", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Badge & portrait frame", context: "portrait", sticker: true })] },
   ];
   const categories = [
@@ -391,12 +391,14 @@
     $("v2-options").setAttribute("aria-labelledby", `v2-cat-${category}`);
   }
 
-  function optionButton({ selected, label, locked, unlock, disabled, reason, onClick, svg, swatch }) {
+  function optionButton({ selected, label, locked, unlock, disabled, reason, onClick, svg, swatch, rarity }) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = swatch ? "v2-swatch" : "v2-option";
     button.setAttribute("aria-pressed", String(selected));
-    const fullLabel = `${label}${locked ? ` (locked: ${unlock?.rule || "preview only"} Try it on, but you can't save it yet.)` : ""}${disabled ? ` (${reason})` : ""}`;
+    // Achievement items carry their rarity in the frame and in words.
+    if (rarity && rarity !== "common") button.dataset.rarity = rarity;
+    const fullLabel = `${label}${rarity && rarity !== "common" ? `, ${C.rarities[rarity]} reward` : ""}${locked ? ` (locked: ${unlock?.rule || "preview only"} Try it on, but you can't save it yet.)` : ""}${disabled ? ` (${reason})` : ""}`;
     button.setAttribute("aria-label", fullLabel);
     button.title = fullLabel;
     if (disabled) button.setAttribute("aria-disabled", "true");
@@ -468,7 +470,7 @@
         const selected = sec.kind === "toggles" ? draft.details.includes(value) : draft[sec.field] === value;
         const label = sec.kind === "toggles" ? C.options.details[value] : optionLabel(sec.field, value);
         grid.append(optionButton({
-          selected, label, locked, unlock: itemKey ? C.collections[C.items[itemKey].collection] : null,
+          selected, label, locked, unlock: itemKey ? C.collections[C.items[itemKey].collection] : null, rarity: itemKey ? C.items[itemKey].rarity : null,
           disabled: incompatible, reason: notForHair ? "not drawn for this hairstyle; try a shorter style" : "doesn't fit over this hairstyle",
           svg: thumb(incompatible ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false, frame: sec.field !== "backdrop" }),
           onClick: () => setField(sec.field, value),

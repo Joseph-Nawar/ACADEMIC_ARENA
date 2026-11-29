@@ -11,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } 
 import path from "node:path";
 import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
+import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const C = globalThis.AcademicArenaAvatarCatalog;
@@ -194,6 +195,14 @@ for (const key of C.bases) {
   } else {
     entry.model = "image"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 });
     entry.portraitImage = await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+  }
+  // Roster fits (roster-fit.mjs): crown items transferred from Omar to other
+  // characters. The same catalogue item, drawn again; ownership is per item.
+  const crowns = { eliteband: "elite-cap", laurel: "laurel-crop" };
+  for (const [item, acc] of Object.entries(crowns)) {
+    if (key === "omar" || !ROSTER_FITS[acc].includes(key)) continue;
+    entry.extras ??= { headwear: {} };
+    entry.extras.headwear[item] = await save(`${key}/headwear-${item}.webp`, dataUrl(path.join(ROSTER_DIR, key, `${acc}.png`)));
   }
   bases[key] = entry;
 }

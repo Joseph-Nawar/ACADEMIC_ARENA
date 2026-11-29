@@ -402,7 +402,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .win-avatar{position:relative;overflow:hidden}
 .win-v2{position:absolute;inset:0;display:block}
 .win-avatar[data-art="neutral"] img{opacity:.9}
-.v2-unlock-tag{position:absolute;left:4px;bottom:4px;max-width:calc(100% - 8px);padding:1px 5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:900 9px/1.3 var(--font-body, system-ui);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v2-unlock-tag{position:absolute;left:8px;top:8px;max-width:calc(100% - 8px);padding:1px 5px;border:2px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:900 9px/1.3 var(--font-body, system-ui);letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .v2-option{position:relative}
 #look-use-classic{margin-top:6px}
 #v2-public-state{margin-top:10px}
@@ -437,3 +437,10 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 }
 /* An illustrated figure uses the same square frame as the classic 3D podium art. */
 .champion-v2:has(> svg.aa-illustrated){aspect-ratio:1}
+/* Achievement rarity in the Create grid: a coloured frame and a bar under the
+   art (the rarity is also spelled out in the accessible name and tags). */
+.v2-option[data-rarity]{--rarity:#4d7bb5;border-color:var(--rarity)}
+.v2-option[data-rarity=epic]{--rarity:#8a5cc2}.v2-option[data-rarity=legendary]{--rarity:#d99a1e}
+.v2-option[data-rarity] .v2-option-art{box-shadow:inset 0 -5px 0 var(--rarity);background:linear-gradient(180deg,#f4efe4 0%,#eef3ef 100%)}
+.v2-option[data-rarity=legendary] .v2-option-art{background:linear-gradient(180deg,#fbefc9 0%,#f3e7c7 100%)}
+.v2-option[data-rarity][aria-pressed=true]{box-shadow:3px 3px 0 var(--rarity)}

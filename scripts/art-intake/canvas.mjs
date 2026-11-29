@@ -575,7 +575,60 @@ function pageLibrary() {
     g.putImageData(im, 0, 0); return out(c);
   }
 
-  window.AA = { deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Similarity transform of a layer (offline fitting of a shared accessory to
+  // another character): x' = a·x − b·y + e, y' = b·x + a·y + f.
+  async function affine(src, { a, b, e, f }, W = 418, H = 418) {
+    const img = await load(src); const [c, g] = canvas(W, H); g.imageSmoothingQuality = "high";
+    g.setTransform(a, b, -b, a, e, f); g.drawImage(img, 0, 0); return out(c);
+  }
+  // Frames only: keeps dark, low-chroma pixels of a glasses layer, minus discs
+  // around the reference irises (pupils), minus islands; for transfer to a face
+  // that is not the one the glasses were drawn on.
+  async function framesOnly(src, { eyes = [], radius = 9, lumMax = 95, chromaMax = 45, minIsland = 30 } = {}) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data; const keep = new Uint8Array(W * H);
+    for (let p = 0; p < W * H; p += 1) {
+      if (d[p * 4 + 3] < 40) continue; const x = p % W; const y = (p / W) | 0;
+      if (eyes.some(([ex, ey]) => Math.hypot(x - ex, y - ey) < radius)) continue;
+      const lum = 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2]; const ch = Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]);
+      if (lum <= lumMax && ch <= chromaMax) keep[p] = 1;
+    }
+    const seen = new Uint8Array(W * H);
+    for (let s = 0; s < W * H; s += 1) { if (!keep[s] || seen[s]) continue; const st = [s]; const comp = []; seen[s] = 1;
+      while (st.length) { const q = st.pop(); comp.push(q); for (const r of [q - 1, q + 1, q - W, q + W, q - W - 1, q - W + 1, q + W - 1, q + W + 1]) if (r >= 0 && r < W * H && keep[r] && !seen[r]) { seen[r] = 1; st.push(r); } }
+      if (comp.length < minIsland) for (const q of comp) keep[q] = 0; }
+    for (let p = 0; p < W * H; p += 1) if (!keep[p]) d[p * 4 + 3] = 0;
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // First opaque row in a 30 px column band (the top of the head or hair).
+  async function headTop(src, cx) {
+    const { W, H, im } = await pixels(src); const d = im.data;
+    for (let y = 0; y < H; y += 1) for (let x = Math.max(0, cx - 15); x <= Math.min(W - 1, cx + 15); x += 1) if (d[(y * W + x) * 4 + 3] > 128) return y;
+    return 0;
+  }
+  // Keeps only the largest connected opaque component of a layer (a hat
+  // without stray specks).
+  async function largestComponent(src) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data; const seen = new Uint8Array(W * H); let best = [];
+    for (let s0 = 0; s0 < W * H; s0 += 1) { if (seen[s0] || d[s0 * 4 + 3] < 60) continue; const st = [s0]; const comp = []; seen[s0] = 1;
+      while (st.length) { const q = st.pop(); comp.push(q); for (const r of [q - 1, q + 1, q - W, q + W]) if (r >= 0 && r < W * H && !seen[r] && d[r * 4 + 3] >= 60) { seen[r] = 1; st.push(r); } }
+      if (comp.length > best.length) best = comp; }
+    const keep = new Uint8Array(W * H); for (const q of best) keep[q] = 1;
+    // Keep the soft edge next to the component.
+    for (let p = 0; p < W * H; p += 1) if (!keep[p] && !(keep[p - 1] || keep[p + 1] || keep[p - W] || keep[p + W])) d[p * 4 + 3] = 0;
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // Keeps only pixels matching one of the material rules (navy cloth, gold
+  // embroidery); drops attached hair strands of another colour.
+  async function materialFilter(src, rules) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data;
+    for (let p = 0; p < W * H; p += 1) {
+      const R = d[p * 4]; const G = d[p * 4 + 1]; const Bc = d[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * Bc;
+      const ok = rules.some((r) => Bc - R >= (r.blueOverRed ?? -255) && R - Bc >= (r.redOverBlue ?? -255) && lum <= (r.lumMax ?? 255) && lum >= (r.lumMin ?? 0));
+      if (!ok) d[p * 4 + 3] = 0;
+    }
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  window.AA = { materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
