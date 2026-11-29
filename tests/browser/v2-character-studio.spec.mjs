@@ -36,13 +36,19 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     const { context, page, errors } = await openStudio(browser, baseUrl, { viewport: { width: 1440, height: 900 } });
     assert.equal(await page.locator("#studio-classic").isHidden(), true, "custom studio is the default in the demo");
     assert.equal(await page.locator("#v2-dirty").textContent(), "● NOT SAVED YET");
+    // A new look starts from an illustrated character; the code-built figure
+    // is not offered for new selections (owner decision, 2026-11-29).
+    assert.equal(await page.locator("#v2-stage svg").getAttribute("data-character"), "omar");
+    assert.equal(await page.locator("#v2-stage").getAttribute("data-illustrated"), "true");
+    await page.click("#v2-cat-character");
+    assert.equal(await page.getByRole("button", { name: /saved custom figure|Build your own/ }).count(), 0, "no code-built figure for a new look");
     const before = await page.locator("#v2-stage-art").innerHTML();
     await page.click("#v2-cat-hair");
     await page.getByRole("button", { name: "Afro", exact: true }).click();
     await page.click("#v2-cat-headwear");
     const beanie = page.getByRole("button", { name: /^Beanie/ });
     assert.equal(await beanie.getAttribute("aria-disabled"), "true", "a fitted hat over big hair is disabled");
-    await page.getByRole("button", { name: "Wrapped headscarf" }).click();
+    await page.getByRole("button", { name: /^Champion's laurel/ }).click();
     assert.notEqual(await page.locator("#v2-stage-art").innerHTML(), before);
     await page.click("#v2-undo");
     await page.click("#v2-undo");
@@ -50,6 +56,7 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     await page.keyboard.press("Control+Shift+Z");
     await page.click("#v2-redo");
     // A locked item can be tried on but not saved.
+    await page.click("#v2-cat-headwear");
     await page.getByRole("button", { name: /Champion's laurel/ }).click();
     assert.equal(await page.locator("#v2-locked-note").isVisible(), true);
     assert.equal(await page.locator("#v2-save").isDisabled(), true, "save is blocked while a locked item is on");
@@ -60,7 +67,11 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
       await page.click("#v2-random");
       assert.equal(await page.locator("#v2-locked-note").isHidden(), true, "randomize never picks a locked item");
     }
-    // Keyboard: category tabs move with the arrow keys.
+    // Keyboard: category tabs move with the arrow keys (on Omar, whose
+    // categories include Headwear then Glasses; Shuffle may change character).
+    await page.click("#v2-cat-character");
+    await page.getByRole("button", { name: "Wave", exact: true }).click();
+    await page.click("#v2-cat-headwear");
     await page.focus("#v2-cat-headwear");
     await page.keyboard.press("ArrowRight");
     assert.equal(await page.evaluate(() => document.activeElement.id), "v2-cat-glasses");
@@ -80,7 +91,7 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     const locked = await page.locator(".v2-item").count();
     assert.ok(locked >= 3, "inactive Scholar and Seasonal items stay locked");
     await page.click("[data-wfilter=owned]");
-    await page.getByRole("button", { name: "EQUIP Champion cape" }).click();
+    await page.getByRole("button", { name: "EQUIP Champion coat & cape" }).click();
     await page.click("#v2-save");
     assert.equal(await page.locator("#v2-saved").isVisible(), true);
     const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
@@ -106,7 +117,7 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     const { context, page, errors } = await openStudio(browser, baseUrl, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: "reduce" });
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, "no horizontal page overflow");
     assert.equal(await page.locator(".v2-preview").evaluate((element) => getComputedStyle(element).position), "sticky");
-    await page.locator("#v2-cat-shoes").click();
+    await page.locator("#v2-cat-scene").click();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true, "category scroll stays inside its bar");
     for (const id of ["v2-undo", "v2-redo", "v2-random", "v2-reset", "v2-save"]) {
       const box = await page.locator(`#${id}`).boundingBox();
@@ -117,6 +128,44 @@ export async function runCharacterStudioV2DemoTests(browser, baseUrl, root) {
     assert.equal(await page.locator("#v2-confetti i").count(), 0, "no confetti with reduced motion");
     await page.click("#v2-celebrate-open");
     await shot(page, errors, { path: join(root, "test-results", "v2-mobile-wardrobe.png") });
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
+  // Legacy: a student whose saved look uses the code-built figure keeps it
+  // (never migrated), can still edit it with every procedural category, and
+  // can switch to an illustrated character only by choosing one.
+  {
+    const { context, page, errors } = await openStudio(browser, baseUrl, { viewport: { width: 1440, height: 900 } });
+    const legacy = await page.evaluate(() => {
+      const C = window.AcademicArenaAvatarCatalog;
+      const look = { ...C.normalizeForRender(C.DEFAULT_CONFIG), character: "none", hair: "braids", top: "hoodie", topColor: "c11" };
+      localStorage.setItem("arena-v2-demo-character", JSON.stringify(look));
+      return look;
+    });
+    await page.reload();
+    await ready(page);
+    await page.click("[data-page=avatar]");
+    await page.waitForSelector("#v2-stage svg");
+    assert.equal(await page.locator("#v2-stage svg").getAttribute("data-character"), null, "the saved code-built look still renders");
+    assert.equal(await page.locator("#v2-stage").getAttribute("data-illustrated"), "false");
+    assert.equal(await page.locator("#v2-dirty").textContent().then((text) => /NOT SAVED/.test(text)), false, "nothing is changed on load");
+    await page.click("#v2-cat-character");
+    assert.equal(await page.getByRole("button", { name: /^Your saved custom figure/ }).count(), 1, "the legacy figure stays available to its owner");
+    // Procedural editing still works for the legacy look.
+    await page.click("#v2-cat-hair");
+    await page.getByRole("button", { name: "Afro", exact: true }).click();
+    await page.click("#v2-cat-headwear");
+    await page.getByRole("button", { name: "Wrapped headscarf" }).click();
+    await page.click("#v2-save");
+    let stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
+    assert.deepEqual([stored.character, stored.hair, stored.headwear], ["none", "afro", "wrap"]);
+    // Voluntary switch to the illustrated roster.
+    await page.click("#v2-cat-character");
+    await page.getByRole("button", { name: /^Kind/ }).click();
+    await page.click("#v2-save");
+    stored = await page.evaluate(() => JSON.parse(localStorage.getItem("arena-v2-demo-character")));
+    assert.equal(stored.character, "sara");
+    assert.ok(legacy.character === "none");
     assert.deepEqual(errors, []);
     await context.close();
   }

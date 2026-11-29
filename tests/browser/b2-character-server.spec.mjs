@@ -27,7 +27,9 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
   page.on("pageerror", (error) => errors.push(error.message));
   const server = {
     signedIn: true, revision: 3, activeLook: "classic", classic: { base: "tariq", style: "ink", tone: "coral", badge: "⚡" }, v2: null,
-    owned: ["champion", "elite", "essentials", "podium"], grants: [{ collection: "champion", period: "Week 5", grantedAt: today }],
+    // Podium is not owned here, so a Podium item is the locked case on the
+    // illustrated character a new V2 look starts from.
+    owned: ["champion", "elite", "essentials"], grants: [{ collection: "champion", period: "Week 5", grantedAt: today }],
     showOnLeaderboard: true, showOnCampusWins: false, publication: "public",
   };
   const puts = [];
@@ -93,23 +95,25 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
   assert.equal(await page.locator("#v2-show-public").isChecked(), true, "the existing leaderboard consent is kept");
   assert.equal(await page.locator("#v2-show-wins").isChecked(), false, "Campus Wins consent is separate");
 
+  // A new V2 look starts from an illustrated character, never the code-built figure.
+  assert.equal(await page.locator("#v2-stage svg").getAttribute("data-character"), "omar");
   // Locked: the requirement is written on the item, and it cannot be saved.
   await page.click("#v2-cat-top");
-  const hoodie = page.getByRole("button", { name: /^Circuit hoodie \(locked: Arena Pass reward/ });
-  assert.equal(await hoodie.locator(".v2-unlock-tag").textContent(), "ARENA PASS");
-  await hoodie.click();
+  const jacket = page.getByRole("button", { name: /^Podium track jacket \(locked: Finish in a verified Top 3/ });
+  assert.equal(await jacket.locator(".v2-unlock-tag").textContent(), "TOP 3");
+  await jacket.click();
   assert.equal(await page.locator("#v2-save").isDisabled(), true);
-  assert.match(await page.locator("#v2-locked-note").textContent(), /Circuit hoodie \(Arena Pass reward/);
+  assert.match(await page.locator("#v2-locked-note").textContent(), /Podium track jacket \(Finish in a verified Top 3/);
   await page.click("#v2-undo");
 
   // Equip an earned item and save: the base revision travels with it.
   await page.click("#v2-tab-wardrobe");
   await page.click("[data-wfilter=owned]");
   assert.ok(await page.locator(".v2-new-badge").count() >= 1, "newly earned items are marked NEW");
-  await page.getByRole("button", { name: "EQUIP Champion cape" }).click();
+  await page.getByRole("button", { name: "EQUIP Champion coat & cape" }).click();
   await page.click("#v2-save");
   await page.waitForFunction(() => document.getElementById("v2-saved").hidden === false);
-  assert.deepEqual([puts.at(-1).expectedRevision, puts.at(-1).activeLook, puts.at(-1).v2.back], [3, "v2", "cape"]);
+  assert.deepEqual([puts.at(-1).expectedRevision, puts.at(-1).activeLook, puts.at(-1).v2.back, puts.at(-1).v2.character], [3, "v2", "cape", "omar"]);
   assert.equal(await page.locator(".mini-photo .mini-v2 svg").count(), 1, "the header portrait uses the shared renderer");
   assert.equal(await page.locator("#look-use-classic").isVisible(), true);
   await page.screenshot({ path: join(root, "test-results", "b2-server-studio.png") });
@@ -123,7 +127,7 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
 
   // Changed elsewhere: refused, the latest version loads, the edit survives.
   server.revision = 9;
-  server.v2 = v2Look({ hair: "locs" });
+  server.v2 = v2Look({ hair: "locs", character: "omar" });
   await page.click("#v2-tab-create");
   await page.click("#v2-cat-hair");
   await page.getByRole("button", { name: "Afro", exact: true }).click();
@@ -136,7 +140,7 @@ export async function runCharacterServerTests(browser, baseUrl, root) {
   assert.deepEqual([puts.at(-1).expectedRevision, puts.at(-1).v2.hair], [9, "afro"]);
 
   // An item removed by a results correction: a clear message, nothing lost.
-  await page.getByRole("button", { name: "Long curls", exact: true }).click();
+  await page.getByRole("button", { name: "Locs", exact: true }).click();
   nextPutError = [403, "item_not_owned"];
   await page.click("#v2-save");
   await page.waitForFunction(() => /isn't in your Wardrobe/.test(document.getElementById("v2-toast").textContent));

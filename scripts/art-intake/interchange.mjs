@@ -23,7 +23,15 @@ const DEFAULT = {
   // Original hair inside the face core (curl tips above the brows, curls behind the
   // left jaw): these pixels go to the hair slot.
   // Original curl tips above the brows (dark pixels) belong to the hair slot.
-  hairInFace: { zones: [{ y1: 0.147 }, { halo: true, x0: 0.6, y0: 0.24, y1: 0.36 }, { halo: true, x1: 0.4, y0: 0.24, y1: 0.36 }], lumMax: 125, grow: 3 },
+  hairInFace: { zones: [{ y1: 0.147 }, { x0: 0.6, y0: 0.13, y1: 0.24 }, { halo: true, x0: 0.6, y0: 0.24, y1: 0.36 }, { halo: true, x1: 0.4, y0: 0.24, y1: 0.36 }], lumMax: 125, grow: 3 },
+  // Owner review: the right temple's original curls (inside the face core)
+  // stayed black under every hairstyle colour; they now belong to the hair slot.
+  // Eyebrows partly sit in the hair slot (above the face core); hair colours
+  // never touch them (measured on omar-3d.png, px).
+  brows: [[[173, 81], [176, 71], [184, 64], [196, 61], [205, 60], [209, 64], [201, 68], [191, 71], [183, 76], [179, 83]],
+    [[215, 62], [220, 57], [229, 54], [236, 56], [243, 59], [243, 63], [236, 60], [227, 60], [219, 65]]],
+  // The jaw line below the face core sits in the hair slot: never recoloured.
+  chin: [{ x0: 182, x1: 252, y0: 130, y1: 150 }],
   // Per outfit item: the area beside the neck, above that garment's own collar,
   // where every source image still shows Omar's original curls. It belongs to
   // the hair slot (fitting metadata a real catalogue item carries).
@@ -50,9 +58,9 @@ const DEFAULT = {
     beanie: { underlay: true, require: { chromaMin: 16, blueOverGreen: -2 }, file: `${b3}/omar-3d__beanie__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.185 }, threshold: 48 },
     cap: { underlay: true, require: { greenRatio: 0.75 }, file: `${b3}/omar-3d__cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
     "elite-cap": { underlay: true, fillHoles: true, require: { greenRatio: 0.75 }, include: { blueOverRed: 6, lumMax: 120 }, file: `${b3}/omar-3d__elite-cap__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.85, y0: 0, y1: 0.185 }, threshold: 48 },
-    "laurel-curltop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-curltop__v01.png`, ref: "original", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
-    "laurel-crop": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-crop__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
-    "laurel-sidepart": { fillHoles: false, grow: 2, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-sidepart__v01.png`, ref: "swept-waves", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
+    "laurel-curltop": { fillHoles: false, grow: 2, bigOnly: 300, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-curltop__v01.png`, ref: "original", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
+    "laurel-crop": { fillHoles: false, grow: 2, bigOnly: 300, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-crop__v01.png`, ref: "textured-crop", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
+    "laurel-sidepart": { fillHoles: false, grow: 2, bigOnly: 300, require: { lumMin: 62, redOverBlue: 50 }, file: `${b3}/omar-3d__laurel-sidepart__v01.png`, ref: "swept-waves", mask: "hair", box: { x0: 0.2, x1: 0.8, y0: 0, y1: 0.2 }, threshold: 40 },
   },
   rejected: { "elite-varsity": `${inbox}/omar-3d__elite-varsity__v01.png`, "elite-varsity-alt": `${inbox}/omar-3d__elite-varsity-alt__v01.png`, "elite-varsity-alt2": `${inbox}/omar-3d__elite-varsity-alt2__v01.png`, "podium-outfit": `${inbox}/omar-3d__podium-outfit__v01.png`,
     blazer: `${b3}/omar-3d__blazer__v01.png`, overshirt: `${b3}/omar-3d__overshirt__v01.png` },
@@ -82,16 +90,17 @@ const masks = {
   outfit: write("layers/slot-outfit.mask.png", await cv.call("slotMask", W, H, SLOTS.outfit)),
   face: write("layers/slot-face.mask.png", await cv.call("slotMask", W, H, { face: cfg.face })),
 };
-const cut = cfg.hairInFace ? write("layers/hair-in-face.mask.png", await cv.call("hairInFace", original, cfg.face, cfg.hairInFace)) : null;
+const cut = cfg.hairInFace ? write("layers/hair-in-face.mask.png", await cv.call("hairInFace", original, cfg.face, { ...cfg.hairInFace, keepPolys: cfg.brows || [], keepGrow: 1 })) : null;
 let facePng = (await cv.call("slotLayer", original, original, { face: cfg.face }, cfg.face, FEATHER)).png;
 if (cut) facePng = await cv.call("applyCut", facePng, dataUrl(path.join(out, cut)), "remove");
 const face = write("layers/face.png", facePng);
+if (cfg.brows) write("layers/brows.mask.png", await cv.call("browMask", original, cfg.brows, { lumMax: 100, grow: 2, rects: cfg.chin || [] }));
 
 const results = { hair: {}, outfit: {}, rejected: {} };
 const prepare = async (slot, id, file) => {
   if (!file) {
     const layer = await cv.call("slotLayer", original, original, slotFor(slot, id), cfg.face, 3);
-    if (slot === "hair" && cut) layer.png = await cv.call("applyCut", layer.png, dataUrl(path.join(out, cut)), "add", original);
+    if (slot === "hair" && cut) layer.png = await cv.call("applyCut", layer.png, dataUrl(path.join(out, cut)), "addSolid", original);
     results[slot][id] = { source: cfg.original, layer: write(`layers/${slot}-${id}.png`, layer.png), residual: 0, note: "production original" };
     return;
   }
@@ -100,7 +109,7 @@ const prepare = async (slot, id, file) => {
   const reg = await cv.call("registerEdit", original, dataUrl(path.join(root, file)), dataUrl(path.join(out, masks[slot])), { grow: 2, wide: true });
   const layer = await cv.call("slotLayer", original, reg.registered, slotFor(slot, id), cfg.face, 3);
   // The hair slot also owns the original's curl tips inside the face core.
-  if (slot === "hair" && cut) layer.png = await cv.call("applyCut", layer.png, dataUrl(path.join(out, cut)), "add", reg.registered);
+  if (slot === "hair" && cut) layer.png = await cv.call("applyCut", layer.png, dataUrl(path.join(out, cut)), "addSolid", reg.registered);
   write(`layers/${slot}-${id}.registered.png`, reg.registered);
   results[slot][id] = {
     source: file, layer: write(`layers/${slot}-${id}.png`, layer.png),
@@ -125,9 +134,19 @@ for (const [id, a] of Object.entries(cfg.accessories || {})) {
   const layer = await cv.call("deltaLayer", ref, reg.registered, null, { box: a.box, threshold: a.threshold, minIsland: a.minIsland ?? 40, fillHoles: Boolean(a.fillHoles), require: a.require, include: a.include, grow: a.grow ?? 1, soft: a.soft ?? 14 });
   // A fitted hat also ships the short hair it was drawn over (its hair slot),
   // drawn beneath the chosen hairstyle, so a slimmer style leaves no gap.
+  // Owner review: laurels carried faint hair wisps onto the forehead.
+  if (a.bigOnly) layer.png = await cv.call("bigComponents", layer.png, a.bigOnly);
+  // Owner review: the colour-rule delta left holes in the hat (hair showed
+  // through the beanie) and hair rose above the crown. A fitted hat is now one
+  // solid silhouette (canvas hatSolid), plus a cut that removes the chosen
+  // hairstyle inside and above the hat when it is worn, and an underlay kept
+  // only just around that cut.
   if (a.underlay) {
+    const solid = await cv.call("hatSolid", layer.png, reg.registered, { close: 4 });
+    layer.png = solid.png;
+    write(`layers/acc-${id}-cut.png`, solid.cut);
     const under = await cv.call("slotLayer", original, reg.registered, SLOTS.hair, cfg.face, 3);
-    write(`layers/acc-${id}-under.png`, under.png);
+    write(`layers/acc-${id}-under.png`, await cv.call("maskBy", under.png, solid.under));
   }
   results.accessories[id] = { source: a.file, reference: a.ref, layer: write(`layers/acc-${id}.png`, layer.png), residual: +reg.residual.toFixed(2), pixels: layer.pixels, colourFit: layer.colourFit,
     transform: Object.fromEntries(Object.entries(reg.transform).map(([k, v]) => [k, +v.toFixed(4)])) };

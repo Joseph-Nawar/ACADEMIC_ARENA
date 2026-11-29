@@ -137,6 +137,17 @@
     return out;
   }
 
+  // A worn hat removes the chosen hairstyle inside and above it (a prepared
+  // luminance mask from the offline intake, never computed at runtime): hair
+  // cannot rise through a hat. Returns [hair layer, mask] or null.
+  function hatCut(entry, config) {
+    if (entry.model !== "slots") return null;
+    const headwear = drawn(entry, config, "headwear");
+    const cut = headwear && headwear !== "none" ? entry.headwear?.[headwear]?.cut : null;
+    if (!cut) return null;
+    return [entry.hair[drawn(entry, config, "hair")][drawn(entry, config, "hairColor")], cut];
+  }
+
   function viewBox(entry, context) {
     const [cx, cy, size] = entry.portrait;
     const box = (x, y, w, h) => [x, y, w, h].map((v) => Math.round(v * 10) / 10).join(" ");
@@ -175,9 +186,13 @@
       const href = asset(entry.portraitImage);
       if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
     } else {
+      const cut = hatCut(entry, config);
+      const cutHref = cut && asset(cut[1]);
+      if (cutHref) parts.push(`<defs><mask id="${id}-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${SIZE}" height="${SIZE}"><image href="${cutHref}" x="0" y="0" width="${SIZE}" height="${SIZE}"/></mask></defs>`);
       for (const rel of layers(config)) {
         const href = asset(rel);
-        if (href) parts.push(`<image href="${href}" x="0" y="0" width="${SIZE}" height="${SIZE}"/>`);
+        const masked = cutHref && rel === cut[0] ? ` mask="url(#${id}-cut)"` : "";
+        if (href) parts.push(`<image href="${href}" x="0" y="0" width="${SIZE}" height="${SIZE}"${masked}/>`);
       }
     }
     const frame = FRAME_FOR_STICKER[config.sticker];
@@ -215,6 +230,7 @@
       for (const group of [entry.backTop, entry.neck, entry.earrings, entry.extras?.headwear]) for (const rel of Object.values(group || {})) list.add(rel);
       for (const hw of Object.values(entry.headwear || {})) {
         if (hw.under) list.add(hw.under);
+        if (hw.cut) list.add(hw.cut);
         for (const map of Object.values(hw.layers)) for (const rel of Object.values(map)) list.add(rel);
       }
     }
@@ -228,7 +244,7 @@
 
   const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, drawn: (input, field) => {
     const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? drawn(entry, config, field) : null;
-  }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files });
+  }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files, hatCut: (input) => { const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? hatCut(entry, config) : null; } });
 
   root.AcademicArenaAvatarRenderer = Object.freeze({
     ...base,

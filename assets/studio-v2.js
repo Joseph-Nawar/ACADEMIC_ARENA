@@ -28,7 +28,16 @@
   const clone = (config) => ({ ...config, details: [...config.details] });
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
   const reduceMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const startLook = () => clone(C.normalizeForRender(C.DEFAULT_CONFIG));
+  // A new look starts from an illustrated character (owner decision,
+  // 2026-11-29: the illustrated roster is the creation experience; the
+  // code-built figure stays only for looks already saved with it).
+  const startLook = () => {
+    const base = clone(C.normalizeForRender(C.DEFAULT_CONFIG));
+    const I0 = R.illustrated;
+    if (!I0 || !C.bases.length) return base;
+    const own = I0.nativeLook(C.bases[0]);
+    return clone(C.normalizeForRender({ ...base, ...own, character: C.bases[0], details: Array.isArray(own.details) ? [...own.details] : [] }));
+  };
 
   // ---------- state ----------
   let api = null;
@@ -75,6 +84,10 @@
   // whole (free), and only wardrobe fields with fitted artwork are offered.
   const I = R.illustrated || null;
   const illustratedMode = (config = draft) => Boolean(I && config.character && config.character !== "none");
+  // A student whose saved look uses the code-built figure keeps it, can still
+  // edit it, and can switch to an illustrated character when they choose.
+  // Nobody else is offered the code-built figure for a new look.
+  const legacyBuilder = () => Boolean(saved && !illustratedMode(saved)) || !illustratedMode();
   const characterCategory = { id: "character", label: "Character", sections: [S("character", "base", { title: "Choose your character" })] };
   const illustratedCategories = [
     characterCategory,
@@ -116,7 +129,7 @@
     kofi: "Dreamy", salwa: "Driven", dina: "Cheerful", rami: "Steady", amani: "Playful", jude: "Witty", zahra: "Daring", hassan: "Warm", mira: "Curious",
     tobi: "Lively", rana: "Clever", leo: "Cool", ines: "Bright", sara: "Kind", ari: "Gentle" };
   const optionLabel = (field, value) => {
-    if (field === "character") return value === "none" ? "Build your own" : MOODS[value] || value;
+    if (field === "character") return value === "none" ? "Your saved custom figure" : MOODS[value] || value;
     const f = C.fields[field];
     if (f.kind === "item") return (illustratedMode() && I.label(`${f.slot}.${value}`)) || C.items[`${f.slot}.${value}`].label;
     const O = C.options;
@@ -161,6 +174,23 @@
       thumbCache.set(key, R.render(config, { decorative: true, backdrop: false, ...options }));
     }
     return thumbCache.get(key);
+  }
+  // Thumbnails compare one thing at a time (owner review): each category is
+  // drawn on a neutral reference look, so a hat never hides the hairstyles,
+  // a cape never replaces the outfits, and glasses never cover the hats. The
+  // live preview still shows the complete look; fit and ownership are always
+  // decided on the real look (draft).
+  const NEUTRAL_CLEAR = {
+    hair: ["headwear", "glasses", "earrings", "neck"], hairColor: ["headwear", "glasses"],
+    top: ["neck", "back"], topColor: ["neck", "back"],
+    headwear: ["glasses", "earrings"], glasses: ["headwear", "earrings"],
+    neck: ["back"], earrings: ["headwear", "glasses"], back: ["neck"],
+  };
+  function neutralPreview(field) {
+    const preview = clone(draft);
+    const own = I.nativeLook(draft.character);
+    for (const other of NEUTRAL_CLEAR[field] || []) preview[other] = other === "back" ? (own.back || "none") : "none";
+    return preview;
   }
   const itemKeyFor = (field, value) => (C.fields[field].kind === "item" ? `${C.fields[field].slot}.${value}` : null);
   const lockedItems = (config) => Object.entries(C.fields).filter(([, f]) => f.kind === "item")
@@ -217,7 +247,7 @@
   }
   function undo() { if (cursor > 0) { draft = clone(history[--cursor]); toast = "Undone."; renderAll(); } }
   function redo() { if (cursor < history.length - 1) { draft = clone(history[++cursor]); toast = "Redone."; renderAll(); } }
-  function reset() { commit(clone(saved || C.normalizeForRender(C.DEFAULT_CONFIG)), saved ? "Back to your saved look." : "Back to the starting look."); }
+  function reset() { commit(clone(saved || startLook()), saved ? "Back to your saved look." : "Back to the starting look."); }
 
   // Randomize uses only owned items and keeps every combination compatible.
   function randomize() {
@@ -234,7 +264,7 @@
       }
       // Stay in the current mode: shuffle the code-built figure, or shuffle
       // among the illustrated characters and their fitted options.
-      next.character = illustratedMode() ? pick(C.bases) : "none";
+      next.character = illustratedMode() || !legacyBuilder() ? pick(C.bases) : "none";
       if (illustratedMode(next)) {
         const chosen = next.character;
         Object.assign(next, I.nativeLook(chosen));
@@ -313,6 +343,9 @@
   function renderPreview() {
     const stage = $("v2-stage");
     stage.dataset.frame = frame;
+    // Illustrated art is square: a square stage, so the scene fills it with no
+    // uncovered band above (owner review). The code-built figure keeps 2:3.
+    stage.dataset.illustrated = String(illustratedMode());
     if (frame === "board") {
       svgInto($("v2-stage-art"), "");
       const board = $("v2-stage-board");
@@ -461,7 +494,7 @@
           grid.append(optionButton({ selected: draft[sec.field] === value, label: optionLabel(sec.field, value), swatch: { color: swatchColor(sec.field, value) }, onClick: () => setField(sec.field, value) }));
           continue;
         }
-        const preview = clone(draft);
+        const preview = illustrated ? neutralPreview(sec.field) : clone(draft);
         if (sec.kind === "toggles") preview.details = draft.details.includes(value) ? draft.details : [...draft.details, value].slice(-3);
         else preview[sec.field] = value;
         const notForHair = illustrated && I.fit(draft.character, sec.field, value, draft) === "hairstyle";
@@ -501,6 +534,7 @@
     grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "Characters");
     for (const value of C.fields.character.values) {
+      if (value === "none" && !legacyBuilder()) continue;
       const preview = value === "none" ? { ...clone(draft), character: "none" } : { ...clone(draft), ...I.nativeLook(value), character: value, details: [] };
       grid.append(optionButton({ selected: draft.character === value, label: optionLabel("character", value), locked: false,
         svg: thumb(preview, { context: "portrait", backdrop: false, sticker: false }), onClick: () => setField("character", value) }));
@@ -567,7 +601,7 @@
       button.textContent = equipped ? "WEARING" : ownedItem ? "EQUIP" : "TRY ON";
       button.disabled = equipped || !fits;
       if (!fits) button.textContent = fitness === "hairstyle" ? "CHANGE HAIR" : "NOT YET";
-      button.setAttribute("aria-label", `${button.textContent} ${item.label}${ownedItem ? "" : " (locked, preview only)"}`);
+      button.setAttribute("aria-label", `${button.textContent} ${(illustratedMode() && I.label(key)) || item.label}${ownedItem ? "" : " (locked, preview only)"}`);
       button.addEventListener("click", () => {
         const next = { ...clone(draft), [field]: value };
         if (C.compatibilityErrors(next).length) next.hair = "crop";
@@ -655,11 +689,28 @@
   function celebrate(newCollections, items) {
     const dialog = $("v2-celebrate");
     $("v2-celebrate-title").textContent = newCollections.length > 1 ? `${newCollections.length} COLLECTIONS UNLOCKED!` : "REWARD UNLOCKED!";
-    $("v2-celebrate-text").textContent = `${newCollections.map((name) => C.collections[name].label).join(" + ")}: ${items.length} new items are in your Wardrobe. Rewards you earn stay yours.`;
+    // Earned entitlements are counted separately from what this character can
+    // wear now: items without artwork for them are never presented as equipable.
+    const groups = { wear: [], display: [], other: [], later: [] };
+    for (const key of items) {
+      const item = C.items[key]; const field = slotField(item.slot); const value = key.split(".")[1];
+      const fitness = illustratedMode() ? I.fit(draft.character, field, value, draft) : "fits";
+      if (["backdrop", "sticker"].includes(item.slot)) groups.display.push(key);
+      else if (fitness === "fits") groups.wear.push(key);
+      else if (fitness === "hairstyle") groups.other.push(key);
+      else groups.later.push(key);
+    }
+    const who = illustratedMode() ? `your ${optionLabel("character", draft.character)} character` : "your character";
+    const parts = [`${items.length} rewards earned and kept in your Wardrobe`];
+    if (groups.wear.length) parts.push(`${groups.wear.length} to wear on ${who} now`);
+    if (groups.display.length) parts.push(`${groups.display.length} scenes, badges and frames for any character`);
+    if (groups.other.length) parts.push(`${groups.other.length} for a different hairstyle`);
+    if (groups.later.length) parts.push(`${groups.later.length} not drawn for ${who} yet`);
+    $("v2-celebrate-text").textContent = `${newCollections.map((name) => C.collections[name].label).join(" + ")}: ${parts.join("; ")}. Rewards you earn stay yours.`;
     const row = $("v2-celebrate-items");
     row.replaceChildren();
     const rank = { legendary: 0, epic: 1, rare: 2, common: 3 };
-    const headline = [...items].sort((a, b) => rank[C.items[a].rarity] - rank[C.items[b].rarity]);
+    const headline = [...groups.wear, ...groups.display].sort((a, b) => rank[C.items[a].rarity] - rank[C.items[b].rarity]);
     for (const key of headline.slice(0, 5)) {
       const item = C.items[key];
       const cell = document.createElement("span");
@@ -952,7 +1003,7 @@
     if (wired) return;
     wired = true;
     $("avatar-title").innerHTML = "BE<br/><span>YOURSELF.</span>";
-    $("avatar-lede").textContent = "Build a character from hundreds of options: skin, hair, features, head coverings, glasses, hearing and mobility aids, and clothes. Everything about who you are is free. Special editions are earned through verified achievements.";
+    $("avatar-lede").textContent = "Choose one of 24 illustrated characters and make it yours: hair, outfit, headwear, glasses, extras and scene, wherever artwork is ready. Every character is free. Special editions are earned through verified achievements.";
     document.querySelectorAll("[data-look]").forEach((button) => button.addEventListener("click", () => {
       if (store === "demo") write(KEYS.look, button.dataset.look);
       applyLook(button.dataset.look);

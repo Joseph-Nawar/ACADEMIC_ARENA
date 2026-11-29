@@ -259,6 +259,7 @@
       "headwear": {
         "cap": {
           "under": "avatar-v2/illustrated/omar/headwear-cap-under.webp",
+          "cut": "avatar-v2/illustrated/omar/headwear-cap-cut.webp",
           "layers": {
             "curltop": {
               "c04": "avatar-v2/illustrated/omar/headwear-cap-c04.webp"
@@ -275,9 +276,6 @@
             "braids": {
               "c04": "avatar-v2/illustrated/omar/headwear-cap-c04.webp"
             },
-            "cornrows": {
-              "c04": "avatar-v2/illustrated/omar/headwear-cap-c04.webp"
-            },
             "buzz": {
               "c04": "avatar-v2/illustrated/omar/headwear-cap-c04.webp"
             },
@@ -291,6 +289,7 @@
         },
         "beanie": {
           "under": "avatar-v2/illustrated/omar/headwear-beanie-under.webp",
+          "cut": "avatar-v2/illustrated/omar/headwear-beanie-cut.webp",
           "layers": {
             "curltop": {
               "c06": "avatar-v2/illustrated/omar/headwear-beanie-c06.webp"
@@ -320,6 +319,7 @@
         },
         "eliteband": {
           "under": "avatar-v2/illustrated/omar/headwear-eliteband-under.webp",
+          "cut": "avatar-v2/illustrated/omar/headwear-eliteband-cut.webp",
           "layers": {
             "curltop": {
               "fixed": "avatar-v2/illustrated/omar/headwear-eliteband-fixed.webp"
@@ -334,9 +334,6 @@
               "fixed": "avatar-v2/illustrated/omar/headwear-eliteband-fixed.webp"
             },
             "braids": {
-              "fixed": "avatar-v2/illustrated/omar/headwear-eliteband-fixed.webp"
-            },
-            "cornrows": {
               "fixed": "avatar-v2/illustrated/omar/headwear-eliteband-fixed.webp"
             },
             "buzz": {

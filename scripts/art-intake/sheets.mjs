@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+// Visual-quality contact sheets rendered by the shipped renderer (the same
+// SVG the studio and the board draw), from the working tree. Offline only.
+//   node scripts/art-intake/sheets.mjs <out-dir> [sheet ...]
+// Sheets: hair-outfit, hair-headwear, hair-colours, top-colours, extras,
+// rewards, roster-rewards, scenes, legacy. Writes <sheet>.jpg per sheet.
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
+import { chromium } from "playwright";
+import "../../assets/avatar-v2/catalog.js";
+import "../../assets/avatar-v2/render.js";
+await import("../../assets/avatar-v2/illustrated-manifest.js");
+await import("../../assets/avatar-v2/illustrated.js");
+import { serve } from "../art-prep/serve.mjs";
+
+const root = path.resolve(import.meta.dirname, "../..");
+const C = globalThis.AcademicArenaAvatarCatalog;
+const I = globalThis.AcademicArenaAvatarRenderer.illustrated;
+const M = globalThis.AcademicArenaIllustratedManifest;
+const outDir = path.resolve(process.argv[2] || "test-results/sheets");
+mkdirSync(outDir, { recursive: true });
+const wanted = process.argv.slice(3);
+const omar = M.bases.omar;
+const look = (changes) => ({ ...C.DEFAULT_CONFIG, details: [], ...I.nativeLook(changes.character || "omar"), character: "omar", backdrop: "paper", sticker: "none", ...changes });
+const HAIRS = Object.keys(omar.hair);
+const TOPS = Object.keys(omar.top);
+const label = (field, value) => C.fields[field]?.labels?.[value] || value;
+
+const sheets = {
+  "hair-outfit": () => ({ cols: TOPS.length + 1, size: 150, cells: HAIRS.flatMap((hair) => [...TOPS, "cape"].map((top) => ({ text: `${hair} · ${top}`, config: top === "cape" ? look({ hair, back: "cape" }) : look({ hair, top, topColor: Object.keys(omar.top[top])[0] }) }))) }),
+  "hair-headwear": () => {
+    const hats = Object.keys(omar.headwear);
+    const cells = [];
+    for (const hair of HAIRS) for (const hat of ["none", ...hats]) {
+      const fits = hat === "none" || I.fit("omar", "headwear", hat, look({ hair })) === "fits";
+      cells.push(fits ? { text: `${hair} · ${hat}`, config: look({ hair, headwear: hat }), context: "head" } : { text: `${hair} · ${hat}: not offered` });
+    }
+    return { cols: hats.length + 1, size: 190, cells };
+  },
+  "hair-colours": () => ({ cols: 8, size: 130, cells: HAIRS.flatMap((hair) => Object.keys(omar.hair[hair]).map((hairColor) => ({ text: `${hair} ${hairColor}`, config: look({ hair, hairColor }), context: "head" }))) }),
+  "top-colours": () => {
+    const cells = [];
+    for (const top of TOPS) for (const topColor of Object.keys(omar.top[top])) {
+      cells.push({ text: `${top} ${topColor} full`, config: look({ top, topColor }), context: "torso" });
+      cells.push({ text: `${top} ${topColor} 56px`, config: look({ top, topColor }), context: "portrait", px: 56 });
+    }
+    return { cols: 8, size: 170, cells };
+  },
+  extras: () => {
+    const combos = [
+      { hair: "locs", top: "tee", topColor: "c13", glasses: "round", neck: "headphones" },
+      { hair: "braids", top: "cardigan", topColor: "c09", glasses: "cateye", earrings: "studs" },
+      { hair: "wavylong", top: "puffer", topColor: "c05", neck: "medal", glasses: "half" },
+      { hair: "afro", top: "hoodie", topColor: "c13", glasses: "square", neck: "headphones" },
+      { hair: "fade", top: "track", topColor: "c01", glasses: "shades", earrings: "studs" },
+      { hair: "bun", top: "denim", topColor: "c16", neck: "medal" },
+      { hair: "buzz", top: "college", topColor: "c06", headwear: "cap", glasses: "round" },
+      { hair: "crop", top: "tee", topColor: "c06", headwear: "beanie", neck: "headphones" },
+      { hair: "sidepart", top: "puffer", topColor: "c15", headwear: "eliteband", glasses: "square", earrings: "studs" },
+      { hair: "cornrows", back: "cape", headwear: "laurel", neck: "medal" },
+      { hair: "locs", top: "varsity", headwear: "eliteband", glasses: "cateye" },
+      { hair: "wavylong", top: "podiumjacket", neck: "medal", headwear: "laurel" },
+    ];
+    return { cols: 6, size: 230, cells: combos.map((c) => ({ text: Object.values(c).join(" · "), config: look(c) })) };
+  },
+  rewards: () => ({ cols: 3, size: 300, cells: [
+    { text: "Elite: varsity + Elite cap", config: look({ top: "varsity", headwear: "eliteband", backdrop: "spotlight", sticker: "elite" }) },
+    { text: "Podium: jacket + medal", config: look({ top: "podiumjacket", neck: "medal", backdrop: "podium", sticker: "podium" }) },
+    { text: "Champion: coat & cape + laurel", config: look({ back: "cape", headwear: "laurel", backdrop: "hall", sticker: "trophy" }) },
+  ] }),
+  "roster-rewards": () => {
+    const cells = [];
+    for (const character of C.bases) {
+      const base = { ...look({}), ...I.nativeLook(character), character };
+      for (const [tier, sticker, backdrop, hat] of [["Elite", "elite", "spotlight", "eliteband"], ["Podium", "podium", "podium", null], ["Champion", "trophy", "hall", "laurel"]]) {
+        const config = { ...base, sticker, backdrop };
+        if (hat && I.fit(character, "headwear", hat, config) === "fits") config.headwear = hat;
+        cells.push({ text: `${character} ${tier}${config.headwear === hat ? ` + ${hat}` : ""}`, config });
+        cells.push({ text: `${character} ${tier} portrait`, config, context: "portrait", px: 90 });
+      }
+    }
+    return { cols: 6, size: 170, cells };
+  },
+  // Close inspection: PICK="top:colour,top:colour" at 2× (torso).
+  zoom: () => ({ cols: 4, size: 420, cells: (process.env.PICK || "college:c11").split(",").map((pair) => { const [top, topColor] = pair.split(":"); return { text: `${top} ${topColor}`, config: look({ top, topColor }), context: "torso" }; }) }),
+  zoomhead: () => ({ cols: 3, size: 400, cells: (process.env.PICK || "curltop:none").split(",").map((pair) => { const [hair, headwear, hairColor = "h01"] = pair.split(":"); return { text: pair, config: look({ hair, headwear, hairColor }), context: "head" }; }) }),
+  scenes: () => {
+    const cells = [];
+    for (const backdrop of C.fields.backdrop.values) for (const context of ["full", "portrait"]) cells.push({ text: `${backdrop} ${context}`, config: look({ backdrop, hair: "locs", top: "tee", topColor: "c13" }), context });
+    return { cols: 8, size: 170, cells };
+  },
+};
+
+const s = await serve(root);
+const browser = await chromium.launch();
+for (const name of wanted.length ? wanted : Object.keys(sheets)) {
+  const { cols, size, cells } = sheets[name]();
+  const html = cells.map((c) => {
+    if (!c.config) return `<figure class="off" style="width:${size}px"><div style="height:${size}px"></div><figcaption>${c.text}</figcaption></figure>`;
+    const svg = globalThis.AcademicArenaAvatarRenderer.render(c.config, { context: c.context || "full", decorative: true });
+    const px = c.px || size;
+    return `<figure style="width:${size}px"><div class="art" style="height:${size}px"><div style="width:${px}px;height:${px}px">${svg}</div></div><figcaption>${c.text}</figcaption></figure>`;
+  }).join("");
+  const page = await browser.newPage({ viewport: { width: cols * (size + 8) + 16, height: 600 } });
+  await page.goto(`${s.url}/index.html`, { waitUntil: "domcontentloaded" });
+  await page.setContent(`<base href="${s.url}/"><style>body{margin:8px;background:#efe9dd;font:11px system-ui;display:grid;grid-template-columns:repeat(${cols},${size}px);gap:8px}figure{margin:0;background:#fff}.art{display:flex;align-items:center;justify-content:center}.art svg{width:100%;height:100%;display:block}figcaption{padding:2px 4px;white-space:nowrap;overflow:hidden}.off{opacity:.5;background:repeating-linear-gradient(45deg,#eee 0 6px,#ddd 6px 12px)}</style>${html}`, { waitUntil: "load" });
+  await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 30000 }).catch(() => {});
+  await page.evaluate(() => Promise.all([...document.querySelectorAll("svg image")].map((img) => new Promise((resolve) => { const p = new Image(); p.onload = p.onerror = resolve; p.src = img.getAttribute("href"); }))));
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(outDir, `${name}.jpg`), fullPage: true, type: "jpeg", quality: 82 });
+  await page.close();
+  console.log(`${name}: ${cells.length} cells`);
+}
+await browser.close();
+await s.close?.();
+writeFileSync(path.join(outDir, "README.txt"), "Rendered by scripts/art-intake/sheets.mjs from the shipped renderer and manifest.\n");

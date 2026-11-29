@@ -267,6 +267,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .v2-preview{position:sticky;top:16px;display:grid;gap:12px}
 .v2-stage{border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);background:var(--teal);aspect-ratio:2/3;max-height:calc(100dvh - 230px);margin:0 auto;width:100%;overflow:hidden;position:relative}
 .v2-stage[data-frame=portrait]{aspect-ratio:1}
+.v2-stage[data-illustrated=true]:not([data-frame=board]){aspect-ratio:1;width:min(100%,calc(100dvh - 230px))}
 .v2-stage-art,.v2-stage-art svg{width:100%;height:100%;display:block}
 .v2-stage[data-frame=board]{background:var(--cream);aspect-ratio:auto;min-height:420px;display:grid;place-items:center}
 .v2-stage-board{width:100%;padding:18px;display:grid;justify-items:center;gap:0}

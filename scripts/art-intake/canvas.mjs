@@ -371,7 +371,7 @@ function pageLibrary() {
   // Original hair pixels that fall inside the face core (curl tips on the
   // forehead, behind the jaw): dark pixels inside the given zones, grown by `grow` px and feathered.
   // White = belongs to the hair slot, not the face.
-  async function hairInFace(originalSrc, faceSpec, { zones, lumMax = 95, grow = 2 }) {
+  async function hairInFace(originalSrc, faceSpec, { zones, lumMax = 95, grow = 2, keepPolys = [], keepGrow = 3 }) {
     const o = await pixels(originalSrc); const W = o.W; const H = o.H; const d = o.im.data;
     const face = faceSpec ? slotValues(W, H, { face: faceSpec }, 0) : null;
     let v = new Float32Array(W * H);
@@ -387,6 +387,15 @@ function pageLibrary() {
     }
     for (let pass = 0; pass < grow; pass += 1) { const c = v.slice(); for (let p = W; p < W * H - W; p += 1) v[p] = Math.max(c[p], c[p - 1], c[p + 1], c[p - W], c[p + W]); }
     const soft = v.slice(); for (let p = W; p < W * H - W; p += 1) soft[p] = (v[p] * 4 + v[p - 1] + v[p + 1] + v[p - W] + v[p + W]) / 8;
+    // The eyebrows always stay in the face layer (owner review: a borrowed
+    // brow brought a ring of the edit's skin with it).
+    if (keepPolys.length) {
+      const inside = (poly, x, y) => { let k = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) { const [xi, yi] = poly[i]; const [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) k = !k; } return k; };
+      let keep = new Uint8Array(W * H);
+      for (const poly of keepPolys) for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (inside(poly, x + 0.5, y + 0.5)) keep[y * W + x] = 1;
+      for (let i = 0; i < keepGrow; i += 1) { const c0 = keep.slice(); for (let p = W; p < W * H - W; p += 1) if (!c0[p] && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) keep[p] = 1; }
+      for (let p = 0; p < W * H; p += 1) if (keep[p]) soft[p] = 0;
+    }
     const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
     for (let p = 0; p < W * H; p += 1) { const k = Math.round(soft[p] * 255); im.data.set([k, k, k, 255], p * 4); }
     g.putImageData(im, 0, 0); return out(c);
@@ -397,7 +406,11 @@ function pageLibrary() {
     const l = await pixels(layerSrc); const c = await pixels(cutSrc); const f = fillSrc ? await pixels(fillSrc) : null;
     const d = l.im.data;
     for (let p = 0; p < l.W * l.H; p += 1) {
-      const k = c.im.data[p * 4] / 255; if (!k) continue;
+      // "addSolid": the layer beneath a soft cut is fully opaque wherever the
+      // cut reaches, so the feathered layer above never leaves a see-through
+      // seam (owner review: pale outlines around the brows on light scenes).
+      let k = c.im.data[p * 4] / 255; if (!k) continue;
+      if (mode === "addSolid") k = k > 0.02 ? 1 : 0;
       if (mode === "remove") d[p * 4 + 3] = Math.round(d[p * 4 + 3] * (1 - k));
       else { const a = d[p * 4 + 3] / 255; const na = Math.max(a, k);
         for (let ch = 0; ch < 3; ch += 1) d[p * 4 + ch] = Math.round((d[p * 4 + ch] * a + f.im.data[p * 4 + ch] * (na - a)) / Math.max(1e-6, na));
@@ -428,7 +441,91 @@ function pageLibrary() {
   // (hue window or "dark hair"), keeping the original shading: hue and
   // saturation move to the target, lightness keeps its structure around the
   // material's own mean (scaled by `contrast`). Everything else is untouched.
-  async function recolorLayer(src, { match, target, contrast = 1 }) {
+  // Material-aware recolour (owner review 2026-11-29: recolours looked like a
+  // tint laid over the garment). The colour match is only a seed:
+  //  1. speckles of the match outside the garment are dropped (islands),
+  //  2. the garment REGION is the closed match plus enclosed shadows and seams
+  //     of the garment's own lightness (never lighter trim: varsity stripes,
+  //     cords, undershirt), plus its anti-aliased outline (no halo of the old
+  //     colour), minus skin and protected objects (backpack),
+  //  3. each pixel is moved in OKLab relative to the garment's mean: lightness
+  //     keeps its offset (scaled so highlights and shadows never clip), chroma
+  //     keeps its ratio, and hue keeps part of its deviation, so folds, knit,
+  //     quilting and light keep their own variation instead of one flat hue.
+  function materialRecolor({ c, g, W, H, im, d, M, keep, target, contrast, material, region }) {
+    const N = W * H; const opt = { minIsland: 120, close: 3, edge: 4, edgeHue: 45, holeLighter: 0.1, holeDarker: 0.4, hueKeep: 0.35, chromaPow: 0.7, ...material };
+    const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+    const gam = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
+    const toLab = (r, gg, b) => { r = lin(r); gg = lin(gg); b = lin(b);
+      const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * gg + 0.0514459929 * b); const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * gg + 0.1073969566 * b); const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * gg + 0.6299787005 * b);
+      return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; };
+    const fromLab = (L, a, b) => { const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3; const m = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3; const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+      return [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s]; };
+    const lab = new Float32Array(N * 3);
+    for (let p = 0; p < N; p += 1) { const v = toLab(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); lab[p * 3] = v[0]; lab[p * 3 + 1] = v[1]; lab[p * 3 + 2] = v[2]; }
+    // Skin: warm, moderately saturated mid-tones (hands, neck, forearms).
+    const skin = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) { if (d[p * 4 + 3] < 8) continue; const a = lab[p * 3 + 1]; const b = lab[p * 3 + 2]; const C = Math.hypot(a, b); const h = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360; const Lp = lab[p * 3];
+      if (h > 35 && h < 80 && C > (opt.skinC ?? 0.045) && Lp > 0.42 && Lp < 0.86 && !(opt.skinSafe && M[p] > 0.9)) skin[p] = 1; }
+    const blocked = (p) => d[p * 4 + 3] < 8 || skin[p] || (keep && keep[p] > 0.3);
+    // 1. Seed: confident match, islands dropped.
+    // A garment region from the intake (the pixels the garment edit changed
+    // from the original outfit) replaces the colour seed where colour cannot
+    // tell the garment from its neighbours (a cream cardigan next to a white
+    // undershirt, beige trousers and skin).
+    // The region joins the colour seed (sleeves the edit did not change), and
+    // is then held to the garment's own lightness range.
+    let R = new Uint8Array(N); for (let p = 0; p < N; p += 1) R[p] = ((region && region[p * 4 + 3] > 127) || M[p] > (opt.seed ?? 0.5)) && !blocked(p) && !(opt.exclude || []).some((r) => (p % W) >= (r.x0 ?? 0) && (p % W) <= (r.x1 ?? W) && Math.floor(p / W) >= (r.y0 ?? 0) && Math.floor(p / W) <= (r.y1 ?? H)) ? 1 : 0;
+    if (region) { let rl = 0; let rn = 0; for (let p = 0; p < N; p += 1) if (R[p] && M[p] > 0.5) { rl += lab[p * 3]; rn += 1; } rl /= Math.max(1, rn);
+      for (let p = 0; p < N; p += 1) if (R[p] && (lab[p * 3] > rl + opt.holeLighter || lab[p * 3] < rl - opt.holeDarker)) R[p] = 0;
+      for (let p = 0; p < N; p += 1) if (R[p]) M[p] = Math.max(M[p], 0.6); }
+    const seen = new Uint8Array(N);
+    for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !R[s0]) continue; const st = [s0]; const comp = []; seen[s0] = 1;
+      while (st.length) { const p = st.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && R[q]) { seen[q] = 1; st.push(q); } }
+      if (comp.length < opt.minIsland) for (const p of comp) R[p] = 0; }
+    let meanL = 0; let n0 = 0; for (let p = 0; p < N; p += 1) if (R[p]) { meanL += lab[p * 3]; n0 += 1; } meanL /= Math.max(1, n0);
+    // 2. Close, then fill enclosed pixels of the garment's own lightness range.
+    const morph = (src, grow) => { const o = new Uint8Array(N);
+      for (let p = 0; p < N; p += 1) { const x = p % W; let any = false; let all = true;
+        for (const q of [p, p - 1, p + 1, p - W, p + W]) { const v = q >= 0 && q < N && Math.abs((q % W) - x) <= 1 ? src[q] : 0; if (v) any = true; else all = false; }
+        o[p] = grow ? (any ? 1 : 0) : (all ? 1 : 0); } return o; };
+    let Cl = R; for (let i = 0; i < opt.close; i += 1) Cl = morph(Cl, true); for (let i = 0; i < opt.close; i += 1) Cl = morph(Cl, false);
+    const outside = new Uint8Array(N); const st = [];
+    for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
+    while (st.length) { const p = st.pop(); if (p < 0 || p >= N || outside[p] || Cl[p]) continue; outside[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+    const own = (p) => lab[p * 3] < meanL + opt.holeLighter && lab[p * 3] > meanL - opt.holeDarker;
+    for (let p = 0; p < N; p += 1) if (!R[p] && !blocked(p) && (Cl[p] || !outside[p]) && own(p)) R[p] = 1;
+    // Anti-aliased outline, rim light and seams next to the garment (the halo
+    // of the old colour): any lightness, but the garment's own hue family (or
+    // nearly neutral), so trim, cords and skin beside it are never taken.
+    let ha = 0; let hb = 0; for (let p = 0; p < N; p += 1) if (R[p]) { ha += lab[p * 3 + 1]; hb += lab[p * 3 + 2]; }
+    const seedHue = Math.atan2(hb, ha);
+    const hueOf = (p) => { const C = Math.hypot(lab[p * 3 + 1], lab[p * 3 + 2]); if (C < 0.025) return own(p); let dh = Math.abs(Math.atan2(lab[p * 3 + 2], lab[p * 3 + 1]) - seedHue) * 180 / Math.PI; if (dh > 180) dh = 360 - dh; return dh < opt.edgeHue; };
+    for (let i = 0; i < opt.edge; i += 1) { const prev = R.slice(); for (let p = W; p < N - W; p += 1) if (!prev[p] && !blocked(p) && hueOf(p) && (prev[p - 1] || prev[p + 1] || prev[p - W] || prev[p + W])) R[p] = 1; }
+    // Soft weight: the match where it is partial, the region elsewhere, 1 px feather.
+    const Wt = new Float32Array(N);
+    for (let p = W; p < N - W; p += 1) { if (!R[p]) continue; const nb = (R[p - 1] + R[p + 1] + R[p - W] + R[p + W]) / 4; Wt[p] = 0.5 + 0.5 * nb; }
+    // 3. OKLab transform relative to the garment mean (confident pixels).
+    let sL = 0; let sa = 0; let sb = 0; let sC = 0; let n = 0;
+    for (let p = 0; p < N; p += 1) if (R[p] && M[p] > 0.5) { sL += lab[p * 3]; sa += lab[p * 3 + 1]; sb += lab[p * 3 + 2]; sC += Math.hypot(lab[p * 3 + 1], lab[p * 3 + 2]); n += 1; }
+    const mL = sL / Math.max(1, n); const mC = Math.max(0.01, sC / Math.max(1, n)); const mH = Math.atan2(sb, sa);
+    const tn = parseInt(target.slice(1), 16); const [tL, ta, tb] = toLab(tn >> 16, (tn >> 8) & 255, tn & 255); const tC = Math.hypot(ta, tb); const tH = Math.atan2(tb, ta);
+    const up = Math.min(contrast, (1 - tL) / Math.max(0.05, 1 - mL)); const down = Math.min(contrast, tL / Math.max(0.05, mL));
+    let changed = 0;
+    for (let p = 0; p < N; p += 1) {
+      const w = Wt[p]; if (w <= 0) continue; changed += 1;
+      const dl = lab[p * 3] - mL; const Lp = Math.max(0, Math.min(1, tL + dl * (dl > 0 ? up : down)));
+      const C = Math.hypot(lab[p * 3 + 1], lab[p * 3 + 2]); const h = Math.atan2(lab[p * 3 + 2], lab[p * 3 + 1]);
+      let dh = h - mH; while (dh > Math.PI) dh -= 2 * Math.PI; while (dh < -Math.PI) dh += 2 * Math.PI;
+      let Cp = tC * Math.min(2, (C / mC) ** opt.chromaPow); const hp = tH + (C > 0.02 ? dh * opt.hueKeep : 0);
+      let rgbv;
+      for (let k = 0; k < 12; k += 1) { rgbv = fromLab(Lp, Cp * Math.cos(hp), Cp * Math.sin(hp)); if (rgbv.every((v) => v >= -0.001 && v <= 1.001)) break; Cp *= 0.85; }
+      for (let ch = 0; ch < 3; ch += 1) d[p * 4 + ch] = d[p * 4 + ch] * (1 - w) + Math.max(0, Math.min(255, gam(Math.max(0, Math.min(1, rgbv[ch]))))) * w;
+    }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), coverage: changed / N, meanL: mL, meanC: mC };
+  }
+  async function recolorLayer(src, { match, target, contrast = 1, material = null }) {
     const { c, g, W, H, im } = await pixels(src); const d = im.data;
     const hsl = (r, gg, b) => { r /= 255; gg /= 255; b /= 255; const mx = Math.max(r, gg, b); const mn = Math.min(r, gg, b); const l = (mx + mn) / 2; const dd = mx - mn;
       if (!dd) return [0, 0, l]; const sat = dd / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((gg - b) / dd) % 6 : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4; return [(h * 60 + 360) % 360, sat, l]; };
@@ -449,6 +546,21 @@ function pageLibrary() {
         if (match.protectWithin && !match.protectWithin.some((r) => (p % W) >= (r.x0 ?? 0) && (p % W) <= (r.x1 ?? W) && Math.floor(p / W) >= (r.y0 ?? 0) && Math.floor(p / W) <= (r.y1 ?? H))) continue; keep[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
       for (let pass = 0; pass < 3; pass += 1) { const c = keep.slice(); for (let p = W; p < W * H - W; p += 1) keep[p] = Math.max(c[p], (c[p - 1] + c[p + 1] + c[p - W] + c[p + W]) / 4 > 0.24 ? Math.max(c[p - 1], c[p + 1], c[p - W], c[p + W]) * 0.8 : 0); }
     }
+    // Skin guard for a garment whose knit shadows are skin-coloured (cream
+    // cardigan): skin is flood-filled from seeds on the hands and neck through
+    // skin-like pixels within `skinReach` px, then feathered; never recoloured.
+    // A prepared protection mask (alpha): pixels never recoloured (eyebrows
+    // that sit in the hair slot).
+    const protect = match.protectMask ? (await pixels(match.protectMask)).im.data : null;
+    let skinKeep = null;
+    if (match.skinSeeds) {
+      skinKeep = new Float32Array(W * H);
+      const skinLike = (p) => { const [h, sat, l] = hsl(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]); return d[p * 4 + 3] > 8 && h > 6 && h < 34 && sat > (match.skinSat ?? 0.28) && l > 0.22 && l < 0.78; };
+      for (const [sx, sy] of match.skinSeeds) { const st = [sy * W + sx];
+        while (st.length) { const p = st.pop(); if (p < 0 || p >= W * H || skinKeep[p] || !skinLike(p)) continue; const x = p % W; const y = (p / W) | 0; if (Math.hypot(x - sx, y - sy) > (match.skinReach ?? 50)) continue;
+          skinKeep[p] = 1; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); } }
+      for (let pass = 0; pass < 2; pass += 1) { const c0 = skinKeep.slice(); for (let p = W; p < W * H - W; p += 1) skinKeep[p] = Math.max(c0[p], (c0[p - 1] + c0[p + 1] + c0[p - W] + c0[p + W]) / 4); }
+    }
     let cool = null;
     if (match.coolMin !== undefined) {
       const raw = new Float32Array(W * H); const has = new Float32Array(W * H);
@@ -467,13 +579,34 @@ function pageLibrary() {
       let m;
       if (match.dark) m = (1 - smooth(match.lMax - 0.06, match.lMax + 0.04, l)) * (1 - smooth(match.chromaMax - 12, match.chromaMax + 10, chroma)) * (match.lMin ? smooth(match.lMin - 0.04, match.lMin + 0.04, l) : 1) * (cool ? smooth(match.coolMin - 2, match.coolMin + 1, cool[p]) : 1) * (keep ? 1 - keep[p] : 1);
       else m = (1 - smooth(match.width, match.width + (match.soft ?? 8), hueDist(h, match.hue))) * smooth(match.satMin - 0.05, match.satMin + 0.05, sat) * smooth((match.lMin ?? 0.04) - 0.03, (match.lMin ?? 0.04) + 0.03, l) * (1 - smooth((match.lMax ?? 0.97) - 0.03, (match.lMax ?? 0.97) + 0.03, l));
+      if (skinKeep) m *= 1 - skinKeep[p];
+      if (match.excludeRects && match.excludeRects.some((r) => (p % W) >= (r.x0 ?? 0) && (p % W) <= (r.x1 ?? W) && Math.floor(p / W) >= (r.y0 ?? 0) && Math.floor(p / W) <= (r.y1 ?? H) && (r.lMax === undefined || l < r.lMax))) m = 0;
       M[p] = m; w += m; sl += m * l; ss += m * sat;
     }
+    // Outer silhouette band (`edgeBand` px next to the transparency that
+    // reaches the image border, never the hole under the face): the original's
+    // light background-removal halo and dark outline become the new colour,
+    // instead of a speckled fringe around light hair (owner review, 4×).
+    let edge = null;
+    if (match.edgeBand) {
+      const outside = new Uint8Array(W * H); const st = [];
+      for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
+      while (st.length) { const p = st.pop(); if (p < 0 || p >= W * H || outside[p] || d[p * 4 + 3] >= 128) continue; outside[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+      const band = outside.slice();
+      for (let i = 0; i < match.edgeBand; i += 1) { const c0 = band.slice(); for (let p = W; p < W * H - W; p += 1) if (!c0[p] && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) band[p] = 1; }
+      edge = new Uint8Array(W * H);
+      for (let p = 0; p < W * H; p += 1) if (band[p] && !outside[p] && d[p * 4 + 3] > 8 && Math.max(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) - Math.min(d[p * 4], d[p * 4 + 1], d[p * 4 + 2]) < 40) { M[p] = Math.max(M[p], 1); edge[p] = 1; }
+    }
+    if (protect) for (let p = 0; p < W * H; p += 1) M[p] *= 1 - protect[p * 4 + 3] / 255;
+    if (material) { const region = material.region ? (await pixels(material.region)).im.data : null; return materialRecolor({ c, g, W, H, im, d, M, keep, S, L, hsl, target, contrast, material, region }); }
     const meanL = sl / Math.max(1e-6, w); const meanS = ss / Math.max(1e-6, w);
     for (let p = 0; p < W * H; p += 1) {
       const m = M[p]; if (m <= 0.01) continue;
       const sat = Math.max(0, Math.min(1, ts * Math.pow(Math.max(1e-4, S[p]) / Math.max(1e-4, meanS), 0.5)));
-      const l = Math.max(0, Math.min(1, tl + (L[p] - meanL) * contrast));
+      // Light targets: the darkest drawn strokes (hairline, partings) become a
+      // deep shade of the new colour, not near-black lines.
+      // In the silhouette band the halo/outline alternation is flattened.
+      const l = Math.max(match.floor ? tl * match.floor : 0, Math.min(1, tl + (L[p] - meanL) * contrast * (edge && edge[p] ? 0.25 : 1)));
       const [r, gg, b] = rgb(th, sat, l);
       d[p * 4] = d[p * 4] * (1 - m) + r * m; d[p * 4 + 1] = d[p * 4 + 1] * (1 - m) + gg * m; d[p * 4 + 2] = d[p * 4 + 2] * (1 - m) + b * m;
     }
@@ -628,7 +761,129 @@ function pageLibrary() {
     }
     g.putImageData(im, 0, 0); return out(c);
   }
-  window.AA = { materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // A hat as one solid object. The colour-rule delta of a hat edit finds the
+  // hat but leaves holes wherever the knit or cloth resembles the hair under
+  // it, so hair showed through the hat. Here the delta's silhouette is closed
+  // (dilate then erode), every enclosed hole is filled and only the largest
+  // component is kept; the hat is then the registered edit's own pixels inside
+  // that silhouette (all of them, ribbing and shadows included), with a 1 px
+  // anti-aliased outline. Also returns the hair cut: where a hat is worn, the
+  // chosen hairstyle is removed inside the hat and above it (hair cannot rise
+  // through a hat), and beside the crown down to the middle of the hat's side
+  // (white = keep, black = remove, feathered 2 px).
+  async function hatSolid(deltaSrc, registeredSrc, { close = 4, sideFrom = 0.5, underReach = 6 } = {}) {
+    const dl = await pixels(deltaSrc); const r = await pixels(registeredSrc); const W = dl.W; const H = dl.H; const rd = r.im.data;
+    let m = new Uint8Array(W * H); for (let p = 0; p < W * H; p += 1) m[p] = dl.im.data[p * 4 + 3] > 110 ? 1 : 0;
+    const morph = (src, grow) => { const o = new Uint8Array(W * H);
+      for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { let v = grow ? 0 : 1;
+        for (let dy = -1; dy <= 1 && v === (grow ? 0 : 1); dy += 1) for (let dx = -1; dx <= 1; dx += 1) { const xx = x + dx; const yy = y + dy; const s = xx < 0 || yy < 0 || xx >= W || yy >= H ? 0 : src[yy * W + xx]; if (grow ? s : !s) { v = grow ? 1 : 0; break; } }
+        o[y * W + x] = v; } return o; };
+    for (let i = 0; i < close; i += 1) m = morph(m, true);
+    for (let i = 0; i < close; i += 1) m = morph(m, false);
+    // Fill holes: flood the outside from the border.
+    const outside = new Uint8Array(W * H); const st = [];
+    for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
+    while (st.length) { const p = st.pop(); if (outside[p] || m[p]) continue; outside[p] = 1; const x = p % W;
+      if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); if (p >= W) st.push(p - W); if (p < W * H - W) st.push(p + W); }
+    for (let p = 0; p < W * H; p += 1) if (!outside[p]) m[p] = 1;
+    // Largest component only.
+    const seen = new Uint8Array(W * H); let best = [];
+    for (let s0 = 0; s0 < W * H; s0 += 1) { if (seen[s0] || !m[s0]) continue; const q = [s0]; const comp = []; seen[s0] = 1;
+      while (q.length) { const p = q.pop(); comp.push(p); for (const n of [p - 1, p + 1, p - W, p + W]) if (n >= 0 && n < W * H && !seen[n] && m[n]) { seen[n] = 1; q.push(n); } }
+      if (comp.length > best.length) best = comp; }
+    m = new Uint8Array(W * H); for (const p of best) m[p] = 1;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) {
+      if (!m[p] || rd[p * 4 + 3] < 24) continue;
+      const x = p % W; const edge = (x > 0 && !m[p - 1]) || (x < W - 1 && !m[p + 1]) || !m[p - W] || !m[p + W];
+      im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round((edge ? 0.55 : 1) * rd[p * 4 + 3])], p * 4);
+    }
+    g.putImageData(im, 0, 0);
+    // Hair cut.
+    const top = new Int32Array(W).fill(-1); const bottom = new Int32Array(W).fill(-1);
+    for (let x = 0; x < W; x += 1) for (let y = 0; y < H; y += 1) if (m[y * W + x]) { if (top[x] < 0) top[x] = y; bottom[x] = y; }
+    let xmin = W; let xmax = -1; for (let x = 0; x < W; x += 1) if (top[x] >= 0) { xmin = Math.min(xmin, x); xmax = Math.max(xmax, x); }
+    const cut = new Float32Array(W * H);
+    for (let x = 0; x < W; x += 1) {
+      let limit;
+      if (top[x] >= 0) limit = bottom[x];
+      else { const e = x < xmin ? xmin : xmax; limit = Math.round(top[e] + (bottom[e] - top[e]) * sideFrom); }
+      for (let y = 0; y <= limit; y += 1) cut[y * W + x] = 1;
+    }
+    const [c2, g2] = canvas(W, H); const im2 = g2.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) {
+      const x = p % W; const y = (p / W) | 0; let s = 0; let n = 0;
+      for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) { const xx = Math.min(W - 1, Math.max(0, x + dx)); const yy = Math.min(H - 1, Math.max(0, y + dy)); s += cut[yy * W + xx]; n += 1; }
+      const keep = Math.round(255 * (1 - s / n)); im2.data.set([keep, keep, keep, 255], p * 4);
+    }
+    g2.putImageData(im2, 0, 0);
+    // The hat's own underlay (the hair it was drawn over) is kept only where
+    // the hairstyle was cut, plus `underReach` px, so a slimmer style leaves no
+    // gap under the hat while the drawn hair never shows beside the face.
+    let reach = new Uint8Array(W * H); for (let p = 0; p < W * H; p += 1) reach[p] = cut[p] ? 1 : 0;
+    for (let i = 0; i < underReach; i += 1) reach = morph(reach, true);
+    const [c3, g3] = canvas(W, H); const im3 = g3.createImageData(W, H);
+    for (let p = 0; p < W * H; p += 1) {
+      const x = p % W; const y = (p / W) | 0; let s = 0; let n = 0;
+      for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) { const xx = Math.min(W - 1, Math.max(0, x + dx)); const yy = Math.min(H - 1, Math.max(0, y + dy)); s += reach[yy * W + xx]; n += 1; }
+      const v = Math.round(255 * s / n); im3.data.set([v, v, v, 255], p * 4);
+    }
+    g3.putImageData(im3, 0, 0);
+    return { png: out(c), cut: out(c2), under: out(c3), bounds: { xmin, xmax } };
+  }
+  // Multiplies a layer's alpha by a mask's luminance (white keeps): the same
+  // operation the SVG luminance <mask> performs when the look is drawn.
+  async function maskBy(src, maskSrc, invert = false) {
+    const l = await pixels(src); const k = await pixels(maskSrc); const d = l.im.data;
+    for (let p = 0; p < l.W * l.H; p += 1) d[p * 4 + 3] = Math.round(d[p * 4 + 3] * (invert ? 255 - k.im.data[p * 4] : k.im.data[p * 4]) / 255);
+    l.g.putImageData(l.im, 0, 0); return out(l.c);
+  }
+  // Where two aligned layers differ (a garment edit against the original
+  // outfit): alpha 255 where the colour distance exceeds `threshold` or only
+  // one is opaque; islands below `minIsland` dropped.
+  async function diffMask(aSrc, bSrc, { threshold = 36, minIsland = 150 } = {}) {
+    const a = await pixels(aSrc); const b = await pixels(bSrc); const W = a.W; const H = a.H; const N = W * H; const ad = a.im.data; const bd = b.im.data;
+    const m = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) { const oa = ad[p * 4 + 3] > 127; const ob = bd[p * 4 + 3] > 127; if (!ob) continue;
+      if (!oa || Math.hypot(ad[p * 4] - bd[p * 4], ad[p * 4 + 1] - bd[p * 4 + 1], ad[p * 4 + 2] - bd[p * 4 + 2]) > threshold) m[p] = 1; }
+    const seen = new Uint8Array(N);
+    for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !m[s0]) continue; const st = [s0]; const comp = []; seen[s0] = 1;
+      while (st.length) { const p = st.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && m[q]) { seen[q] = 1; st.push(q); } }
+      if (comp.length < minIsland) for (const p of comp) m[p] = 0; }
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let p = 0; p < N; p += 1) if (m[p]) im.data.set([255, 255, 255, 255], p * 4);
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // Eyebrow mask: dark pixels of the original inside the given boxes, grown
+  // by `grow` px (alpha 255). Hair variants keep the face registered, so the
+  // brows sit at the same place in every edit.
+  // Eyebrow (and chin) protection mask: brow polygons, grown by `grow` px;
+  // `rects` are added whole (the jaw line under the face core). Alpha 255 =
+  // protected from hair recolouring.
+  async function browMask(originalSrc, brows, { lumMax = 100, grow = 2, rects = [] } = {}) {
+    const o = await pixels(originalSrc); const W = o.W; const H = o.H; const d = o.im.data; let m = new Uint8Array(W * H);
+    // Each brow is a polygon measured on the original (the brows touch curls,
+    // so no colour or flood rule can separate them); the whole polygon, so a brow
+    // drawn 1-2 px off in an edit is still covered.
+    const inside = (poly, x, y) => { let k = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) { const [xi, yi] = poly[i]; const [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) k = !k; } return k; };
+    for (const poly of brows) for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) if (inside(poly, x + 0.5, y + 0.5)) m[y * W + x] = 1;
+    for (let i = 0; i < grow; i += 1) { const c0 = m.slice(); for (let p = W; p < W * H - W; p += 1) if (!c0[p] && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) m[p] = 1; }
+    for (const r of rects) for (let y = r.y0; y <= r.y1; y += 1) for (let x = r.x0; x <= r.x1; x += 1) m[y * W + x] = 1;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); for (let p = 0; p < W * H; p += 1) if (m[p]) im.data.set([255, 255, 255, 255], p * 4);
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  // Keeps only connected components of at least `minSize` px (alpha > 20,
+  // 8-connected), with their soft edge: a laurel's two branches without the
+  // hair wisps the delta picked up on the forehead.
+  async function bigComponents(src, minSize = 300) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data; const N = W * H; const seen = new Uint8Array(N); const keep = new Uint8Array(N);
+    for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || d[s0 * 4 + 3] <= 20) continue; const st = [s0]; const comp = []; seen[s0] = 1;
+      while (st.length) { const q = st.pop(); comp.push(q); for (const r of [q - 1, q + 1, q - W, q + W, q - W - 1, q - W + 1, q + W - 1, q + W + 1]) if (r >= 0 && r < N && !seen[r] && d[r * 4 + 3] > 20) { seen[r] = 1; st.push(r); } }
+      if (comp.length >= minSize) for (const q of comp) keep[q] = 1; }
+    for (let p = 0; p < N; p += 1) if (!keep[p]) d[p * 4 + 3] = 0;
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  window.AA = { bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

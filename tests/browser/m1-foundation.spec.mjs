@@ -291,8 +291,9 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
     assert.equal(thumbnails.length, 7);
     assert.ok(thumbnails.every((src) => src === "assets/characters/omar-3d-face.jpg"), "approved defaults render as 3D faces");
     assert.equal(await namesPage.locator("#art-1").getAttribute("src"), "assets/characters/omar-3d.png", "the podium always uses the 3D family");
-    assert.ok(await namesPage.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0)
-      .every((image) => image.complete && image.naturalWidth > 0)), "no broken artwork");
+    // Same check, naming any broken image in the failure message.
+    assert.deepEqual(await namesPage.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0)
+      .filter((image) => !(image.complete && image.naturalWidth > 0)).map((image) => image.getAttribute("src"))), [], "no broken artwork");
     await namesPage.close();
   }
 
