@@ -79,7 +79,13 @@ This candidate needs the Release B schema. Release B's own gates come first
       laurel; Salwa offers no headwear.
    6. Network: no 4xx on `/assets/avatar-v2/illustrated/`. The board page
       loads only the art of looks on screen.
-   7. Desktop 1440 and mobile 390 screenshots of each step.
+   7. A new fictional student starts on an illustrated character, and
+      "Build your own" is not offered. A fixture whose saved look uses the
+      code-built figure still shows it, can edit and save it, and switches
+      only by choosing a character.
+   8. Omar with locs and a beanie: the beanie sits over the hair. The Full
+      preview has no uncovered band above the scene (desktop and mobile).
+   9. Desktop 1440 and mobile 390 screenshots of each step.
 3. **Production (owner approval, after the PR is merged):**
    1. Steps 0–4 of `release-b-deploy.md` (backup first).
    2. Then `migrate --expect 202611280001_character_library_3d.sql`, deploy,
@@ -120,9 +126,10 @@ Measured with `fit()` from the shipped manifest.
   characters and Ines (prosthetic hand). Zein (wheelchair) and Ari (crutches)
   have the Elite cap and the laurel; Zahra (wheelchair) has the laurel.
 - Never drawn for any character: `headwear.podiumcap`, `shoes.elite`,
-  `shoes.gold` and `neck.elitepin`. They are granted (and counted in the
-  unlock message), but the editor never offers them. The Wardrobe marks them
-  "not drawn for this character yet".
+  `shoes.gold` and `neck.elitepin`. They are granted, but the editor never
+  offers them. The unlock message lists them as "not drawn for your …
+  character yet", separately from what can be worn now. The Wardrobe marks
+  them "not drawn for this character yet".
 - The only wearable reward for most characters is headwear. A
   headscarf-compatible reward (for example a pin or a medal per pose) needs
   new fitted art per character. That is outside this release candidate.

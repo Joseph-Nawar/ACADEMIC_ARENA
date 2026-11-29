@@ -51,7 +51,36 @@ engine (`render.js`). They are accurate for that engine. They are **not** a
 statement about the illustrated library: the illustrated library is
 AI-generated (section 2). Do not quote them for the illustrated art.
 
-## 4. Owner to complete before staging
+## 4. Processing history (offline, in this repository)
+
+There was no further image generation after the handoff. Every transformation
+of the ChatGPT output above is deterministic code in `scripts/art-intake/`,
+run locally in headless Chromium canvas:
+
+- registration (scale and offset) to the production base;
+- slot masks;
+- difference extraction;
+- solid-hat silhouettes and hair cuts;
+- material recolours;
+- brow and jaw protection;
+- WebP encoding.
+
+The owner visual review of 2026-11-29 changed only these scripts and their
+outputs (`docs/design/visual-review-2026-11-29.md`).
+
+## 5. Applicable terms
+
+The ChatGPT output was produced under the OpenAI Terms of Use
+(https://openai.com/policies/terms-of-use/). This record does not interpret
+those terms or state that they permit any particular use. The owner confirms:
+- which version applied on each generation date;
+- the account type;
+- that university display, modification and public web use are permitted.
+
+The C2PA signatures were not cryptographically verified, and no third-party
+approval exists.
+
+## 6. Owner to complete before staging
 
 Nothing below is filled in, deliberately.
 
@@ -67,3 +96,6 @@ Nothing below is filled in, deliberately.
 - [ ] When approved: set `status` and `provenance` in
       `art-intake/registry.json` (git-ignored workspace), then run
       `node scripts/art-intake/intake.mjs status <key> approved`.
+- [ ] Release gate: owner approval of the four corrected character portraits
+      (Salwa, Amani, Ines, Ari) and of this release candidate after the
+      second acceptance review. The blazer and overshirt remain deferred.

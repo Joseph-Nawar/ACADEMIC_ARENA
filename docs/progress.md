@@ -2,6 +2,29 @@
 
 Keep short. Newest first.
 
+## 2026-11-29 — Character Studio V2: owner visual review corrections (branch `art/illustrated-intake`, local)
+
+- **Owner review:** the mechanics were approved; the visual quality was not. A
+  rendering-quality pass followed, with no new art, catalogue, migration or
+  reward-model change. Record: `docs/design/visual-review-2026-11-29.md`;
+  evidence: `docs/design/evidence/rc2-2026-11-29/`.
+- **Fixed:**
+  - Hats are solid and cut the hairstyle (SVG mask from a prepared file).
+  - Cornrows are no longer offered with brimmed hats.
+  - Garment recolours are material-based (OKLab, garment region).
+  - Hair colours never touch the brows or jaw.
+  - Layer seams and laurel wisps removed.
+  - Thumbnails use neutral references.
+  - The stage is square for illustrated art (no uncovered band).
+  - The unlock message separates earned from wearable.
+- **Creation:** new looks start illustrated; the code-built figure stays only
+  for students who saved one (editable, never migrated).
+- **Provenance:** `docs/design/artwork-provenance.md` (C2PA evidence,
+  processing history, OpenAI Terms of Use reference; licence and approvals
+  left to the owner).
+- **Next:** owner second acceptance review of the local demo; then the
+  Release B staging gate.
+
 ## 2026-11-29 — Character Studio V2 release candidate: artwork request 2 (branch `art/illustrated-intake`, local)
 
 - **Artwork:** 33 of 35 candidates accepted (residual limit 15 unchanged).
