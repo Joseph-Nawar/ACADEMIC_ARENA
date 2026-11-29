@@ -97,7 +97,34 @@ This candidate needs the Release B schema. Release B's own gates come first
 
 ## 4. Before release (owner)
 
-- Approve each new character image and the Ari replacement identity.
-- Record the licence provenance in `art-intake/registry.json`.
+- Approve each new character image and the Ari replacement identity
+  (`docs/design/evidence/rc-2026-11-29/08-cast-approval.jpg`).
+- Complete the licence and review record:
+  `docs/design/artwork-provenance.md`, section 4.
+- Decide whether the reward coverage below is acceptable for launch.
+
+### Achievement rewards each character can actually use
+
+Measured with `fit()` from the shipped manifest.
+
+| Characters | Elite (Top 10) | Podium (Top 3) | Champion (1st) |
+|---|---|---|---|
+| omar | Elite cap, varsity, scene, badge | Podium jacket, medal, scene, badge | Laurel, Champion coat & cape, scene, badge |
+| mariam, malek, nour2, zein, kofi, rami, jude, ari | Elite cap, scene, badge | Scene, badge | Laurel, scene, badge |
+| zahra, mira, tobi | Scene, badge | Scene, badge | Laurel, scene, badge |
+| youssef, amara, tariq, dina, hassan, leo; headscarf: habiba2, salwa, amani, rana, sara; ines | Scene, badge | Scene, badge | Scene, badge |
+
+- Every character gets a distinct scene and badge or frame at each tier.
+  These show on the board card and in the studio.
+- 12 characters have **no wearable** reward. Among them are all 5 headscarf
+  characters and Ines (prosthetic hand). Zein (wheelchair) and Ari (crutches)
+  have the Elite cap and the laurel; Zahra (wheelchair) has the laurel.
+- Never drawn for any character: `headwear.podiumcap`, `shoes.elite`,
+  `shoes.gold` and `neck.elitepin`. They are granted (and counted in the
+  unlock message), but the editor never offers them. The Wardrobe marks them
+  "not drawn for this character yet".
+- The only wearable reward for most characters is headwear. A
+  headscarf-compatible reward (for example a pin or a medal per pose) needs
+  new fitted art per character. That is outside this release candidate.
 - Approve the reward policy before `cosmetic_rewards` is ever switched on in
   production.

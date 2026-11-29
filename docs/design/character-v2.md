@@ -194,6 +194,11 @@ signature colours. Locked items show a written requirement (TOP 10, TOP 3,
 
 ## Provenance and licensing
 
+This section covers the procedural SVG engine only. The illustrated 3D
+library (`assets/characters/*-3d*`, `assets/avatar-v2/illustrated/`) is
+ChatGPT-generated, and other raster styles are of unrecorded origin: see
+`artwork-provenance.md`.
+
 - All V2 artwork is original vector drawing written as code in
   `assets/avatar-v2/render.js` for Academic Arena.
 - No third-party, stock, traced or AI-generated images are used.

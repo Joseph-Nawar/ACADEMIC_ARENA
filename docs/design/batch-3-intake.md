@@ -62,7 +62,7 @@ hat or laurel was drawn on). Every accepted item was inspected at full size,
 | 8 | salwa v02 | — | **Accepted** | Same illustration, deep skin (palette estimate s09) |
 | 9 | amani v02 | — | **Accepted** | Same illustration, s09 |
 | 10 | ines v02 | — | **Accepted** | Same illustration, s09; prosthetic hand preserved |
-| 11 | ari v02 | — | **Accepted, owner to confirm identity** | Replacement illustration: plan outfit, purple crutches, deep skin. Silver (not gold) hoops and a brow piercing |
+| 11 | ari v02 | — | **Accepted, owner to confirm identity** | Replacement illustration (new face): plan outfit, purple crutches, T7 deep skin. Keeps v01's silver hoops and brow bar; the cast plan says small gold hoops |
 | 12 | bomber | 13.5 | **Accepted** | Black only: recolours tinted the black backpack |
 | 13 | cardigan | 13.8 | **Accepted** | 4 colours |
 | 14 | blazer | 19.7 | **Rejected** | Redrawn curls and a 5 px vertical shift; retried with grow 3 and 6 (19.7, 19.8) |
