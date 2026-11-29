@@ -11,6 +11,7 @@ import { runAccountUxBrowserTests } from "../tests/browser/v15-account-ux.spec.m
 import { runBoardCharacterBrowserTests } from "../tests/browser/board-characters.spec.mjs";
 import { runPublicCharacterBrowserTests } from "../tests/browser/v17-public-character.spec.mjs";
 import { runCharacterStudioV2DemoTests, runCharacterStudioV2ProductionTests } from "../tests/browser/v2-character-studio.spec.mjs";
+import { runIllustratedWardrobeTests } from "../tests/browser/v2-illustrated-wardrobe.spec.mjs";
 import { runCharacterServerTests, runStaffDeskRaceTests } from "../tests/browser/b2-character-server.spec.mjs";
 
 // AA_BROWSER=webkit runs the same suite on the Safari engine (Playwright WebKit).
@@ -95,6 +96,7 @@ try {
   server = await startPages();
   await runDemoBrowserTests(browser, server.baseUrl, root);
   await runCharacterStudioV2DemoTests(browser, server.baseUrl, root);
+  await runIllustratedWardrobeTests(browser, server.baseUrl, root);
   await stopPages(server);
   server = null;
 

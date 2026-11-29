@@ -398,7 +398,7 @@
     button.setAttribute("aria-pressed", String(selected));
     // Achievement items carry their rarity in the frame and in words.
     if (rarity && rarity !== "common") button.dataset.rarity = rarity;
-    const fullLabel = `${label}${rarity && rarity !== "common" ? `, ${C.rarities[rarity]} reward` : ""}${locked ? ` (locked: ${unlock?.rule || "preview only"} Try it on, but you can't save it yet.)` : ""}${disabled ? ` (${reason})` : ""}`;
+    const fullLabel = `${label}${locked ? ` (locked: ${unlock?.rule || "preview only"} Try it on, but you can't save it yet.)` : ""}${disabled ? ` (${reason})` : ""}${rarity && rarity !== "common" ? `. ${C.rarities[rarity]} reward` : ""}`;
     button.setAttribute("aria-label", fullLabel);
     button.title = fullLabel;
     if (disabled) button.setAttribute("aria-disabled", "true");

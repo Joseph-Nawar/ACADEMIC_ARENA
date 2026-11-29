@@ -70,7 +70,10 @@
     const entry = manifest.bases[character];
     if (!entry) return "none";
     if (["backdrop", "sticker"].includes(field)) return "fits";
-    if (entry.native[field] === value) return "fits";
+    // A colour is offered only where the drawn item has it (a fixed-colour
+    // reward garment has none, even the character's own colour).
+    const colourField = ["hairColor", "topColor", "glassesColor", "headwearColor"].includes(field);
+    if (entry.native[field] === value && !(entry.model === "slots" && colourField)) return "fits";
     if (entry.model === "slots") {
       const look = { ...config, character };
       if (field === "hair") return entry.hair[value] ? "fits" : "none";
