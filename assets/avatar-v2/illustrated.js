@@ -181,7 +181,9 @@
     // A character without layers uses its small portrait crop for portraits
     // (the picker and the top ten), which is a fraction of the full figure.
     const [cx, cy, size] = entry.portrait;
-    const plain = !entry.extras?.headwear?.[config.headwear];
+    // Only the untouched illustration is drawn (no colourway or crown): the
+    // small portrait crop serves portraits (the picker and the top ten).
+    const plain = layers(config).length === 1;
     if (entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head")) {
       const href = asset(entry.portraitImage);
       if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);

@@ -466,8 +466,29 @@ function pageLibrary() {
     // Skin: warm, moderately saturated mid-tones (hands, neck, forearms).
     const skin = new Uint8Array(N);
     for (let p = 0; p < N; p += 1) { if (d[p * 4 + 3] < 8) continue; const a = lab[p * 3 + 1]; const b = lab[p * 3 + 2]; const C = Math.hypot(a, b); const h = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360; const Lp = lab[p * 3];
-      if (h > 35 && h < 80 && C > (opt.skinC ?? 0.045) && Lp > 0.42 && Lp < 0.86 && !(opt.skinSafe && M[p] > 0.9)) skin[p] = 1; }
-    const blocked = (p) => d[p * 4 + 3] < 8 || skin[p] || (keep && keep[p] > 0.3);
+      if (opt.skinGuard !== false && h > 35 && h < 80 && C > (opt.skinC ?? 0.045) && C < (opt.skinCmax ?? 1) && Lp > 0.42 && Lp < 0.86 && !(opt.skinSafe && M[p] > 0.9)) skin[p] = 1; }
+    const inPoly = (poly, x, y) => { let k = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i, i += 1) { const [xi, yi] = poly[i]; const [xj, yj] = poly[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) k = !k; } return k; };
+    const notIn = (p) => { const x = p % W; const y = (p / W) | 0; return (opt.notIn || []).some((z) => (z.poly ? inPoly(z.poly, x + 0.5, y + 0.5) : z.rx ? ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1 : x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1)); };
+    const blocked = (p) => d[p * 4 + 3] < 8 || skin[p] || (keep && keep[p] > 0.3) || notIn(p);
+    // 0. Seeded garment (roster characters, one illustration each): the region
+    //    grows from points placed on the garment through pixels of the same
+    //    material (OKLab hue/chroma within abTol of a seed's, lightness within
+    //    the fold range), inside an optional box. Neighbouring skin, hair,
+    //    bags and mobility equipment of another material are never reached.
+    if (opt.seeds) {
+      const box = opt.within || { x0: 0, y0: 0, x1: W - 1, y1: H - 1 };
+      const refs = opt.seeds.map(([sx, sy]) => { let L0 = 0; let a0 = 0; let b0 = 0; let n0 = 0;
+        for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) { const p = (sy + dy) * W + sx + dx; if (d[p * 4 + 3] < 200) continue; L0 += lab[p * 3]; a0 += lab[p * 3 + 1]; b0 += lab[p * 3 + 2]; n0 += 1; }
+        return [L0 / n0, a0 / n0, b0 / n0]; });
+      const ok = (p) => { if (d[p * 4 + 3] < 128 || blocked(p)) return false; const x = p % W; const y = (p / W) | 0; if (x < box.x0 || x > box.x1 || y < box.y0 || y > box.y1) return false;
+        // notIn: face, neck, books, belts: never part of the garment.
+        if ((opt.notIn || []).some((z) => (z.rx ? ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1 : x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1))) return false;
+        if (opt.cMin && Math.hypot(lab[p * 3 + 1], lab[p * 3 + 2]) < opt.cMin) return false;
+        return refs.some(([L0, a0, b0]) => Math.hypot(lab[p * 3 + 1] - a0, lab[p * 3 + 2] - b0) < (opt.abTol ?? 0.035) && lab[p * 3] > L0 - (opt.lDown ?? 0.4) && lab[p * 3] < L0 + (opt.lUp ?? 0.25)); };
+      const grown = new Uint8Array(N); const st = opt.seeds.map(([sx, sy]) => sy * W + sx);
+      while (st.length) { const p = st.pop(); if (p < 0 || p >= N || grown[p] || !ok(p)) continue; grown[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+      for (let p = 0; p < N; p += 1) M[p] = grown[p];
+    }
     // 1. Seed: confident match, islands dropped.
     // A garment region from the intake (the pixels the garment edit changed
     // from the original outfit) replaces the colour seed where colour cannot
@@ -494,7 +515,7 @@ function pageLibrary() {
     for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
     while (st.length) { const p = st.pop(); if (p < 0 || p >= N || outside[p] || Cl[p]) continue; outside[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
     const own = (p) => lab[p * 3] < meanL + opt.holeLighter && lab[p * 3] > meanL - opt.holeDarker;
-    for (let p = 0; p < N; p += 1) if (!R[p] && !blocked(p) && (Cl[p] || !outside[p]) && own(p)) R[p] = 1;
+    if (opt.fillHoles !== false) for (let p = 0; p < N; p += 1) if (!R[p] && !blocked(p) && (Cl[p] || !outside[p]) && own(p)) R[p] = 1;
     // Anti-aliased outline, rim light and seams next to the garment (the halo
     // of the old colour): any lightness, but the garment's own hue family (or
     // nearly neutral), so trim, cords and skin beside it are never taken.
@@ -522,6 +543,9 @@ function pageLibrary() {
       for (let k = 0; k < 12; k += 1) { rgbv = fromLab(Lp, Cp * Math.cos(hp), Cp * Math.sin(hp)); if (rgbv.every((v) => v >= -0.001 && v <= 1.001)) break; Cp *= 0.85; }
       for (let ch = 0; ch < 3; ch += 1) d[p * 4 + ch] = d[p * 4 + ch] * (1 - w) + Math.max(0, Math.min(255, gam(Math.max(0, Math.min(1, rgbv[ch]))))) * w;
     }
+    // `only`: a garment-only overlay (transparent elsewhere), drawn over the
+    // untouched illustration.
+    if (opt.only) for (let p = 0; p < N; p += 1) if (Wt[p] <= 0) d[p * 4 + 3] = 0; else d[p * 4 + 3] = Math.round(d[p * 4 + 3] * Math.min(1, Wt[p] * 1.6));
     g.putImageData(im, 0, 0);
     return { png: out(c), coverage: changed / N, meanL: mL, meanC: mC };
   }

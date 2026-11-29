@@ -12,6 +12,7 @@ import path from "node:path";
 import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
+import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const C = globalThis.AcademicArenaAvatarCatalog;
@@ -184,12 +185,20 @@ omar.headwear.laurel = { under: null, layers: Object.fromEntries(Object.entries(
 // describes the code-built figure's version of the same logical item.
 const labels = { "headwear.eliteband": "Elite cap", "top.track": "Bomber jacket", "back.cape": "Champion coat & cape" };
 
-// --- Overlay model: the production image plus prepared colourways (approved PoC) ---
+// --- Overlay model: the production image plus garment-only colourways ---
+// Seeded material recolours of each character's own garment or headscarf
+// (roster-colours.mjs; inspected, rejected items listed there). Six colours
+// each, skipping the drawn colour and any palette colour too close to it.
+const oklab = (hex) => { const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16)));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b); const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b); const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s]; };
+const near = (a, b) => { const [x, y] = [oklab(cloth(a)), oklab(cloth(b))]; return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]) < 0.09; };
+const colourways = (list, native) => list.filter((c) => c !== native && !near(c, native)).slice(0, 6);
+// Habiba's scarf keeps the three colourways approved in the proof of concept
+// (the seeded recolour left a band under the chin; roster-colours REJECTED).
 const poc = (name) => dataUrl(path.join(root, "poc/illustrated/layers", name));
-const overlays = {
-  habiba2: { headwearColor: { c14: "habiba2-3d.scarf.lilac.png", c09: "habiba2-3d.scarf.sage.png", c13: "habiba2-3d.scarf.navy.png" } },
-  zein: { topColor: { c13: "zein-3d.sweater.navy.png", c06: "zein-3d.sweater.burgundy.png" } },
-};
+const POC_OVERLAYS = { habiba2: { headwearColor: { c14: "habiba2-3d.scarf.lilac.png", c09: "habiba2-3d.scarf.sage.png", c13: "habiba2-3d.scarf.navy.png" } } };
 const bases = {};
 for (const key of C.bases) {
   const native = { ...NATIVE[key] };
@@ -200,11 +209,22 @@ for (const key of C.bases) {
   const [pcx, pcy, psize] = entry.portrait;
   const portraitSrc = await cv.call("crop", production, { cx: pcx, cy: pcy, size: psize, out: 200 });
   if (key === "omar") Object.assign(entry, omar);
-  else if (overlays[key]) {
+  else if (POC_OVERLAYS[key]) {
     entry.model = "overlay"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 }); entry.overlays = {};
-    for (const [field, map] of Object.entries(overlays[key])) {
+    entry.portraitImage = await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+    for (const [field, map] of Object.entries(POC_OVERLAYS[key])) {
       entry.overlays[field] = {};
       for (const [value, file] of Object.entries(map)) entry.overlays[field][value] = await save(`${key}/${field.toLowerCase()}-${value}.webp`, poc(file));
+    }
+  } else if (ROSTER_COLOURS[key]) {
+    entry.model = "overlay"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 }); entry.overlays = {};
+    entry.portraitImage = await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+    for (const [field, seeds, within, opts] of ROSTER_COLOURS[key]) {
+      entry.overlays[field] = {};
+      for (const colour of colourways(field === "topColor" ? TOP_COLOURS : SCARF_COLOURS, native[field])) {
+        const layer = (await cv.call("recolorLayer", production, { match: { dark: true, lMax: -1, chromaMax: 0 }, target: cloth(colour), contrast: 1, material: { ...opts, seeds, within, only: true, minIsland: 30 } })).png;
+        entry.overlays[field][colour] = await save(`${key}/${field.toLowerCase()}-${colour}.webp`, layer, { quality: 0.85 });
+      }
     }
   } else {
     entry.model = "image"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 });

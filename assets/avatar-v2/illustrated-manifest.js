@@ -403,8 +403,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/mariam/full.webp",
+      "overlays": {
+        "topColor": {
+          "c13": "avatar-v2/illustrated/mariam/topcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/mariam/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/mariam/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/mariam/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/mariam/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/mariam/topcolor-c02.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/mariam/portrait.webp",
       "extras": {
         "headwear": {
@@ -462,8 +472,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/tariq/full.webp",
+      "overlays": {
+        "topColor": {
+          "c06": "avatar-v2/illustrated/tariq/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/tariq/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/tariq/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/tariq/topcolor-c15.webp",
+          "c11": "avatar-v2/illustrated/tariq/topcolor-c11.webp",
+          "c14": "avatar-v2/illustrated/tariq/topcolor-c14.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp"
     },
     "habiba2": {
@@ -487,7 +507,8 @@
           "c09": "avatar-v2/illustrated/habiba2/headwearcolor-c09.webp",
           "c13": "avatar-v2/illustrated/habiba2/headwearcolor-c13.webp"
         }
-      }
+      },
+      "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp"
     },
     "malek": {
       "native": {
@@ -554,9 +575,14 @@
       "overlays": {
         "topColor": {
           "c13": "avatar-v2/illustrated/zein/topcolor-c13.webp",
-          "c06": "avatar-v2/illustrated/zein/topcolor-c06.webp"
+          "c06": "avatar-v2/illustrated/zein/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/zein/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/zein/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/zein/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/zein/topcolor-c02.webp"
         }
       },
+      "portraitImage": "avatar-v2/illustrated/zein/portrait.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/zein/headwear-eliteband.webp",
@@ -577,8 +603,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/kofi/full.webp",
+      "overlays": {
+        "topColor": {
+          "c13": "avatar-v2/illustrated/kofi/topcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/kofi/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/kofi/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/kofi/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/kofi/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/kofi/topcolor-c02.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp",
       "extras": {
         "headwear": {
@@ -600,8 +636,26 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/salwa/full.webp",
+      "overlays": {
+        "headwearColor": {
+          "c13": "avatar-v2/illustrated/salwa/headwearcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/salwa/headwearcolor-c06.webp",
+          "c09": "avatar-v2/illustrated/salwa/headwearcolor-c09.webp",
+          "c15": "avatar-v2/illustrated/salwa/headwearcolor-c15.webp",
+          "c08": "avatar-v2/illustrated/salwa/headwearcolor-c08.webp",
+          "c14": "avatar-v2/illustrated/salwa/headwearcolor-c14.webp"
+        },
+        "topColor": {
+          "c13": "avatar-v2/illustrated/salwa/topcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/salwa/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/salwa/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/salwa/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/salwa/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/salwa/topcolor-c02.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp"
     },
     "dina": {
@@ -662,8 +716,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/amani/full.webp",
+      "overlays": {
+        "headwearColor": {
+          "c13": "avatar-v2/illustrated/amani/headwearcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/amani/headwearcolor-c06.webp",
+          "c09": "avatar-v2/illustrated/amani/headwearcolor-c09.webp",
+          "c15": "avatar-v2/illustrated/amani/headwearcolor-c15.webp",
+          "c14": "avatar-v2/illustrated/amani/headwearcolor-c14.webp",
+          "c11": "avatar-v2/illustrated/amani/headwearcolor-c11.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/amani/portrait.webp"
     },
     "jude": {
@@ -749,8 +813,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/mira/full.webp",
+      "overlays": {
+        "topColor": {
+          "c13": "avatar-v2/illustrated/mira/topcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/mira/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/mira/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/mira/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/mira/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/mira/topcolor-c02.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/mira/portrait.webp",
       "extras": {
         "headwear": {
@@ -772,8 +846,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/tobi/full.webp",
+      "overlays": {
+        "topColor": {
+          "c06": "avatar-v2/illustrated/tobi/topcolor-c06.webp",
+          "c10": "avatar-v2/illustrated/tobi/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/tobi/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/tobi/topcolor-c15.webp",
+          "c11": "avatar-v2/illustrated/tobi/topcolor-c11.webp",
+          "c14": "avatar-v2/illustrated/tobi/topcolor-c14.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/tobi/portrait.webp",
       "extras": {
         "headwear": {
@@ -794,8 +878,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/rana/full.webp",
+      "overlays": {
+        "headwearColor": {
+          "c06": "avatar-v2/illustrated/rana/headwearcolor-c06.webp",
+          "c09": "avatar-v2/illustrated/rana/headwearcolor-c09.webp",
+          "c15": "avatar-v2/illustrated/rana/headwearcolor-c15.webp",
+          "c08": "avatar-v2/illustrated/rana/headwearcolor-c08.webp",
+          "c14": "avatar-v2/illustrated/rana/headwearcolor-c14.webp",
+          "c11": "avatar-v2/illustrated/rana/headwearcolor-c11.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/rana/portrait.webp"
     },
     "leo": {
@@ -813,8 +907,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/leo/full.webp",
+      "overlays": {
+        "topColor": {
+          "c13": "avatar-v2/illustrated/leo/topcolor-c13.webp",
+          "c10": "avatar-v2/illustrated/leo/topcolor-c10.webp",
+          "c08": "avatar-v2/illustrated/leo/topcolor-c08.webp",
+          "c15": "avatar-v2/illustrated/leo/topcolor-c15.webp",
+          "c02": "avatar-v2/illustrated/leo/topcolor-c02.webp",
+          "c11": "avatar-v2/illustrated/leo/topcolor-c11.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/leo/portrait.webp"
     },
     "ines": {
@@ -849,8 +953,18 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/sara/full.webp",
+      "overlays": {
+        "headwearColor": {
+          "c13": "avatar-v2/illustrated/sara/headwearcolor-c13.webp",
+          "c06": "avatar-v2/illustrated/sara/headwearcolor-c06.webp",
+          "c09": "avatar-v2/illustrated/sara/headwearcolor-c09.webp",
+          "c15": "avatar-v2/illustrated/sara/headwearcolor-c15.webp",
+          "c08": "avatar-v2/illustrated/sara/headwearcolor-c08.webp",
+          "c14": "avatar-v2/illustrated/sara/headwearcolor-c14.webp"
+        }
+      },
       "portraitImage": "avatar-v2/illustrated/sara/portrait.webp"
     },
     "ari": {

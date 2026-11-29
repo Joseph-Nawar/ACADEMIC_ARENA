@@ -84,6 +84,20 @@ const sheets = {
   // Close inspection: PICK="top:colour,top:colour" at 2× (torso).
   zoom: () => ({ cols: 4, size: 420, cells: (process.env.PICK || "college:c11").split(",").map((pair) => { const [top, topColor] = pair.split(":"); return { text: `${top} ${topColor}`, config: look({ top, topColor }), context: "torso" }; }) }),
   zoomhead: () => ({ cols: 3, size: 400, cells: (process.env.PICK || "curltop:none").split(",").map((pair) => { const [hair, headwear, hairColor = "h01"] = pair.split(":"); return { text: pair, config: look({ hair, headwear, hairColor }), context: "head" }; }) }),
+  // Every roster colourway (garment and headscarf overlays), drawn by the
+  // renderer over each character's own look.
+  "roster-colours": () => {
+    const cells = [];
+    for (const [character, entry] of Object.entries(M.bases)) {
+      if (character === "omar" || !entry.overlays) continue;
+      for (const [field, map] of Object.entries(entry.overlays)) {
+        const own = { ...look({}), ...I.nativeLook(character), character };
+        cells.push({ text: `${character} ${field} own`, config: own });
+        for (const value of Object.keys(map)) cells.push({ text: `${character} ${value}`, config: { ...own, [field]: value } });
+      }
+    }
+    return { cols: 7, size: 170, cells };
+  },
   // Looks saved with the code-built figure (character "none") still render.
   legacy: () => {
     const base = { ...C.normalizeForRender(C.DEFAULT_CONFIG), details: [] };
@@ -91,6 +105,7 @@ const sheets = {
       { ...base, hair: "bun", skin: "s03", top: "track", topColor: "c06", mobility: "wheelchair" }, { ...base, headwear: "khimar", headwearColor: "c13", skin: "s07", back: "cape" }];
     return { cols: 5, size: 220, cells: looks.flatMap((config, i) => [{ text: `legacy ${i + 1} full`, config, context: "full" }, { text: `legacy ${i + 1} portrait`, config, context: "portrait" }]) };
   },
+  zoomroster: () => ({ cols: 4, size: 380, cells: (process.env.PICK || "kofi:topColor:c06").split(",").map((t) => { const [character, field, value] = t.split(":"); return { text: t, config: { ...look({}), ...I.nativeLook(character), character, [field]: value } }; }) }),
   scenes: () => {
     const cells = [];
     // Full (studio stage), Portrait, and On the Board (podium figure without a
