@@ -2,6 +2,36 @@
 
 Keep short. Newest first.
 
+## 2026-11-29 — Arena Pass frozen; illustrated-only surfaces; roster colourways; artwork request 3 (branch `art/illustrated-intake`, local)
+
+- **Arena Pass frozen:**
+  - build switch `ARENA_CONFIG.arenaPass` = false: no tab, panel, keyboard
+    route or Seasonal items;
+  - implementation, catalogue and database kept; XP stays off;
+  - re-enable: `docs/operations/arena-pass-freeze.md`.
+- **No code-built figure anywhere:**
+  - looks saved with the retired figure render as the approved default or a
+    neutral illustrated trophy, cropped from the trophy-courtyard scene with
+    no person;
+  - saved settings are untouched; the studio offers only the illustrated
+    roster;
+  - the code-generated competitor SVGs are no longer shipped;
+  - browser tests scan the boards, Campus Wins, studio and wardrobe on
+    desktop and mobile.
+- **Roster colourways** (`roster-colours.mjs`, seeded material recolours,
+  inspected at 1× and 2×):
+  - outfits ×6 colours: Mariam, Tariq, Zein, Kofi, Salwa, Mira, Tobi, Leo;
+  - headscarves ×6: Salwa, Amani, Rana, Sara;
+  - Habiba keeps 3 approved colours;
+  - 15 attempts rejected, with reasons.
+- **Coverage vs targets:** `docs/design/roster-coverage-2026-11-29.md`. Only
+  Omar meets every target.
+- **Artwork request 3:** `docs/design/artwork-request-3.md`, with the
+  manifest and per-character masks, prompts and file names. 115 edits in 3
+  phases. Phase 1 (23) gives every character wearable Elite, Podium and
+  Champion rewards.
+- **Next:** owner review; produce request 3 phase 1; Release B staging gate.
+
 ## 2026-11-29 — Character Studio V2: owner visual review corrections (branch `art/illustrated-intake`, local)
 
 - **Owner review:** the mechanics were approved; the visual quality was not. A

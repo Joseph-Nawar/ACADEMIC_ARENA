@@ -10,7 +10,7 @@ export const SCARF_COLOURS = ["c13", "c06", "c09", "c15", "c08", "c14", "c11", "
 // field, seeds, box, options (abTol: material tolerance; skinGuard false where
 // the garment's own hue overlaps skin and the box/seeds keep it apart).
 export const ROSTER_COLOURS = {
-  mariam: [["topColor", [[90, 300], [340, 290], [185, 235], [215, 250]], { x0: 40, y0: 160, x1: 380, y1: 360 }, { skinGuard: false, abTol: 0.04 }]],
+  mariam: [["topColor", [[90, 300], [340, 290], [185, 235], [215, 250]], { x0: 40, y0: 160, x1: 380, y1: 360 }, { skinC: 0.04, skinCmax: 0.12, abTol: 0.04 }]],
   tariq: [["topColor", [[90, 300], [310, 300], [190, 230]], { x0: 40, y0: 120, x1: 390, y1: 418 }, { abTol: 0.035 }]],
   zein: [["topColor", [[130, 280], [300, 230], [220, 190]], { x0: 80, y0: 120, x1: 380, y1: 330 }, { abTol: 0.035 }]],
   kofi: [["topColor", [[140, 250], [310, 290], [330, 380]], { x0: 90, y0: 140, x1: 380, y1: 418 }, { skinGuard: false, abTol: 0.03, fillHoles: false, notIn: [{ x0: 203, x1: 290, y0: 198, y1: 270 }] }]],

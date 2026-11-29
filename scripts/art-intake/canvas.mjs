@@ -907,7 +907,21 @@ function pageLibrary() {
     for (let p = 0; p < N; p += 1) if (!keep[p]) d[p * 4 + 3] = 0;
     g.putImageData(im, 0, 0); return out(c);
   }
-  window.AA = { bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Edit mask from shapes (white = may change): union of `add` minus `sub`;
+  // rect {x0,y0,x1,y1} or ellipse {cx,cy,rx,ry}; limited to the figure plus
+  // `pad` px around it when `figureSrc` is given.
+  async function shapeMask(W, H, { add = [], sub = [], figureSrc = null, pad = 24 } = {}) {
+    const inside = (z, x, y) => (z.rx ? ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1 : x >= z.x0 && x <= z.x1 && y >= z.y0 && y <= z.y1);
+    let fig = null;
+    if (figureSrc) { const f = await pixels(figureSrc); fig = new Uint8Array(W * H); for (let p = 0; p < W * H; p += 1) fig[p] = f.im.data[p * 4 + 3] > 16 ? 1 : 0;
+      for (let i = 0; i < pad; i += 1) { const c0 = fig.slice(); for (let p = W; p < W * H - W; p += 1) if (!c0[p] && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) fig[p] = 1; } }
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H);
+    for (let y = 0; y < H; y += 1) for (let x = 0; x < W; x += 1) { const p = y * W + x;
+      const on = add.some((z) => inside(z, x, y)) && !sub.some((z) => inside(z, x, y)) && (!fig || fig[p]);
+      const v = on ? 255 : 0; im.data.set([v, v, v, 255], p * 4); }
+    g.putImageData(im, 0, 0); return out(c);
+  }
+  window.AA = { shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
