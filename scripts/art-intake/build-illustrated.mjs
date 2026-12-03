@@ -13,7 +13,10 @@ import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
-import { REWARDS as ROSTER_REWARDS } from "./roster-accepted.mjs";
+import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS } from "./roster-accepted.mjs";
+// Everyday outfits ship through the same overlay path as the reward garments.
+const ROSTER_REWARDS = Object.fromEntries([...new Set([...Object.keys(ROSTER_REWARDS_ONLY), ...Object.keys(ROSTER_OUTFITS)])]
+  .map((key) => [key, [...(ROSTER_OUTFITS[key] || []).map((top) => ["top", top]), ...(ROSTER_REWARDS_ONLY[key] || [])]]));
 
 const root = path.resolve(import.meta.dirname, "../..");
 const C = globalThis.AcademicArenaAvatarCatalog;

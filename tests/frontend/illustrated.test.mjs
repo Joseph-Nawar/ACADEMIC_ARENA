@@ -105,7 +105,8 @@ test("compatibility: only prepared options are available; others draw the charac
   assert.equal(I.available("habiba2", "headwearColor", "c14"), true);
   assert.equal(I.available("habiba2", "headwearColor", "c02"), false);
   // An unprepared choice never fakes art: it draws the character's own.
-  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "hoodie" })), ["avatar-v2/illustrated/kofi/full.webp"]);
+  // (Kofi has fitted denim, hoodie and sweater outfits; a blazer is not drawn for him.)
+  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "blazer" })), ["avatar-v2/illustrated/kofi/full.webp"]);
   assert.equal(I.drawn(look({ character: "omar", hair: "puff" }), "hair"), "curltop");
   for (const field of ["backdrop", "sticker"]) for (const character of C.bases) assert.equal(I.available(character, field, "mint"), true);
 });

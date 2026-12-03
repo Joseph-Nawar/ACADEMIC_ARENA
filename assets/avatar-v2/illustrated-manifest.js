@@ -415,6 +415,9 @@
           "c02": "avatar-v2/illustrated/mariam/topcolor-c02.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/mariam/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/mariam/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/mariam/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/mariam/top-varsity.webp"
         },
         "back": {
@@ -450,6 +453,11 @@
       "image": "avatar-v2/illustrated/youssef/full.webp",
       "portraitImage": "avatar-v2/illustrated/youssef/portrait.webp",
       "overlays": {
+        "top": {
+          "denim": "avatar-v2/illustrated/youssef/top-denim.webp",
+          "hoodie": "avatar-v2/illustrated/youssef/top-hoodie.webp",
+          "sweater": "avatar-v2/illustrated/youssef/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/youssef/back-cape.webp"
         },
@@ -477,6 +485,11 @@
       "image": "avatar-v2/illustrated/amara/full.webp",
       "portraitImage": "avatar-v2/illustrated/amara/portrait.webp",
       "overlays": {
+        "top": {
+          "cardigan": "avatar-v2/illustrated/amara/top-cardigan.webp",
+          "denim": "avatar-v2/illustrated/amara/top-denim.webp",
+          "hoodie": "avatar-v2/illustrated/amara/top-hoodie.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/amara/back-cape.webp"
         },
@@ -510,6 +523,10 @@
           "c11": "avatar-v2/illustrated/tariq/topcolor-c11.webp",
           "c14": "avatar-v2/illustrated/tariq/topcolor-c14.webp"
         },
+        "top": {
+          "overshirt": "avatar-v2/illustrated/tariq/top-overshirt.webp",
+          "sweater": "avatar-v2/illustrated/tariq/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/tariq/back-cape.webp"
         },
@@ -542,6 +559,9 @@
           "c13": "avatar-v2/illustrated/habiba2/headwearcolor-c13.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/habiba2/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/habiba2/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/habiba2/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/habiba2/top-varsity.webp"
         },
         "back": {
@@ -571,6 +591,9 @@
       "portraitImage": "avatar-v2/illustrated/malek/portrait.webp",
       "overlays": {
         "top": {
+          "blazer": "avatar-v2/illustrated/malek/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/malek/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/malek/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/malek/top-varsity.webp"
         },
         "back": {
@@ -605,6 +628,11 @@
       "image": "avatar-v2/illustrated/nour2/full.webp",
       "portraitImage": "avatar-v2/illustrated/nour2/portrait.webp",
       "overlays": {
+        "top": {
+          "cardigan": "avatar-v2/illustrated/nour2/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/nour2/top-hoodie.webp",
+          "sweater": "avatar-v2/illustrated/nour2/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/nour2/back-cape.webp"
         },
@@ -645,6 +673,9 @@
           "c02": "avatar-v2/illustrated/zein/topcolor-c02.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/zein/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/zein/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/zein/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/zein/top-varsity.webp"
         },
         "back": {
@@ -685,6 +716,11 @@
           "c08": "avatar-v2/illustrated/kofi/topcolor-c08.webp",
           "c15": "avatar-v2/illustrated/kofi/topcolor-c15.webp",
           "c02": "avatar-v2/illustrated/kofi/topcolor-c02.webp"
+        },
+        "top": {
+          "denim": "avatar-v2/illustrated/kofi/top-denim.webp",
+          "hoodie": "avatar-v2/illustrated/kofi/top-hoodie.webp",
+          "sweater": "avatar-v2/illustrated/kofi/top-sweater.webp"
         },
         "back": {
           "cape": "avatar-v2/illustrated/kofi/back-cape.webp"
@@ -735,6 +771,9 @@
           "c02": "avatar-v2/illustrated/salwa/topcolor-c02.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/salwa/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/salwa/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/salwa/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/salwa/top-varsity.webp"
         },
         "back": {
@@ -766,6 +805,9 @@
       "portraitImage": "avatar-v2/illustrated/dina/portrait.webp",
       "overlays": {
         "top": {
+          "blazer": "avatar-v2/illustrated/dina/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/dina/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/dina/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/dina/top-varsity.webp"
         },
         "back": {
@@ -795,6 +837,11 @@
       "image": "avatar-v2/illustrated/rami/full.webp",
       "portraitImage": "avatar-v2/illustrated/rami/portrait.webp",
       "overlays": {
+        "top": {
+          "denim": "avatar-v2/illustrated/rami/top-denim.webp",
+          "hoodie": "avatar-v2/illustrated/rami/top-hoodie.webp",
+          "sweater": "avatar-v2/illustrated/rami/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/rami/back-cape.webp"
         },
@@ -836,6 +883,9 @@
           "c11": "avatar-v2/illustrated/amani/headwearcolor-c11.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/amani/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/amani/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/amani/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/amani/top-varsity.webp"
         },
         "back": {
@@ -864,6 +914,10 @@
       "image": "avatar-v2/illustrated/jude/full.webp",
       "portraitImage": "avatar-v2/illustrated/jude/portrait.webp",
       "overlays": {
+        "top": {
+          "denim": "avatar-v2/illustrated/jude/top-denim.webp",
+          "sweater": "avatar-v2/illustrated/jude/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/jude/back-cape.webp"
         },
@@ -898,6 +952,9 @@
       "portraitImage": "avatar-v2/illustrated/zahra/portrait.webp",
       "overlays": {
         "top": {
+          "blazer": "avatar-v2/illustrated/zahra/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/zahra/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/zahra/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/zahra/top-varsity.webp"
         },
         "back": {
@@ -934,6 +991,8 @@
       "portraitImage": "avatar-v2/illustrated/hassan/portrait.webp",
       "overlays": {
         "top": {
+          "cardigan": "avatar-v2/illustrated/hassan/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/hassan/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/hassan/top-varsity.webp"
         },
         "back": {
@@ -971,6 +1030,11 @@
           "c08": "avatar-v2/illustrated/mira/topcolor-c08.webp",
           "c15": "avatar-v2/illustrated/mira/topcolor-c15.webp",
           "c02": "avatar-v2/illustrated/mira/topcolor-c02.webp"
+        },
+        "top": {
+          "cardigan": "avatar-v2/illustrated/mira/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/mira/top-hoodie.webp",
+          "sweater": "avatar-v2/illustrated/mira/top-sweater.webp"
         },
         "back": {
           "cape": "avatar-v2/illustrated/mira/back-cape.webp"
@@ -1012,6 +1076,9 @@
           "c14": "avatar-v2/illustrated/tobi/topcolor-c14.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/tobi/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/tobi/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/tobi/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/tobi/top-varsity.webp"
         },
         "back": {
@@ -1053,6 +1120,8 @@
           "c11": "avatar-v2/illustrated/rana/headwearcolor-c11.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/rana/top-blazer.webp",
+          "hoodie": "avatar-v2/illustrated/rana/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/rana/top-varsity.webp"
         },
         "back": {
@@ -1090,6 +1159,10 @@
           "c02": "avatar-v2/illustrated/leo/topcolor-c02.webp",
           "c11": "avatar-v2/illustrated/leo/topcolor-c11.webp"
         },
+        "top": {
+          "denim": "avatar-v2/illustrated/leo/top-denim.webp",
+          "sweater": "avatar-v2/illustrated/leo/top-sweater.webp"
+        },
         "back": {
           "cape": "avatar-v2/illustrated/leo/back-cape.webp"
         },
@@ -1117,6 +1190,8 @@
       "portraitImage": "avatar-v2/illustrated/ines/portrait.webp",
       "overlays": {
         "top": {
+          "blazer": "avatar-v2/illustrated/ines/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/ines/top-cardigan.webp",
           "varsity": "avatar-v2/illustrated/ines/top-varsity.webp"
         },
         "back": {
@@ -1154,6 +1229,8 @@
           "c14": "avatar-v2/illustrated/sara/headwearcolor-c14.webp"
         },
         "top": {
+          "blazer": "avatar-v2/illustrated/sara/top-blazer.webp",
+          "hoodie": "avatar-v2/illustrated/sara/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/sara/top-varsity.webp"
         },
         "back": {
@@ -1185,6 +1262,9 @@
       "portraitImage": "avatar-v2/illustrated/ari/portrait.webp",
       "overlays": {
         "top": {
+          "blazer": "avatar-v2/illustrated/ari/top-blazer.webp",
+          "cardigan": "avatar-v2/illustrated/ari/top-cardigan.webp",
+          "hoodie": "avatar-v2/illustrated/ari/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/ari/top-varsity.webp"
         },
         "back": {
