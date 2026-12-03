@@ -49,14 +49,66 @@ Resume from this file. The machine-readable item ledger is
 | Phase | State |
 |---|---|
 | P0 inputs and checkpoint | done |
-| P1 pilot (Nour2 combined, Malek individual, Salwa headscarf) | in progress |
+| P1 pilot | registration done for all 171; slot pilot (Zahra) shows per-character seams; reward overlays next |
 | P2 roster batches | not started |
 | P3 colourways and coverage | not started |
 | P4 app verification, gate suites, gap request | not started |
 
-## Pilot outcomes
+## Pilot outcomes (P1)
 
-(pending)
+### Registration of all 171 sources
+
+Script: `scripts/art-intake/roster-register.mjs`; result in the ledger's
+`sources`. 74 pass and 97 fail at ≤ 15.
+
+| Kind | Pass / total |
+|---|---|
+| style | 31 / 42 |
+| outfit | 9 / 42 |
+| individual reward | 17 / 42 |
+| combined look | 10 / 27 |
+| combined rewards | 6 / 9 |
+| accessories | 1 / 9 |
+
+Failures were inspected and are genuine regeneration drift:
+- the outfit and reward edits for Malek, Tobi and Mariam redraw the hair or
+  the face (Tobi's blazer even changes the hairstyle);
+- Nour2's bun look is re-scaled (scale 0.367 against 0.333);
+- most accessory edits re-render the whole body.
+
+The gate was not changed.
+
+### Slot model pilot: Zahra
+
+Script: `scripts/art-intake/roster-slots.mjs` with Omar's `interchange.mjs`.
+
+**Results**
+- The default look reassembles pixel-exact (identity residual 0).
+- Under Omar's slot-mask method, the hair slots measure afro 8.6, braids 12.3
+  and bun 8.2, and the cardigan measures 10.3. The sage hoodie measures 18.5,
+  so it is rejected. The slot method is authoritative for slot items.
+
+**Defects found at 2×** (with a generic chin split and no per-character zones)
+- a hard horizontal seam where long or big hair crosses the chin line;
+- original vest collar fragments beside long braids;
+- the production halo behind the neck under big hair.
+
+These are the same defects Omar needed hand-tuned halo, outfit-exclude and
+front-hair zones for. **Hair and outfit swaps therefore need per-character
+tuning.** None is accepted yet.
+
+### Rewards
+
+Reward edits keep each character's own hair and face. They can ship as
+overlays on the untouched illustration (the existing overlay model), with no
+slot seams. This is the next step: rewards first, as the task prioritises.
+
+### Headscarves (Rana)
+
+All 9 sources pass. Her Draped and Wrap scarves are near-duplicates of the
+original khimar; only Sport is visibly distinct (not counted until
+inspected). Scarf and outfit separation is still to be tested, because the
+drape covers the chest.
 
 ## Completed characters
 
@@ -69,5 +121,6 @@ Resume from this file. The machine-readable item ledger is
 
 ## Next exact step
 
-Build the per-character intake config and run the pilot registration for
-`nour2`, `malek` and `salwa`.
+Extract reward overlays (medal, pin, Elite varsity, Champion coat and cape)
+from registration-passing reward sources for every character. Then inspect
+them through the renderer.
