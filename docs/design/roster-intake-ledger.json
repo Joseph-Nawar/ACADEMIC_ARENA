@@ -2396,7 +2396,135 @@
    "registration": "fail"
   }
  },
- "items": {},
+ "items": {
+  "amani/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "amani/amani-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__elite-varsity__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__podium-medal__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__elite-varsity__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__podium-medal__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rana/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "rana/rana-3d__elite-varsity__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "varsity patch is a letter A, not the laurel"
+  },
+  "rana/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "rana/rana-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "sara/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "sara/sara-3d__podium-medal__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zahra/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__elite-varsity__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "source keeps the vest's high maroon collar behind the varsity collar"
+  },
+  "zahra/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zahra/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__podium-medal__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__elite-varsity__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__champion-coat__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__podium-medal__v01",
+   "model": "overlay",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rana/neck.medal": {
+   "status": "held: owner review",
+   "source": "rana/rana-3d__podium-medal__v01",
+   "reason": "medal drawn gold, not silver"
+  },
+  "zahra/hair.afro": {
+   "status": "needs repair",
+   "reason": "generic slot split: chin seam, collar fragments, neck halo (pilot)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/pilot-zahra-slot-seams-2x.jpg"
+  },
+  "zahra/hair.braids": {
+   "status": "needs repair",
+   "reason": "generic slot split: chin seam, collar fragments, neck halo (pilot)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/pilot-zahra-slot-seams-2x.jpg"
+  },
+  "zahra/hair.bun": {
+   "status": "needs repair",
+   "reason": "generic slot split: chin seam, collar fragments, neck halo (pilot)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/pilot-zahra-slot-seams-2x.jpg"
+  },
+  "zahra/top.cardigan": {
+   "status": "needs repair",
+   "reason": "generic slot split: chin seam, collar fragments, neck halo (pilot)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/pilot-zahra-slot-seams-2x.jpg"
+  },
+  "zahra/top.sage-hoodie": {
+   "status": "rejected",
+   "reason": "slot-method residual 18.49 > 15"
+  }
+ },
  "method": {
   "registration": "canvas.registerEdit (wide search, grow 2) to assets/characters/<key>-3d.png at 418 px; residual = mean luminance error on protected pixels",
   "limit": 15,

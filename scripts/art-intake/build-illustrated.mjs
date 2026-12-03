@@ -13,6 +13,7 @@ import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
+import { REWARDS as ROSTER_REWARDS } from "./roster-accepted.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const C = globalThis.AcademicArenaAvatarCatalog;
@@ -229,6 +230,20 @@ for (const key of C.bases) {
   } else {
     entry.model = "image"; entry.image = await save(`${key}/full.webp`, production, { quality: 0.88 });
     entry.portraitImage = await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+  }
+  // Roster reward overlays (artwork request 3 intake, roster-accepted.mjs):
+  // the reward edit's changed pixels over the untouched illustration. Order:
+  // outfit, then coat and cape, then neck items (the renderer draws in order).
+  if (ROSTER_REWARDS[key]) {
+    if (entry.model !== "overlay") {
+      entry.model = "overlay"; entry.overlays = {};
+      entry.portraitImage ??= await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
+    }
+    for (const field of ["top", "back", "neck"]) for (const [f, value] of ROSTER_REWARDS[key]) {
+      if (f !== field) continue;
+      entry.overlays[field] ??= {};
+      entry.overlays[field][value] = await save(`${key}/${field}-${value}.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, `${field}-${value}.png`)), { quality: 0.85 });
+    }
   }
   // Roster fits (roster-fit.mjs): crown items transferred from Omar to other
   // characters. The same catalogue item, drawn again; ownership is per item.

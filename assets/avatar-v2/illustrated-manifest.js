@@ -506,6 +506,15 @@
           "c14": "avatar-v2/illustrated/habiba2/headwearcolor-c14.webp",
           "c09": "avatar-v2/illustrated/habiba2/headwearcolor-c09.webp",
           "c13": "avatar-v2/illustrated/habiba2/headwearcolor-c13.webp"
+        },
+        "top": {
+          "varsity": "avatar-v2/illustrated/habiba2/top-varsity.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/habiba2/back-cape.webp"
+        },
+        "neck": {
+          "medal": "avatar-v2/illustrated/habiba2/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp"
@@ -580,6 +589,15 @@
           "c08": "avatar-v2/illustrated/zein/topcolor-c08.webp",
           "c15": "avatar-v2/illustrated/zein/topcolor-c15.webp",
           "c02": "avatar-v2/illustrated/zein/topcolor-c02.webp"
+        },
+        "top": {
+          "varsity": "avatar-v2/illustrated/zein/top-varsity.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/zein/back-cape.webp"
+        },
+        "neck": {
+          "medal": "avatar-v2/illustrated/zein/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/zein/portrait.webp",
@@ -673,9 +691,20 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/dina/full.webp",
-      "portraitImage": "avatar-v2/illustrated/dina/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/dina/portrait.webp",
+      "overlays": {
+        "top": {
+          "varsity": "avatar-v2/illustrated/dina/top-varsity.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/dina/back-cape.webp"
+        },
+        "neck": {
+          "medal": "avatar-v2/illustrated/dina/neck-medal.webp"
+        }
+      }
     },
     "rami": {
       "native": {
@@ -726,6 +755,9 @@
           "c15": "avatar-v2/illustrated/amani/headwearcolor-c15.webp",
           "c14": "avatar-v2/illustrated/amani/headwearcolor-c14.webp",
           "c11": "avatar-v2/illustrated/amani/headwearcolor-c11.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/amani/back-cape.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/amani/portrait.webp"
@@ -767,9 +799,20 @@
         145,
         262
       ],
-      "model": "image",
+      "model": "overlay",
       "image": "avatar-v2/illustrated/zahra/full.webp",
       "portraitImage": "avatar-v2/illustrated/zahra/portrait.webp",
+      "overlays": {
+        "top": {
+          "varsity": "avatar-v2/illustrated/zahra/top-varsity.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/zahra/back-cape.webp"
+        },
+        "neck": {
+          "medal": "avatar-v2/illustrated/zahra/neck-medal.webp"
+        }
+      },
       "extras": {
         "headwear": {
           "laurel": "avatar-v2/illustrated/zahra/headwear-laurel.webp"
@@ -888,6 +931,12 @@
           "c08": "avatar-v2/illustrated/rana/headwearcolor-c08.webp",
           "c14": "avatar-v2/illustrated/rana/headwearcolor-c14.webp",
           "c11": "avatar-v2/illustrated/rana/headwearcolor-c11.webp"
+        },
+        "top": {
+          "varsity": "avatar-v2/illustrated/rana/top-varsity.webp"
+        },
+        "back": {
+          "cape": "avatar-v2/illustrated/rana/back-cape.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/rana/portrait.webp"
@@ -963,6 +1012,9 @@
           "c15": "avatar-v2/illustrated/sara/headwearcolor-c15.webp",
           "c08": "avatar-v2/illustrated/sara/headwearcolor-c08.webp",
           "c14": "avatar-v2/illustrated/sara/headwearcolor-c14.webp"
+        },
+        "neck": {
+          "medal": "avatar-v2/illustrated/sara/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/sara/portrait.webp"

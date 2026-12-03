@@ -72,10 +72,13 @@ const sheets = {
     const cells = [];
     for (const character of C.bases) {
       const base = { ...look({}), ...I.nativeLook(character), character };
-      for (const [tier, sticker, backdrop, hat] of [["Elite", "elite", "spotlight", "eliteband"], ["Podium", "podium", "podium", null], ["Champion", "trophy", "hall", "laurel"]]) {
+      // Every wearable reward of the tier that is drawn for this character.
+      const TIERS = [["Elite", "elite", "spotlight", [["headwear", "eliteband"], ["top", "varsity"]]], ["Podium", "podium", "podium", [["neck", "medal"], ["top", "podiumjacket"]]], ["Champion", "trophy", "hall", [["headwear", "laurel"], ["back", "cape"]]]];
+      for (const [tier, sticker, backdrop, items] of TIERS) {
         const config = { ...base, sticker, backdrop };
-        if (hat && I.fit(character, "headwear", hat, config) === "fits") config.headwear = hat;
-        cells.push({ text: `${character} ${tier}${config.headwear === hat ? ` + ${hat}` : ""}`, config });
+        const worn = [];
+        for (const [field, value] of items) if (I.fit(character, field, value, config) === "fits") { config[field] = value; worn.push(value); }
+        cells.push({ text: `${character} ${tier}${worn.length ? ` + ${worn.join(" + ")}` : ""}`, config });
         cells.push({ text: `${character} ${tier} portrait`, config, context: "portrait", px: 90 });
       }
     }

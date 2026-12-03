@@ -62,6 +62,17 @@
     return native;
   }
 
+  // An overlay that must not be drawn for this look: a colourway of the
+  // native garment when another outfit or the Champion coat is worn, and an
+  // outfit under the coat (the coat replaces the top, as on Omar).
+  function overlayHidden(entry, config, field) {
+    const native = entry.native;
+    if (field === "topColor") return (config.top ?? native.top) !== native.top || config.back === "cape";
+    if (field === "headwearColor") return (config.headwear ?? native.headwear) !== native.headwear;
+    if (field === "top") return config.back === "cape";
+    return false;
+  }
+
   // Whether `value` for `field` is drawn for this character: "fits"; "hairstyle"
   // (drawn for this character, but not over the hairstyle in `config`); or
   // "none" (not drawn for this character at all). Used by the studio to say
@@ -90,7 +101,9 @@
       }
       if (field === "headwearColor") return headwearFor(entry, drawn(entry, look, "headwear"), drawn(entry, look, "hair"))?.[value] ? "fits" : "none";
     }
-    if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] ? "fits" : "none";
+    // Colourways recolour the character's own garment or headscarf: offered
+    // only while that garment is worn (not under a reward outfit or the coat).
+    if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] && !overlayHidden(entry, { ...config, character, [field]: value }, field) ? "fits" : "none";
     // Crown items drawn for this character (one catalogue item, many fits).
     if (field === "headwear" && entry.extras?.headwear) return value === "none" || entry.extras.headwear[value] ? "fits" : "none";
     return "none";
@@ -131,7 +144,7 @@
     }
     const out = [entry.image];
     if (entry.model === "overlay") {
-      for (const [field, map] of Object.entries(entry.overlays)) if (config[field] !== entry.native[field] && map[config[field]]) out.push(map[config[field]]);
+      for (const [field, map] of Object.entries(entry.overlays)) if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
     }
     if (entry.extras?.headwear?.[config.headwear]) out.push(entry.extras.headwear[config.headwear]);
     return out;
