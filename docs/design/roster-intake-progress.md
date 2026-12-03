@@ -49,8 +49,8 @@ Resume from this file. The machine-readable item ledger is
 | Phase | State |
 |---|---|
 | P0 inputs and checkpoint | done |
-| P1 pilot | registration done for all 171; slot pilot (Zahra) shows per-character seams; reward overlays next |
-| P2 roster batches | not started |
+| P1 pilot | done: registration of all 171; slot pilot (Zahra); reward overlays; combined-reward split tried and parked |
+| P2 roster batches | partly done: individual reward overlays shipped for 7 characters (16 items); style and outfit slots need per-character tuning (not started); combined looks and rewards need per-character regions |
 | P3 colourways and coverage | not started |
 | P4 app verification, gate suites, gap request | not started |
 
@@ -110,17 +110,125 @@ original khimar; only Sport is visibly distinct (not counted until
 inspected). Scarf and outfit separation is still to be tested, because the
 drape covers the chest.
 
-## Completed characters
+### Combined reward split (Jude, Kofi, Leo, Mira, Nour2, Rami)
 
-(none)
+`canvas.rewardSplit` was tried in two passes: material classification, then
+strong-change components. Neither isolates the cape, medal and pin reliably,
+because the re-render noise merges with the objects. The items are parked as
+"needs repair (per-character regions)" and none is shipped. Evidence:
+`evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg`.
+
+## Shipped in this branch (owner approval pending)
+
+16 reward overlays from individual reward edits, inspected at full size and
+2× (`scripts/art-intake/roster-accepted.mjs`):
+
+| Character | Items |
+|---|---|
+| Dina, Habiba, Zahra, Zein | Elite varsity, Champion coat & cape, Podium medal |
+| Rana | Elite varsity, Champion coat & cape (gold medal held for review) |
+| Amani | Champion coat & cape |
+| Sara | Podium medal |
+
+Renderer change: a colourway of the native garment is never drawn or offered
+under a reward outfit or the coat, and the coat replaces the top, as on Omar.
+
+## Coverage now (shipped manifest, `node scripts/art-intake/coverage.mjs`)
+
+| Character | Hair or scarf styles | Hair/scarf colours | Outfits | Outfit colours | Accessories | Elite | Podium | Champion |
+|---|---|---|---|---|---|---|---|---|
+| omar | 11 ✓ | 8 ✓ | 7 ✓ | 8 ✓ | 9 ✓ | ✓ | ✓ | ✓ |
+| mariam | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 0 (need 4) | ✓ | — | ✓ |
+| youssef | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | — | — | — |
+| amara | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | — | — | — |
+| tariq | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 0 (need 4) | — | — | — |
+| habiba2 (headscarf) | 1 (need 4) | 4 (need 6) | 1 (need 4) | 1 (need 6) | 0 (need 4) | ✓ | ✓ | ✓ |
+| malek | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 0 (need 4) | ✓ | — | ✓ |
+| nour2 | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | ✓ | — | ✓ |
+| zein | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 0 (need 4) | ✓ | ✓ | ✓ |
+| kofi | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 0 (need 4) | ✓ | — | ✓ |
+| salwa (headscarf) | 1 (need 4) | 7 ✓ | 1 (need 4) | 7 ✓ | 0 (need 4) | — | — | — |
+| dina | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 2 (need 4) | ✓ | ✓ | ✓ |
+| rami | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 0 (need 4) | ✓ | — | ✓ |
+| amani (headscarf) | 1 (need 4) | 7 ✓ | 1 (need 4) | 1 (need 6) | 1 (need 4) | — | — | ✓ |
+| jude | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 0 (need 4) | ✓ | — | ✓ |
+| zahra | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | ✓ | ✓ | ✓ |
+| hassan | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | — | — | — |
+| mira | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 1 (need 4) | — | — | ✓ |
+| tobi | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 0 (need 4) | — | — | ✓ |
+| rana (headscarf) | 1 (need 4) | 7 ✓ | 1 (need 4) | 1 (need 6) | 0 (need 4) | ✓ | — | ✓ |
+| leo | 1 (need 4) | 1 (need 6) | 1 (need 4) | 7 ✓ | 1 (need 4) | — | — | — |
+| ines | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 0 (need 4) | — | — | — |
+| sara (headscarf) | 1 (need 4) | 7 ✓ | 1 (need 4) | 1 (need 6) | 2 (need 4) | — | ✓ | — |
+| ari | 1 (need 4) | 1 (need 6) | 1 (need 4) | 1 (need 6) | 1 (need 4) | ✓ | — | ✓ |
+
+Characters meeting every target: omar.
+
+## Registration-passing sources not yet integrated (per character)
+
+| Character | Styles | Outfits | Rewards (individual) | Combined looks | Combined rewards | Accessories |
+|---|---|---|---|---|---|---|
+| amani | 3 | 0 | 1 | 0 | 0 | 0 |
+| amara | 0 | 0 | 0 | 0 | 0 | 0 |
+| ari | 3 | 0 | 0 | 0 | 0 | 0 |
+| dina | 0 | 1 | 3 | 0 | 0 | 0 |
+| habiba2 | 2 | 3 | 3 | 0 | 0 | 0 |
+| hassan | 3 | 0 | 0 | 0 | 0 | 0 |
+| ines | 0 | 0 | 0 | 0 | 0 | 0 |
+| jude | 0 | 0 | 0 | 1 | 1 | 0 |
+| kofi | 0 | 0 | 0 | 2 | 1 | 0 |
+| leo | 0 | 0 | 0 | 2 | 1 | 0 |
+| malek | 2 | 0 | 0 | 0 | 0 | 0 |
+| mariam | 3 | 0 | 0 | 0 | 0 | 0 |
+| mira | 0 | 0 | 0 | 1 | 1 | 0 |
+| nour2 | 0 | 0 | 0 | 1 | 1 | 0 |
+| rami | 0 | 0 | 0 | 3 | 1 | 0 |
+| rana | 3 | 3 | 3 | 0 | 0 | 0 |
+| salwa | 2 | 0 | 0 | 0 | 0 | 0 |
+| sara | 2 | 0 | 1 | 0 | 0 | 0 |
+| tariq | 0 | 0 | 0 | 0 | 0 | 1 |
+| tobi | 2 | 0 | 0 | 0 | 0 | 0 |
+| youssef | 0 | 0 | 0 | 0 | 0 | 0 |
+| zahra | 3 | 2 | 3 | 0 | 0 | 0 |
+| zein | 3 | 0 | 3 | 0 | 0 | 0 |
+
+Amara, Ines and Youssef have **no** registration-passing source in any
+class. Tariq has only one, an accessories edit.
+
+## Gates run on `art/roster-intake` (2026-12-03)
+
+| Command | Result |
+|---|---|
+| `npm test` | 161/161 |
+| `npm run test:browser` (Chromium, includes the production build) | pass |
+| `npm run test:browser:webkit` | pass |
+| `npm run check:security` | pass |
+| `npm run test:security` | OK |
+| `npm run test:m2:local` | pgTAP 558/558; live 49/49 + 1/1 on the second run |
+
+On the first `test:m2:local` run, one test failed in its cleanup hook (a
+local ECONNRESET just after Docker started). The rerun passed with no
+change.
 
 ## Outstanding issues
 
 - The README inside the missing ZIP was not read, because the ZIP is absent.
   The inventory CSV holds the hashes and the preliminary notes.
 
-## Next exact step
+## Next exact steps (resume here)
 
-Extract reward overlays (medal, pin, Elite varsity, Champion coat and cape)
-from registration-passing reward sources for every character. Then inspect
-them through the renderer.
+1. **Slots.** Per-character slot tuning, starting with characters that have
+   passing styles and outfits (Zahra, Rana, Habiba). Add halo zones, outfit
+   excludes and front-hair zones to
+   `art-intake/roster-171/slots/<key>.config.json`. Run
+   `node scripts/art-intake/roster-slots.mjs <key> --front <long styles>`,
+   inspect the combinations at 2×, then extend `build-illustrated.mjs` to
+   build a slot entry per accepted character (as for Omar).
+2. **Style-only characters** (Mariam, Ari, Hassan, Zein, Tobi, Malek,
+   Salwa, Amani, Sara). Their hair slots can be integrated with the native
+   outfit only, once their halo zones are tuned.
+3. **Combined sets.** Per-character regions for the combined rewards and
+   looks (Jude, Kofi, Leo, Mira, Nour2, Rami).
+4. **Colours.** Hair and outfit colourways on the accepted layers (P3).
+5. **Then** recompute coverage and write the minimal artwork request. Known
+   now: Amara, Ines and Youssef have no usable source in any class.

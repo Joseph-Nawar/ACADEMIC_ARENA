@@ -921,7 +921,61 @@ function pageLibrary() {
       const v = on ? 255 : 0; im.data.set([v, v, v, 255], p * 4); }
     g.putImageData(im, 0, 0); return out(c);
   }
-  window.AA = { shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Splits a combined reward edit (cape + medal + pin) into three layers.
+  // Changed pixels (vs the original, outside the head zone) are classified by
+  // material: crimson or gold that forms a large component is the cape; the
+  // largest non-cape component inside the medal box is the medal with its
+  // ribbon; the largest small remaining component on the torso is the pin.
+  async function rewardSplit(refSrc, regSrc, { head, face, medalBox, threshold = 34, strongDelta = 70, capeMin = 1500, pinMin = 25, pinMax = 900 }) {
+    const o = await pixels(refSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const N = W * H; const od = o.im.data; const rd = r.im.data;
+    const inE = (z, x, y) => ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1;
+    const ch = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0; if (inE(head, x, y) || inE(face, x, y) || rd[p * 4 + 3] < 40) continue;
+      const delta = Math.hypot(od[p * 4] - rd[p * 4], od[p * 4 + 1] - rd[p * 4 + 1], od[p * 4 + 2] - rd[p * 4 + 2]) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9;
+      if (delta > threshold) ch[p] = 1; }
+    const R = (p) => rd[p * 4]; const G = (p) => rd[p * 4 + 1]; const B = (p) => rd[p * 4 + 2];
+    // Materials: deep crimson cloth and its gold trim (never skin, whose
+    // red-green gap is smaller); the navy ribbon (blue over red and green,
+    // dark: not denim or teal); silver and white (near neutral, light).
+    const lumP = (p) => 0.3 * R(p) + 0.59 * G(p) + 0.11 * B(p);
+    const gold = (p) => R(p) > 150 && G(p) > 105 && B(p) < 100 && R(p) - B(p) > 80;
+    const capeish = (p) => (R(p) - G(p) > 80 && R(p) - B(p) > 65) || gold(p);
+    const navy = (p) => B(p) - R(p) > 18 && B(p) - G(p) > 8 && lumP(p) < 85;
+    const silver = (p) => Math.max(R(p), G(p), B(p)) - Math.min(R(p), G(p), B(p)) < 28 && lumP(p) > 95;
+    const comps = (pred) => { const seen = new Uint8Array(N); const list = [];
+      for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !pred(s0)) continue; const st = [s0]; const c = []; seen[s0] = 1;
+        while (st.length) { const p = st.pop(); c.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && pred(q)) { seen[q] = 1; st.push(q); } }
+        list.push(c); } return list.sort((a, b) => b.length - a.length); };
+    // Strongly changed pixels only (new objects, not the re-render's noise),
+    // closed by 2 px so each object is one component; each whole component is
+    // then classified by its majority material.
+    let strong = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) if (ch[p]) { const delta = Math.hypot(od[p * 4] - rd[p * 4], od[p * 4 + 1] - rd[p * 4 + 1], od[p * 4 + 2] - rd[p * 4 + 2]) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9; if (delta > strongDelta) strong[p] = 1; }
+    const grow = (m, k) => { let o2 = m; for (let i = 0; i < k; i += 1) { const c0 = o2.slice(); for (let p = W; p < N - W; p += 1) if (!c0[p] && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) o2[p] = 1; } return o2; };
+    const shrink = (m, k) => { let o2 = m; for (let i = 0; i < k; i += 1) { const c0 = o2.slice(); for (let p = W; p < N - W; p += 1) if (c0[p] && !(c0[p - 1] && c0[p + 1] && c0[p - W] && c0[p + W])) o2[p] = 0; } return o2; };
+    strong = shrink(grow(strong, 2), 2);
+    const inBox = (p) => { const x = p % W; const y = (p / W) | 0; return x >= medalBox.x0 && x <= medalBox.x1 && y >= medalBox.y0 && y <= medalBox.y1; };
+    const all = comps((p) => strong[p]);
+    const share = (c, pred) => c.filter(pred).length / c.length;
+    const cape = new Uint8Array(N); const medal = new Uint8Array(N); const pin = new Uint8Array(N);
+    for (const c of all) if (c.length >= capeMin && share(c, capeish) > 0.5) for (const p of c) cape[p] = 1;
+    const mc = all.filter((c) => !c.some((p) => cape[p]) && c.some(inBox) && share(c, (p) => navy(p) || silver(p)) > 0.4).sort((x, y) => y.length - x.length)[0] || [];
+    for (const p of mc) medal[p] = 1;
+    const compact = (c) => { let x0 = W; let x1 = 0; let y0 = H; let y1 = 0; for (const p of c) { const x = p % W; const y = (p / W) | 0; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+      const w = x1 - x0 + 1; const h = y1 - y0 + 1; return (c.length / (w * h)) * Math.min(w, h) / Math.max(w, h); };
+    const pc = all.filter((c) => c.length >= pinMin && c.length <= pinMax && !c.some((p) => cape[p] || medal[p]) && share(c, (p) => gold(p) || navy(p) || silver(p)) > 0.4).sort((x, y) => compact(y) - compact(x))[0] || [];
+    for (const p of pc) pin[p] = 1;
+    const fill = (m) => { const out2 = new Uint8Array(N); const st = []; for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
+      while (st.length) { const p = st.pop(); if (p < 0 || p >= N || out2[p] || m[p]) continue; out2[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+      for (let p = 0; p < N; p += 1) if (!out2[p] && rd[p * 4 + 3] > 40) m[p] = 1; };
+    fill(cape); fill(medal); fill(pin);
+    const emit = (m) => { const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+      for (let p = 0; p < N; p += 1) { if (!m[p]) continue; n += 1; const x = p % W; const edge = (x > 0 && !m[p - 1]) || (x < W - 1 && !m[p + 1]) || !m[p - W] || !m[p + W];
+        im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(rd[p * 4 + 3] * (edge ? 0.6 : 1))], p * 4); }
+      g.putImageData(im, 0, 0); return { png: out(c), pixels: n }; };
+    return { cape: emit(cape), medal: emit(medal), pin: emit(pin) };
+  }
+  window.AA = { rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

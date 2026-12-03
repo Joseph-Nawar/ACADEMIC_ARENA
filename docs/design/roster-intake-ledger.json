@@ -2523,6 +2523,114 @@
   "zahra/top.sage-hoodie": {
    "status": "rejected",
    "reason": "slot-method residual 18.49 > 15"
+  },
+  "jude/neck.elitepin": {
+   "status": "needs repair",
+   "source": "jude/jude-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "jude/neck.medal": {
+   "status": "needs repair",
+   "source": "jude/jude-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "jude/back.cape": {
+   "status": "needs repair",
+   "source": "jude/jude-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "kofi/neck.elitepin": {
+   "status": "needs repair",
+   "source": "kofi/kofi-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "kofi/neck.medal": {
+   "status": "needs repair",
+   "source": "kofi/kofi-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "kofi/back.cape": {
+   "status": "needs repair",
+   "source": "kofi/kofi-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "leo/neck.elitepin": {
+   "status": "needs repair",
+   "source": "leo/leo-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "leo/neck.medal": {
+   "status": "needs repair",
+   "source": "leo/leo-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "leo/back.cape": {
+   "status": "needs repair",
+   "source": "leo/leo-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "mira/neck.elitepin": {
+   "status": "needs repair",
+   "source": "mira/mira-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "mira/neck.medal": {
+   "status": "needs repair",
+   "source": "mira/mira-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "mira/back.cape": {
+   "status": "needs repair",
+   "source": "mira/mira-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "nour2/neck.elitepin": {
+   "status": "needs repair",
+   "source": "nour2/nour2-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "nour2/neck.medal": {
+   "status": "needs repair",
+   "source": "nour2/nour2-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "nour2/back.cape": {
+   "status": "needs repair",
+   "source": "nour2/nour2-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "rami/neck.elitepin": {
+   "status": "needs repair",
+   "source": "rami/rami-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "rami/neck.medal": {
+   "status": "needs repair",
+   "source": "rami/rami-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  },
+  "rami/back.cape": {
+   "status": "needs repair",
+   "source": "rami/rami-3d__rewards__v01",
+   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
   }
  },
  "method": {

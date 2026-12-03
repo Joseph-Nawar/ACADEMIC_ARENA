@@ -17,7 +17,9 @@ const IN = path.join(root, "art-intake/roster-171");
 export const REWARD_MAP = { "elite-varsity": ["top", "varsity"], "podium-medal": ["neck", "medal"], "champion-coat": ["back", "cape"] };
 const L = JSON.parse(readFileSync(path.join(root, "docs/design/roster-intake-ledger.json"), "utf8")).sources;
 const cv = await openCanvas();
-for (const key of process.argv.slice(2)) {
+const COMBINED = process.argv.includes("--combined");
+for (const key of process.argv.slice(2).filter((a) => !a.startsWith("--"))) {
+  if (COMBINED) { console.log(key, await splitCombined(cv, key)); continue; }
   const g = geometry(key);
   const original = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
   // Head zone ends at the mouth: collars behind the neck belong to the garment.
@@ -38,3 +40,20 @@ for (const key of process.argv.slice(2)) {
   }
 }
 await cv.close();
+
+// Combined reward edits (pin + medal + cape in one image): split by material
+// and components (canvas rewardSplit) into neck.elitepin, neck.medal and
+// back.cape overlays, each inspected before acceptance.
+export async function splitCombined(cvx, key) {
+  const g = geometry(key);
+  const v = Object.values(L).find((s) => s.character === key && s.kind === "rewards" && s.registration === "pass");
+  if (!v) return null;
+  const original = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
+  const reg = dataUrl(path.join(IN, "registered", key, `${path.basename(v.archive, ".png")}.registered.png`));
+  const head = { cx: g.mx, cy: g.my - 0.5 * g.d, rx: 2.0 * g.d, ry: 1.5 * g.d };
+  const medalBox = { x0: g.mx - 1.3 * g.d, x1: g.mx + 1.3 * g.d, y0: g.chin - 0.4 * g.d, y1: Math.min(417, g.chin + 4 * g.d) };
+  const r = await cvx.call("rewardSplit", original, reg, { head, face: g.face, medalBox });
+  const out = path.join(IN, "overlays", key); mkdirSync(out, { recursive: true });
+  for (const [name, file] of [["cape", "back-cape"], ["medal", "neck-medal"], ["pin", "neck-elitepin"]]) writeDataUrl(path.join(out, `${file}.png`), r[name].png);
+  return Object.fromEntries(Object.entries(r).map(([k, x]) => [k, x.pixels]));
+}
