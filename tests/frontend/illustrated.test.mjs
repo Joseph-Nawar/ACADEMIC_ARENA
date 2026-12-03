@@ -118,9 +118,9 @@ test("roster hair colours: own hair, and per head-swap style, never a colour wit
   assert.deepEqual(I.layers({ ...own, hairColor: "h05" }), ["avatar-v2/illustrated/kofi/full.webp", "avatar-v2/illustrated/kofi/haircolor-h05.webp"]);
   // With a head-swap style, the style's own colour layer follows its head
   // and the own-hair colourway is not drawn.
-  const afro = { ...own, hair: "afro", hairColor: "h05" };
-  assert.equal(I.available("kofi", "hairColor", "h05", afro), true);
-  assert.deepEqual(I.layers(afro), ["avatar-v2/illustrated/kofi/body.webp", "avatar-v2/illustrated/kofi/hair-afro.webp", "avatar-v2/illustrated/kofi/hair-afro.h05.webp"]);
+  const braids = { ...own, hair: "braids", hairColor: "h05" };
+  assert.equal(I.available("kofi", "hairColor", "h05", braids), true);
+  assert.deepEqual(I.layers(braids), ["avatar-v2/illustrated/kofi/body.webp", "avatar-v2/illustrated/kofi/hair-braids.webp", "avatar-v2/illustrated/kofi/hair-braids.h05.webp"]);
   // Headscarf characters keep their scarf colourways (no hair colours).
   assert.equal(I.available("rana", "hairColor", "h05", { ...look({}), ...I.nativeLook("rana"), character: "rana" }), false);
 });

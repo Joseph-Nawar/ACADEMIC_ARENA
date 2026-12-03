@@ -1067,7 +1067,7 @@ function pageLibrary() {
     const seeds = []; for (let i = 0; i < n && all.length; i += 1) { const p = all[Math.floor(((i + 0.5) / n) * all.length)]; seeds.push([p % W, (p / W) | 0]); }
     return { seeds, mean: hex };
   }
-  async function hairRecolour(src, { zone, face, cheek, target, below = 0, contrast = 1, lightLift = 0, keepLike = [], browLine = 1e9, faceFull = null, notIn = [], browBox = null }) {
+  async function hairRecolour(src, { zone, face, cheek, target, below = 0, contrast = 1, lightLift = 0, keepLike = [], notIn = [], eyes = [], upper = 1e9, beard = null, faceTop = null, sideX = null, browBand = null }) {
     const { c, g, W, H, im } = await pixels(src); const d = im.data; const N = W * H;
     const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
     const gam = (v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055);
@@ -1086,23 +1086,39 @@ function pageLibrary() {
     // keepLike: sample points of a material that is not hair (a hat).
     const keeps = keepLike.map(([x, y]) => lab.slice((y * W + x) * 3, (y * W + x) * 3 + 3));
     const kept = (p) => keeps.some((k) => Math.hypot(lab[p * 3 + 1] - k[1], lab[p * 3 + 2] - k[2]) < 0.03 && Math.abs(lab[p * 3] - k[0]) < 0.2);
-    const outRect = (p) => { const x = p % W; const y = (p / W) | 0; return [...notIn, ...(browBox ? [browBox] : [])].some((r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1); };
+    const outRect = (p) => { const x = p % W; const y = (p / W) | 0; return notIn.some((r) => x >= r.x0 && x <= r.x1 && y >= r.y0 && y <= r.y1); };
     const cand = (p) => d[p * 4 + 3] > 30 && !skin(p) && !kept(p) && !outRect(p) && C(p) < 0.1 && lab[p * 3] < Math.max(0.62, sk[0] + 0.02);
+    // Never hair: the eyes with their lashes and liner, and the lower face
+    // (beard, mustache, mouth) inside `beard` below `upper`.
+    // faceTop: { line: [x1, y1, x2, y2] (the eye line), off } -> the limit
+    // follows a tilted head.
+    const topAt = (x) => (faceTop ? faceTop.line[1] + ((x - faceTop.line[0]) * (faceTop.line[3] - faceTop.line[1])) / (faceTop.line[2] - faceTop.line[0]) - faceTop.off : 1e9);
+    // browBand: { face, from, to } (offsets from the eye line, in px): the
+    // brows keep their own colour, on both sides alike.
+    const eyeAt = (x) => (faceTop ? topAt(x) + faceTop.off : 0);
+    const brow = (x, y) => browBand && inE(browBand.face, x, y) && y >= eyeAt(x) - browBand.from && y <= eyeAt(x) - browBand.to;
+    const never = (x, y) => eyes.some((e) => inE(e, x, y)) || (beard && y >= upper && inE(beard, x, y)) || brow(x, y);
     const M = new Uint8Array(N);
-    for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0; if (cand(p) && inE(zone, x, y) && !inE(face, x, y)) M[p] = 1; }
-    // Hair colour (mean of the mask) for the continuation below the zone.
+    for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0; if (cand(p) && inE(zone, x, y) && !inE(face, x, y) && !never(x, y)) M[p] = 1; }
+    // Hair colour (mean of the mask): the brows, a fringe and the hair that
+    // carries on below the zone are the pixels of the same colour.
     let hm = [0, 0, 0]; let hn = 0; for (let p = 0; p < N; p += 1) if (M[p]) { hm = hm.map((v, i) => v + lab[p * 3 + i]); hn += 1; } hm = hm.map((v) => v / Math.max(1, hn));
     const sameHair = (p) => cand(p) && Math.hypot(lab[p * 3 + 1] - hm[1], lab[p * 3 + 2] - hm[2]) < 0.035 && Math.abs(lab[p * 3] - hm[0]) < 0.2;
+    // Brows and fringe: same-colour pixels in the face above `faceTop` (above
+    // the eyes) take the colour too, both brows alike; the eyes, nose, mouth
+    // and beard below never do.
+    for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0; if (!M[p] && inE(face, x, y) && y < Math.min(upper, topAt(x)) && !never(x, y) && sameHair(p) && lab[p * 3] < hm[0] + 0.08) M[p] = 1; }
     const st = []; for (let p = 0; p < N; p += 1) if (M[p]) st.push(p);
     while (st.length) { const p = st.pop(); for (const q of [p - 1, p + 1, p - W, p + W]) { if (q < 0 || q >= N || M[q]) continue; const x = q % W; const y = (q / W) | 0;
-      const inside = inE(zone, x, y); if (inE(face, x, y) ? y < browLine && sameHair(q) && lab[q * 3] < hm[0] + 0.08 : !inside && y < below && sameHair(q)) { M[q] = 1; st.push(q); } } }
-    // Remove small islands (brows reached through a lash line, specks).
+      // Locks across the sides of the face (beyond `sideX` from its centre),
+      // connected to the hair, take the colour too.
+      const side = sideX && inE(face, x, y) && Math.abs(x - face.cx) > sideX && sameHair(q);
+      if ((side || (!inE(zone, x, y) && !inE(face, x, y) && y < below && sameHair(q))) && !never(x, y)) { M[q] = 1; st.push(q); } } }
+    // Remove small islands (specks).
     const seen = new Uint8Array(N);
     for (let p0 = 0; p0 < N; p0 += 1) { if (!M[p0] || seen[p0]) continue; const comp = [p0]; seen[p0] = 1;
       for (let i = 0; i < comp.length; i += 1) { const p = comp[i]; for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && M[q] && !seen[q]) { seen[q] = 1; comp.push(q); } }
-      // Brows: an island mostly inside the whole face ellipse.
-      const inFace = faceFull ? comp.filter((p) => inE(faceFull, p % W, (p / W) | 0)).length / comp.length : 0;
-      if (comp.length < 60 || inFace > 0.6) for (const p of comp) M[p] = 0; }
+      if (comp.length < 25) for (const p of comp) M[p] = 0; }
     let mL = 0; let n = 0; for (let p = 0; p < N; p += 1) if (M[p]) { mL += lab[p * 3]; n += 1; } mL /= Math.max(1, n);
     const tn = parseInt(target.slice(1), 16); const [tL, ta, tb] = toLab(tn >> 16, (tn >> 8) & 255, tn & 255);
     for (let p = 0; p < N; p += 1) {

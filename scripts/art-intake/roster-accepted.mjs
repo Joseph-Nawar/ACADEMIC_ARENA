@@ -56,6 +56,7 @@ export const STYLES_HELD = {
   "jude/hair.locs": "the new locs are cut straight at chin level (auburn locs are not separable from the hoodie below the chin)",
   "leo/hair.bun": "a straight cut through the hair at the hat brim, left side",
   "kofi/hair.fade": "his own shoulder-length locs stay below the fade (reads as a different, mixed style)",
+  "kofi/hair.afro": "his own locs hang below the afro (seen in the app on the podium, 2026-12-03)",
   "mira/hair.puff": "her own curls stay at the sides below the puff with a soft cut",
   "ines/hair.bun": "her own braids stay below the bun with a visible soft cut",
 };

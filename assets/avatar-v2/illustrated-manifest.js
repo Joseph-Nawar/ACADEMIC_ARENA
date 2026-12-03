@@ -1016,7 +1016,6 @@
           "cape": "avatar-v2/illustrated/kofi/back-cape.webp"
         },
         "hair": {
-          "afro": "avatar-v2/illustrated/kofi/hair-afro.webp",
           "braids": "avatar-v2/illustrated/kofi/hair-braids.webp"
         },
         "hairColor": {
@@ -1061,13 +1060,6 @@
         }
       },
       "styleColours": {
-        "afro": {
-          "h03": "avatar-v2/illustrated/kofi/hair-afro.h03.webp",
-          "h04": "avatar-v2/illustrated/kofi/hair-afro.h04.webp",
-          "h05": "avatar-v2/illustrated/kofi/hair-afro.h05.webp",
-          "h06": "avatar-v2/illustrated/kofi/hair-afro.h06.webp",
-          "h07": "avatar-v2/illustrated/kofi/hair-afro.h07.webp"
-        },
         "braids": {
           "h03": "avatar-v2/illustrated/kofi/hair-braids.h03.webp",
           "h04": "avatar-v2/illustrated/kofi/hair-braids.h04.webp",

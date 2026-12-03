@@ -10,6 +10,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright";
 import "../../assets/avatar-v2/catalog.js";
+import "../../assets/avatar-v2/render.js";
+await import("../../assets/avatar-v2/illustrated-manifest.js"); await import("../../assets/avatar-v2/illustrated.js");
 import { serve } from "../art-prep/serve.mjs";
 
 const root = path.resolve(import.meta.dirname, "../..");
@@ -22,12 +24,17 @@ execFileSync(process.execPath, [path.join(root, "scripts/build.mjs"), "--mode", 
 const look = (changes) => ({ ...C.DEFAULT_CONFIG, details: [], ...changes });
 const fixturePath = path.join(out, "fixtures/demo/academic-arena.json");
 const fixture = JSON.parse(readFileSync(fixturePath, "utf8"));
+// Roster looks start from the character's own look, as the studio stores it.
+const I = globalThis.AcademicArenaAvatarRenderer.illustrated;
+const roster = (character, changes) => look({ ...I.nativeLook(character), character, ...changes });
 const LOOKS = [
   look({ character: "omar", hair: "crop", hairColor: "h06", top: "hoodie", topColor: "c13", backdrop: "hall", sticker: "trophy" }),
-  look({ character: "zahra", top: "puffer", topColor: "c15", hair: "braids", mobility: "wheelchair", backdrop: "podium", sticker: "podium" }),
-  look({ character: "tobi", hair: "afro", top: "track", topColor: "c13", backdrop: "spotlight", sticker: "elite" }),
-  look({ character: "sara", headwear: "draped", headwearColor: "c11", glasses: "cateye", top: "cardigan", topColor: "c04", backdrop: "campus", sticker: "star" }),
-  look({ character: "omar", hair: "sidepart", hairColor: "h09", top: "denim", topColor: "c16", backdrop: "night", sticker: "spark" }),
+  roster("kofi", { hair: "braids", hairColor: "h05", top: "hoodie", topColor: "c13", back: "cape", backdrop: "podium", sticker: "podium" }),
+  roster("zahra", { hair: "bun", hairColor: "h06", top: "hoodie", topColor: "c11", neck: "medal", backdrop: "spotlight", sticker: "elite" }),
+  roster("rana", { headwear: "wrap", top: "hoodie", backdrop: "campus", sticker: "star" }),
+  roster("mariam", { hair: "wavybob", hairColor: "h01", top: "hoodie", topColor: "c06", backdrop: "night", sticker: "spark" }),
+  roster("nour2", { hair: "ponytail", hairColor: "h06", neck: "lanyard", backdrop: "campus", sticker: "star" }),
+  roster("dina", { hair: "bun", top: "hoodie", topColor: "c08", neck: "medal", backdrop: "hall", sticker: "trophy" }),
 ];
 fixture.students.forEach((student, index) => { if (LOOKS[index]) student.v2 = LOOKS[index]; });
 fixture.wins.forEach((win, index) => { if (index < 2) { win.v2 = LOOKS[index === 0 ? 4 : 1]; } });
@@ -66,6 +73,17 @@ for (const [device, viewport] of [["desktop", { width: 1440, height: 900 }], ["p
   await page.locator('#v2-options button[aria-label="Navy"]').click(); await loaded(page);
   await page.waitForLoadState("networkidle"); weigh(seen, `${device} choosing Omar, hair, outfit (all options' thumbnails)`);
   await snap(page, `${device}-studio-outfit.png`);
+  // A roster character: a head-swap hairstyle in another colour, an outfit
+  // overlay and its colourway (Kofi, "Dreamy").
+  await page.locator("#v2-cat-character").click(); await page.locator('#v2-options button[aria-label^="Dreamy"]').click(); await loaded(page);
+  await page.locator("#v2-cat-hair").click(); await page.locator('#v2-options button[aria-label^="Box braids"]').click();
+  await page.locator('#v2-options button[aria-label="Chestnut"]').click(); await loaded(page);
+  await snap(page, `${device}-studio-roster-hair.png`);
+  await page.locator("#v2-cat-top").click(); await page.locator('#v2-options button[aria-label^="Hoodie"]').click();
+  await page.locator('#v2-options button[aria-label="Navy"]').click(); await loaded(page);
+  await page.waitForLoadState("networkidle"); weigh(seen, `${device} choosing Kofi, a hairstyle, colour, outfit and colour`);
+  await snap(page, `${device}-studio-roster-outfit.png`);
+  await page.locator("#v2-cat-character").click(); await page.locator('#v2-options button[aria-label^="Wave"]').click(); await loaded(page);
   // Wardrobe before any reward: earned items are locked.
   await page.locator("#v2-tab-wardrobe").click(); await page.locator('[data-wcollection="champion"]').click(); await loaded(page);
   await snap(page, `${device}-wardrobe-locked.png`);
