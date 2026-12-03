@@ -1030,7 +1030,73 @@ function pageLibrary() {
     }
     return layers;
   }
-  window.AA = { regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Head swap for one-illustration characters (owner decision 2026-12-03:
+  // a style may bring its own face; only the neck transition must be clean).
+  // Region = head zone (ellipse) + face + a neck column down to `neckY`.
+  //   head: the registered style edit inside the region, plus a `feather` px
+  //         fading band outside it, plus the edit's own hair below the region
+  //         (dark or hair-coloured pixels that changed, connected to it);
+  //   body: the original with the region removed (the head layer covers it).
+  async function headSwap(origSrc, regSrc, { zone, face, neck, feather = 7, threshold = 40, hairChroma = 55, hairTo = 418, oldHairTo = 0, oldHairFade = 0, speck = 400 }) {
+    const o = await pixels(origSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const N = W * H; const od = o.im.data; const rd = r.im.data;
+    const inE = (z, x, y) => ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1;
+    const inR = (x, y) => inE(zone, x, y) || inE(face, x, y) || (neck.rx ? inE(neck, x, y) : x >= neck.x0 && x <= neck.x1 && y >= neck.y0 && y <= neck.y1);
+    const reg = new Uint8Array(N); for (let p = 0; p < N; p += 1) reg[p] = inR(p % W, (p / W) | 0) ? 1 : 0;
+    // Distance (up to feather) from the region, for the fading band.
+    const dist = new Float32Array(N).fill(1e9); let front = []; for (let p = 0; p < N; p += 1) if (reg[p]) { dist[p] = 0; front.push(p); }
+    for (let k = 1; k <= feather && front.length; k += 1) { const next = []; for (const p of front) for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && dist[q] > k) { dist[q] = k; next.push(q); } front = next; }
+    // The edit's own hair below the region: changed, dark or low-chroma pixels, connected to the region.
+    const hairy = (p) => { const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const l = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B);
+      const delta = Math.hypot(od[p * 4] - R, od[p * 4 + 1] - G, od[p * 4 + 2] - B) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9; return rd[p * 4 + 3] > 60 && l < 115 && c < hairChroma && delta > threshold; };
+    // Hair material (dark, not strongly coloured) whatever changed: above
+    // `hairTo` (the chin) a head's hair is followed outward from the region,
+    // in the edit, so the new style stays whole past the zone (it covers what
+    // is under it). Below it, only changed hair (front hair).
+    const hairAt = (d, p) => { const R = d[p * 4]; const G = d[p * 4 + 1]; const B = d[p * 4 + 2]; const l = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B); return d[p * 4 + 3] > 60 && l < 125 && c < 110; };
+    const grow = (pred) => { const m = new Uint8Array(N); const st = []; for (let p = 0; p < N; p += 1) if (reg[p]) st.push(p);
+      while (st.length) { const p = st.pop(); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !reg[q] && !m[q] && pred(q)) { m[q] = 1; st.push(q); } } return m; };
+    const hair = grow((q) => ((q / W) | 0) < hairTo ? hairAt(rd, q) : hairy(q));
+    // The original's hair just outside the zone, above `oldHairTo` (eye
+    // level: long hair below it stays), is taken off the body, 2 px wider so
+    // no light edge is left (0 = keep, for headscarves).
+    let oldHair = grow((q) => ((q / W) | 0) < oldHairTo && hairAt(od, q));
+    for (let i = 0; i < 2; i += 1) { const c0 = oldHair.slice(); for (let p = W; p < N - W; p += 1) if (!c0[p] && !reg[p] && ((p / W) | 0) < oldHairTo && (c0[p - 1] || c0[p + 1] || c0[p - W] || c0[p + W])) oldHair[p] = 1; }
+    // Below `oldHairTo` the same hair fades in over `oldHairFade` px (no hard
+    // horizontal cut where long hair carries on behind the shoulders).
+    const fadeTo = oldHairTo + oldHairFade;
+    const fadeHair = oldHairTo && oldHairFade ? grow((q) => ((q / W) | 0) < fadeTo && hairAt(od, q)) : new Uint8Array(N);
+    // A lock that ends inside the band (a bun, a curl) goes whole: only hair
+    // that carries on below the band fades.
+    if (oldHairTo && oldHairFade) {
+      const lab = new Int32Array(N).fill(-1); const isH = (q) => !reg[q] && ((q / W) | 0) >= oldHairTo && hairAt(od, q);
+      for (let p0 = 0; p0 < N; p0 += 1) {
+        if (lab[p0] >= 0 || !fadeHair[p0] || oldHair[p0] || !isH(p0)) continue;
+        const comp = [p0]; lab[p0] = p0; let maxY = 0;
+        for (let i = 0; i < comp.length; i += 1) { const p = comp[i]; maxY = Math.max(maxY, (p / W) | 0); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && lab[q] < 0 && isH(q)) { lab[q] = p0; comp.push(q); } }
+        if (maxY < fadeTo) for (const p of comp) oldHair[p] = 1;
+      }
+    }
+    const [hc, hg] = canvas(W, H); const him = hg.createImageData(W, H);
+    const [bc, bg] = canvas(W, H); const bim = bg.createImageData(W, H);
+    for (let p = 0; p < N; p += 1) {
+      let a = reg[p] || hair[p] ? 1 : dist[p] <= feather ? 1 - dist[p] / (feather + 1) : 0;
+      if (a > 0 && rd[p * 4 + 3] > 0) him.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(rd[p * 4 + 3] * a)], p * 4);
+      const y = (p / W) | 0; const fa = fadeHair[p] && !oldHair[p] && y >= oldHairTo ? Math.min(1, (y - oldHairTo) / oldHairFade) : 1;
+      if (!reg[p] && !oldHair[p]) bim.data.set([od[p * 4], od[p * 4 + 1], od[p * 4 + 2], Math.round(od[p * 4 + 3] * fa)], p * 4);
+    }
+    // No floating specks: opaque islands under `speck` px left on the body
+    // (a bead or a wisp cut off from the old hair) are dropped.
+    const seen = new Uint8Array(N);
+    for (let p0 = 0; p0 < N; p0 += 1) {
+      if (seen[p0] || bim.data[p0 * 4 + 3] < 6) continue;
+      const comp = [p0]; seen[p0] = 1; let mass = 0;
+      for (let i = 0; i < comp.length; i += 1) { const p = comp[i]; mass += bim.data[p * 4 + 3] / 255; for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && bim.data[q * 4 + 3] >= 6) { seen[q] = 1; comp.push(q); } }
+      if (mass < speck) for (const p of comp) bim.data[p * 4 + 3] = 0;
+    }
+    hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
+    return { head: out(hc), body: out(bc) };
+  }
+  window.AA = { headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

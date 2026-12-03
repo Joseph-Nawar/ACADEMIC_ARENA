@@ -44,3 +44,18 @@ export const OUTFITS_HELD = {
   "leo/top.hoodie": "the look's long waves fall over the shoulders",
   "tariq/top.denim": "the look's braid falls over the shoulder",
 };
+
+// Hairstyles and headscarf styles by head swap (roster-styles.mjs): the
+// style edit's head over the character's body without its head zone, with a
+// feathered neck. [field, value]: hair.<style> or headwear.<scarf style>.
+export const STYLES = {"amani":[["headwear","draped"],["headwear","sport"],["headwear","wrap"]],"amara":[["hair","braids"],["hair","bun"],["hair","puff"]],"ari":[["hair","afro"],["hair","cornrows"],["hair","fade"]],"dina":[["hair","bun"],["hair","wavybob"],["hair","wavylong"]],"habiba2":[["headwear","draped"],["headwear","sport"]],"hassan":[["hair","crop"],["hair","fade"]],"ines":[["hair","braids"],["hair","bun"],["hair","wavylong"]],"jude":[["hair","buzz"],["hair","locs"],["hair","wavybob"]],"kofi":[["hair","afro"],["hair","braids"],["hair","fade"]],"leo":[["hair","bun"],["hair","shag"],["hair","wavylong"]],"malek":[["hair","crop"],["hair","fade"],["hair","sidepart"]],"mariam":[["hair","bun"],["hair","wavybob"],["hair","wavylong"]],"mira":[["hair","braids"],["hair","puff"],["hair","wavylong"]],"nour2":[["hair","braids"],["hair","bun"],["hair","ponytail"]],"rami":[["hair","crop"],["hair","fade"],["hair","locs"]],"rana":[["headwear","draped"],["headwear","sport"],["headwear","wrap"]],"salwa":[["headwear","draped"],["headwear","wrap"]],"sara":[["headwear","sport"],["headwear","wrap"]],"tariq":[["hair","crop"],["hair","locs"],["hair","wavylong"]],"tobi":[["hair","cornrows"],["hair","fade"]],"youssef":[["hair","crop"],["hair","locs"],["hair","sidepart"]],"zahra":[["hair","afro"],["hair","bun"]],"zein":[["hair","crop"],["hair","fade"]]};
+export const STYLES_HELD = {
+  "tariq/hair.crop": "a faded remnant of his own low bun shows beside the head (removing it deeper opens a hole in the hood)",
+  "tariq/hair.locs": "a faded remnant of his own low bun shows beside the head",
+  "tariq/hair.wavylong": "a faded remnant of his own low bun shows beside the head",
+  "jude/hair.locs": "the new locs are cut straight at chin level (auburn locs are not separable from the hoodie below the chin)",
+  "leo/hair.bun": "a straight cut through the hair at the hat brim, left side",
+  "kofi/hair.fade": "his own shoulder-length locs stay below the fade (reads as a different, mixed style)",
+  "mira/hair.puff": "her own curls stay at the sides below the puff with a soft cut",
+  "ines/hair.bun": "her own braids stay below the bun with a visible soft cut",
+};

@@ -423,11 +423,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/mariam/back-cape.webp"
         },
+        "hair": {
+          "bun": "avatar-v2/illustrated/mariam/hair-bun.webp",
+          "wavybob": "avatar-v2/illustrated/mariam/hair-wavybob.webp",
+          "wavylong": "avatar-v2/illustrated/mariam/hair-wavylong.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/mariam/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/mariam/portrait.webp",
+      "body": "avatar-v2/illustrated/mariam/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/mariam/headwear-eliteband.webp",
@@ -461,11 +467,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/youssef/back-cape.webp"
         },
+        "hair": {
+          "crop": "avatar-v2/illustrated/youssef/hair-crop.webp",
+          "locs": "avatar-v2/illustrated/youssef/hair-locs.webp",
+          "sidepart": "avatar-v2/illustrated/youssef/hair-sidepart.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/youssef/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp"
         }
-      }
+      },
+      "body": "avatar-v2/illustrated/youssef/body.webp"
     },
     "amara": {
       "native": {
@@ -493,11 +505,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/amara/back-cape.webp"
         },
+        "hair": {
+          "braids": "avatar-v2/illustrated/amara/hair-braids.webp",
+          "bun": "avatar-v2/illustrated/amara/hair-bun.webp",
+          "puff": "avatar-v2/illustrated/amara/hair-puff.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/amara/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp"
         }
-      }
+      },
+      "body": "avatar-v2/illustrated/amara/body.webp"
     },
     "tariq": {
       "native": {
@@ -567,11 +585,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/habiba2/back-cape.webp"
         },
+        "headwear": {
+          "draped": "avatar-v2/illustrated/habiba2/headwear-draped.webp",
+          "sport": "avatar-v2/illustrated/habiba2/headwear-sport.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/habiba2/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp",
+      "body": "avatar-v2/illustrated/habiba2/body.webp"
     },
     "malek": {
       "native": {
@@ -599,10 +622,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/malek/back-cape.webp"
         },
+        "hair": {
+          "crop": "avatar-v2/illustrated/malek/hair-crop.webp",
+          "fade": "avatar-v2/illustrated/malek/hair-fade.webp",
+          "sidepart": "avatar-v2/illustrated/malek/hair-sidepart.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/malek/neck-medal.webp"
         }
       },
+      "body": "avatar-v2/illustrated/malek/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/malek/headwear-eliteband.webp",
@@ -636,11 +665,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/nour2/back-cape.webp"
         },
+        "hair": {
+          "braids": "avatar-v2/illustrated/nour2/hair-braids.webp",
+          "bun": "avatar-v2/illustrated/nour2/hair-bun.webp",
+          "ponytail": "avatar-v2/illustrated/nour2/hair-ponytail.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/nour2/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp"
         }
       },
+      "body": "avatar-v2/illustrated/nour2/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/nour2/headwear-eliteband.webp",
@@ -681,11 +716,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/zein/back-cape.webp"
         },
+        "hair": {
+          "crop": "avatar-v2/illustrated/zein/hair-crop.webp",
+          "fade": "avatar-v2/illustrated/zein/hair-fade.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/zein/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/zein/portrait.webp",
+      "body": "avatar-v2/illustrated/zein/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/zein/headwear-eliteband.webp",
@@ -725,12 +765,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/kofi/back-cape.webp"
         },
+        "hair": {
+          "afro": "avatar-v2/illustrated/kofi/hair-afro.webp",
+          "braids": "avatar-v2/illustrated/kofi/hair-braids.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/kofi/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp",
+      "body": "avatar-v2/illustrated/kofi/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/kofi/headwear-eliteband.webp",
@@ -779,11 +824,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/salwa/back-cape.webp"
         },
+        "headwear": {
+          "draped": "avatar-v2/illustrated/salwa/headwear-draped.webp",
+          "wrap": "avatar-v2/illustrated/salwa/headwear-wrap.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/salwa/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp",
+      "body": "avatar-v2/illustrated/salwa/body.webp"
     },
     "dina": {
       "native": {
@@ -813,10 +863,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/dina/back-cape.webp"
         },
+        "hair": {
+          "bun": "avatar-v2/illustrated/dina/hair-bun.webp",
+          "wavybob": "avatar-v2/illustrated/dina/hair-wavybob.webp",
+          "wavylong": "avatar-v2/illustrated/dina/hair-wavylong.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/dina/neck-medal.webp"
         }
-      }
+      },
+      "body": "avatar-v2/illustrated/dina/body.webp"
     },
     "rami": {
       "native": {
@@ -845,11 +901,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/rami/back-cape.webp"
         },
+        "hair": {
+          "crop": "avatar-v2/illustrated/rami/hair-crop.webp",
+          "fade": "avatar-v2/illustrated/rami/hair-fade.webp",
+          "locs": "avatar-v2/illustrated/rami/hair-locs.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/rami/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp"
         }
       },
+      "body": "avatar-v2/illustrated/rami/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/rami/headwear-eliteband.webp",
@@ -891,11 +953,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/amani/back-cape.webp"
         },
+        "headwear": {
+          "draped": "avatar-v2/illustrated/amani/headwear-draped.webp",
+          "sport": "avatar-v2/illustrated/amani/headwear-sport.webp",
+          "wrap": "avatar-v2/illustrated/amani/headwear-wrap.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/amani/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/amani/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/amani/portrait.webp",
+      "body": "avatar-v2/illustrated/amani/body.webp"
     },
     "jude": {
       "native": {
@@ -921,11 +989,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/jude/back-cape.webp"
         },
+        "hair": {
+          "buzz": "avatar-v2/illustrated/jude/hair-buzz.webp",
+          "wavybob": "avatar-v2/illustrated/jude/hair-wavybob.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/jude/neck-medal.webp",
           "elitepin": "avatar-v2/illustrated/jude/neck-elitepin.webp"
         }
       },
+      "body": "avatar-v2/illustrated/jude/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/jude/headwear-eliteband.webp",
@@ -960,10 +1033,15 @@
         "back": {
           "cape": "avatar-v2/illustrated/zahra/back-cape.webp"
         },
+        "hair": {
+          "afro": "avatar-v2/illustrated/zahra/hair-afro.webp",
+          "bun": "avatar-v2/illustrated/zahra/hair-bun.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/zahra/neck-medal.webp"
         }
       },
+      "body": "avatar-v2/illustrated/zahra/body.webp",
       "extras": {
         "headwear": {
           "laurel": "avatar-v2/illustrated/zahra/headwear-laurel.webp"
@@ -998,10 +1076,15 @@
         "back": {
           "cape": "avatar-v2/illustrated/hassan/back-cape.webp"
         },
+        "hair": {
+          "crop": "avatar-v2/illustrated/hassan/hair-crop.webp",
+          "fade": "avatar-v2/illustrated/hassan/hair-fade.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/hassan/neck-medal.webp"
         }
-      }
+      },
+      "body": "avatar-v2/illustrated/hassan/body.webp"
     },
     "mira": {
       "native": {
@@ -1039,11 +1122,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/mira/back-cape.webp"
         },
+        "hair": {
+          "braids": "avatar-v2/illustrated/mira/hair-braids.webp",
+          "wavylong": "avatar-v2/illustrated/mira/hair-wavylong.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/mira/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/mira/portrait.webp",
+      "body": "avatar-v2/illustrated/mira/body.webp",
       "extras": {
         "headwear": {
           "laurel": "avatar-v2/illustrated/mira/headwear-laurel.webp"
@@ -1084,11 +1172,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/tobi/back-cape.webp"
         },
+        "hair": {
+          "cornrows": "avatar-v2/illustrated/tobi/hair-cornrows.webp",
+          "fade": "avatar-v2/illustrated/tobi/hair-fade.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/tobi/neck-medal.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/tobi/portrait.webp",
+      "body": "avatar-v2/illustrated/tobi/body.webp",
       "extras": {
         "headwear": {
           "laurel": "avatar-v2/illustrated/tobi/headwear-laurel.webp"
@@ -1127,11 +1220,17 @@
         "back": {
           "cape": "avatar-v2/illustrated/rana/back-cape.webp"
         },
+        "headwear": {
+          "draped": "avatar-v2/illustrated/rana/headwear-draped.webp",
+          "sport": "avatar-v2/illustrated/rana/headwear-sport.webp",
+          "wrap": "avatar-v2/illustrated/rana/headwear-wrap.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/rana/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/rana/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/rana/portrait.webp",
+      "body": "avatar-v2/illustrated/rana/body.webp"
     },
     "leo": {
       "native": {
@@ -1166,11 +1265,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/leo/back-cape.webp"
         },
+        "hair": {
+          "shag": "avatar-v2/illustrated/leo/hair-shag.webp",
+          "wavylong": "avatar-v2/illustrated/leo/hair-wavylong.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/leo/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/leo/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/leo/portrait.webp",
+      "body": "avatar-v2/illustrated/leo/body.webp"
     },
     "ines": {
       "native": {
@@ -1197,10 +1301,15 @@
         "back": {
           "cape": "avatar-v2/illustrated/ines/back-cape.webp"
         },
+        "hair": {
+          "braids": "avatar-v2/illustrated/ines/hair-braids.webp",
+          "wavylong": "avatar-v2/illustrated/ines/hair-wavylong.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/ines/neck-medal.webp"
         }
-      }
+      },
+      "body": "avatar-v2/illustrated/ines/body.webp"
     },
     "sara": {
       "native": {
@@ -1236,11 +1345,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/sara/back-cape.webp"
         },
+        "headwear": {
+          "sport": "avatar-v2/illustrated/sara/headwear-sport.webp",
+          "wrap": "avatar-v2/illustrated/sara/headwear-wrap.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/sara/neck-medal.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/sara/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/sara/portrait.webp",
+      "body": "avatar-v2/illustrated/sara/body.webp"
     },
     "ari": {
       "native": {
@@ -1270,10 +1384,16 @@
         "back": {
           "cape": "avatar-v2/illustrated/ari/back-cape.webp"
         },
+        "hair": {
+          "afro": "avatar-v2/illustrated/ari/hair-afro.webp",
+          "cornrows": "avatar-v2/illustrated/ari/hair-cornrows.webp",
+          "fade": "avatar-v2/illustrated/ari/hair-fade.webp"
+        },
         "neck": {
           "medal": "avatar-v2/illustrated/ari/neck-medal.webp"
         }
       },
+      "body": "avatar-v2/illustrated/ari/body.webp",
       "extras": {
         "headwear": {
           "eliteband": "avatar-v2/illustrated/ari/headwear-eliteband.webp",

@@ -13,7 +13,9 @@ import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
-import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS } from "./roster-accepted.mjs";
+import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
+// Styles held after inspection are not shipped.
+const ROSTER_STYLES = Object.fromEntries(Object.entries(ROSTER_STYLES_ALL).map(([k, list]) => [k, list.filter(([f, v]) => !STYLES_HELD[`${k}/${f}.${v}`])]).filter(([, list]) => list.length));
 // Everyday outfits ship through the same overlay path as the reward garments.
 const ROSTER_REWARDS = Object.fromEntries([...new Set([...Object.keys(ROSTER_REWARDS_ONLY), ...Object.keys(ROSTER_OUTFITS)])]
   .map((key) => [key, [...(ROSTER_OUTFITS[key] || []).map((top) => ["top", top]), ...(ROSTER_REWARDS_ONLY[key] || [])]]));
@@ -237,12 +239,15 @@ for (const key of C.bases) {
   // Roster reward overlays (artwork request 3 intake, roster-accepted.mjs):
   // the reward edit's changed pixels over the untouched illustration. Order:
   // outfit, then coat and cape, then neck items (the renderer draws in order).
-  if (ROSTER_REWARDS[key]) {
+  if (ROSTER_REWARDS[key] || ROSTER_STYLES[key]) {
     if (entry.model !== "overlay") {
       entry.model = "overlay"; entry.overlays = {};
       entry.portraitImage ??= await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
     }
-    for (const field of ["top", "back", "neck"]) for (const [f, value, file] of ROSTER_REWARDS[key]) {
+    // Head-swap styles: the body without its head zone, and one head per style.
+    if (ROSTER_STYLES[key]) entry.body = await save(`${key}/body.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, "body.png")), { quality: 0.85 });
+    const styled = (ROSTER_STYLES[key] || []).map(([f, v]) => [f, v]);
+    for (const field of ["top", "back", "hair", "headwear", "neck"]) for (const [f, value, file] of [...ROSTER_REWARDS[key] || [], ...(field === "hair" || field === "headwear" ? styled : [])]) {
       if (f !== field) continue;
       entry.overlays[field] ??= {};
       // Quality steps down only for an overlay over the 40 KB per-file budget.

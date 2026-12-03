@@ -101,6 +101,30 @@ const sheets = {
     }
     return { cols: 7, size: 170, cells };
   },
+  // Roster head-swap styles: each style with the character's own outfit and
+  // with up to two other outfits (independence of style and outfit).
+  "roster-styles": () => {
+    const cells = [];
+    for (const [character, entry] of Object.entries(M.bases)) {
+      if (character === "omar" || !entry.overlays) continue;
+      const own = { ...look({}), ...I.nativeLook(character), character };
+      const tops = Object.keys(entry.overlays.top || {}).filter((t) => t !== "varsity" && t !== "podiumjacket").slice(0, 2);
+      for (const field of ["hair", "headwear"]) for (const value of Object.keys(entry.overlays[field] || {}))
+        for (const top of [own.top, ...tops]) cells.push({ text: `${character} ${value}${top !== own.top ? ` + ${top}` : ""}`, config: { ...own, [field]: value, top } });
+    }
+    return { cols: 9, size: 130, cells };
+  },
+  // Head and shoulders of every roster style with the character's own outfit.
+  "roster-styles-heads": () => {
+    const cells = [];
+    for (const [character, entry] of Object.entries(M.bases)) {
+      if (character === "omar" || !entry.overlays) continue;
+      const own = { ...look({}), ...I.nativeLook(character), character, backdrop: "paper" };
+      cells.push({ text: `${character} own`, config: own, context: "face" });
+      for (const field of ["hair", "headwear"]) for (const value of Object.keys(entry.overlays[field] || {})) cells.push({ text: `${character} ${value}`, config: { ...own, [field]: value }, context: "face" });
+    }
+    return { cols: 10, size: 150, cells };
+  },
   // Looks saved with the code-built figure (character "none") still render.
   legacy: () => {
     const base = { ...C.normalizeForRender(C.DEFAULT_CONFIG), details: [] };
