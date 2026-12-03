@@ -2,6 +2,21 @@
 
 Keep short. Newest first.
 
+## 2026-12-03 — Roster intake of 171 candidates, first pass (branch `art/roster-intake`, local)
+
+- **Checkpoint:** `docs/design/roster-intake-progress.md`. Item ledger:
+  `docs/design/roster-intake-ledger.json`.
+- **Registration:** all 171 sources registered at the unchanged ≤ 15 gate;
+  74 pass. Failures are real redraws of faces, hair or bodies.
+- **Shipped:** 16 reward overlays for 7 characters (Dina, Habiba, Zahra and
+  Zein have all three tiers; Rana, Amani and Sara are partial).
+- **Not yet integrated:** passing styles and outfits need per-character slot
+  tuning (chin seam and halo, from the Zahra pilot). The combined reward
+  split was tried and parked.
+- **Gates:** unit, Chromium and WebKit, security, pgTAP 558/558 and live
+  50/50 all pass.
+- **Arena Pass:** still frozen. No code-built art on any surface.
+
 ## 2026-11-29 — Arena Pass frozen; illustrated-only surfaces; roster colourways; artwork request 3 (branch `art/illustrated-intake`, local)
 
 - **Arena Pass frozen:**
