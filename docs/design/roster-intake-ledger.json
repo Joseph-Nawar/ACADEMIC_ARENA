@@ -2397,109 +2397,6 @@
   }
  },
  "items": {
-  "amani/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "amani/amani-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "dina/top.varsity": {
-   "status": "accepted (owner review pending)",
-   "source": "dina/dina-3d__elite-varsity__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "dina/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "dina/dina-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "dina/neck.medal": {
-   "status": "accepted (owner review pending)",
-   "source": "dina/dina-3d__podium-medal__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "habiba2/top.varsity": {
-   "status": "accepted (owner review pending)",
-   "source": "habiba2/habiba2-3d__elite-varsity__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "habiba2/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "habiba2/habiba2-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "habiba2/neck.medal": {
-   "status": "accepted (owner review pending)",
-   "source": "habiba2/habiba2-3d__podium-medal__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "rana/top.varsity": {
-   "status": "accepted (owner review pending)",
-   "source": "rana/rana-3d__elite-varsity__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
-   "note": "varsity patch is a letter A, not the laurel"
-  },
-  "rana/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "rana/rana-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "sara/neck.medal": {
-   "status": "accepted (owner review pending)",
-   "source": "sara/sara-3d__podium-medal__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "zahra/top.varsity": {
-   "status": "accepted (owner review pending)",
-   "source": "zahra/zahra-3d__elite-varsity__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
-   "note": "source keeps the vest's high maroon collar behind the varsity collar"
-  },
-  "zahra/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "zahra/zahra-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "zahra/neck.medal": {
-   "status": "accepted (owner review pending)",
-   "source": "zahra/zahra-3d__podium-medal__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "zein/top.varsity": {
-   "status": "accepted (owner review pending)",
-   "source": "zein/zein-3d__elite-varsity__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "zein/back.cape": {
-   "status": "accepted (owner review pending)",
-   "source": "zein/zein-3d__champion-coat__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "zein/neck.medal": {
-   "status": "accepted (owner review pending)",
-   "source": "zein/zein-3d__podium-medal__v01",
-   "model": "overlay",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
-  },
-  "rana/neck.medal": {
-   "status": "held: owner review",
-   "source": "rana/rana-3d__podium-medal__v01",
-   "reason": "medal drawn gold, not silver"
-  },
   "zahra/hair.afro": {
    "status": "needs repair",
    "reason": "generic slot split: chin seam, collar fragments, neck halo (pilot)",
@@ -2524,113 +2421,486 @@
    "status": "rejected",
    "reason": "slot-method residual 18.49 > 15"
   },
-  "jude/neck.elitepin": {
-   "status": "needs repair",
-   "source": "jude/jude-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "amani/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "amani/amani-3d__elite-varsity__v01",
+   "residual": 24.72,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "jude/neck.medal": {
-   "status": "needs repair",
-   "source": "jude/jude-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "amani/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "amani/amani-3d__champion-coat__v01",
+   "residual": 8.38,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "amani/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "amani/amani-3d__podium-medal__v01",
+   "residual": 19.21,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "ari/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "ari/ari-3d__elite-varsity__v01",
+   "residual": 18.89,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "ari/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "ari/ari-3d__champion-coat__v01",
+   "residual": 20.11,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "ari/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "ari/ari-3d__podium-medal__v01",
+   "residual": 18.57,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__elite-varsity__v01",
+   "residual": 14.39,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__champion-coat__v01",
+   "residual": 9.23,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "dina/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "dina/dina-3d__podium-medal__v01",
+   "residual": 13.32,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__elite-varsity__v01",
+   "residual": 11.86,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__champion-coat__v01",
+   "residual": 11.38,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "habiba2/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "habiba2/habiba2-3d__podium-medal__v01",
+   "residual": 10.21,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "hassan/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "hassan/hassan-3d__elite-varsity__v01",
+   "residual": 18.98,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "hassan/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "hassan/hassan-3d__champion-coat__v01",
+   "residual": 19.52,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "hassan/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "hassan/hassan-3d__podium-medal__v01",
+   "residual": 18.21,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "ines/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "ines/ines-3d__elite-varsity__v01",
+   "residual": 21.72,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "the original hoodie's hood shows at the shoulder (reads as an inner layer)"
+  },
+  "ines/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "ines/ines-3d__champion-coat__v01",
+   "residual": 19.5,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "ines/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "ines/ines-3d__podium-medal__v01",
+   "residual": 16.93,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "malek/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "malek/malek-3d__elite-varsity__v01",
+   "residual": 29.45,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "malek/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "malek/malek-3d__champion-coat__v01",
+   "residual": 27.66,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "malek/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "malek/malek-3d__podium-medal__v01",
+   "residual": 28.23,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "mariam/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "mariam/mariam-3d__elite-varsity__v01",
+   "residual": 17.21,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "mariam/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "mariam/mariam-3d__champion-coat__v01",
+   "residual": 17.21,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "mariam/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "mariam/mariam-3d__podium-medal__v01",
+   "residual": 16.82,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "salwa/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "salwa/salwa-3d__elite-varsity__v01",
+   "residual": 20.51,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "salwa/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "salwa/salwa-3d__champion-coat__v01",
+   "residual": 20.89,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "salwa/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "salwa/salwa-3d__podium-medal__v01",
+   "residual": 17.68,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "sara/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "sara/sara-3d__elite-varsity__v01",
+   "residual": 15.52,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "sara/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "sara/sara-3d__champion-coat__v01",
+   "residual": 15.21,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "sara/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "sara/sara-3d__podium-medal__v01",
+   "residual": 14.85,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "tobi/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "tobi/tobi-3d__elite-varsity__v01",
+   "residual": 34.52,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "a little of the original blue hood shows behind the shoulders (reads as an inner layer)"
+  },
+  "tobi/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "tobi/tobi-3d__champion-coat__v01",
+   "residual": 32.18,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "tobi/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "tobi/tobi-3d__podium-medal__v01",
+   "residual": 34,
+   "class": "C (body region over the original head)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zahra/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__elite-varsity__v01",
+   "residual": 10.33,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "the source keeps the vest's high maroon collar under the varsity collar (reads as an inner layer)"
+  },
+  "zahra/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__champion-coat__v01",
+   "residual": 12.95,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zahra/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "zahra/zahra-3d__podium-medal__v01",
+   "residual": 10.25,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__elite-varsity__v01",
+   "residual": 11.6,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__champion-coat__v01",
+   "residual": 12.51,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "zein/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "zein/zein-3d__podium-medal__v01",
+   "residual": 11.32,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rana/top.varsity": {
+   "status": "accepted (owner review pending)",
+   "source": "rana/rana-3d__elite-varsity__v01",
+   "residual": 10.22,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg",
+   "note": "varsity patch is a letter 'A', not the laurel used elsewhere"
+  },
+  "rana/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "rana/rana-3d__champion-coat__v01",
+   "residual": 11.75,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rana/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "rana/rana-3d__podium-medal__v01",
+   "residual": 10.67,
+   "class": "A",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "amara/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "amara/amara-3d__rewards__v01",
+   "residual": 15.19,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "amara/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "amara/amara-3d__rewards__v01",
+   "residual": 15.19,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "amara/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "amara/amara-3d__rewards__v01",
+   "residual": 15.19,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
   "jude/back.cape": {
-   "status": "needs repair",
+   "status": "accepted (owner review pending)",
    "source": "jude/jude-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+   "residual": 8.77,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "kofi/neck.elitepin": {
-   "status": "needs repair",
-   "source": "kofi/kofi-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "jude/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "jude/jude-3d__rewards__v01",
+   "residual": 8.77,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "kofi/neck.medal": {
-   "status": "needs repair",
-   "source": "kofi/kofi-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "jude/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "jude/jude-3d__rewards__v01",
+   "residual": 8.77,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
   "kofi/back.cape": {
-   "status": "needs repair",
+   "status": "accepted (owner review pending)",
    "source": "kofi/kofi-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+   "residual": 9.64,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "leo/neck.elitepin": {
-   "status": "needs repair",
-   "source": "leo/leo-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "kofi/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "kofi/kofi-3d__rewards__v01",
+   "residual": 9.64,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "leo/neck.medal": {
-   "status": "needs repair",
-   "source": "leo/leo-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "leo/back.cape": {
-   "status": "needs repair",
-   "source": "leo/leo-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "mira/neck.elitepin": {
-   "status": "needs repair",
-   "source": "mira/mira-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "mira/neck.medal": {
-   "status": "needs repair",
-   "source": "mira/mira-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "mira/back.cape": {
-   "status": "needs repair",
-   "source": "mira/mira-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "nour2/neck.elitepin": {
-   "status": "needs repair",
-   "source": "nour2/nour2-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
-  },
-  "nour2/neck.medal": {
-   "status": "needs repair",
-   "source": "nour2/nour2-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "kofi/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "kofi/kofi-3d__rewards__v01",
+   "residual": 9.64,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
   "nour2/back.cape": {
-   "status": "needs repair",
+   "status": "accepted (owner review pending)",
    "source": "nour2/nour2-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+   "residual": 9.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "rami/neck.elitepin": {
-   "status": "needs repair",
-   "source": "rami/rami-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "nour2/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "nour2/nour2-3d__rewards__v01",
+   "residual": 9.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
-  "rami/neck.medal": {
-   "status": "needs repair",
-   "source": "rami/rami-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+  "nour2/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "nour2/nour2-3d__rewards__v01",
+   "residual": 9.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
   },
   "rami/back.cape": {
-   "status": "needs repair",
+   "status": "accepted (owner review pending)",
    "source": "rami/rami-3d__rewards__v01",
-   "reason": "automatic three-way split of the combined reward edit is unreliable (re-render noise merges with the objects); needs per-character regions",
-   "evidence": "docs/design/evidence/roster-intake-2026-12-03/combined-rewards-split-failed.jpg"
+   "residual": 8.88,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rami/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "rami/rami-3d__rewards__v01",
+   "residual": 8.88,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "rami/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "rami/rami-3d__rewards__v01",
+   "residual": 8.88,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "tariq/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "tariq/tariq-3d__rewards__v01",
+   "residual": 18.29,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "tariq/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "tariq/tariq-3d__rewards__v01",
+   "residual": 18.29,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "tariq/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "tariq/tariq-3d__rewards__v01",
+   "residual": 18.29,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "youssef/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "youssef/youssef-3d__rewards__v01",
+   "residual": 20.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "youssef/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "youssef/youssef-3d__rewards__v01",
+   "residual": 20.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "youssef/neck.elitepin": {
+   "status": "accepted (owner review pending)",
+   "source": "youssef/youssef-3d__rewards__v01",
+   "residual": 20.37,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "leo/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "leo/leo-3d__rewards__v01",
+   "residual": 10.04,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "leo/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "leo/leo-3d__rewards__v01",
+   "residual": 10.04,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "mira/back.cape": {
+   "status": "accepted (owner review pending)",
+   "source": "mira/mira-3d__rewards__v01",
+   "residual": 11.87,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "mira/neck.medal": {
+   "status": "accepted (owner review pending)",
+   "source": "mira/mira-3d__rewards__v01",
+   "residual": 11.87,
+   "class": "D (region split of a combined edit)",
+   "evidence": "docs/design/evidence/roster-intake-2026-12-03/roster-rewards.jpg"
+  },
+  "leo/neck.elitepin": {
+   "status": "held",
+   "reason": "the extracted badge is clipped (camera strap overlaps it)"
+  },
+  "mira/neck.elitepin": {
+   "status": "held",
+   "reason": "the pin region misses the badge; needs a re-annotated region"
   }
  },
  "method": {
@@ -2641,6 +2911,16 @@
    "outfit": "face core + head zone ending just above the chin",
    "accessories": "everything outside face x1.6 and neck band",
    "combined_look/rewards/reward": "face core"
+  }
+ },
+ "acceptance": {
+  "policy": "2026-12-03 owner decision: the rendered result decides; residual kept as diagnostic evidence",
+  "classes": {
+   "A": "directly usable",
+   "B": "usable with alignment",
+   "C": "usable with adaptive compositing",
+   "D": "partially usable",
+   "E": "unusable"
   }
  }
 }

@@ -239,10 +239,17 @@ for (const key of C.bases) {
       entry.model = "overlay"; entry.overlays = {};
       entry.portraitImage ??= await save(`${key}/portrait.webp`, portraitSrc, { quality: 0.88 });
     }
-    for (const field of ["top", "back", "neck"]) for (const [f, value] of ROSTER_REWARDS[key]) {
+    for (const field of ["top", "back", "neck"]) for (const [f, value, file] of ROSTER_REWARDS[key]) {
       if (f !== field) continue;
       entry.overlays[field] ??= {};
-      entry.overlays[field][value] = await save(`${key}/${field}-${value}.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, `${field}-${value}.png`)), { quality: 0.85 });
+      // Quality steps down only for an overlay over the 40 KB per-file budget.
+      const src = dataUrl(path.join(root, "art-intake/roster-171/overlays", key, file || `${field}-${value}.png`));
+      const rel = `${key}/${field}-${value}.webp`;
+      for (const quality of [0.8, 0.7, 0.6]) {
+        if (files.at(-1)?.rel === rel) files.pop();
+        entry.overlays[field][value] = await save(rel, src, { quality });
+        if (files.at(-1).bytes <= 40 * 1024) break;
+      }
     }
   }
   // Roster fits (roster-fit.mjs): crown items transferred from Omar to other

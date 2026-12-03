@@ -73,7 +73,7 @@ const sheets = {
     for (const character of C.bases) {
       const base = { ...look({}), ...I.nativeLook(character), character };
       // Every wearable reward of the tier that is drawn for this character.
-      const TIERS = [["Elite", "elite", "spotlight", [["headwear", "eliteband"], ["top", "varsity"]]], ["Podium", "podium", "podium", [["neck", "medal"], ["top", "podiumjacket"]]], ["Champion", "trophy", "hall", [["headwear", "laurel"], ["back", "cape"]]]];
+      const TIERS = [["Elite", "elite", "spotlight", [["headwear", "eliteband"], ["top", "varsity"], ["neck", "elitepin"]]], ["Podium", "podium", "podium", [["neck", "medal"], ["top", "podiumjacket"]]], ["Champion", "trophy", "hall", [["headwear", "laurel"], ["back", "cape"]]]];
       for (const [tier, sticker, backdrop, items] of TIERS) {
         const config = { ...base, sticker, backdrop };
         const worn = [];

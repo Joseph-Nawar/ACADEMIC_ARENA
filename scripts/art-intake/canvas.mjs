@@ -975,7 +975,62 @@ function pageLibrary() {
       g.putImageData(im, 0, 0); return { png: out(c), pixels: n }; };
     return { cape: emit(cape), medal: emit(medal), pin: emit(pin) };
   }
-  window.AA = { rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  // Region-based split of a combined reward edit (explicit per-character
+  // boxes): medal = medal materials inside the medal box; pin = changes in the
+  // pin box; cape = every other change (crimson and gold also inside the
+  // medal box), each with a soft delta edge and enclosed holes filled.
+  async function regionSplit(refSrc, regSrc, { head, face, medal: mb, pin: pb, threshold = 32, soft = 10 }) {
+    const o = await pixels(refSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const N = W * H; const od = o.im.data; const rd = r.im.data;
+    const inE = (z, x, y) => ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1;
+    const inB = (b, x, y) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3];
+    const R = (p) => rd[p * 4]; const G = (p) => rd[p * 4 + 1]; const B = (p) => rd[p * 4 + 2];
+    // Materials. Cape: crimson cloth (shadows included) and gold trim.
+    // Medal: navy ribbon, white stripe, silver. Pin: navy and gold.
+    const lum = (p) => 0.3 * R(p) + 0.59 * G(p) + 0.11 * B(p); const chr = (p) => Math.max(R(p), G(p), B(p)) - Math.min(R(p), G(p), B(p));
+    // Gold is far more saturated than skin (blue well below green); crimson
+    // is far redder than any skin shading.
+    const goldM = (p) => R(p) > 120 && G(p) > 80 && B(p) < 0.6 * G(p) && R(p) - B(p) > 60;
+    const crimson = (p) => R(p) > 40 && R(p) > 2.4 * G(p) && R(p) > 1.5 * B(p);
+    const warm = (p) => crimson(p) || goldM(p);
+    const navyM = (p) => B(p) - R(p) > 20 && B(p) >= G(p) && lum(p) < 90;
+    const lightM = (p) => chr(p) < 38 && lum(p) > 110;
+    const a = new Float32Array(N); const which = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0; if (rd[p * 4 + 3] < 24 || inE(head, x, y) || inE(face, x, y)) continue;
+      const delta = Math.hypot(od[p * 4] - rd[p * 4], od[p * 4 + 1] - rd[p * 4 + 1], od[p * 4 + 2] - rd[p * 4 + 2]) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9;
+      const t = Math.max(0, Math.min(1, (delta - (threshold - soft)) / (2 * soft))); if (t <= 0) continue;
+      a[p] = t * t * (3 - 2 * t);
+      // Pin: every strongly changed pixel in its tight box (the pin is small
+      // and its materials vary); medal and cape by material.
+      which[p] = inB(pb, x, y) ? (delta > threshold + 22 && (navyM(p) || (R(p) > 130 && G(p) > 90 && B(p) < 0.75 * G(p))) ? 2 : 0) : inB(mb, x, y) && (navyM(p) || lightM(p)) ? 1 : warm(p) ? 3 : 0; }
+    const layers = {};
+    // Medal and pin: the largest component only; cape: drapes of 1500 px or more.
+    for (const [name, id, minC, largestOnly] of [["medal", 1, 60, false], ["pin", 2, 20, true], ["cape", 3, 600, false]]) {
+      const m = new Uint8Array(N); for (let p = 0; p < N; p += 1) if (which[p] === id && a[p] > 0.5) m[p] = 1;
+      const seen = new Uint8Array(N); const kept = [];
+      for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !m[s0]) continue; const st = [s0]; const c = []; seen[s0] = 1;
+        while (st.length) { const p = st.pop(); c.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && m[q]) { seen[q] = 1; st.push(q); } }
+        if (c.length < minC) for (const p of c) m[p] = 0; else kept.push(c); }
+      if (largestOnly && kept.length > 1) { kept.sort((x, y) => y.length - x.length); for (const c of kept.slice(1)) for (const p of c) m[p] = 0; }
+      // The pin is a round badge: every pixel inside the circle its navy and
+      // gold pixels span (so its face is whole, with no square of garment).
+      if (id === 2 && kept.length) {
+        const c = kept.sort((x, y) => y.length - x.length)[0]; let cx = 0; let cy = 0; for (const p of c) { cx += p % W; cy += (p / W) | 0; } cx /= c.length; cy /= c.length;
+        let rr = 0; for (const p of c) rr = Math.max(rr, Math.hypot((p % W) - cx, ((p / W) | 0) - cy)); rr = Math.min(rr, 14);
+        for (let p = 0; p < N; p += 1) { const d2 = Math.hypot((p % W) - cx, ((p / W) | 0) - cy); m[p] = d2 <= rr && rd[p * 4 + 3] > 40 ? 1 : 0; }
+      }
+      const outside = new Uint8Array(N); const st = []; for (let x = 0; x < W; x += 1) st.push(x, (H - 1) * W + x); for (let y = 0; y < H; y += 1) st.push(y * W, y * W + W - 1);
+      while (st.length) { const p = st.pop(); if (p < 0 || p >= N || outside[p] || m[p]) continue; outside[p] = 1; const x = p % W; if (x > 0) st.push(p - 1); if (x < W - 1) st.push(p + 1); st.push(p - W, p + W); }
+      const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+      for (let p = 0; p < N; p += 1) { const x = p % W; const y = (p / W) | 0;
+        const own = which[p] === id || (id !== 3 && inB(id === 1 ? mb : pb, x, y));
+        const near = (m[p - 1] || m[p + 1] || m[p - W] || m[p + W]);
+        const al = m[p] ? 1 : (!outside[p] && own) ? 1 : (which[p] === id && near ? a[p] : 0);
+        if (al <= 0.02 || rd[p * 4 + 3] < 24) continue; n += 1; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(al * rd[p * 4 + 3])], p * 4); }
+      g.putImageData(im, 0, 0); layers[name] = { png: out(c), pixels: n };
+    }
+    return layers;
+  }
+  window.AA = { regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
