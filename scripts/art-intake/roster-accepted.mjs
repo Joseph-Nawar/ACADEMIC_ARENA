@@ -59,3 +59,16 @@ export const STYLES_HELD = {
   "mira/hair.puff": "her own curls stay at the sides below the puff with a soft cut",
   "ines/hair.bun": "her own braids stay below the bun with a visible soft cut",
 };
+
+// Accessories from the accessory edits (roster-accessories.mjs): the neck
+// item is the edit's changed pixels below the chin, over the character's own
+// look. [field, value] (existing catalogue keys).
+export const ACCESSORIES = {
+  youssef: [["neck", "headphones"]], amara: [["neck", "headphones"]], tariq: [["neck", "headphones"]], kofi: [["neck", "headphones"]],
+  rami: [["neck", "headphones"]], leo: [["neck", "headphones"]],
+  nour2: [["neck", "lanyard"]], jude: [["neck", "lanyard"]], mira: [["neck", "lanyard"]],
+};
+export const ACCESSORIES_HELD = {
+  "*/glasses.round": "frames extracted from the accessory edits are fragmented and stair-stepped (thin line art, small registration offsets); transfer of Omar's glasses was rejected earlier for perspective",
+  "*/earrings.studs": "the studs are a few pixels each and not separable from the redrawn ears",
+};

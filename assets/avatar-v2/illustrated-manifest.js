@@ -511,7 +511,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/youssef/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp",
+          "headphones": "avatar-v2/illustrated/youssef/neck-headphones.webp"
         }
       },
       "body": "avatar-v2/illustrated/youssef/body.webp",
@@ -579,7 +580,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/amara/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp",
+          "headphones": "avatar-v2/illustrated/amara/neck-headphones.webp"
         }
       },
       "body": "avatar-v2/illustrated/amara/body.webp",
@@ -647,7 +649,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/tariq/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/tariq/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/tariq/neck-elitepin.webp",
+          "headphones": "avatar-v2/illustrated/tariq/neck-headphones.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp"
@@ -806,7 +809,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/nour2/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp",
+          "lanyard": "avatar-v2/illustrated/nour2/neck-lanyard.webp"
         }
       },
       "body": "avatar-v2/illustrated/nour2/body.webp",
@@ -958,7 +962,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/kofi/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp",
+          "headphones": "avatar-v2/illustrated/kofi/neck-headphones.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp",
@@ -1148,7 +1153,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/rami/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp",
+          "headphones": "avatar-v2/illustrated/rami/neck-headphones.webp"
         }
       },
       "body": "avatar-v2/illustrated/rami/body.webp",
@@ -1265,7 +1271,8 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/jude/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/jude/neck-elitepin.webp"
+          "elitepin": "avatar-v2/illustrated/jude/neck-elitepin.webp",
+          "lanyard": "avatar-v2/illustrated/jude/neck-lanyard.webp"
         }
       },
       "body": "avatar-v2/illustrated/jude/body.webp",
@@ -1466,7 +1473,8 @@
           "h07": "avatar-v2/illustrated/mira/haircolor-h07.webp"
         },
         "neck": {
-          "medal": "avatar-v2/illustrated/mira/neck-medal.webp"
+          "medal": "avatar-v2/illustrated/mira/neck-medal.webp",
+          "lanyard": "avatar-v2/illustrated/mira/neck-lanyard.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/mira/portrait.webp",
@@ -1655,7 +1663,8 @@
           "h07": "avatar-v2/illustrated/leo/haircolor-h07.webp"
         },
         "neck": {
-          "medal": "avatar-v2/illustrated/leo/neck-medal.webp"
+          "medal": "avatar-v2/illustrated/leo/neck-medal.webp",
+          "headphones": "avatar-v2/illustrated/leo/neck-headphones.webp"
         }
       },
       "portraitImage": "avatar-v2/illustrated/leo/portrait.webp",

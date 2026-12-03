@@ -15,12 +15,12 @@ import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
 import { hairColourways } from "./roster-haircolours.mjs";
 import { SCARF as SCARF_KEYS } from "./roster-geometry.mjs";
-import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
+import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
 // Styles held after inspection are not shipped.
 const ROSTER_STYLES = Object.fromEntries(Object.entries(ROSTER_STYLES_ALL).map(([k, list]) => [k, list.filter(([f, v]) => !STYLES_HELD[`${k}/${f}.${v}`])]).filter(([, list]) => list.length));
 // Everyday outfits ship through the same overlay path as the reward garments.
-const ROSTER_REWARDS = Object.fromEntries([...new Set([...Object.keys(ROSTER_REWARDS_ONLY), ...Object.keys(ROSTER_OUTFITS)])]
-  .map((key) => [key, [...(ROSTER_OUTFITS[key] || []).map((top) => ["top", top]), ...(ROSTER_REWARDS_ONLY[key] || [])]]));
+const ROSTER_REWARDS = Object.fromEntries([...new Set([...Object.keys(ROSTER_REWARDS_ONLY), ...Object.keys(ROSTER_OUTFITS), ...Object.keys(ROSTER_ACCESSORIES)])]
+  .map((key) => [key, [...(ROSTER_OUTFITS[key] || []).map((top) => ["top", top]), ...(ROSTER_REWARDS_ONLY[key] || []), ...(ROSTER_ACCESSORIES[key] || [])]]));
 
 const root = path.resolve(import.meta.dirname, "../..");
 const C = globalThis.AcademicArenaAvatarCatalog;
