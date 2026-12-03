@@ -65,10 +65,14 @@
   // An overlay that must not be drawn for this look: a colourway of the
   // native garment when another outfit or the Champion coat is worn, and an
   // outfit under the coat (the coat replaces the top, as on Omar).
+  // Whether a head-swap hairstyle (not the character's own hair) is worn.
+  const swappedHair = (entry, config) => config.hair !== undefined && config.hair !== entry.native.hair && Boolean(entry.overlays?.hair?.[config.hair]);
   function overlayHidden(entry, config, field) {
     const native = entry.native;
     if (field === "topColor") return (config.top ?? native.top) !== native.top || config.back === "cape";
     if (field === "headwearColor") return (config.headwear ?? native.headwear) !== native.headwear;
+    // The own-hair colourway is drawn only over the character's own hair.
+    if (field === "hairColor") return swappedHair(entry, config);
     // A head-swap style replaces the character's own hair or headscarf.
     if (field === "hair" || field === "headwear") return !(config[field] !== native[field] && entry.overlays[field]?.[config[field]]);
     if (field === "top") return config.back === "cape";
@@ -105,6 +109,8 @@
     }
     // Colourways recolour the character's own garment or headscarf: offered
     // only while that garment is worn (not under a reward outfit or the coat).
+    // Hair colours of a head-swap style are drawn per style.
+    if (entry.model === "overlay" && field === "hairColor" && swappedHair(entry, { ...config, character })) return entry.styleColours?.[config.hair]?.[value] ? "fits" : "none";
     if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] && !overlayHidden(entry, { ...config, character, [field]: value }, field) ? "fits" : "none";
     // Crown items drawn for this character (one catalogue item, many fits),
     // fitted to the character's own hairstyle only.
@@ -150,7 +156,11 @@
     const swapped = entry.model === "overlay" && entry.body && ["hair", "headwear"].some((f) => config[f] !== entry.native[f] && entry.overlays[f]?.[config[f]]);
     const out = [swapped ? entry.body : entry.image];
     if (entry.model === "overlay") {
-      for (const [field, map] of Object.entries(entry.overlays)) if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
+      for (const [field, map] of Object.entries(entry.overlays)) {
+        if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
+        // A head-swap style's hair colour goes straight over its head.
+        if (field === "hair" && swappedHair(entry, config) && entry.styleColours?.[config.hair]?.[config.hairColor]) out.push(entry.styleColours[config.hair][config.hairColor]);
+      }
     }
     // Transferred crowns are fitted to the character's own hairstyle.
     if (entry.extras?.headwear?.[config.headwear] && !swapped) out.push(entry.extras.headwear[config.headwear]);
@@ -250,6 +260,7 @@
       if (entry.face) list.add(entry.face);
       for (const group of [entry.hair, entry.hairFront, entry.top, entry.overlays, entry.glasses]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
       if (entry.body) list.add(entry.body);
+      for (const map of Object.values(entry.styleColours || {})) for (const rel of Object.values(map)) list.add(rel);
       for (const group of [entry.backTop, entry.neck, entry.earrings, entry.extras?.headwear]) for (const rel of Object.values(group || {})) list.add(rel);
       for (const hw of Object.values(entry.headwear || {})) {
         if (hw.under) list.add(hw.under);

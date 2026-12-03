@@ -13,6 +13,8 @@ import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
+import { hairColourways } from "./roster-haircolours.mjs";
+import { SCARF as SCARF_KEYS } from "./roster-geometry.mjs";
 import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
 // Styles held after inspection are not shipped.
 const ROSTER_STYLES = Object.fromEntries(Object.entries(ROSTER_STYLES_ALL).map(([k, list]) => [k, list.filter(([f, v]) => !STYLES_HELD[`${k}/${f}.${v}`])]).filter(([, list]) => list.length));
@@ -247,16 +249,25 @@ for (const key of C.bases) {
     // Head-swap styles: the body without its head zone, and one head per style.
     if (ROSTER_STYLES[key]) entry.body = await save(`${key}/body.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, "body.png")), { quality: 0.85 });
     const styled = (ROSTER_STYLES[key] || []).map(([f, v]) => [f, v]);
-    for (const field of ["top", "back", "hair", "headwear", "neck"]) for (const [f, value, file] of [...ROSTER_REWARDS[key] || [], ...(field === "hair" || field === "headwear" ? styled : [])]) {
+    // Hair colourways (roster-haircolours.mjs): own hair, then per style.
+    const ownHair = SCARF_KEYS.includes(key) ? [] : hairColourways(native.hairColor).map((c) => ["hairColor", c, `haircolor-${c}.png`]);
+    for (const field of ["top", "back", "hair", "hairColor", "headwear", "neck"]) for (const [f, value, file] of [...ROSTER_REWARDS[key] || [], ...(field === "hair" || field === "headwear" ? styled : []), ...(field === "hairColor" ? ownHair : [])]) {
       if (f !== field) continue;
       entry.overlays[field] ??= {};
       // Quality steps down only for an overlay over the 40 KB per-file budget.
       const src = dataUrl(path.join(root, "art-intake/roster-171/overlays", key, file || `${field}-${value}.png`));
-      const rel = `${key}/${field}-${value}.webp`;
+      const rel = `${key}/${field.toLowerCase()}-${value}.webp`;
       for (const quality of [0.8, 0.7, 0.6]) {
         if (files.at(-1)?.rel === rel) files.pop();
         entry.overlays[field][value] = await save(rel, src, { quality });
         if (files.at(-1).bytes <= 40 * 1024) break;
+      }
+    }
+    for (const [f, style] of styled) {
+      if (f !== "hair" || SCARF_KEYS.includes(key)) continue;
+      for (const c of hairColourways(native.hairColor)) {
+        entry.styleColours ??= {}; entry.styleColours[style] ??= {};
+        entry.styleColours[style][c] = await save(`${key}/hair-${style}.${c}.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, `hair-${style}.${c}.png`)), { quality: 0.8 });
       }
     }
   }

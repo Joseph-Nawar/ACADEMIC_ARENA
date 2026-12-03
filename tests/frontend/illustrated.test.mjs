@@ -106,9 +106,23 @@ test("compatibility: only prepared options are available; others draw the charac
   assert.equal(I.available("habiba2", "headwearColor", "c02"), false);
   // An unprepared choice never fakes art: it draws the character's own.
   // (Kofi has fitted denim, hoodie and sweater outfits; a blazer is not drawn for him.)
-  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "blazer" })), ["avatar-v2/illustrated/kofi/full.webp"]);
+  assert.deepEqual(I.layers(look({ character: "kofi", hair: "crop", top: "blazer", hairColor: I.nativeLook("kofi").hairColor })), ["avatar-v2/illustrated/kofi/full.webp"]);
   assert.equal(I.drawn(look({ character: "omar", hair: "puff" }), "hair"), "curltop");
   for (const field of ["backdrop", "sticker"]) for (const character of C.bases) assert.equal(I.available(character, field, "mint"), true);
+});
+
+test("roster hair colours: own hair, and per head-swap style, never a colour without art", () => {
+  const own = { ...look({}), ...I.nativeLook("kofi"), character: "kofi" };
+  assert.equal(I.available("kofi", "hairColor", "h05", own), true);
+  assert.equal(I.available("kofi", "hairColor", "h14", own), false, "fashion colours are not drawn");
+  assert.deepEqual(I.layers({ ...own, hairColor: "h05" }), ["avatar-v2/illustrated/kofi/full.webp", "avatar-v2/illustrated/kofi/haircolor-h05.webp"]);
+  // With a head-swap style, the style's own colour layer follows its head
+  // and the own-hair colourway is not drawn.
+  const afro = { ...own, hair: "afro", hairColor: "h05" };
+  assert.equal(I.available("kofi", "hairColor", "h05", afro), true);
+  assert.deepEqual(I.layers(afro), ["avatar-v2/illustrated/kofi/body.webp", "avatar-v2/illustrated/kofi/hair-afro.webp", "avatar-v2/illustrated/kofi/hair-afro.h05.webp"]);
+  // Headscarf characters keep their scarf colourways (no hair colours).
+  assert.equal(I.available("rana", "hairColor", "h05", { ...look({}), ...I.nativeLook("rana"), character: "rana" }), false);
 });
 
 test("ownership is unchanged: reward items still need their collection on any character", () => {
