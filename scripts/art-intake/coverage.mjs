@@ -18,7 +18,10 @@ for (const key of C.bases) {
   const styles = scarf ? ok("headwear").filter((v) => SCARF.includes(v)).length : ok("hair").length;
   const styleColours = scarf ? Math.max(1, ok("headwearColor").length) : ok("hairColor").length;
   const outfits = ok("top").filter((v) => !["varsity", "podiumjacket"].includes(v)).length;
-  const outfitColours = Math.max(1, ok("topColor").length);
+  // Outfit colours: the best-covered outfit (own garment, or an outfit
+  // overlay with colourways; its own drawn colour counts as one).
+  const tops = C.fields.top.values.filter((t) => I.available(key, "top", t, own));
+  const outfitColours = Math.max(1, ok("topColor").length, ...tops.filter((t) => t !== own.top).map((t) => { const n = C.fields.topColor.values.filter((c) => c !== own.topColor && I.available(key, "topColor", c, { ...own, top: t })).length; return n ? n + 1 : 1; }));
   const accessories = [...ok("glasses"), ...ok("earrings"), ...ok("neck").filter((v) => !["medal", "elitepin"].includes(v)), ...ok("headwear").filter((v) => ["beanie", "cap", "bucket"].includes(v))].length;
   const has = (pairs) => pairs.some(([f, v]) => I.available(key, f, v, own) || I.fit(key, f, v, own) === "hairstyle");
   const elite = has([["headwear", "eliteband"], ["neck", "elitepin"], ["top", "varsity"]]);

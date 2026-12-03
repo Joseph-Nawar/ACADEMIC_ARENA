@@ -153,3 +153,21 @@ test("reduced motion stops the frame effects", () => {
   const css = readFileSync(new URL("app.css", assets), "utf8");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{\s*\.aa-illustrated image\.ill-frame-champion, \.aa-illustrated image\.ill-frame-elite \{ animation: none; \}/u);
 });
+
+test("roster outfit colours: drawn over their outfit only, hidden under the Champion cape", () => {
+  const own = { ...look({}), ...I.nativeLook("kofi"), character: "kofi" };
+  const hoodie = { ...own, top: "hoodie", topColor: "c13" };
+  assert.equal(I.available("kofi", "topColor", "c13", hoodie), true);
+  assert.equal(I.available("kofi", "topColor", "c03", hoodie), false, "no art, not offered");
+  assert.deepEqual(I.layers(hoodie).slice(-2), ["avatar-v2/illustrated/kofi/top-hoodie.webp", "avatar-v2/illustrated/kofi/top-hoodie.c13.webp"]);
+  assert.equal(I.layers({ ...hoodie, back: "cape" }).some((f) => f.includes("top-hoodie")), false);
+  assert.equal(I.available("kofi", "topColor", "c13", { ...hoodie, back: "cape" }), false);
+});
+
+test("roster colourways never repaint a look that keeps the character's own colour keys", () => {
+  for (const character of C.bases) {
+    const own = { ...look({}), ...I.nativeLook(character), character };
+    for (const top of C.fields.top.values) if (I.available(character, "top", top, own)) assert.equal(I.layers({ ...own, top }).some((f) => /top-[a-z]+\.c\d\d\.webp$/u.test(f)), false, `${character} ${top}`);
+    for (const hair of C.fields.hair.values) if (I.available(character, "hair", hair, own)) assert.equal(I.layers({ ...own, hair }).some((f) => /hair-[a-z]+\.h\d\d\.webp$|haircolor-/u.test(f)), false, `${character} ${hair}`);
+  }
+});

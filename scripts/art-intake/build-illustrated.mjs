@@ -7,7 +7,7 @@
 // approved proof-of-concept colourway layers (poc/illustrated/layers), and the
 // handoff's scenes and frames. Re-run after preparing new fitted artwork.
 //   node scripts/art-intake/build-illustrated.mjs
-import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import "../../assets/avatar-v2/catalog.js";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
@@ -15,7 +15,7 @@ import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
 import { hairColourways } from "./roster-haircolours.mjs";
 import { SCARF as SCARF_KEYS } from "./roster-geometry.mjs";
-import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
+import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, OUTFIT_COLOURS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
 // Styles held after inspection are not shipped.
 const ROSTER_STYLES = Object.fromEntries(Object.entries(ROSTER_STYLES_ALL).map(([k, list]) => [k, list.filter(([f, v]) => !STYLES_HELD[`${k}/${f}.${v}`])]).filter(([, list]) => list.length));
 // Everyday outfits ship through the same overlay path as the reward garments.
@@ -261,6 +261,19 @@ for (const key of C.bases) {
         if (files.at(-1)?.rel === rel) files.pop();
         entry.overlays[field][value] = await save(rel, src, { quality });
         if (files.at(-1).bytes <= 40 * 1024) break;
+      }
+    }
+    // Outfit colourways, drawn over their outfit.
+    for (const top of ROSTER_OUTFITS[key] || []) {
+      if (!OUTFIT_COLOURS.includes(`${key}/${top}`)) continue;
+      const dir = path.join(root, "art-intake/roster-171/overlays", key);
+      for (const f of readdirSync(dir).filter((n) => n.startsWith(`top-${top}.c`)).sort()) {
+        const c = f.split(".")[1];
+        // The character's own garment colour key always means the outfit's
+        // drawn colour (a stored look keeps its meaning when the outfit changes).
+        if (c === native.topColor) continue;
+        entry.topColours ??= {}; entry.topColours[top] ??= {};
+        entry.topColours[top][c] = await save(`${key}/top-${top}.${c}.webp`, dataUrl(path.join(dir, f)), { quality: 0.8 });
       }
     }
     for (const [f, style] of styled) {

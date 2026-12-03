@@ -1052,6 +1052,21 @@ function pageLibrary() {
   // hair outside it (a fringe; brows stay), not strongly coloured (beads,
   // earrings), plus hair of the same colour that continues below the zone.
   // OKLab lightness is mapped onto the target with the hair's own shading.
+  // Seed points on an overlay's dominant material (the garment, not the shirt
+  // under it or its buttons): the most common coarse colour bucket among
+  // opaque pixels, then `n` of its pixels spread over the layer, each with a
+  // uniform 5x5 neighbourhood. Returns { seeds, mean: "#rrggbb" }.
+  async function dominantSeeds(src, n = 8) {
+    const { W, H, im } = await pixels(src); const d = im.data; const N = W * H;
+    const key = (p) => ((d[p * 4] >> 5) << 6) | ((d[p * 4 + 1] >> 5) << 3) | (d[p * 4 + 2] >> 5);
+    const count = new Map(); for (let p = 0; p < N; p += 1) if (d[p * 4 + 3] > 240) count.set(key(p), (count.get(key(p)) || 0) + 1);
+    const top = [...count.entries()].sort((a, b) => b[1] - a[1])[0]?.[0]; if (top === undefined) return { seeds: [], mean: null };
+    const ok = (p) => { for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) { const q = p + dy * W + dx; if (q < 0 || q >= N || d[q * 4 + 3] < 240 || key(q) !== top) return false; } return true; };
+    const all = []; let r = 0; let g = 0; let b = 0; for (let p = 0; p < N; p += 1) if (d[p * 4 + 3] > 240 && key(p) === top) { r += d[p * 4]; g += d[p * 4 + 1]; b += d[p * 4 + 2]; if (ok(p)) all.push(p); }
+    const m = count.get(top); const hex = "#" + [r, g, b].map((v) => Math.round(v / m).toString(16).padStart(2, "0")).join("");
+    const seeds = []; for (let i = 0; i < n && all.length; i += 1) { const p = all[Math.floor(((i + 0.5) / n) * all.length)]; seeds.push([p % W, (p / W) | 0]); }
+    return { seeds, mean: hex };
+  }
   async function hairRecolour(src, { zone, face, cheek, target, below = 0, contrast = 1, lightLift = 0, keepLike = [], browLine = 1e9, faceFull = null, notIn = [], browBox = null }) {
     const { c, g, W, H, im } = await pixels(src); const d = im.data; const N = W * H;
     const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
@@ -1158,7 +1173,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

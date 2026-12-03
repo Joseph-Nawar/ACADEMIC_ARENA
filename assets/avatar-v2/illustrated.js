@@ -110,6 +110,8 @@
     // Colourways recolour the character's own garment or headscarf: offered
     // only while that garment is worn (not under a reward outfit or the coat).
     // Hair colours of a head-swap style are drawn per style.
+    // Colours of an outfit overlay (not the character's own garment) are drawn per outfit.
+    if (entry.model === "overlay" && field === "topColor" && config.top !== undefined && config.top !== entry.native.top && entry.overlays?.top?.[config.top]) return config.back !== "cape" && entry.topColours?.[config.top]?.[value] ? "fits" : "none";
     if (entry.model === "overlay" && field === "hairColor" && swappedHair(entry, { ...config, character })) return entry.styleColours?.[config.hair]?.[value] ? "fits" : "none";
     if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] && !overlayHidden(entry, { ...config, character, [field]: value }, field) ? "fits" : "none";
     // Crown items drawn for this character (one catalogue item, many fits),
@@ -158,6 +160,8 @@
     if (entry.model === "overlay") {
       for (const [field, map] of Object.entries(entry.overlays)) {
         if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
+        // An outfit's colourway goes straight over the outfit.
+        if (field === "top" && !overlayHidden(entry, config, "top") && config.top !== entry.native.top && entry.topColours?.[config.top]?.[config.topColor]) out.push(entry.topColours[config.top][config.topColor]);
         // A head-swap style's hair colour goes straight over its head.
         if (field === "hair" && swappedHair(entry, config) && entry.styleColours?.[config.hair]?.[config.hairColor]) out.push(entry.styleColours[config.hair][config.hairColor]);
       }
@@ -260,7 +264,7 @@
       if (entry.face) list.add(entry.face);
       for (const group of [entry.hair, entry.hairFront, entry.top, entry.overlays, entry.glasses]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
       if (entry.body) list.add(entry.body);
-      for (const map of Object.values(entry.styleColours || {})) for (const rel of Object.values(map)) list.add(rel);
+      for (const group of [entry.styleColours, entry.topColours]) for (const map of Object.values(group || {})) for (const rel of Object.values(map)) list.add(rel);
       for (const group of [entry.backTop, entry.neck, entry.earrings, entry.extras?.headwear]) for (const rel of Object.values(group || {})) list.add(rel);
       for (const hw of Object.values(entry.headwear || {})) {
         if (hw.under) list.add(hw.under);

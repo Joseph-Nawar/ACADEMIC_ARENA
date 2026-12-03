@@ -441,6 +441,16 @@
       },
       "portraitImage": "avatar-v2/illustrated/mariam/portrait.webp",
       "body": "avatar-v2/illustrated/mariam/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c02": "avatar-v2/illustrated/mariam/top-hoodie.c02.webp",
+          "c06": "avatar-v2/illustrated/mariam/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/mariam/top-hoodie.c08.webp",
+          "c10": "avatar-v2/illustrated/mariam/top-hoodie.c10.webp",
+          "c11": "avatar-v2/illustrated/mariam/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/mariam/top-hoodie.c13.webp"
+        }
+      },
       "styleColours": {
         "bun": {
           "h01": "avatar-v2/illustrated/mariam/hair-bun.h01.webp",
@@ -516,6 +526,15 @@
         }
       },
       "body": "avatar-v2/illustrated/youssef/body.webp",
+      "topColours": {
+        "denim": {
+          "c02": "avatar-v2/illustrated/youssef/top-denim.c02.webp",
+          "c06": "avatar-v2/illustrated/youssef/top-denim.c06.webp",
+          "c08": "avatar-v2/illustrated/youssef/top-denim.c08.webp",
+          "c13": "avatar-v2/illustrated/youssef/top-denim.c13.webp",
+          "c14": "avatar-v2/illustrated/youssef/top-denim.c14.webp"
+        }
+      },
       "styleColours": {
         "crop": {
           "h03": "avatar-v2/illustrated/youssef/hair-crop.h03.webp",
@@ -585,6 +604,16 @@
         }
       },
       "body": "avatar-v2/illustrated/amara/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/amara/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/amara/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/amara/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/amara/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/amara/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/amara/top-hoodie.c16.webp"
+        }
+      },
       "styleColours": {
         "braids": {
           "h03": "avatar-v2/illustrated/amara/hair-braids.h03.webp",
@@ -653,7 +682,16 @@
           "headphones": "avatar-v2/illustrated/tariq/neck-headphones.webp"
         }
       },
-      "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp"
+      "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp",
+      "topColours": {
+        "sweater": {
+          "c06": "avatar-v2/illustrated/tariq/top-sweater.c06.webp",
+          "c08": "avatar-v2/illustrated/tariq/top-sweater.c08.webp",
+          "c10": "avatar-v2/illustrated/tariq/top-sweater.c10.webp",
+          "c11": "avatar-v2/illustrated/tariq/top-sweater.c11.webp",
+          "c15": "avatar-v2/illustrated/tariq/top-sweater.c15.webp"
+        }
+      }
     },
     "habiba2": {
       "native": {
@@ -694,7 +732,17 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp",
-      "body": "avatar-v2/illustrated/habiba2/body.webp"
+      "body": "avatar-v2/illustrated/habiba2/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/habiba2/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/habiba2/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/habiba2/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/habiba2/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/habiba2/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/habiba2/top-hoodie.c16.webp"
+        }
+      }
     },
     "malek": {
       "native": {
@@ -739,6 +787,15 @@
         }
       },
       "body": "avatar-v2/illustrated/malek/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/malek/top-hoodie.c06.webp",
+          "c11": "avatar-v2/illustrated/malek/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/malek/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/malek/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/malek/top-hoodie.c16.webp"
+        }
+      },
       "styleColours": {
         "crop": {
           "h03": "avatar-v2/illustrated/malek/hair-crop.h03.webp",
@@ -814,6 +871,15 @@
         }
       },
       "body": "avatar-v2/illustrated/nour2/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/nour2/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/nour2/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/nour2/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/nour2/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/nour2/top-hoodie.c14.webp"
+        }
+      },
       "styleColours": {
         "braids": {
           "h03": "avatar-v2/illustrated/nour2/hair-braids.h03.webp",
@@ -968,6 +1034,32 @@
       },
       "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp",
       "body": "avatar-v2/illustrated/kofi/body.webp",
+      "topColours": {
+        "denim": {
+          "c02": "avatar-v2/illustrated/kofi/top-denim.c02.webp",
+          "c06": "avatar-v2/illustrated/kofi/top-denim.c06.webp",
+          "c08": "avatar-v2/illustrated/kofi/top-denim.c08.webp",
+          "c10": "avatar-v2/illustrated/kofi/top-denim.c10.webp",
+          "c13": "avatar-v2/illustrated/kofi/top-denim.c13.webp",
+          "c15": "avatar-v2/illustrated/kofi/top-denim.c15.webp"
+        },
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/kofi/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/kofi/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/kofi/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/kofi/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/kofi/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/kofi/top-hoodie.c16.webp"
+        },
+        "sweater": {
+          "c02": "avatar-v2/illustrated/kofi/top-sweater.c02.webp",
+          "c06": "avatar-v2/illustrated/kofi/top-sweater.c06.webp",
+          "c08": "avatar-v2/illustrated/kofi/top-sweater.c08.webp",
+          "c10": "avatar-v2/illustrated/kofi/top-sweater.c10.webp",
+          "c13": "avatar-v2/illustrated/kofi/top-sweater.c13.webp",
+          "c15": "avatar-v2/illustrated/kofi/top-sweater.c15.webp"
+        }
+      },
       "styleColours": {
         "afro": {
           "h03": "avatar-v2/illustrated/kofi/hair-afro.h03.webp",
@@ -1041,7 +1133,17 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp",
-      "body": "avatar-v2/illustrated/salwa/body.webp"
+      "body": "avatar-v2/illustrated/salwa/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/salwa/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/salwa/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/salwa/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/salwa/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/salwa/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/salwa/top-hoodie.c16.webp"
+        }
+      }
     },
     "dina": {
       "native": {
@@ -1088,6 +1190,16 @@
         }
       },
       "body": "avatar-v2/illustrated/dina/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c05": "avatar-v2/illustrated/dina/top-hoodie.c05.webp",
+          "c06": "avatar-v2/illustrated/dina/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/dina/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/dina/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/dina/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/dina/top-hoodie.c14.webp"
+        }
+      },
       "styleColours": {
         "bun": {
           "h03": "avatar-v2/illustrated/dina/hair-bun.h03.webp",
@@ -1158,6 +1270,24 @@
         }
       },
       "body": "avatar-v2/illustrated/rami/body.webp",
+      "topColours": {
+        "denim": {
+          "c02": "avatar-v2/illustrated/rami/top-denim.c02.webp",
+          "c06": "avatar-v2/illustrated/rami/top-denim.c06.webp",
+          "c08": "avatar-v2/illustrated/rami/top-denim.c08.webp",
+          "c10": "avatar-v2/illustrated/rami/top-denim.c10.webp",
+          "c13": "avatar-v2/illustrated/rami/top-denim.c13.webp",
+          "c15": "avatar-v2/illustrated/rami/top-denim.c15.webp"
+        },
+        "hoodie": {
+          "c02": "avatar-v2/illustrated/rami/top-hoodie.c02.webp",
+          "c06": "avatar-v2/illustrated/rami/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/rami/top-hoodie.c08.webp",
+          "c10": "avatar-v2/illustrated/rami/top-hoodie.c10.webp",
+          "c13": "avatar-v2/illustrated/rami/top-hoodie.c13.webp",
+          "c15": "avatar-v2/illustrated/rami/top-hoodie.c15.webp"
+        }
+      },
       "styleColours": {
         "crop": {
           "h03": "avatar-v2/illustrated/rami/hair-crop.h03.webp",
@@ -1276,6 +1406,16 @@
         }
       },
       "body": "avatar-v2/illustrated/jude/body.webp",
+      "topColours": {
+        "sweater": {
+          "c06": "avatar-v2/illustrated/jude/top-sweater.c06.webp",
+          "c08": "avatar-v2/illustrated/jude/top-sweater.c08.webp",
+          "c10": "avatar-v2/illustrated/jude/top-sweater.c10.webp",
+          "c11": "avatar-v2/illustrated/jude/top-sweater.c11.webp",
+          "c13": "avatar-v2/illustrated/jude/top-sweater.c13.webp",
+          "c15": "avatar-v2/illustrated/jude/top-sweater.c15.webp"
+        }
+      },
       "styleColours": {
         "buzz": {
           "h01": "avatar-v2/illustrated/jude/hair-buzz.h01.webp",
@@ -1342,6 +1482,15 @@
         }
       },
       "body": "avatar-v2/illustrated/zahra/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c02": "avatar-v2/illustrated/zahra/top-hoodie.c02.webp",
+          "c06": "avatar-v2/illustrated/zahra/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/zahra/top-hoodie.c08.webp",
+          "c10": "avatar-v2/illustrated/zahra/top-hoodie.c10.webp",
+          "c13": "avatar-v2/illustrated/zahra/top-hoodie.c13.webp"
+        }
+      },
       "styleColours": {
         "afro": {
           "h03": "avatar-v2/illustrated/zahra/hair-afro.h03.webp",
@@ -1408,6 +1557,16 @@
         }
       },
       "body": "avatar-v2/illustrated/hassan/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/hassan/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/hassan/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/hassan/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/hassan/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/hassan/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/hassan/top-hoodie.c16.webp"
+        }
+      },
       "styleColours": {
         "crop": {
           "h01": "avatar-v2/illustrated/hassan/hair-crop.h01.webp",
@@ -1479,6 +1638,22 @@
       },
       "portraitImage": "avatar-v2/illustrated/mira/portrait.webp",
       "body": "avatar-v2/illustrated/mira/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c06": "avatar-v2/illustrated/mira/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/mira/top-hoodie.c08.webp",
+          "c13": "avatar-v2/illustrated/mira/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/mira/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/mira/top-hoodie.c16.webp"
+        },
+        "sweater": {
+          "c06": "avatar-v2/illustrated/mira/top-sweater.c06.webp",
+          "c08": "avatar-v2/illustrated/mira/top-sweater.c08.webp",
+          "c10": "avatar-v2/illustrated/mira/top-sweater.c10.webp",
+          "c13": "avatar-v2/illustrated/mira/top-sweater.c13.webp",
+          "c15": "avatar-v2/illustrated/mira/top-sweater.c15.webp"
+        }
+      },
       "styleColours": {
         "braids": {
           "h01": "avatar-v2/illustrated/mira/hair-braids.h01.webp",
@@ -1552,6 +1727,15 @@
       },
       "portraitImage": "avatar-v2/illustrated/tobi/portrait.webp",
       "body": "avatar-v2/illustrated/tobi/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c02": "avatar-v2/illustrated/tobi/top-hoodie.c02.webp",
+          "c06": "avatar-v2/illustrated/tobi/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/tobi/top-hoodie.c08.webp",
+          "c10": "avatar-v2/illustrated/tobi/top-hoodie.c10.webp",
+          "c15": "avatar-v2/illustrated/tobi/top-hoodie.c15.webp"
+        }
+      },
       "styleColours": {
         "cornrows": {
           "h03": "avatar-v2/illustrated/tobi/hair-cornrows.h03.webp",
@@ -1834,6 +2018,16 @@
         }
       },
       "body": "avatar-v2/illustrated/ari/body.webp",
+      "topColours": {
+        "hoodie": {
+          "c05": "avatar-v2/illustrated/ari/top-hoodie.c05.webp",
+          "c06": "avatar-v2/illustrated/ari/top-hoodie.c06.webp",
+          "c08": "avatar-v2/illustrated/ari/top-hoodie.c08.webp",
+          "c11": "avatar-v2/illustrated/ari/top-hoodie.c11.webp",
+          "c14": "avatar-v2/illustrated/ari/top-hoodie.c14.webp",
+          "c16": "avatar-v2/illustrated/ari/top-hoodie.c16.webp"
+        }
+      },
       "styleColours": {
         "afro": {
           "h03": "avatar-v2/illustrated/ari/hair-afro.h03.webp",

@@ -72,3 +72,25 @@ export const ACCESSORIES_HELD = {
   "*/glasses.round": "frames extracted from the accessory edits are fragmented and stair-stepped (thin line art, small registration offsets); transfer of Omar's glasses was rejected earlier for perspective",
   "*/earrings.studs": "the studs are a few pixels each and not separable from the redrawn ears",
 };
+
+// Outfit colourways (roster-outfit-colours.mjs): six colours per accepted
+// outfit, drawn over that outfit. Accepted after the contact sheet
+// (docs/design/evidence/roster-intake-2026-12-03/outfit-colours.jpg).
+export const OUTFIT_COLOURS = ["amara/hoodie", "ari/hoodie", "dina/hoodie", "habiba2/hoodie", "hassan/hoodie", "jude/sweater", "kofi/denim", "kofi/hoodie",
+  "kofi/sweater", "malek/hoodie", "mariam/hoodie", "mira/hoodie", "mira/sweater", "nour2/hoodie", "rami/denim", "rami/hoodie", "salwa/hoodie", "tariq/sweater",
+  "tobi/hoodie", "youssef/denim", "zahra/hoodie"];
+export const OUTFIT_COLOURS_HELD = {
+  "amani/hoodie": "only part of the hoodie takes the colour (tote and arm split it)",
+  "amara/denim": "the sleeves keep the denim colour",
+  "jude/denim": "the laptop takes the colour; the jacket barely does",
+  "leo/denim": "the camera strap side keeps the denim colour",
+  "nour2/sweater": "the knit leaves blotches of the old colour",
+  "rami/sweater": "a patch on the chest (under the stethoscope) keeps the old colour",
+  "rana/hoodie": "the tablet takes the colour",
+  "sara/hoodie": "the headscarf takes the colour",
+  "youssef/hoodie": "the open overshirt splits the hoodie; half keeps its colour",
+  "youssef/sweater": "the left sleeve keeps the old colour",
+  "zein/hoodie": "patches of the old colour remain",
+  "*/blazer": "dark blazers recolour only in part",
+  "*/cardigan": "cable knit recolours in patches",
+};
