@@ -8,6 +8,8 @@
 // blazers came out patchy, sheet 2026-12-03, so they keep their drawn colour).
 // Per-outfit material tolerance where the default leaves part of the garment in its drawn colour.
 const TOL = { "amara/hoodie": 0.07, "youssef/denim": 0.07, "kofi/denim": 0.07, "rami/denim": 0.07 };
+// More material seeds where a second tone of the garment (a sleeve in shadow) was left uncoloured.
+const SEEDS = { "malek/hoodie": 20, "salwa/hoodie": 20, "amara/hoodie": 20, "ari/hoodie": 20, "zahra/hoodie": 20 };
 export const RECOLOURABLE = ["hoodie", "sweater", "denim"];
 // Writes art-intake/roster-171/overlays/<key>/top-<value>.<colour>.png.
 //   node scripts/art-intake/roster-outfit-colours.mjs <key> [key ...]
@@ -31,7 +33,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const key of process.argv.slice(2)) for (const top of (OUTFITS[key] || []).filter((t) => RECOLOURABLE.includes(t))) {
     const file = path.join(IN, key, `top-${top}.png`); if (!existsSync(file)) continue;
     const src = dataUrl(file);
-    const { seeds, mean } = await cv.call("dominantSeeds", src, 8);
+    const { seeds, mean } = await cv.call("dominantSeeds", src, SEEDS[`${key}/${top}`] || 8);
     if (!seeds.length) continue;
     const colours = outfitColourways(mean); report[`${key}/${top}`] = { mean, colours };
     for (const colour of colours) {
