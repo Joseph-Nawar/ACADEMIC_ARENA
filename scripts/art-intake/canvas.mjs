@@ -1434,6 +1434,55 @@ function pageLibrary() {
     for (let y = Math.max(0, Math.floor(y0)); y <= y1; y += 1) for (let x = Math.max(0, Math.floor(x0)); x <= x1 && x < W; x += 1) { const p = (y * W + x) * 4; if (d[p + 3]) { d[p + 3] = 0; n += 1; } }
     o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
   }
+  // A recoloured garment layer leaves the darkest creases of the old colour (near-black
+  // maroon slits). Dark base pixels within `reach` px of the recoloured layer, reached only
+  // through dark pixels, take the neighbouring recolour scaled to their own darkness.
+  async function darkFill(colourSrc, baseSrc, { lumMax = 75, reach = 5, warm = false }) {
+    const c = await pixels(colourSrc); const b = await pixels(baseSrc); const W = c.W; const N = W * c.H; const cd = c.im.data; const bd = b.im.data;
+    const L = (d, p) => 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+    let front = []; const done = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) if (cd[p * 4 + 3] > 128) { done[p] = 1; front.push(p); }
+    let n = 0;
+    for (let i = 0; i < reach && front.length; i += 1) { const next = [];
+      for (const p of front) for (const t of [p - 1, p + 1, p - W, p + W]) { if (t < 0 || t >= N || done[t] || bd[t * 4 + 3] < 200 || L(bd, t) > lumMax) continue;
+        if (warm && !(bd[t * 4] > bd[t * 4 + 1] * 1.6 && bd[t * 4] > bd[t * 4 + 2] * 1.3)) continue; // only the old (reddish) garment colour, never neutral blacks
+        const k = Math.max(L(cd, p), 8); const f = Math.min(1.2, L(bd, t) / k); done[t] = 1; next.push(t);
+        cd[t * 4] = Math.min(255, cd[p * 4] * f); cd[t * 4 + 1] = Math.min(255, cd[p * 4 + 1] * f); cd[t * 4 + 2] = Math.min(255, cd[p * 4 + 2] * f); cd[t * 4 + 3] = bd[t * 4 + 3]; n += 1; }
+      front = next; }
+    c.g.putImageData(c.im, 0, 0); return { png: out(c.c), pixels: n };
+  }
+  // Near-black reddish slits inside a non-red garment (crease pixels the edit drew in the
+  // wrong colour): they take the garment's mean colour at their own darkness. Neutral
+  // darks (straps, watches) are left alone.
+  async function repaintDark(src, { lumMax = 80 }) {
+    const o = await pixels(src); const d = o.im.data; const N = d.length / 4; let r = 0; let g = 0; let b = 0; let n = 0;
+    const L = (p) => 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+    for (let p = 0; p < N; p += 1) { if (d[p * 4 + 3] < 250) continue; const l = L(p); if (l > 90 && l < 170) { r += d[p * 4]; g += d[p * 4 + 1]; b += d[p * 4 + 2]; n += 1; } }
+    if (!n) return { png: out(o.c), pixels: 0 }; const m = [r / n, g / n, b / n]; const ml = 0.3 * m[0] + 0.59 * m[1] + 0.11 * m[2];
+    if (m[0] > m[1] * 1.15) return { png: out(o.c), pixels: 0 }; // a red garment keeps its darks
+    let k = 0;
+    for (let p = 0; p < N; p += 1) { if (d[p * 4 + 3] < 20) continue; const l = L(p); if (l > lumMax) continue; const R = d[p * 4]; const G = d[p * 4 + 1]; const B = d[p * 4 + 2];
+      if (R > G * 1.35 && R > B * 1.2 && R > 20) { const f = Math.max(l, 6) / ml; d[p * 4] = m[0] * f; d[p * 4 + 1] = m[1] * f; d[p * 4 + 2] = m[2] * f; k += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: k };
+  }
+  // A recolour of a maroon knit must not touch neutral dark objects on the same layer
+  // (backpack, headphones, laptop rim): coloured pixels whose base pixel is not reddish are dropped.
+  async function warmOnly(colourSrc, baseSrc) {
+    const c = await pixels(colourSrc); const b = await pixels(baseSrc); const cd = c.im.data; const bd = b.im.data; let n = 0;
+    for (let p = 0; p < cd.length; p += 4) { if (cd[p + 3] === 0) continue; if (!(bd[p] > bd[p + 1] * 1.6 && bd[p] > bd[p + 2] * 1.3)) { cd[p + 3] = 0; n += 1; } }
+    c.g.putImageData(c.im, 0, 0); return { png: out(c.c), pixels: n };
+  }
+  // Objects of another hue lying on a recoloured garment (a brown notebook on an olive hoodie):
+  // coloured pixels whose base hue is far from the garment's mean hue are dropped.
+  async function hueGuard(colourSrc, baseSrc, { tol = 38, satMin = 0.14 }) {
+    const c = await pixels(colourSrc); const b = await pixels(baseSrc); const cd = c.im.data; const bd = b.im.data;
+    const hue = (r, g, bl) => { const mx = Math.max(r, g, bl); const mn = Math.min(r, g, bl); const d = mx - mn; if (!d) return [0, 0]; let h = mx === r ? ((g - bl) / d) % 6 : mx === g ? (bl - r) / d + 2 : (r - g) / d + 4; h = (h * 60 + 360) % 360; return [h, d / (mx || 1)]; };
+    let sx = 0; let sy = 0; let n = 0;
+    for (let p = 0; p < cd.length; p += 4) if (cd[p + 3] > 200) { const [h, s2] = hue(bd[p], bd[p + 1], bd[p + 2]); if (s2 > satMin) { sx += Math.cos(h * Math.PI / 180); sy += Math.sin(h * Math.PI / 180); n += 1; } }
+    if (!n) return { png: out(c.c), pixels: 0 }; const mean = (Math.atan2(sy, sx) * 180 / Math.PI + 360) % 360; let k = 0;
+    for (let p = 0; p < cd.length; p += 4) { if (cd[p + 3] === 0) continue; const [h, s2] = hue(bd[p], bd[p + 1], bd[p + 2]); if (s2 < satMin) continue; let dh = Math.abs(h - mean); if (dh > 180) dh = 360 - dh; if (dh > tol) { cd[p + 3] = 0; k += 1; } }
+    c.g.putImageData(c.im, 0, 0); return { png: out(c.c), pixels: k };
+  }
   // Pale backdrop pockets inside a head layer (cream wash between hand and ear):
   // light, weakly saturated pixels reachable from the layer's transparent edge.
   async function dropEdgeLight(src, { lumMin = 205, satMax = 0.2, minFrac = 0.001 }) {
@@ -1551,7 +1600,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { hueGuard, warmOnly, repaintDark, darkFill, clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

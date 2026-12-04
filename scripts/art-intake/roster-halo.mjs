@@ -36,7 +36,7 @@ for (const key of process.argv.slice(2)) {
   }
 }
 // Light seam along the cut edge of replacement garments.
-const SEAM = ["tariq"];
+const SEAM = ["tariq", "jude"];
 for (const key of process.argv.slice(2)) {
   if (!SEAM.includes(key)) continue;
   const dir = path.join(IN, "overlays", key);
@@ -80,6 +80,16 @@ for (const key of process.argv.slice(2)) {
   for (const f of readdirSync(dir).filter((n) => /^(top-[a-z0-9-]+|body)\.png$/u.test(n))) {
     const r = await cv.call("clearBox", dataUrl(path.join(dir, f)), { x0: g.mx + t.x0 * g.d, x1: g.mx + t.x1 * g.d, y0: g.chin + t.y0 * g.d, y1: g.chin + t.y1 * g.d });
     if (r.pixels) { writeDataUrl(path.join(dir, f), r.png); console.log(key, f, "tip", r.pixels, "px"); }
+  }
+}
+// Reddish dark slits in a teal/green/blue garment (the edit's crease pixels in the wrong colour).
+const REPAINT = ["tariq"];
+for (const key of process.argv.slice(2)) {
+  if (!REPAINT.includes(key)) continue;
+  const dir = path.join(IN, "overlays", key);
+  for (const f of readdirSync(dir).filter((n) => /^top-[a-z0-9-]+\.png$/u.test(n))) {
+    const r = await cv.call("repaintDark", dataUrl(path.join(dir, f)), { lumMax: 80 });
+    if (r.pixels) { writeDataUrl(path.join(dir, f), r.png); console.log(key, f, "repainted", r.pixels, "px"); }
   }
 }
 await cv.close();

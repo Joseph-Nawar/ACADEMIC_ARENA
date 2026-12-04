@@ -6,6 +6,8 @@
 // colour, and colours too near it, are skipped. Only solid single-material
 // garments are recoloured: hoodie, sweater, denim (cable-knit cardigans and dark
 // blazers came out patchy, sheet 2026-12-03, so they keep their drawn colour).
+// Per-outfit material tolerance where the default leaves part of the garment in its drawn colour.
+const TOL = { "amara/hoodie": 0.07, "youssef/denim": 0.07, "kofi/denim": 0.07, "rami/denim": 0.07 };
 export const RECOLOURABLE = ["hoodie", "sweater", "denim"];
 // Writes art-intake/roster-171/overlays/<key>/top-<value>.<colour>.png.
 //   node scripts/art-intake/roster-outfit-colours.mjs <key> [key ...]
@@ -33,8 +35,15 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!seeds.length) continue;
     const colours = outfitColourways(mean); report[`${key}/${top}`] = { mean, colours };
     for (const colour of colours) {
-      const r = await cv.call("recolorLayer", src, { match: { dark: true, lMax: -1, chromaMax: 0 }, target: cloth(colour), contrast: 1, material: { seeds, abTol: 0.035, only: true, minIsland: 30, fillHoles: false, edge: 2 } });
-      writeDataUrl(path.join(IN, key, `top-${top}.${colour}.png`), r.png);
+      // Dark knits (maroon sweaters) have deep shading that a tight tolerance leaves in the old colour:
+      // a wider tolerance, then every dark pixel the recolour left beside it takes the new colour.
+      const knit = top === "sweater";
+      const r = await cv.call("recolorLayer", src, { match: { dark: true, lMax: -1, chromaMax: 0 }, target: cloth(colour), contrast: 1, material: { seeds, abTol: TOL[`${key}/${top}`] || (knit ? 0.045 : 0.035), only: true, minIsland: 30, fillHoles: false, edge: 2 } });
+      const filled = knit ? (await cv.call("darkFill", r.png, src, { lumMax: 120, reach: 12, warm: true })).png : r.png;
+      const png = knit ? (await cv.call("warmOnly", filled, src)).png : filled;
+      // Objects of another hue on the garment (a notebook, a strap) keep their own colour.
+      const guarded = knit ? png : (await cv.call("hueGuard", png, src, { tol: 28, satMin: 0.14 })).png;
+      writeDataUrl(path.join(IN, key, `top-${top}.${colour}.png`), guarded);
     }
     console.log(key, top, mean, colours.join(" "));
   }

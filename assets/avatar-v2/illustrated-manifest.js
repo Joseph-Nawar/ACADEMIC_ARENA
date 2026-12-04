@@ -450,8 +450,8 @@
           "c06": "avatar-v2/illustrated/mariam/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/mariam/top-hoodie.c08.webp",
           "c10": "avatar-v2/illustrated/mariam/top-hoodie.c10.webp",
-          "c11": "avatar-v2/illustrated/mariam/top-hoodie.c11.webp",
-          "c13": "avatar-v2/illustrated/mariam/top-hoodie.c13.webp"
+          "c13": "avatar-v2/illustrated/mariam/top-hoodie.c13.webp",
+          "c15": "avatar-v2/illustrated/mariam/top-hoodie.c15.webp"
         }
       },
       "styleColours": {
@@ -613,16 +613,6 @@
       "capeOver": true,
       "replaceTop": true,
       "head": "avatar-v2/illustrated/amara/head.webp",
-      "topColours": {
-        "hoodie": {
-          "c06": "avatar-v2/illustrated/amara/top-hoodie.c06.webp",
-          "c08": "avatar-v2/illustrated/amara/top-hoodie.c08.webp",
-          "c11": "avatar-v2/illustrated/amara/top-hoodie.c11.webp",
-          "c13": "avatar-v2/illustrated/amara/top-hoodie.c13.webp",
-          "c14": "avatar-v2/illustrated/amara/top-hoodie.c14.webp",
-          "c16": "avatar-v2/illustrated/amara/top-hoodie.c16.webp"
-        }
-      },
       "styleColours": {
         "braids": {
           "h03": "avatar-v2/illustrated/amara/hair-braids.h03.webp",
@@ -697,10 +687,10 @@
       "head": "avatar-v2/illustrated/tariq/head.webp",
       "topColours": {
         "sweater": {
+          "c02": "avatar-v2/illustrated/tariq/top-sweater.c02.webp",
           "c06": "avatar-v2/illustrated/tariq/top-sweater.c06.webp",
           "c08": "avatar-v2/illustrated/tariq/top-sweater.c08.webp",
           "c10": "avatar-v2/illustrated/tariq/top-sweater.c10.webp",
-          "c11": "avatar-v2/illustrated/tariq/top-sweater.c11.webp",
           "c15": "avatar-v2/illustrated/tariq/top-sweater.c15.webp"
         }
       }
@@ -750,12 +740,12 @@
       "head": "avatar-v2/illustrated/habiba2/head.webp",
       "topColours": {
         "hoodie": {
+          "c05": "avatar-v2/illustrated/habiba2/top-hoodie.c05.webp",
           "c06": "avatar-v2/illustrated/habiba2/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/habiba2/top-hoodie.c08.webp",
           "c11": "avatar-v2/illustrated/habiba2/top-hoodie.c11.webp",
           "c13": "avatar-v2/illustrated/habiba2/top-hoodie.c13.webp",
-          "c14": "avatar-v2/illustrated/habiba2/top-hoodie.c14.webp",
-          "c16": "avatar-v2/illustrated/habiba2/top-hoodie.c16.webp"
+          "c14": "avatar-v2/illustrated/habiba2/top-hoodie.c14.webp"
         }
       }
     },
@@ -807,11 +797,11 @@
       "head": "avatar-v2/illustrated/malek/head.webp",
       "topColours": {
         "hoodie": {
+          "c02": "avatar-v2/illustrated/malek/top-hoodie.c02.webp",
           "c06": "avatar-v2/illustrated/malek/top-hoodie.c06.webp",
-          "c11": "avatar-v2/illustrated/malek/top-hoodie.c11.webp",
+          "c10": "avatar-v2/illustrated/malek/top-hoodie.c10.webp",
           "c13": "avatar-v2/illustrated/malek/top-hoodie.c13.webp",
-          "c14": "avatar-v2/illustrated/malek/top-hoodie.c14.webp",
-          "c16": "avatar-v2/illustrated/malek/top-hoodie.c16.webp"
+          "c15": "avatar-v2/illustrated/malek/top-hoodie.c15.webp"
         }
       },
       "styleColours": {
@@ -892,11 +882,12 @@
       "head": "avatar-v2/illustrated/nour2/head.webp",
       "topColours": {
         "hoodie": {
+          "c02": "avatar-v2/illustrated/nour2/top-hoodie.c02.webp",
           "c06": "avatar-v2/illustrated/nour2/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/nour2/top-hoodie.c08.webp",
-          "c11": "avatar-v2/illustrated/nour2/top-hoodie.c11.webp",
+          "c10": "avatar-v2/illustrated/nour2/top-hoodie.c10.webp",
           "c13": "avatar-v2/illustrated/nour2/top-hoodie.c13.webp",
-          "c14": "avatar-v2/illustrated/nour2/top-hoodie.c14.webp"
+          "c15": "avatar-v2/illustrated/nour2/top-hoodie.c15.webp"
         }
       },
       "styleColours": {
@@ -1045,14 +1036,6 @@
       "replaceTop": true,
       "head": "avatar-v2/illustrated/kofi/head.webp",
       "topColours": {
-        "denim": {
-          "c02": "avatar-v2/illustrated/kofi/top-denim.c02.webp",
-          "c06": "avatar-v2/illustrated/kofi/top-denim.c06.webp",
-          "c08": "avatar-v2/illustrated/kofi/top-denim.c08.webp",
-          "c10": "avatar-v2/illustrated/kofi/top-denim.c10.webp",
-          "c13": "avatar-v2/illustrated/kofi/top-denim.c13.webp",
-          "c15": "avatar-v2/illustrated/kofi/top-denim.c15.webp"
-        },
         "hoodie": {
           "c06": "avatar-v2/illustrated/kofi/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/kofi/top-hoodie.c08.webp",
@@ -1199,12 +1182,12 @@
       "head": "avatar-v2/illustrated/dina/head.webp",
       "topColours": {
         "hoodie": {
-          "c05": "avatar-v2/illustrated/dina/top-hoodie.c05.webp",
+          "c02": "avatar-v2/illustrated/dina/top-hoodie.c02.webp",
           "c06": "avatar-v2/illustrated/dina/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/dina/top-hoodie.c08.webp",
-          "c11": "avatar-v2/illustrated/dina/top-hoodie.c11.webp",
+          "c10": "avatar-v2/illustrated/dina/top-hoodie.c10.webp",
           "c13": "avatar-v2/illustrated/dina/top-hoodie.c13.webp",
-          "c14": "avatar-v2/illustrated/dina/top-hoodie.c14.webp"
+          "c15": "avatar-v2/illustrated/dina/top-hoodie.c15.webp"
         }
       },
       "styleColours": {
@@ -1287,7 +1270,7 @@
           "c08": "avatar-v2/illustrated/rami/top-denim.c08.webp",
           "c10": "avatar-v2/illustrated/rami/top-denim.c10.webp",
           "c13": "avatar-v2/illustrated/rami/top-denim.c13.webp",
-          "c15": "avatar-v2/illustrated/rami/top-denim.c15.webp"
+          "c14": "avatar-v2/illustrated/rami/top-denim.c14.webp"
         },
         "hoodie": {
           "c02": "avatar-v2/illustrated/rami/top-hoodie.c02.webp",
@@ -1424,10 +1407,10 @@
       "head": "avatar-v2/illustrated/jude/head.webp",
       "topColours": {
         "sweater": {
+          "c02": "avatar-v2/illustrated/jude/top-sweater.c02.webp",
           "c06": "avatar-v2/illustrated/jude/top-sweater.c06.webp",
           "c08": "avatar-v2/illustrated/jude/top-sweater.c08.webp",
           "c10": "avatar-v2/illustrated/jude/top-sweater.c10.webp",
-          "c11": "avatar-v2/illustrated/jude/top-sweater.c11.webp",
           "c13": "avatar-v2/illustrated/jude/top-sweater.c13.webp",
           "c15": "avatar-v2/illustrated/jude/top-sweater.c15.webp"
         }
@@ -1503,11 +1486,11 @@
       "head": "avatar-v2/illustrated/zahra/head.webp",
       "topColours": {
         "hoodie": {
-          "c02": "avatar-v2/illustrated/zahra/top-hoodie.c02.webp",
           "c06": "avatar-v2/illustrated/zahra/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/zahra/top-hoodie.c08.webp",
-          "c10": "avatar-v2/illustrated/zahra/top-hoodie.c10.webp",
-          "c13": "avatar-v2/illustrated/zahra/top-hoodie.c13.webp"
+          "c11": "avatar-v2/illustrated/zahra/top-hoodie.c11.webp",
+          "c13": "avatar-v2/illustrated/zahra/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/zahra/top-hoodie.c14.webp"
         }
       },
       "styleColours": {
@@ -1666,6 +1649,7 @@
           "c16": "avatar-v2/illustrated/mira/top-hoodie.c16.webp"
         },
         "sweater": {
+          "c02": "avatar-v2/illustrated/mira/top-sweater.c02.webp",
           "c06": "avatar-v2/illustrated/mira/top-sweater.c06.webp",
           "c08": "avatar-v2/illustrated/mira/top-sweater.c08.webp",
           "c10": "avatar-v2/illustrated/mira/top-sweater.c10.webp",
@@ -2024,12 +2008,11 @@
       "head": "avatar-v2/illustrated/ari/head.webp",
       "topColours": {
         "hoodie": {
-          "c05": "avatar-v2/illustrated/ari/top-hoodie.c05.webp",
           "c06": "avatar-v2/illustrated/ari/top-hoodie.c06.webp",
           "c08": "avatar-v2/illustrated/ari/top-hoodie.c08.webp",
           "c11": "avatar-v2/illustrated/ari/top-hoodie.c11.webp",
-          "c14": "avatar-v2/illustrated/ari/top-hoodie.c14.webp",
-          "c16": "avatar-v2/illustrated/ari/top-hoodie.c16.webp"
+          "c13": "avatar-v2/illustrated/ari/top-hoodie.c13.webp",
+          "c14": "avatar-v2/illustrated/ari/top-hoodie.c14.webp"
         }
       },
       "styleColours": {

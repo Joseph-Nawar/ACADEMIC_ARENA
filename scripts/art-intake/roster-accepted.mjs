@@ -82,10 +82,12 @@ export const ACCESSORIES_HELD = {
 // Outfit colourways (roster-outfit-colours.mjs): six colours per accepted
 // outfit, drawn over that outfit. Accepted after the contact sheet
 // (docs/design/evidence/roster-intake-2026-12-03/outfit-colours.jpg).
-export const OUTFIT_COLOURS = ["amara/hoodie", "ari/hoodie", "dina/hoodie", "habiba2/hoodie", "hassan/hoodie", "jude/sweater", "kofi/denim", "kofi/hoodie",
+export const OUTFIT_COLOURS = ["ari/hoodie", "dina/hoodie", "habiba2/hoodie", "hassan/hoodie", "jude/sweater", "kofi/hoodie",
   "kofi/sweater", "malek/hoodie", "mariam/hoodie", "mira/hoodie", "mira/sweater", "nour2/hoodie", "rami/denim", "rami/hoodie", "salwa/hoodie", "tariq/sweater",
   "tobi/hoodie", "youssef/denim", "zahra/hoodie"];
 export const OUTFIT_COLOURS_HELD = {
+  "amara/hoodie": "the left sleeve behind the bag strap keeps the drawn sage colour",
+  "kofi/denim": "the denim wash is two-toned: only some seams and folds take the colour",
   "amani/hoodie": "only part of the hoodie takes the colour (tote and arm split it)",
   "amara/denim": "the sleeves keep the denim colour",
   "jude/denim": "the laptop takes the colour; the jacket barely does",
