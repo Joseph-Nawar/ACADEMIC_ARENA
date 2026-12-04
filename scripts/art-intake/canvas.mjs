@@ -1289,6 +1289,32 @@ function pageLibrary() {
     if (best && bn >= minPendant * 0.2) for (let p = 0; p < N; p += 1) { if (!kept[p]) continue; const nb = (m[p - 1] + m[p + 1] + m[p - W] + m[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(255 * (0.5 + 0.5 * nb))], p * 4); n += 1; }
     g.putImageData(im, 0, 0); return { png: out(c), pixels: n };
   }
+  // Shoulder repair: where the old hair was taken off a body there is nothing
+  // under it. The other garments' bodies (donors) tell where the body is: a
+  // transparent pixel that most donors cover (minVotes), below the head, is
+  // filled with the body's own neighbouring colours (onion-peel diffusion).
+  async function donorFill(bodySrc, donorSrcs, { y0, y1, minVotes = 2 }) {
+    const b = await pixels(bodySrc); const W = b.W; const H = b.H; const d = b.im.data; const N = W * H;
+    const donors = []; for (const s of donorSrcs) donors.push((await pixels(s)).im.data);
+    const hole = new Uint8Array(N); let n = 0;
+    for (let y = Math.max(1, y0); y < Math.min(H - 1, y1); y += 1) for (let x = 1; x < W - 1; x += 1) {
+      const p = y * W + x; if (d[p * 4 + 3] > 40) continue;
+      let v = 0; for (const dd of donors) if (dd[p * 4 + 3] > 200) v += 1;
+      if (v >= minVotes) { hole[p] = 1; n += 1; }
+    }
+    // Peel: fill holes touching known pixels, then repeat.
+    const known = new Uint8Array(N); for (let p = 0; p < N; p += 1) known[p] = d[p * 4 + 3] > 200 && !hole[p] ? 1 : 0;
+    let left = n; let guard = 0;
+    while (left > 0 && guard < 80) {
+      guard += 1; const fill = [];
+      for (let p = W; p < N - W; p += 1) { if (!hole[p]) continue; let c = 0; let r = 0; let g2 = 0; let bb = 0;
+        for (const q of [p - 1, p + 1, p - W, p + W, p - W - 1, p - W + 1, p + W - 1, p + W + 1]) if (known[q]) { c += 1; r += d[q * 4]; g2 += d[q * 4 + 1]; bb += d[q * 4 + 2]; }
+        if (c) fill.push([p, r / c, g2 / c, bb / c]); }
+      if (!fill.length) break;
+      for (const [p, r, g2, bb] of fill) { d[p * 4] = r; d[p * 4 + 1] = g2; d[p * 4 + 2] = bb; d[p * 4 + 3] = 255; hole[p] = 0; known[p] = 1; left -= 1; }
+    }
+    b.g.putImageData(b.im, 0, 0); return { png: out(b.c), pixels: n - left };
+  }
   // Mean colour of the hair: dark, low-chroma pixels of the zone above `yMax`.
   async function hairMean(src, { zone, yMax }) {
     const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0; const sum = [0, 0, 0];
@@ -1366,7 +1392,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

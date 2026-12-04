@@ -858,6 +858,9 @@
         "back": {
           "cape": "avatar-v2/illustrated/nour2/back-cape.webp"
         },
+        "hair": {
+          "bun": "avatar-v2/illustrated/nour2/hair-bun.webp"
+        },
         "hairColor": {
           "h03": "avatar-v2/illustrated/nour2/haircolor-h03.webp",
           "h04": "avatar-v2/illustrated/nour2/haircolor-h04.webp",
@@ -871,6 +874,7 @@
           "lanyard": "avatar-v2/illustrated/nour2/neck-lanyard.webp"
         }
       },
+      "body": "avatar-v2/illustrated/nour2/body.webp",
       "capeOver": true,
       "replaceTop": true,
       "head": "avatar-v2/illustrated/nour2/head.webp",
@@ -881,6 +885,15 @@
           "c11": "avatar-v2/illustrated/nour2/top-hoodie.c11.webp",
           "c13": "avatar-v2/illustrated/nour2/top-hoodie.c13.webp",
           "c14": "avatar-v2/illustrated/nour2/top-hoodie.c14.webp"
+        }
+      },
+      "styleColours": {
+        "bun": {
+          "h03": "avatar-v2/illustrated/nour2/hair-bun.h03.webp",
+          "h04": "avatar-v2/illustrated/nour2/hair-bun.h04.webp",
+          "h05": "avatar-v2/illustrated/nour2/hair-bun.h05.webp",
+          "h06": "avatar-v2/illustrated/nour2/hair-bun.h06.webp",
+          "h07": "avatar-v2/illustrated/nour2/hair-bun.h07.webp"
         }
       },
       "extras": {
