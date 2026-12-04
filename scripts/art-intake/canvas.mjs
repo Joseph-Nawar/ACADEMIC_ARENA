@@ -1483,6 +1483,14 @@ function pageLibrary() {
     for (let p = 0; p < cd.length; p += 4) { if (cd[p + 3] === 0) continue; const [h, s2] = hue(bd[p], bd[p + 1], bd[p + 2]); if (s2 < satMin) continue; let dh = Math.abs(h - mean); if (dh > 180) dh = 360 - dh; if (dh > tol) { cd[p + 3] = 0; k += 1; } }
     c.g.putImageData(c.im, 0, 0); return { png: out(c.c), pixels: k };
   }
+  // The edit's own scarf tail (a grey-lavender tone, not the original's colour) hangs beside the
+  // head in a garment layer: bluish pixels of a lightness band inside a box are removed.
+  async function dropTone(src, { x0, x1, y0, y1, lumMin = 85, lumMax = 160, bOverR = 6 }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0;
+    for (let y = Math.floor(y0); y <= y1; y += 1) for (let x = Math.floor(x0); x <= x1 && x < W; x += 1) { const p = (y * W + x) * 4; if (d[p + 3] === 0) continue; const l = 0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2];
+      if (d[p + 2] > d[p] + bOverR && l >= lumMin && l <= lumMax) { d[p + 3] = 0; n += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
   // Pale backdrop pockets inside a head layer (cream wash between hand and ear):
   // light, weakly saturated pixels reachable from the layer's transparent edge.
   async function dropEdgeLight(src, { lumMin = 205, satMax = 0.2, minFrac = 0.001 }) {
@@ -1600,7 +1608,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { hueGuard, warmOnly, repaintDark, darkFill, clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { dropTone, hueGuard, warmOnly, repaintDark, darkFill, clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

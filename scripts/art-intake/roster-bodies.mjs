@@ -80,6 +80,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       let bodyUrl = res.body;
       if (JAW[key]) { const j = JAW[key]; bodyUrl = (await cv.call("dropColour", bodyUrl, original, { box: { x0: g.mx + j.x0 * g.d, x1: g.mx + j.x1 * g.d, y0: g.my + j.y0 * g.d, y1: g.chin + j.y1 * g.d }, at: { x: g.mx + 0.5 * g.d, y: g.my + 0.4 * g.d }, tol: j.tol, darkLum: j.darkLum })).png; }
       if (maskUrl) bodyUrl = (await cv.call("scarfClean", bodyUrl, original, maskUrl, {})).png;
+      // The edit drew its own scarf (often another tone): that second scarf goes too.
+      if (maskUrl) bodyUrl = (await cv.call("scarfClean", bodyUrl, edit, maskUrl, {})).png;
       writeDataUrl(path.join(out, `top-${value}.png`), bodyUrl);
       console.log(`${key} top.${value}`);
     }

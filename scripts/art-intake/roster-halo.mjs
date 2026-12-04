@@ -92,4 +92,14 @@ for (const key of process.argv.slice(2)) {
     if (r.pixels) { writeDataUrl(path.join(dir, f), r.png); console.log(key, f, "repainted", r.pixels, "px"); }
   }
 }
+// The edit's own scarf tail beside the head (absolute pixels of the 418 frame).
+const TONE = { rana: { x0: 105, x1: 150, y0: 55, y1: 172 } };
+for (const key of process.argv.slice(2)) {
+  if (!TONE[key]) continue;
+  const dir = path.join(IN, "overlays", key);
+  for (const f of readdirSync(dir).filter((n) => /^(top-[a-z0-9-]+|body)\.png$/u.test(n))) {
+    const r = await cv.call("dropTone", dataUrl(path.join(dir, f)), TONE[key]);
+    if (r.pixels) { writeDataUrl(path.join(dir, f), r.png); console.log(key, f, "scarf tail", r.pixels, "px"); }
+  }
+}
 await cv.close();
