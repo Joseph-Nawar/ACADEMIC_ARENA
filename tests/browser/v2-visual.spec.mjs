@@ -59,7 +59,7 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
     const out = { checked: {}, failures: [], report: [] };
     for (const key of Object.keys(M.bases)) {
       const entry = M.bases[key]; if (!entry.overlays || entry.model === "slots") continue;
-      const migrated = strictList ? strictList.includes(key) : Boolean(entry.replaceTop);
+      const migrated = strictList ? strictList.includes(key) : true;
       const fails = []; let combos = 0;
       const nat = entry.native; const ov = entry.overlays;
       const tops = [nat.top, ...Object.keys(ov.top || {})]; const hairs = [nat.hair, ...Object.keys(ov.hair || {})];
@@ -84,7 +84,7 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
         const comp = await composite(hs); const alpha = new Uint8Array(W * W); for (let p = 0; p < W * W; p += 1) alpha[p] = comp[p * 4 + 3];
         const cc = comps(alpha); const big = Math.max(...cc.sizes);
         // A fragment is a disconnected part that is actually visible: a handful of opaque pixels.
-        const frags = cc.sizes.map((s, i) => [s, cc.pos[i], cc.strong[i]]).filter(([s, , sg]) => s < 120 && sg >= 10);
+        const frags = cc.sizes.map((s, i) => [s, cc.pos[i], cc.strong[i]]).filter(([s, , sg]) => s < 400 && sg >= 10);
         if (frags.length) fails.push(`${tag}: ${frags.length} disconnected fragment(s) at ${frags.slice(0, 3).map(([s, p]) => `${p}(${s}px)`).join(" ")}`);
         if (big < 20000) fails.push(`${tag}: figure unexpectedly small`);
         // R: previous garment remnants
@@ -98,7 +98,8 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
             for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (comp[p + 3] < 230 || skipD.some((dd) => dd[p + 3] > 40)) continue; tot += 1; if (dist([comp[p], comp[p + 1], comp[p + 2]], origColour) < 36) { n += 1; bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); } }
             // Colour the replacement garment itself legitimately has (a sage hoodie over a green overshirt) is not a remnant.
             let own = 0; let ownTot = 0; for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (newD[p + 3] < 230) continue; ownTot += 1; if (dist([newD[p], newD[p + 1], newD[p + 2]], origColour) < 36) own += 1; }
-            const ownShare = ownTot ? own / ownTot : 0;
+            // The discount is capped: a garment image that is largely the old garment colour is itself the defect.
+            const ownShare = ownTot ? Math.min(own / ownTot, 0.12) : 0;
             if (tot && n / tot > 0.03 + ownShare) fails.push(`${tag}: ${(100 * n / tot).toFixed(1)}% of the torso still shows the previous garment colour rgb(${origColour.map(Math.round)}) at x${bx0}-${bx1} y${by0}-${by1}`);
           }
         }
@@ -140,6 +141,12 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
     const names = Object.entries(result.checked).map(([k, v]) => `${k}${v.migrated ? "" : "*"}:${v.failures}`).join(" ");
     console.log(`visual regression (${Object.values(result.checked).filter((v) => v.migrated).length} migrated, * = legacy, report only): ${names}`);
     if (result.report.length) console.log(`legacy findings: ${result.report.length}`);
+  }
+  // The run itself must have executed: every illustrated overlay character (all but Omar) was compared.
+  if (!strict) {
+    const checked = Object.values(result.checked);
+    assert.equal(checked.length, 23, "the visual checks covered all 23 overlay-model characters");
+    assert.ok(checked.every((entry) => entry.migrated && entry.combos >= 3), "every character was checked strictly over at least three hairstyle x outfit combinations");
   }
   assert.deepEqual(result.failures, [], `visual regression failures:\n${result.failures.join("\n")}`);
   return result;
