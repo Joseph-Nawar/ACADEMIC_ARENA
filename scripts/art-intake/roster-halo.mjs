@@ -110,4 +110,23 @@ for (const key of process.argv.slice(2)) {
   const r = await cv.call("clearBox", dataUrl(f), REMNANT[key]);
   if (r.pixels) { writeDataUrl(f, r.png); console.log(key, "body remnant", r.pixels, "px"); }
 }
+// A flat shadow-side strip beyond a pale dotted outline on replacement garments.
+const STRIP = { mira: { box: { x0: 318, x1: 418, y0: 225, y1: 417 }, files: ["top-sweater"], line: { y0: 360, x0: 355, y1: 398, x1: 307, xMin: 310 }, maxLum: Number(process.env.SL || 62) } };
+for (const key of process.argv.slice(2)) {
+  if (!STRIP[key]) continue;
+  for (const name of STRIP[key].files) {
+    const f = path.join(IN, "overlays", key, name + ".png");
+    const r = await cv.call("outerStrip", dataUrl(f), { maxShare: Number(process.env.SM || 0.08), maxLum: STRIP[key].maxLum, box: STRIP[key].box, line: STRIP[key].line });
+    if (r.refused) console.log(key, name, "outer strip refused", r.refused, "px");
+    else if (r.pixels) { writeDataUrl(f, r.png); console.log(key, name, "outer strip", r.pixels, "px"); }
+  }
+}
+// The enclosed cream pocket beside a raised hand (Youssef, Malek) also lives in the body layer.
+const BODYPOCKET = { youssef: { seed: { fx: 0.36, fy: 0.36 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 }, malek: { seed: { fx: 0.37, fy: 0.35 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 } };
+for (const key of process.argv.slice(2)) {
+  if (!BODYPOCKET[key]) continue;
+  const f = path.join(IN, "overlays", key, "body.png");
+  const r = await cv.call("dropPocket", dataUrl(f), BODYPOCKET[key]);
+  if (r.pixels) { writeDataUrl(f, r.png); console.log(key, "body pocket", r.pixels, "px"); }
+}
 await cv.close();

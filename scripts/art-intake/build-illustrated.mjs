@@ -209,7 +209,7 @@ const colourways = (list, native) => list.filter((c) => c !== native && !near(c,
 const poc = (name) => dataUrl(path.join(root, "poc/illustrated/layers", name));
 const POC_OVERLAYS = { habiba2: { headwearColor: { c14: "habiba2-3d.scarf.lilac.png", c09: "habiba2-3d.scarf.sage.png", c13: "habiba2-3d.scarf.navy.png" } } };
 const bases = {};
-const POCKET = { youssef: { seed: { fx: 0.36, fy: 0.36 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 } };
+const POCKET = { youssef: { seed: { fx: 0.36, fy: 0.36 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 }, malek: { seed: { fx: 0.37, fy: 0.35 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 } };
 for (const key of C.bases) {
   const native = { ...NATIVE[key] };
   const entry = { native, portrait: portraitOf(key) };

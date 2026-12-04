@@ -1428,6 +1428,24 @@ function pageLibrary() {
       if (b < g * 0.75 && r > g * 1.9 && lum < 140) { d[p + 3] = 0; n += 1; } }
     o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
   }
+  // A flat strip of garment colour beyond a pale dotted outline (the edit's shadow side).
+  // Per row inside `box`, the outermost dark knit pixel (lighter flat colour lies beyond) marks the true edge (gaps are
+  // bridged with the median of the rows around); everything beyond it, and the outline, goes.
+  async function outerStrip(src, { maxLum = 62, box, line = null, maxShare = 0.08, rows = 5 }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let total = 0;
+    for (let p = 0; p < W * W; p += 1) if (d[p * 4 + 3] > 128) total += 1;
+    const edge = {};
+    for (let y = box.y0; y <= box.y1; y += 1) { let ex = -1; for (let x = box.x1; x >= box.x0; x -= 1) { const p = (y * W + x) * 4; if (d[p + 3] > 128 && 0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2] < maxLum) { ex = x + 1; break; } } edge[y] = ex; }
+    const smooth = {};
+    for (let y = box.y0; y <= box.y1; y += 1) { const v = []; for (let k = -rows; k <= rows; k += 1) if (edge[y + k] > 0) v.push(edge[y + k]); v.sort((a, b2) => a - b2); smooth[y] = v.length >= rows ? v[v.length >> 1] : -1; }
+    // Below the dark-knit rows a straight line (the outline's lower run) bounds the garment.
+    if (line) for (let y = line.y0; y <= box.y1; y += 1) { const t = Math.min(1, (y - line.y0) / (line.y1 - line.y0)); const lx = Math.max(line.xMin, Math.round(line.x0 + (line.x1 - line.x0) * t)); smooth[y] = smooth[y] > 0 ? Math.min(smooth[y], lx) : lx; }
+    let n = 0;
+    for (let y = box.y0; y <= box.y1; y += 1) { if (smooth[y] < 0) continue; for (let x = smooth[y]; x <= box.x1; x += 1) { const p = (y * W + x) * 4; if (d[p + 3]) { n += 1; } } }
+    if (n > maxShare * total) return { png: out(o.c), pixels: 0, refused: n };
+    for (let y = box.y0; y <= box.y1; y += 1) { if (smooth[y] < 0) continue; for (let x = smooth[y]; x <= box.x1; x += 1) d[(y * W + x) * 4 + 3] = 0; }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
   // Clears a rectangle of a layer (a leftover tip of the edit's neck beside the jaw).
   async function clearBox(src, { x0, x1, y0, y1 }) {
     const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0;
@@ -1608,7 +1626,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { dropTone, hueGuard, warmOnly, repaintDark, darkFill, clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { outerStrip, dropTone, hueGuard, warmOnly, repaintDark, darkFill, clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };
