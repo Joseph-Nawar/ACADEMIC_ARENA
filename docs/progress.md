@@ -2,6 +2,21 @@
 
 Keep short. Newest first.
 
+## 2026-12-04 — Compositing rework: local release candidate (branch `art/roster-intake`, local)
+
+- **Report:** `docs/design/compositing-rework-2026-12-04.md` (root cause,
+  architecture, acceptance matrix, held cosmetics, remaining defects, sizes).
+- **Done:** all 23 non-Omar characters use complete-replacement outfits, native
+  head layers, cut-out accessories and one donor medal; every outfit colourway
+  regenerated; Omar's files unchanged; strict visual checks cover 252
+  hairstyle x outfit pairings and fail if they do not run.
+- **Evidence:** `docs/design/evidence/compositing-2026-12-04/` (24 sheets,
+  pairings, before/after of the Mariam and Mira/Nour2 failures).
+- **Held:** listed with reasons in the report and `roster-accepted.mjs`.
+- **Demo:** `http://127.0.0.1:8788/`. Nothing pushed, merged, deployed or
+  migrated; Arena Pass frozen.
+- **Next:** owner review of the demo; decide on held items (optional artwork).
+
 ## 2026-12-04 — Roster final pass for owner testing (branch `art/roster-intake`, local)
 
 - **Report:** `docs/design/roster-final-2026-12-04.md` (coverage per
