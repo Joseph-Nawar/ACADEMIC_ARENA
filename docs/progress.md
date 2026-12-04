@@ -2,6 +2,20 @@
 
 Keep short. Newest first.
 
+## 2026-12-04 — Roster final pass for owner testing (branch `art/roster-intake`, local)
+
+- **Report:** `docs/design/roster-final-2026-12-04.md` (coverage per
+  character, remaining gaps A/B/C, test instructions, performance).
+- **Done:** copper hair combos held for Tobi, Kofi braids and Zahra bun; Elite
+  pin reused for Mira and Leo (all 24 characters now have all three reward
+  tiers wearable); worn neck items, bags and capes can be taken off; Arena
+  Pass scenes and badges hidden from the pickers; new roster studio browser
+  test over all 24 characters.
+- **Demo:** `http://127.0.0.1:8788/`; rewards via the fictional demo tools.
+- **Arena Pass:** still frozen. Nothing pushed, merged, deployed or migrated.
+- **Next:** owner testing of the demo, then decide on glasses, hair-only
+  edits and extra outfits (all optional, class B/C).
+
 ## 2026-12-03 — Roster intake of 171 candidates, first pass (branch `art/roster-intake`, local)
 
 - **Checkpoint:** `docs/design/roster-intake-progress.md`. Item ledger:

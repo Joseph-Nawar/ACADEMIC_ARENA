@@ -1,5 +1,8 @@
 # Roster intake progress: 171 candidates (checkpoint)
 
+> **Superseded 2026-12-04:** the current coverage, gaps and test steps are in
+> `roster-final-2026-12-04.md`. The tables below are the 2026-12-03 baseline.
+
 Resume from this file. The machine-readable item ledger is
 `docs/design/roster-intake-ledger.json`.
 
