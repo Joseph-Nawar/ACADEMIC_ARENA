@@ -17,13 +17,11 @@ export const REWARDS = {
   rana: [["top", "varsity"], ["back", "cape"], ["neck", "medal", "neck-medal.silver.png"]],
   // Combined reward edits, split with per-character regions (roster-regions.mjs).
   amara: COMBINED, jude: COMBINED, kofi: COMBINED, nour2: COMBINED, rami: COMBINED, tariq: COMBINED, youssef: COMBINED,
-  leo: [["back", "cape"], ["neck", "medal"]],
-  mira: [["back", "cape"], ["neck", "medal"]],
+  // Elite pin: Tariq's accepted pin, transferred (roster-pin-transfer.py).
+  leo: COMBINED, mira: COMBINED,
 };
 // Inspected and held back, with the reason.
 export const HELD = {
-  "leo/neck.elitepin": "the extracted badge is clipped (camera strap overlaps it)",
-  "mira/neck.elitepin": "the pin region misses the badge; needs a re-annotated region",
 };
 // Accepted, with a note for the owner's review.
 export const NOTES = {
@@ -94,4 +92,13 @@ export const OUTFIT_COLOURS_HELD = {
   "zein/hoodie": "patches of the old colour remain",
   "*/blazer": "dark blazers recolour only in part",
   "*/cardigan": "cable knit recolours in patches",
+};
+
+// Hair colour x style combinations that are not offered (a bounded correction
+// pass 2026-12-04 did not clear the defect): the copper tones colour part of
+// the brows or the hairline. "<character>/<style or own>": [colours].
+export const HAIR_COLOUR_HELD = {
+  "tobi/own": ["h06", "h07"], "tobi/cornrows": ["h06", "h07"], "tobi/fade": ["h06", "h07"],
+  "kofi/braids": ["h06", "h07"],
+  "zahra/bun": ["h06", "h07"],
 };

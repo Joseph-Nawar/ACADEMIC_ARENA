@@ -1447,12 +1447,13 @@
       "protectedDrift": 0.084,
       "registration": "fail",
       "recovery": {
-        "class": "C",
+        "class": "D",
         "ships": [
-          "top.sweater",
-          "hair.afro"
+          "top.sweater"
         ],
-        "held": []
+        "held": [
+          "hair.afro"
+        ]
       }
     },
     "kofi/kofi-3d__hair-braids--top-hoodie__v01": {
@@ -4237,8 +4238,8 @@
       "counts": {
         "A": 24,
         "B": 55,
-        "C": 61,
-        "D": 17,
+        "C": 60,
+        "D": 18,
         "E": 14
       },
       "byKind": {
@@ -4252,8 +4253,8 @@
         "combined_look": {
           "A": 0,
           "B": 0,
-          "C": 19,
-          "D": 6,
+          "C": 18,
+          "D": 7,
           "E": 2
         },
         "rewards": {
@@ -4302,6 +4303,7 @@
           "jude/hair.locs": "the new locs are cut straight at chin level (auburn locs are not separable from the hoodie below the chin)",
           "leo/hair.bun": "a straight cut through the hair at the hat brim, left side",
           "kofi/hair.fade": "his own shoulder-length locs stay below the fade (reads as a different, mixed style)",
+          "kofi/hair.afro": "his own locs hang below the afro (seen in the app on the podium, 2026-12-03)",
           "mira/hair.puff": "her own curls stay at the sides below the puff with a soft cut",
           "ines/hair.bun": "her own braids stay below the bun with a visible soft cut"
         }

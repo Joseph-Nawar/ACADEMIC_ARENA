@@ -36,7 +36,7 @@
   // the build's ARENA_CONFIG.arenaPass switch brings it back.
   const PASS_ENABLED = window.ARENA_CONFIG?.arenaPass === true;
   const SECTIONS = PASS_ENABLED ? ["create", "wardrobe", "pass"] : ["create", "wardrobe"];
-  const listedItem = (key) => PASS_ENABLED || C.items[key].collection !== "seasonal";
+  const listedItem = (key) => PASS_ENABLED || C.items[key]?.collection !== "seasonal";
   const startLook = () => {
     const base = clone(C.normalizeForRender(C.DEFAULT_CONFIG));
     const I0 = R.illustrated;
@@ -488,9 +488,11 @@
       grid.setAttribute("aria-label", sec.title);
       const field = C.fields[sec.field];
       // Illustrated characters: only values with fitted artwork are offered.
+      // Arena Pass (frozen) items are never offered, in any picker.
+      const offered = field.values.filter((value) => { const key = itemKeyFor(sec.field, value); return !key || listedItem(key); });
       const values = illustrated && !["backdrop", "sticker"].includes(sec.field)
-        ? field.values.filter((value) => I.fit(draft.character, sec.field, value, draft) !== "none") : field.values;
-      const missing = field.values.length - values.length;
+        ? offered.filter((value) => I.fit(draft.character, sec.field, value, draft) !== "none") : offered;
+      const missing = offered.length - values.length;
       if (illustrated && values.length <= 1 && !["backdrop", "sticker"].includes(sec.field)) continue;
       for (const value of values) {
         const itemKey = itemKeyFor(sec.field, value);

@@ -113,6 +113,8 @@
     // Colours of an outfit overlay (not the character's own garment) are drawn per outfit.
     if (entry.model === "overlay" && field === "topColor" && config.top !== undefined && config.top !== entry.native.top && entry.overlays?.top?.[config.top]) return config.back !== "cape" && entry.topColours?.[config.top]?.[value] ? "fits" : "none";
     if (entry.model === "overlay" && field === "hairColor" && swappedHair(entry, { ...config, character })) return entry.styleColours?.[config.hair]?.[value] ? "fits" : "none";
+    // Taking an overlay item off ("none") is always possible while the field has any.
+    if (entry.model === "overlay" && value === "none" && ["neck", "back", "glasses", "earrings"].includes(field) && entry.overlays[field]) return "fits";
     if (entry.model === "overlay" && entry.overlays[field]) return entry.overlays[field][value] && !overlayHidden(entry, { ...config, character, [field]: value }, field) ? "fits" : "none";
     // Crown items drawn for this character (one catalogue item, many fits),
     // fitted to the character's own hairstyle only.

@@ -115,6 +115,35 @@ const sheets = {
     return { cols: 9, size: 130, cells };
   },
   // Head and shoulders of every roster style with the character's own outfit.
+  // Every hairstyle (or scarf style) x colour of the picked roster characters: PICK="tobi,kofi,zahra".
+  "roster-hair-check": () => {
+    const cells = [];
+    for (const character of (process.env.PICK || "tobi,kofi,zahra").split(",")) {
+      const own = { ...look({}), ...I.nativeLook(character), character, backdrop: "paper" };
+      const styles = [["hair", own.hair], ...["hair", "headwear"].flatMap((f) => Object.keys(M.bases[character].overlays?.[f] || {}).map((v) => [f, v]))];
+      for (const [f, v] of styles) for (const c of ["", ...C.fields.hairColor.values]) {
+        const cfg = { ...own, [f]: v, ...(c ? { hairColor: c } : {}) };
+        if (c && I.available(character, "hairColor", c, cfg) !== true) continue;
+        cells.push({ text: `${character} ${v} ${c || "own"}`, config: cfg, context: "face" });
+      }
+    }
+    return { cols: 8, size: 150, cells };
+  },
+  // Close view: PICK="tobi:hair:afro:h07,zahra:hair:bun:h06".
+  zoomhair: () => ({ cols: 3, size: 420, cells: (process.env.PICK || "tobi:hair:afro:h07").split(",").map((t) => { const [character, f, v, hairColor] = t.split(":"); return { text: t, config: { ...look({}), ...I.nativeLook(character), character, backdrop: "paper", [f]: v, hairColor }, context: "face" }; }) }),
+  // Elite pin on every supported outfit: PICK="mira,leo".
+  "pin-check": () => {
+    const cells = [];
+    for (const character of (process.env.PICK || "mira,leo").split(",")) {
+      const own = { ...look({}), ...I.nativeLook(character), character, backdrop: "paper" };
+      for (const top of [own.top, ...Object.keys(M.bases[character].overlays?.top || {}).filter((t) => t !== "varsity")]) {
+        const cfg = { ...own, top, neck: "elitepin" };
+        if (I.fit(character, "neck", "elitepin", cfg) !== "fits") { cells.push({ text: `${character} ${top}: not offered` }); continue; }
+        cells.push({ text: `${character} ${top}`, config: cfg });
+      }
+    }
+    return { cols: 4, size: 330, cells };
+  },
   "roster-styles-heads": () => {
     const cells = [];
     for (const [character, entry] of Object.entries(M.bases)) {

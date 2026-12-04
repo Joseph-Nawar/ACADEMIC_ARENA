@@ -15,7 +15,7 @@ import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
 import { hairColourways } from "./roster-haircolours.mjs";
 import { SCARF as SCARF_KEYS } from "./roster-geometry.mjs";
-import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, OUTFIT_COLOURS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD } from "./roster-accepted.mjs";
+import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, OUTFIT_COLOURS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD, HAIR_COLOUR_HELD } from "./roster-accepted.mjs";
 // Styles held after inspection are not shipped.
 const ROSTER_STYLES = Object.fromEntries(Object.entries(ROSTER_STYLES_ALL).map(([k, list]) => [k, list.filter(([f, v]) => !STYLES_HELD[`${k}/${f}.${v}`])]).filter(([, list]) => list.length));
 // Everyday outfits ship through the same overlay path as the reward garments.
@@ -250,7 +250,7 @@ for (const key of C.bases) {
     if (ROSTER_STYLES[key]) entry.body = await save(`${key}/body.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, "body.png")), { quality: 0.85 });
     const styled = (ROSTER_STYLES[key] || []).map(([f, v]) => [f, v]);
     // Hair colourways (roster-haircolours.mjs): own hair, then per style.
-    const ownHair = SCARF_KEYS.includes(key) ? [] : hairColourways(native.hairColor).map((c) => ["hairColor", c, `haircolor-${c}.png`]);
+    const ownHair = SCARF_KEYS.includes(key) ? [] : hairColourways(native.hairColor).filter((c) => !(HAIR_COLOUR_HELD[`${key}/own`] || []).includes(c)).map((c) => ["hairColor", c, `haircolor-${c}.png`]);
     for (const field of ["top", "back", "hair", "hairColor", "headwear", "neck"]) for (const [f, value, file] of [...ROSTER_REWARDS[key] || [], ...(field === "hair" || field === "headwear" ? styled : []), ...(field === "hairColor" ? ownHair : [])]) {
       if (f !== field) continue;
       entry.overlays[field] ??= {};
@@ -278,7 +278,7 @@ for (const key of C.bases) {
     }
     for (const [f, style] of styled) {
       if (f !== "hair" || SCARF_KEYS.includes(key)) continue;
-      for (const c of hairColourways(native.hairColor)) {
+      for (const c of hairColourways(native.hairColor).filter((c) => !(HAIR_COLOUR_HELD[`${key}/${style}`] || []).includes(c))) {
         entry.styleColours ??= {}; entry.styleColours[style] ??= {};
         entry.styleColours[style][c] = await save(`${key}/hair-${style}.${c}.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, `hair-${style}.${c}.png`)), { quality: 0.8 });
       }

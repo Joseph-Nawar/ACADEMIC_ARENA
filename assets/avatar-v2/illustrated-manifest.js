@@ -1063,9 +1063,7 @@
         "braids": {
           "h03": "avatar-v2/illustrated/kofi/hair-braids.h03.webp",
           "h04": "avatar-v2/illustrated/kofi/hair-braids.h04.webp",
-          "h05": "avatar-v2/illustrated/kofi/hair-braids.h05.webp",
-          "h06": "avatar-v2/illustrated/kofi/hair-braids.h06.webp",
-          "h07": "avatar-v2/illustrated/kofi/hair-braids.h07.webp"
+          "h05": "avatar-v2/illustrated/kofi/hair-braids.h05.webp"
         }
       },
       "extras": {
@@ -1494,9 +1492,7 @@
         "bun": {
           "h03": "avatar-v2/illustrated/zahra/hair-bun.h03.webp",
           "h04": "avatar-v2/illustrated/zahra/hair-bun.h04.webp",
-          "h05": "avatar-v2/illustrated/zahra/hair-bun.h05.webp",
-          "h06": "avatar-v2/illustrated/zahra/hair-bun.h06.webp",
-          "h07": "avatar-v2/illustrated/zahra/hair-bun.h07.webp"
+          "h05": "avatar-v2/illustrated/zahra/hair-bun.h05.webp"
         }
       },
       "extras": {
@@ -1625,6 +1621,7 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/mira/neck-medal.webp",
+          "elitepin": "avatar-v2/illustrated/mira/neck-elitepin.webp",
           "lanyard": "avatar-v2/illustrated/mira/neck-lanyard.webp"
         }
       },
@@ -1709,9 +1706,7 @@
         "hairColor": {
           "h03": "avatar-v2/illustrated/tobi/haircolor-h03.webp",
           "h04": "avatar-v2/illustrated/tobi/haircolor-h04.webp",
-          "h05": "avatar-v2/illustrated/tobi/haircolor-h05.webp",
-          "h06": "avatar-v2/illustrated/tobi/haircolor-h06.webp",
-          "h07": "avatar-v2/illustrated/tobi/haircolor-h07.webp"
+          "h05": "avatar-v2/illustrated/tobi/haircolor-h05.webp"
         },
         "neck": {
           "medal": "avatar-v2/illustrated/tobi/neck-medal.webp"
@@ -1732,16 +1727,12 @@
         "cornrows": {
           "h03": "avatar-v2/illustrated/tobi/hair-cornrows.h03.webp",
           "h04": "avatar-v2/illustrated/tobi/hair-cornrows.h04.webp",
-          "h05": "avatar-v2/illustrated/tobi/hair-cornrows.h05.webp",
-          "h06": "avatar-v2/illustrated/tobi/hair-cornrows.h06.webp",
-          "h07": "avatar-v2/illustrated/tobi/hair-cornrows.h07.webp"
+          "h05": "avatar-v2/illustrated/tobi/hair-cornrows.h05.webp"
         },
         "fade": {
           "h03": "avatar-v2/illustrated/tobi/hair-fade.h03.webp",
           "h04": "avatar-v2/illustrated/tobi/hair-fade.h04.webp",
-          "h05": "avatar-v2/illustrated/tobi/hair-fade.h05.webp",
-          "h06": "avatar-v2/illustrated/tobi/hair-fade.h06.webp",
-          "h07": "avatar-v2/illustrated/tobi/hair-fade.h07.webp"
+          "h05": "avatar-v2/illustrated/tobi/hair-fade.h05.webp"
         }
       },
       "extras": {
@@ -1840,6 +1831,7 @@
         },
         "neck": {
           "medal": "avatar-v2/illustrated/leo/neck-medal.webp",
+          "elitepin": "avatar-v2/illustrated/leo/neck-elitepin.webp",
           "headphones": "avatar-v2/illustrated/leo/neck-headphones.webp"
         }
       },
