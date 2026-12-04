@@ -1159,6 +1159,37 @@ function pageLibrary() {
     g.putImageData(im, 0, 0);
     return { png: out(c), pixels: n };
   }
+  // Champion cape: only the cloak's own material (maroon cloth, gold trim and
+  // clasps next to it) of a registered edit, outside the head. Nothing of the
+  // garment or body under it enters the layer, so the cape can be worn over any
+  // outfit. Tiny holes are filled, small islands dropped, the edge feathered.
+  async function capeCut(regSrc, { exclude = [], minIsland = 700, hole = 160, grow = 5, maroon = {} }) {
+    const r = await pixels(regSrc); const W = r.W; const H = r.H; const rd = r.im.data; const N = W * H;
+    const mr = { rMin: 45, rOverG: 2.0, rOverB: 1.3, lumMax: 150, ...maroon };
+    const inEx = (x, y) => exclude.some((e) => e.rx ? ((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 <= 1 : x >= e.x0 && x <= e.x1 && y >= e.y0 && y <= e.y1);
+    const m = new Uint8Array(N); const gold = new Uint8Array(N);
+    for (let p = 0; p < N; p += 1) {
+      if (rd[p * 4 + 3] < 200) continue; const x = p % W; const y = (p / W) | 0; if (inEx(x, y)) continue;
+      const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * B;
+      if (R >= mr.rMin && R > G * mr.rOverG && R > B * mr.rOverB && lum < mr.lumMax) m[p] = 1;
+      else if (R > 120 && G > 80 && B < G * 0.68 && R >= G * 0.95) gold[p] = 1;
+    }
+    const near = m.slice(); for (let i = 0; i < grow; i += 1) { const c = near.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) near[p] = 1; }
+    for (let p = 0; p < N; p += 1) if (gold[p] && near[p]) m[p] = 1;
+    // close small gaps, then fill tiny holes
+    const dl = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) a[p] = 1; } };
+    const er = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) a[p] = c[p] && c[p - 1] && c[p + 1] && c[p - W] && c[p + W] ? 1 : 0; } };
+    dl(m, 2); er(m, 2);
+    const lab = new Int32Array(N); const sizes = [0]; let nl = 0;
+    const comp = (v) => { lab.fill(0); sizes.length = 1; nl = 0; for (let s0 = 0; s0 < N; s0 += 1) { if (m[s0] !== v || lab[s0]) continue; nl += 1; let c = 0; const st = [s0]; lab[s0] = nl; while (st.length) { const q = st.pop(); c += 1; for (const t of [q - 1, q + 1, q - W, q + W]) if (t >= 0 && t < N && m[t] === v && !lab[t]) { lab[t] = nl; st.push(t); } } sizes.push(c); } };
+    comp(0); // holes: background components not touching the border are holes
+    const border = new Set(); for (let x = 0; x < W; x += 1) { border.add(lab[x]); border.add(lab[(H - 1) * W + x]); } for (let y = 0; y < H; y += 1) { border.add(lab[y * W]); border.add(lab[y * W + W - 1]); }
+    for (let p = 0; p < N; p += 1) if (!m[p] && lab[p] && !border.has(lab[p]) && sizes[lab[p]] < hole) m[p] = 1;
+    comp(1); for (let p = 0; p < N; p += 1) if (m[p] && sizes[lab[p]] < minIsland) m[p] = 0;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+    for (let p = 0; p < N; p += 1) { if (!m[p]) continue; const nb = (m[p - 1] + m[p + 1] + m[p - W] + m[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(255 * (0.45 + 0.55 * nb))], p * 4); n += 1; }
+    g.putImageData(im, 0, 0); return { png: out(c), pixels: n };
+  }
   // Cosmetic-specific extraction: the registered edit's own pixels inside
   // hand-annotated rectangles (r = corner radius) plus pixels of one material
   // (rule: navy strap) inside a box. Nothing else of the edit enters the
@@ -1226,6 +1257,37 @@ function pageLibrary() {
     for (let p = 0; p < N; p += 1) { if (!m[p]) continue; const nb = (m[p - 1] + m[p + 1] + m[p - W] + m[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(rd[p * 4 + 3] * (0.5 + 0.5 * nb))], p * 4); n += 1; }
     g.putImageData(im, 0, 0);
     return { png: out(c), pixels: n };
+  }
+  // Podium medal on any outfit: the edit's silver/steel pixels that are new
+  // against the original inside the medal box, then only what is connected to
+  // the pendant (largest body) through the chain/ribbon. Re-render noise on the
+  // shirt or garment is never connected to it, so it is dropped.
+  async function medalCut(refSrc, regSrc, { box, diff = 45, chromaMax = 60, lumMin = 55, lumMax = 236, bridge = 3, minPendant = 250, exclude = [] }) {
+    const o = await pixels(refSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const od = o.im.data; const rd = r.im.data; const N = W * H;
+    const m = new Uint8Array(N);
+    for (let y = Math.floor(box.y0); y <= box.y1; y += 1) for (let x = Math.floor(box.x0); x <= box.x1; x += 1) {
+      const p = y * W + x; if (rd[p * 4 + 3] < 200) continue;
+      if (exclude.some((e) => ((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 <= 1)) continue;
+      const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B);
+      const d = Math.hypot(od[p * 4] - R, od[p * 4 + 1] - G, od[p * 4 + 2] - B);
+      if (d > diff && c <= chromaMax && lum >= lumMin && lum <= lumMax) m[p] = 1;
+    }
+    const dl = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) a[p] = 1; } };
+    const b = m.slice(); dl(b, bridge);
+    const lab = new Int32Array(N); const sizes = [0]; let nl = 0;
+    for (let s0 = 0; s0 < N; s0 += 1) { if (!b[s0] || lab[s0]) continue; nl += 1; let cnt = 0; const st = [s0]; lab[s0] = nl; while (st.length) { const q = st.pop(); cnt += 1; for (const t of [q - 1, q + 1, q - W, q + W]) if (t >= 0 && t < N && b[t] && !lab[t]) { lab[t] = nl; st.push(t); } } sizes.push(cnt); }
+    // The pendant: the component holding the most solid (eroded) pixels.
+    const e = m.slice(); for (let i = 0; i < 2; i += 1) { const c = e.slice(); for (let p = W; p < N - W; p += 1) e[p] = c[p] && c[p - 1] && c[p + 1] && c[p - W] && c[p + W] ? 1 : 0; }
+    const solid = new Map(); for (let p = 0; p < N; p += 1) if (e[p] && lab[p]) solid.set(lab[p], (solid.get(lab[p]) || 0) + 1);
+    let best = 0; let bn = 0; for (const [k, v] of solid) if (v > bn) { bn = v; best = k; }
+    const kept = new Uint8Array(N); if (best && bn >= minPendant * 0.2) for (let p = 0; p < N; p += 1) if (m[p] && lab[p] === best) kept[p] = 1;
+    // The pendant's face: enclosed gaps (the silver centre) belong to it.
+    { const l2 = new Int32Array(N); const sz = [0]; let k = 0; const edge = new Set();
+      for (let s0 = 0; s0 < N; s0 += 1) { if (kept[s0] || l2[s0]) continue; k += 1; let cnt = 0; const st = [s0]; l2[s0] = k; while (st.length) { const q = st.pop(); cnt += 1; const x = q % W; if (x === 0 || x === W - 1 || q < W || q >= N - W) edge.add(k); for (const t of [q - 1, q + 1, q - W, q + W]) if (t >= 0 && t < N && !kept[t] && !l2[t]) { l2[t] = k; st.push(t); } } sz.push(cnt); }
+      for (let p = 0; p < N; p += 1) if (!kept[p] && l2[p] && !edge.has(l2[p]) && sz[l2[p]] < 700 && rd[p * 4 + 3] > 200) { kept[p] = 1; m[p] = 1; } }
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+    if (best && bn >= minPendant * 0.2) for (let p = 0; p < N; p += 1) { if (!kept[p]) continue; const nb = (m[p - 1] + m[p + 1] + m[p - W] + m[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(255 * (0.5 + 0.5 * nb))], p * 4); n += 1; }
+    g.putImageData(im, 0, 0); return { png: out(c), pixels: n };
   }
   // Mean colour of the hair: dark, low-chroma pixels of the zone above `yMax`.
   async function hairMean(src, { zone, yMax }) {
@@ -1304,7 +1366,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

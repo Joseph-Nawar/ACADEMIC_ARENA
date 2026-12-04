@@ -69,13 +69,14 @@
   const swappedHair = (entry, config) => config.hair !== undefined && config.hair !== entry.native.hair && Boolean(entry.overlays?.hair?.[config.hair]);
   function overlayHidden(entry, config, field) {
     const native = entry.native;
-    if (field === "topColor") return (config.top ?? native.top) !== native.top || config.back === "cape";
+    if (field === "topColor") return (config.top ?? native.top) !== native.top || (config.back === "cape" && !entry.capeOver);
     if (field === "headwearColor") return (config.headwear ?? native.headwear) !== native.headwear;
     // The own-hair colourway is drawn only over the character's own hair.
     if (field === "hairColor") return swappedHair(entry, config);
     // A head-swap style replaces the character's own hair or headscarf.
     if (field === "hair" || field === "headwear") return !(config[field] !== native[field] && entry.overlays[field]?.[config[field]]);
-    if (field === "top") return config.back === "cape";
+    // A cloak (entry.capeOver) is worn over the outfit; Omar's and the individual coats replace it.
+    if (field === "top") return config.back === "cape" && !entry.capeOver;
     return false;
   }
 
@@ -161,14 +162,17 @@
     // A whole-body garment (entry.replaceTop) replaces the original body: the
     // old garment is not drawn at all, and the character's own head is its
     // own layer (or the worn style's head).
-    const body = entry.replaceTop && config.top !== entry.native.top && entry.overlays.top?.[config.top] && !overlayHidden(entry, config, "top") ? entry.overlays.top[config.top] : null;
+    // The individual Champion coat (entry.coatBody) is a whole-body garment too.
+    const coat = entry.coatBody && config.back === "cape" && entry.overlays.back?.cape ? entry.overlays.back.cape : null;
+    const body = coat || (entry.replaceTop && config.top !== entry.native.top && entry.overlays.top?.[config.top] && !overlayHidden(entry, config, "top") ? entry.overlays.top[config.top] : null);
     const out = [body || (swapped ? entry.body : entry.image)];
     if (entry.model === "overlay") {
       for (const [field, map] of Object.entries(entry.overlays)) {
-        if (field === "top" && body) { /* drawn as the base */ }
+        if ((field === "top" && body && !coat) || (field === "back" && coat)) { /* drawn as the base */ }
+        else if (field === "top" && coat) { /* the coat replaces the outfit */ }
         else if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
         // An outfit's colourway goes straight over the outfit.
-        if (field === "top" && !overlayHidden(entry, config, "top") && config.top !== entry.native.top && entry.topColours?.[config.top]?.[config.topColor]) out.push(entry.topColours[config.top][config.topColor]);
+        if (field === "top" && !coat && !overlayHidden(entry, config, "top") && config.top !== entry.native.top && entry.topColours?.[config.top]?.[config.topColor]) out.push(entry.topColours[config.top][config.topColor]);
         if (field === "top" && body && !swapped) out.push(entry.head);
         // A head-swap style's hair colour goes straight over its head.
         if (field === "hair" && swappedHair(entry, config) && entry.styleColours?.[config.hair]?.[config.hairColor]) out.push(entry.styleColours[config.hair][config.hairColor]);

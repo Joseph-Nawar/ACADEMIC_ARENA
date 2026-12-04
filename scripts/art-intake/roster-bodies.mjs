@@ -21,7 +21,7 @@ const root = path.resolve(import.meta.dirname, "../..");
 const IN = path.join(root, "art-intake/roster-171");
 const L = JSON.parse(readFileSync(path.join(root, "docs/design/roster-intake-ledger.json"), "utf8")).sources;
 const INDIVIDUAL = { blazer: "blazer", cardigan: "cardigan", "sage-hoodie": "hoodie" };
-const REWARD = { "elite-varsity": "varsity" };
+const REWARD = { "elite-varsity": "varsity", "champion-coat": "coat" };
 // How far down (in d below the chin) the edit's own hair is taken off its
 // body. A combined look carries a new hairstyle that can fall over the
 // shoulder (Mira's braids); the generic depth stops at the mouth.
@@ -59,7 +59,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeDataUrl(path.join(out, "head.png"), own.head);
     // The original outfit's body, for other hairstyles: the old hair removed as deep as the replaced outfits.
     if (dd) writeDataUrl(path.join(out, "body.png"), (await cv.call("headSwap", original, original, { ...r, oldHairTo: Math.round(g.chin + dd * g.d), oldHairFade: 0, hairRef, hairTol: 75, hairLum: 150, hairClose: 3, keep: PROTECT[key] || [] })).body);
-    for (const value of [...(OUTFITS[key] || []), "varsity"]) {
+    for (const value of [...(OUTFITS[key] || []), "varsity", "coat"]) {
       const src = garmentSource(key, value); if (!src) { console.log(`${key} ${value}: no source`); continue; }
       const edit = dataUrl(src);
       const depth = BODY_HAIR_DEPTH[key]; const res = await cv.call("headSwap", edit, edit, depth ? { ...r, oldHairTo: Math.round(g.chin + depth * g.d), oldHairFade: 0, hairRef, hairTol: 45, keep: PROTECT[key] || [] } : r);
