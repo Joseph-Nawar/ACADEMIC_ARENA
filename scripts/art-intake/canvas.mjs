@@ -651,7 +651,7 @@ function pageLibrary() {
   // first colour-matched to the reference on unchanged pixels, so a re-render's
   // lighting shift is not mistaken for the accessory. Small islands (noise from
   // redrawn curls or skin) are dropped; the edge is feathered by the delta.
-  async function deltaLayer(refSrc, registeredSrc, maskSrc, { threshold = 48, soft = 14, minIsland = 40, grow = 1, keepAlpha = true, box, fillHoles = false, require, include } = {}) {
+  async function deltaLayer(refSrc, registeredSrc, maskSrc, { threshold = 48, soft = 14, minIsland = 40, grow = 1, keepAlpha = true, box, fillHoles = false, require, include, open = 0 } = {}) {
     const o = await pixels(refSrc); const r = await pixels(registeredSrc); const m = maskSrc ? await pixels(maskSrc) : null;
     const W = o.W; const H = o.H; const od = o.im.data; const rd = r.im.data;
     const inMask = (p) => (!m || m.im.data[p * 4] > 127) && (!box || ((p % W) >= box.x0 * W && (p % W) <= box.x1 * W && Math.floor(p / W) >= box.y0 * H && Math.floor(p / W) <= box.y1 * H));
@@ -683,6 +683,19 @@ function pageLibrary() {
       const comp = []; stack.push(s); seen[s] = 1;
       while (stack.length) { const p = stack.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && !seen[q] && a[q] > 0.5) { seen[q] = 1; stack.push(q); } }
       if (comp.length < minIsland) for (const p of comp) a[p] = 0;
+    }
+    // Opening (accessories): re-render noise is thin outlines, an object is a
+    // body. Erode `open` px, dilate back, and keep only what stays connected.
+    if (open) {
+      let b = new Uint8Array(W * H); for (let p = 0; p < W * H; p += 1) b[p] = a[p] > 0.5 ? 1 : 0;
+      for (let i = 0; i < open; i += 1) { const c = b.slice(); for (let p = W; p < W * H - W; p += 1) b[p] = c[p] && c[p - 1] && c[p + 1] && c[p - W] && c[p + W] ? 1 : 0; }
+      for (let i = 0; i < open + 1; i += 1) { const c = b.slice(); for (let p = W; p < W * H - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) b[p] = 1; }
+      for (let p = 0; p < W * H; p += 1) if (!b[p]) a[p] = 0;
+      // Small bodies that remain are noise too.
+      const seen2 = new Uint8Array(W * H); const st2 = [];
+      for (let s0 = 0; s0 < W * H; s0 += 1) { if (seen2[s0] || a[s0] <= 0.5) continue; const comp = []; st2.push(s0); seen2[s0] = 1;
+        while (st2.length) { const p = st2.pop(); comp.push(p); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < W * H && !seen2[q] && a[q] > 0.5) { seen2[q] = 1; st2.push(q); } }
+        if (comp.length < minIsland) for (const p of comp) a[p] = 0; }
     }
     // Close pinholes inside the accessory (grow then keep original soft edge).
     for (let pass = 0; pass < grow; pass += 1) { const c = a.slice(); for (let p = W; p < W * H - W; p += 1) { const nb = [c[p - 1], c[p + 1], c[p - W], c[p + W]]; if (nb.filter((v) => v > 0.6).length >= 3) a[p] = Math.max(c[p], Math.min(...nb.filter((v) => v > 0.6))); } }
@@ -773,6 +786,22 @@ function pageLibrary() {
     // Keep the soft edge next to the component.
     for (let p = 0; p < W * H; p += 1) if (!keep[p] && !(keep[p - 1] || keep[p + 1] || keep[p - W] || keep[p + W])) d[p * 4 + 3] = 0;
     g.putImageData(im, 0, 0); return out(c);
+  }
+  // Drops disconnected fragments: components (gaps of `bridge` px joined) smaller
+  // than `frac` of the largest, or under `minPx`, lose their alpha. Extraction
+  // specks and stray strands, never a second real part such as a bun.
+  async function despeckle(src, { bridge = 2, frac = 0.03, minPx = 150 } = {}) {
+    const { c, g, W, H, im } = await pixels(src); const d = im.data; const N = W * H;
+    const on = new Uint8Array(N); for (let p = 0; p < N; p += 1) on[p] = d[p * 4 + 3] > 40 ? 1 : 0;
+    const m = on.slice();
+    for (let i = 0; i < bridge; i += 1) { const k = m.slice(); for (let p = W; p < N - W; p += 1) if (!k[p] && (k[p - 1] || k[p + 1] || k[p - W] || k[p + W])) m[p] = 1; }
+    const lab = new Int32Array(N); const sizes = [0]; let n = 0;
+    for (let s0 = 0; s0 < N; s0 += 1) { if (!m[s0] || lab[s0]) continue; n += 1; let cnt = 0; const st = [s0]; lab[s0] = n;
+      while (st.length) { const q = st.pop(); cnt += 1; for (const r of [q - 1, q + 1, q - W, q + W]) if (r >= 0 && r < N && m[r] && !lab[r]) { lab[r] = n; st.push(r); } }
+      sizes.push(cnt); }
+    const big = Math.max(...sizes); let removed = 0;
+    for (let p = 0; p < N; p += 1) if (lab[p] && sizes[lab[p]] < Math.max(big * frac, minPx) && d[p * 4 + 3]) { d[p * 4 + 3] = 0; removed += 1; }
+    g.putImageData(im, 0, 0); return { url: out(c), removed };
   }
   // Keeps only pixels matching one of the material rules (navy cloth, gold
   // embroidery); drops attached hair strands of another colour.
@@ -1130,7 +1159,85 @@ function pageLibrary() {
     g.putImageData(im, 0, 0);
     return { png: out(c), pixels: n };
   }
-  async function headSwap(origSrc, regSrc, { zone, face, neck, feather = 7, threshold = 40, hairChroma = 55, hairTo = 418, oldHairTo = 0, oldHairFade = 0, speck = 400 }) {
+  // Cosmetic-specific extraction: the registered edit's own pixels inside
+  // hand-annotated rectangles (r = corner radius) plus pixels of one material
+  // (rule: navy strap) inside a box. Nothing else of the edit enters the
+  // layer, so an accessory can never carry clothing or outline noise.
+  async function cutout(regSrc, { rects = [], ellipses = [], material = null, open = 1, minIsland = 60 }) {
+    const r = await pixels(regSrc); const W = r.W; const H = r.H; const rd = r.im.data; const N = W * H;
+    const a = new Float32Array(N);
+    for (const q of rects) for (let y = Math.floor(q.y0); y <= Math.ceil(q.y1); y += 1) for (let x = Math.floor(q.x0); x <= Math.ceil(q.x1); x += 1) {
+      const rr = q.r || 0; const cx = Math.max(q.x0 + rr, Math.min(q.x1 - rr, x)); const cy = Math.max(q.y0 + rr, Math.min(q.y1 - rr, y));
+      if (Math.hypot(x - cx, y - cy) <= rr + 0.5) a[y * W + x] = 1;
+    }
+    // Ellipses: `all` takes every pixel (the inside of a cup); otherwise only
+    // dark neutral pixels (its rim, a band), so skin and garment never enter.
+    for (const e of ellipses) for (let y = Math.max(0, Math.floor(e.cy - e.ry)); y <= Math.min(H - 1, Math.ceil(e.cy + e.ry)); y += 1) for (let x = Math.max(0, Math.floor(e.cx - e.rx)); x <= Math.min(W - 1, Math.ceil(e.cx + e.rx)); x += 1) {
+      if (((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 > 1) continue;
+      const p = y * W + x; const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B);
+      if (e.all || (lum < (e.lumMax ?? 120) && c < (e.chromaMax ?? 50))) a[p] = 1;
+    }
+    if (material) {
+      const b = new Uint8Array(N);
+      for (let y = Math.floor(material.box.y0); y <= material.box.y1; y += 1) for (let x = Math.floor(material.box.x0); x <= material.box.x1; x += 1) {
+        const p = y * W + x; const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2];
+        if (rd[p * 4 + 3] > 200 && B > R + (material.bOverR ?? 35) && B > G + (material.bOverG ?? 25) && R + G + B < (material.sumMax ?? 330)) b[p] = 1;
+      }
+      for (let i = 0; i < open; i += 1) { const c = b.slice(); for (let p = W; p < N - W; p += 1) b[p] = c[p] && c[p - 1] && c[p + 1] ? 1 : 0; }
+      for (let i = 0; i < open + 1; i += 1) { const c = b.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) b[p] = 1; }
+      const seen = new Uint8Array(N);
+      for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !b[s0]) continue; const comp = [s0]; seen[s0] = 1;
+        for (let i = 0; i < comp.length; i += 1) { const p = comp[i]; for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && b[q]) { seen[q] = 1; comp.push(q); } }
+        if (comp.length >= minIsland) for (const p of comp) a[p] = 1; }
+    }
+    // One pixel of feathering on the edge.
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+    for (let p = 0; p < N; p += 1) { if (!a[p] || rd[p * 4 + 3] < 24) continue; const nb = (a[p - 1] + a[p + 1] + a[p - W] + a[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(rd[p * 4 + 3] * (0.5 + 0.5 * nb))], p * 4); n += 1; }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), pixels: n };
+  }
+  // A solid dark object (headphone cups) added over a character: the edit's
+  // dark or silver-neutral pixels that are NOT in the original, inside a box;
+  // closed (the silver rings and highlights), holes filled, small bodies and
+  // thin outlines dropped.
+  async function solidObject(refSrc, regSrc, { box, diff = 50, darkMax = 115, silverMax = 205, chromaMax = 48, close = 5, open = 3, minIsland = 300, exclude = [], keep = 2 }) {
+    const o = await pixels(refSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const od = o.im.data; const rd = r.im.data; const N = W * H;
+    let m = new Uint8Array(N);
+    for (let y = Math.floor(box.y0); y <= box.y1; y += 1) for (let x = Math.floor(box.x0); x <= box.x1; x += 1) {
+      const p = y * W + x; if (rd[p * 4 + 3] < 200) continue;
+      if (exclude.some((e) => ((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 <= 1)) continue;
+      const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B);
+      const d = Math.hypot(od[p * 4] - R, od[p * 4 + 1] - G, od[p * 4 + 2] - B) * (od[p * 4 + 3] / 255) + (255 - od[p * 4 + 3]) * 0.9;
+      if (d > diff && c <= chromaMax && lum <= silverMax) m[p] = 1;
+    }
+    const dil = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) a[p] = 1; } };
+    const ero = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) a[p] = c[p] && c[p - 1] && c[p + 1] && c[p - W] && c[p + W] ? 1 : 0; } };
+    dil(m, close); ero(m, close);
+    ero(m, open); dil(m, open);
+    const seen = new Uint8Array(N); const comps = [];
+    for (let s0 = 0; s0 < N; s0 += 1) { if (seen[s0] || !m[s0]) continue; const comp = [s0]; seen[s0] = 1;
+      for (let i = 0; i < comp.length; i += 1) { const p = comp[i]; for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !seen[q] && m[q]) { seen[q] = 1; comp.push(q); } }
+      comps.push(comp); }
+    // The cups are the largest bodies: keep the `keep` largest (and any at least 60 % of the smallest kept).
+    comps.sort((x, y) => y.length - x.length);
+    const floor = Math.max(minIsland, (comps[Math.min(keep, comps.length) - 1]?.length || 0) * 0.6);
+    m = new Uint8Array(N); for (const comp of comps) if (comp.length >= floor) for (const p of comp) m[p] = 1;
+    const [c, g] = canvas(W, H); const im = g.createImageData(W, H); let n = 0;
+    for (let p = 0; p < N; p += 1) { if (!m[p]) continue; const nb = (m[p - 1] + m[p + 1] + m[p - W] + m[p + W]) / 4; im.data.set([rd[p * 4], rd[p * 4 + 1], rd[p * 4 + 2], Math.round(rd[p * 4 + 3] * (0.5 + 0.5 * nb))], p * 4); n += 1; }
+    g.putImageData(im, 0, 0);
+    return { png: out(c), pixels: n };
+  }
+  // Mean colour of the hair: dark, low-chroma pixels of the zone above `yMax`.
+  async function hairMean(src, { zone, yMax }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0; const sum = [0, 0, 0];
+    for (let y = 0; y < Math.min(o.H, yMax); y += 1) for (let x = 0; x < W; x += 1) {
+      if (((x - zone.cx) / zone.rx) ** 2 + ((y - zone.cy) / zone.ry) ** 2 > 1) continue;
+      const p = y * W + x; if (d[p * 4 + 3] < 230) continue; const R = d[p * 4]; const G = d[p * 4 + 1]; const B = d[p * 4 + 2];
+      if (0.3 * R + 0.59 * G + 0.11 * B < 100 && Math.max(R, G, B) - Math.min(R, G, B) < 60) { sum[0] += R; sum[1] += G; sum[2] += B; n += 1; }
+    }
+    return n ? sum.map((v) => Math.round(v / n)) : null;
+  }
+  async function headSwap(origSrc, regSrc, { zone, face, neck, feather = 7, threshold = 40, hairChroma = 55, hairTo = 418, oldHairTo = 0, oldHairFade = 0, speck = 400, hairRef = null, hairTol = 60, keep = [], hairLum = 125, hairClose = 0 }) {
     const o = await pixels(origSrc); const r = await pixels(regSrc); const W = o.W; const H = o.H; const N = W * H; const od = o.im.data; const rd = r.im.data;
     const inE = (z, x, y) => ((x - z.cx) / z.rx) ** 2 + ((y - z.cy) / z.ry) ** 2 <= 1;
     const inR = (x, y) => inE(zone, x, y) || inE(face, x, y) || (neck.rx ? inE(neck, x, y) : x >= neck.x0 && x <= neck.x1 && y >= neck.y0 && y <= neck.y1);
@@ -1145,10 +1252,18 @@ function pageLibrary() {
     // `hairTo` (the chin) a head's hair is followed outward from the region,
     // in the edit, so the new style stays whole past the zone (it covers what
     // is under it). Below it, only changed hair (front hair).
-    const hairAt = (d, p) => { const R = d[p * 4]; const G = d[p * 4 + 1]; const B = d[p * 4 + 2]; const l = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B); return d[p * 4 + 3] > 60 && l < 125 && c < 110; };
+    const hairAt = (d, p) => { const R = d[p * 4]; const G = d[p * 4 + 1]; const B = d[p * 4 + 2]; const l = 0.3 * R + 0.59 * G + 0.11 * B; const c = Math.max(R, G, B) - Math.min(R, G, B); return d[p * 4 + 3] > 60 && l < hairLum && c < 110 && !(keep.length && keep.some((e) => (((p % W) - e.cx) / e.rx) ** 2 + ((((p / W) | 0) - e.cy) / e.ry) ** 2 <= 1)) && (!hairRef || (Math.hypot(R - hairRef[0], G - hairRef[1], B - hairRef[2]) < hairTol && R >= G - 3 && G >= B - 3 && R - B <= 45)); };
     const grow = (pred) => { const m = new Uint8Array(N); const st = []; for (let p = 0; p < N; p += 1) if (reg[p]) st.push(p);
       while (st.length) { const p = st.pop(); for (const q of [p - 1, p + 1, p - W, p + W]) if (q >= 0 && q < N && !reg[q] && !m[q] && pred(q)) { m[q] = 1; st.push(q); } } return m; };
     const hair = grow((q) => ((q / W) | 0) < hairTo ? hairAt(rd, q) : hairy(q));
+    // Closing: hair is one solid mass (highlights and gaps between locks join it).
+    if (hairClose) {
+      const dl = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) a[p] = 1; } };
+      const er = (a, n) => { for (let i = 0; i < n; i += 1) { const c = a.slice(); for (let p = W; p < N - W; p += 1) a[p] = c[p] && c[p - 1] && c[p + 1] && c[p - W] && c[p + W] ? 1 : 0; } };
+      dl(hair, hairClose); er(hair, hairClose);
+      // Closing may only add pixels the edit actually draws, never garment or skin far from hair.
+      for (let p = 0; p < N; p += 1) if (hair[p] && (rd[p * 4 + 3] < 60 || reg[p])) hair[p] = 0;
+    }
     // The original's hair just outside the zone, above `oldHairTo` (eye
     // level: long hair below it stays), is taken off the body, 2 px wider so
     // no light edge is left (0 = keep, for headscarves).
@@ -1189,7 +1304,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

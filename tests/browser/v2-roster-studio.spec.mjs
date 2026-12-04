@@ -117,8 +117,9 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
       const sections = await page.locator("#v2-options .v2-section").count();
       for (let sec = 0; sec < sections; sec += 1) {
         const grid = page.locator("#v2-options .v2-section").nth(sec).locator(".v2-grid button");
-        const buttons = await grid.evaluateAll((nodes) => nodes.map((node, i) => ({ i, label: node.getAttribute("aria-label"), disabled: node.getAttribute("aria-disabled") === "true" })));
-        const neutral = buttons.find((entry) => /^(None|Backpack)/u.test(entry.label));
+        const buttons = await grid.evaluateAll((nodes) => nodes.map((node, i) => ({ i, label: node.getAttribute("aria-label"), disabled: node.getAttribute("aria-disabled") === "true", pressed: node.getAttribute("aria-pressed") === "true" })));
+        // The neutral option is what is worn when the section opens (None, or the native bag).
+        const neutral = buttons.find((entry) => entry.pressed) || buttons.find((entry) => /^(None|Backpack)/u.test(entry.label));
         for (const b of buttons) {
           if (b.disabled || b === neutral) continue;
           await grid.nth(b.i).click();

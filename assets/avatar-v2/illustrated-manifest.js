@@ -441,6 +441,8 @@
       },
       "portraitImage": "avatar-v2/illustrated/mariam/portrait.webp",
       "body": "avatar-v2/illustrated/mariam/body.webp",
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/mariam/head.webp",
       "topColours": {
         "hoodie": {
           "c02": "avatar-v2/illustrated/mariam/top-hoodie.c02.webp",
@@ -852,11 +854,6 @@
         "back": {
           "cape": "avatar-v2/illustrated/nour2/back-cape.webp"
         },
-        "hair": {
-          "braids": "avatar-v2/illustrated/nour2/hair-braids.webp",
-          "bun": "avatar-v2/illustrated/nour2/hair-bun.webp",
-          "ponytail": "avatar-v2/illustrated/nour2/hair-ponytail.webp"
-        },
         "hairColor": {
           "h03": "avatar-v2/illustrated/nour2/haircolor-h03.webp",
           "h04": "avatar-v2/illustrated/nour2/haircolor-h04.webp",
@@ -870,7 +867,8 @@
           "lanyard": "avatar-v2/illustrated/nour2/neck-lanyard.webp"
         }
       },
-      "body": "avatar-v2/illustrated/nour2/body.webp",
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/nour2/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/nour2/top-hoodie.c06.webp",
@@ -878,29 +876,6 @@
           "c11": "avatar-v2/illustrated/nour2/top-hoodie.c11.webp",
           "c13": "avatar-v2/illustrated/nour2/top-hoodie.c13.webp",
           "c14": "avatar-v2/illustrated/nour2/top-hoodie.c14.webp"
-        }
-      },
-      "styleColours": {
-        "braids": {
-          "h03": "avatar-v2/illustrated/nour2/hair-braids.h03.webp",
-          "h04": "avatar-v2/illustrated/nour2/hair-braids.h04.webp",
-          "h05": "avatar-v2/illustrated/nour2/hair-braids.h05.webp",
-          "h06": "avatar-v2/illustrated/nour2/hair-braids.h06.webp",
-          "h07": "avatar-v2/illustrated/nour2/hair-braids.h07.webp"
-        },
-        "bun": {
-          "h03": "avatar-v2/illustrated/nour2/hair-bun.h03.webp",
-          "h04": "avatar-v2/illustrated/nour2/hair-bun.h04.webp",
-          "h05": "avatar-v2/illustrated/nour2/hair-bun.h05.webp",
-          "h06": "avatar-v2/illustrated/nour2/hair-bun.h06.webp",
-          "h07": "avatar-v2/illustrated/nour2/hair-bun.h07.webp"
-        },
-        "ponytail": {
-          "h03": "avatar-v2/illustrated/nour2/hair-ponytail.h03.webp",
-          "h04": "avatar-v2/illustrated/nour2/hair-ponytail.h04.webp",
-          "h05": "avatar-v2/illustrated/nour2/hair-ponytail.h05.webp",
-          "h06": "avatar-v2/illustrated/nour2/hair-ponytail.h06.webp",
-          "h07": "avatar-v2/illustrated/nour2/hair-ponytail.h07.webp"
         }
       },
       "extras": {
@@ -1608,10 +1583,6 @@
         "back": {
           "cape": "avatar-v2/illustrated/mira/back-cape.webp"
         },
-        "hair": {
-          "braids": "avatar-v2/illustrated/mira/hair-braids.webp",
-          "wavylong": "avatar-v2/illustrated/mira/hair-wavylong.webp"
-        },
         "hairColor": {
           "h01": "avatar-v2/illustrated/mira/haircolor-h01.webp",
           "h04": "avatar-v2/illustrated/mira/haircolor-h04.webp",
@@ -1626,7 +1597,8 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/mira/portrait.webp",
-      "body": "avatar-v2/illustrated/mira/body.webp",
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/mira/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/mira/top-hoodie.c06.webp",
@@ -1641,22 +1613,6 @@
           "c10": "avatar-v2/illustrated/mira/top-sweater.c10.webp",
           "c13": "avatar-v2/illustrated/mira/top-sweater.c13.webp",
           "c15": "avatar-v2/illustrated/mira/top-sweater.c15.webp"
-        }
-      },
-      "styleColours": {
-        "braids": {
-          "h01": "avatar-v2/illustrated/mira/hair-braids.h01.webp",
-          "h04": "avatar-v2/illustrated/mira/hair-braids.h04.webp",
-          "h05": "avatar-v2/illustrated/mira/hair-braids.h05.webp",
-          "h06": "avatar-v2/illustrated/mira/hair-braids.h06.webp",
-          "h07": "avatar-v2/illustrated/mira/hair-braids.h07.webp"
-        },
-        "wavylong": {
-          "h01": "avatar-v2/illustrated/mira/hair-wavylong.h01.webp",
-          "h04": "avatar-v2/illustrated/mira/hair-wavylong.h04.webp",
-          "h05": "avatar-v2/illustrated/mira/hair-wavylong.h05.webp",
-          "h06": "avatar-v2/illustrated/mira/hair-wavylong.h06.webp",
-          "h07": "avatar-v2/illustrated/mira/hair-wavylong.h07.webp"
         }
       },
       "extras": {

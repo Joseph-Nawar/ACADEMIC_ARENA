@@ -144,6 +144,28 @@ const sheets = {
     }
     return { cols: 4, size: 330, cells };
   },
+  // Full audit of one character through the renderer: PICK="mira". Own look,
+  // each hairstyle, each outfit, every hairstyle x outfit pair, each accessory
+  // (on two outfits), each reward, and a few multi-category combinations.
+  audit: () => {
+    const cells = [];
+    const character = (process.env.PICK || "mira").split(",")[0];
+    const own = { ...look({}), ...I.nativeLook(character), character, backdrop: "paper", sticker: "none" };
+    const ok = (field, cfg = own) => C.fields[field].values.filter((v) => v !== "none" && I.fit(character, field, v, cfg) === "fits");
+    const add = (text, cfg) => cells.push({ text: `${character} ${text}`, config: cfg });
+    add("own", own);
+    const hairField = ok("headwear").some((v) => ["wrap", "sport", "draped", "khimar", "turban"].includes(v)) || ["wrap", "sport", "draped", "khimar", "turban"].includes(own.headwear) ? "headwear" : "hair";
+    const styles = hairField === "hair" ? ok("hair").filter((v) => v !== own.hair) : ok("headwear").filter((v) => ["wrap", "sport", "draped", "khimar", "turban"].includes(v) && v !== own.headwear);
+    const tops = ok("top").filter((v) => v !== own.top && !["varsity", "podiumjacket"].includes(v));
+    for (const v of styles) add(`${hairField}.${v}`, { ...own, [hairField]: v });
+    for (const t of tops) add(`top.${t}`, { ...own, top: t });
+    for (const v of styles) for (const t of tops) add(`${v} + ${t}`, { ...own, [hairField]: v, top: t });
+    const cfgs = [own, { ...own, top: tops[0] || own.top }];
+    for (const field of ["neck", "glasses", "earrings"]) for (const v of ok(field)) for (const cfg of cfgs) if (v !== own[field]) add(`${field}.${v} on ${cfg.top}`, { ...cfg, [field]: v });
+    for (const [field, v] of [["top", "varsity"], ["top", "podiumjacket"], ["back", "cape"], ["neck", "medal"], ["neck", "elitepin"], ["headwear", "laurel"], ["headwear", "eliteband"]]) for (const cfg of [own, { ...own, top: tops[0] || own.top }]) if (I.fit(character, field, v, cfg) === "fits" && !(cfg !== own && field === "top")) add(`${field}.${v}${cfg !== own ? " on " + cfg.top : ""}`, { ...cfg, [field]: v });
+    if (styles[0] && tops[0]) { const n = ok("neck").find((v) => v !== own.neck); add("combo", { ...own, [hairField]: styles[0], top: tops[0], ...(n ? { neck: n } : {}), hairColor: ok("hairColor", { ...own, [hairField]: styles[0] }).at(-1) || own.hairColor }); }
+    return { cols: 6, size: 330, cells };
+  },
   "roster-styles-heads": () => {
     const cells = [];
     for (const [character, entry] of Object.entries(M.bases)) {

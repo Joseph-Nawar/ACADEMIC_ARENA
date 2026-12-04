@@ -14,6 +14,7 @@ import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { ACCEPTED as ROSTER_FITS, OUT as ROSTER_DIR } from "./roster-fit.mjs";
 import { ROSTER_COLOURS, TOP_COLOURS, SCARF_COLOURS } from "./roster-colours.mjs";
 import { hairColourways } from "./roster-haircolours.mjs";
+import { REPLACED } from "./roster-bodies.mjs";
 import { SCARF as SCARF_KEYS } from "./roster-geometry.mjs";
 import { REWARDS as ROSTER_REWARDS_ONLY, OUTFITS as ROSTER_OUTFITS, ACCESSORIES as ROSTER_ACCESSORIES, OUTFIT_COLOURS, STYLES as ROSTER_STYLES_ALL, STYLES_HELD, HAIR_COLOUR_HELD } from "./roster-accepted.mjs";
 // Styles held after inspection are not shipped.
@@ -262,6 +263,12 @@ for (const key of C.bases) {
         entry.overlays[field][value] = await save(rel, src, { quality });
         if (files.at(-1).bytes <= 40 * 1024) break;
       }
+    }
+    // Whole-body garments (roster-bodies.mjs): the garment layer replaces the
+    // original body, and the character's own head is a layer of its own.
+    if (REPLACED.includes(key) && entry.overlays.top) {
+      entry.replaceTop = true;
+      entry.head = await save(`${key}/head.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, "head.png")), { quality: 0.85 });
     }
     // Outfit colourways, drawn over their outfit.
     for (const top of ROSTER_OUTFITS[key] || []) {

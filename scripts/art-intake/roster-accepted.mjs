@@ -55,6 +55,11 @@ export const STYLES_HELD = {
   "leo/hair.bun": "a straight cut through the hair at the hat brim, left side",
   "kofi/hair.fade": "his own shoulder-length locs stay below the fade (reads as a different, mixed style)",
   "kofi/hair.afro": "his own locs hang below the afro (seen in the app on the podium, 2026-12-03)",
+  "nour2/hair.braids": "her own long waves cover the left shoulder: removal leaves a ragged edge and stray specks beside the headphones",
+  "nour2/hair.ponytail": "her own long waves cover the left shoulder: removal leaves a ragged edge and stray specks beside the headphones",
+  "nour2/hair.bun": "her own long waves cover the left shoulder: removal leaves a ragged edge and stray specks beside the headphones",
+  "mira/hair.braids": "her own curls cover the shoulders: removing them leaves white cut lines and leaf-green remnants at the shoulder line (no clean body underneath)",
+  "mira/hair.wavylong": "her own curls cover the shoulders: removing them leaves white cut lines at the shoulder line (no clean body underneath)",
   "mira/hair.puff": "her own curls stay at the sides below the puff with a soft cut",
   "ines/hair.bun": "her own braids stay below the bun with a visible soft cut",
 };
