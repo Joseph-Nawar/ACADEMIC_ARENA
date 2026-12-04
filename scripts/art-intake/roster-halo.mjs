@@ -54,7 +54,7 @@ for (const key of process.argv.slice(2)) {
   if (r.pixels) { writeDataUrl(f, r.png); console.log(key, "head hand", r.pixels, "px"); }
 }
 // Strands of the edit's hair that float beside the head in a garment layer.
-const FLOAT = { jude: 1.4, leo: 1.2 };
+const FLOAT = { jude: 1.4, leo: 1.2, tobi: 1.1 };
 const HAIRTONE = ["jude"];
 for (const key of process.argv.slice(2)) {
   if (!FLOAT[key]) continue;
@@ -101,5 +101,13 @@ for (const key of process.argv.slice(2)) {
     const r = await cv.call("dropTone", dataUrl(path.join(dir, f)), TONE[key]);
     if (r.pixels) { writeDataUrl(path.join(dir, f), r.png); console.log(key, f, "scarf tail", r.pixels, "px"); }
   }
+}
+// A remnant of the original afro on the body, above the hood (absolute pixels of the 418 frame).
+const REMNANT = { tobi: { x0: 110, x1: 200, y0: 100, y1: 133 } };
+for (const key of process.argv.slice(2)) {
+  if (!REMNANT[key]) continue;
+  const f = path.join(IN, "overlays", key, "body.png");
+  const r = await cv.call("clearBox", dataUrl(f), REMNANT[key]);
+  if (r.pixels) { writeDataUrl(f, r.png); console.log(key, "body remnant", r.pixels, "px"); }
 }
 await cv.close();
