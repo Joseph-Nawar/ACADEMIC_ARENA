@@ -1165,13 +1165,13 @@ function pageLibrary() {
   // outfit. Tiny holes are filled, small islands dropped, the edge feathered.
   async function capeCut(regSrc, { exclude = [], minIsland = 700, hole = 160, grow = 5, maroon = {} }) {
     const r = await pixels(regSrc); const W = r.W; const H = r.H; const rd = r.im.data; const N = W * H;
-    const mr = { rMin: 45, rOverG: 2.0, rOverB: 1.3, lumMax: 150, ...maroon };
+    const mr = { rMin: 45, rOverG: 2.0, rOverB: 1.3, lumMax: 150, bOverG: 0, ...maroon };
     const inEx = (x, y) => exclude.some((e) => e.rx ? ((x - e.cx) / e.rx) ** 2 + ((y - e.cy) / e.ry) ** 2 <= 1 : x >= e.x0 && x <= e.x1 && y >= e.y0 && y <= e.y1);
     const m = new Uint8Array(N); const gold = new Uint8Array(N);
     for (let p = 0; p < N; p += 1) {
       if (rd[p * 4 + 3] < 200) continue; const x = p % W; const y = (p / W) | 0; if (inEx(x, y)) continue;
       const R = rd[p * 4]; const G = rd[p * 4 + 1]; const B = rd[p * 4 + 2]; const lum = 0.3 * R + 0.59 * G + 0.11 * B;
-      if (R >= mr.rMin && R > G * mr.rOverG && R > B * mr.rOverB && lum < mr.lumMax) m[p] = 1;
+      if (R >= mr.rMin && R > G * mr.rOverG && R > B * mr.rOverB && lum < mr.lumMax && B >= G * mr.bOverG) m[p] = 1;
       else if (R > 120 && G > 80 && B < G * 0.68 && R >= G * 0.95) gold[p] = 1;
     }
     const near = m.slice(); for (let i = 0; i < grow; i += 1) { const c = near.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) near[p] = 1; }
@@ -1341,6 +1341,108 @@ function pageLibrary() {
       if (Math.hypot(d[p] - ref[0], d[p + 1] - ref[1], d[p + 2] - ref[2]) < tol || (darkLum && lum < darkLum)) { d[p + 3] = 0; n += 1; } }
     o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
   }
+  // Head layers carry a little of the original garment's collar below the jaw:
+  // below y0, anything that is not skin-hued (weakly saturated or off-hue) goes.
+  async function dropNonSkin(src, { y0 }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0;
+    for (let y = Math.floor(y0); y < o.H; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (d[p + 3] === 0) continue;
+      const r = d[p]; const g = d[p + 1]; const b = d[p + 2]; const mx = Math.max(r, g, b); const mn = Math.min(r, g, b);
+      const skin = 0.3 * r + 0.59 * g + 0.11 * b > 85 && r >= g && g >= b && (mx - mn) / (mx || 1) > 0.22 && (g - b) / (r - b + 1) > 0.15 && (g - b) / (r - b + 1) < 0.85;
+      if (!skin) { d[p + 3] = 0; n += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // An enclosed pale pocket the original cut-out left (cream wash between a raised
+  // hand and the head): flood from a seed inside a fractional box, same-colour pixels only.
+  async function dropPocket(src, { seed, box, tol = 22, fringe = 1 }) {
+    const o = await pixels(src); const W = o.W; const H = o.H; const d = o.im.data; const N = W * H;
+    const x0 = Math.floor(box.fx0 * W); const x1 = Math.ceil(box.fx1 * W); const y0 = Math.floor(box.fy0 * H); const y1 = Math.ceil(box.fy1 * H);
+    const sp = (Math.round(seed.fy * H) * W + Math.round(seed.fx * W)) * 4; const ref = [d[sp], d[sp + 1], d[sp + 2]];
+    const ok = (p) => { const x = p % W; const y = (p - x) / W; if (x < x0 || x > x1 || y < y0 || y > y1 || d[p * 4 + 3] < 20) return false; return Math.hypot(d[p * 4] - ref[0], d[p * 4 + 1] - ref[1], d[p * 4 + 2] - ref[2]) < tol; };
+    const gone = new Uint8Array(N); const q = [Math.round(seed.fy * H) * W + Math.round(seed.fx * W)]; gone[q[0]] = 1; let n = 0;
+    while (q.length) { const p = q.pop(); n += 1; for (const t of [p - 1, p + 1, p - W, p + W]) if (t > 0 && t < N && !gone[t] && ok(t)) { gone[t] = 1; q.push(t); } }
+    for (let i = 0; i < fringe; i += 1) { const c = gone.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && d[p * 4 + 3] > 0 && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) { const x = p % W; const y = (p - x) / W; if (x < x0 || x > x1 || y < y0 || y > y1) continue; const lum = 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2]; if (lum > 150) gone[p] = 1; } }
+    for (let p = 0; p < N; p += 1) if (gone[p]) d[p * 4 + 3] = 0;
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // Fringe of the garment the edit replaced: pixels within `rim` px of the layer's
+  // transparent edge that still have the previous garment's colour (sampled from the
+  // original at fractional points) are removed.
+  async function rimDrop(src, origSrc, { pts, tol = 60, rim = 5 }) {
+    const o = await pixels(src); const r = await pixels(origSrc); const W = o.W; const H = o.H; const N = W * H; const d = o.im.data;
+    const refs = pts.map((q) => { const p = (Math.round(q.fy * r.H) * r.W + Math.round(q.fx * r.W)) * 4; return [r.im.data[p], r.im.data[p + 1], r.im.data[p + 2]]; });
+    const near = (p) => refs.some((c) => Math.hypot(d[p * 4] - c[0], d[p * 4 + 1] - c[1], d[p * 4 + 2] - c[2]) < tol);
+    let dist = new Int16Array(N).fill(-1); let q = [];
+    for (let p = W; p < N - W; p += 1) if (d[p * 4 + 3] > 20 && (d[(p - 1) * 4 + 3] < 20 || d[(p + 1) * 4 + 3] < 20 || d[(p - W) * 4 + 3] < 20 || d[(p + W) * 4 + 3] < 20)) { dist[p] = 0; q.push(p); }
+    let n = 0; const kill = [];
+    for (let i = 0; i < rim && q.length; i += 1) { const nx = []; for (const p of q) { if (near(p)) kill.push(p); for (const t of [p - 1, p + 1, p - W, p + W]) if (t > 0 && t < N && dist[t] < 0 && d[t * 4 + 3] > 20) { dist[t] = i + 1; nx.push(t); } } q = nx; }
+    for (const p of kill) { d[p * 4 + 3] = 0; n += 1; }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // A light seam along a layer's cut edge (edit anti-aliasing): rim pixels much
+  // lighter than the opaque interior just behind them are removed.
+  async function rimLight(src, { rim = 2, delta = 30, win = 5 }) {
+    const o = await pixels(src); const W = o.W; const H = o.H; const N = W * H; const d = o.im.data; const L = (p) => 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+    const dist = new Int16Array(N).fill(-1); let q = [];
+    for (let p = W; p < N - W; p += 1) if (d[p * 4 + 3] > 20 && (d[(p - 1) * 4 + 3] < 20 || d[(p + 1) * 4 + 3] < 20 || d[(p - W) * 4 + 3] < 20 || d[(p + W) * 4 + 3] < 20)) { dist[p] = 0; q.push(p); }
+    for (let i = 0; i < 8 && q.length; i += 1) { const nx = []; for (const p of q) for (const t of [p - 1, p + 1, p - W, p + W]) if (t > 0 && t < N && dist[t] < 0 && d[t * 4 + 3] > 20) { dist[t] = i + 1; nx.push(t); } q = nx; }
+    const kill = [];
+    for (let p = 0; p < N; p += 1) { if (dist[p] < 0 || dist[p] >= rim) continue; const x = p % W; const y = (p - x) / W; let s = 0; let c = 0;
+      for (let dy = -win; dy <= win; dy += 1) for (let dx = -win; dx <= win; dx += 1) { const xx = x + dx; const yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const t = yy * W + xx; if (dist[t] >= 3) { s += L(t); c += 1; } }
+      if (c >= 8 && L(p) > s / c + delta) kill.push(p); }
+    for (const p of kill) d[p * 4 + 3] = 0;
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: kill.length };
+  }
+  // Blue slivers of an original hood/collar inside a warm-toned head layer.
+  async function dropBlue(src, { margin = 25 }) {
+    const o = await pixels(src); const d = o.im.data; let n = 0;
+    for (let p = 0; p < d.length; p += 4) if (d[p + 3] > 0 && d[p + 2] > d[p] + margin && d[p + 2] > d[p + 1]) { d[p + 3] = 0; n += 1; }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // A raised hand that overlaps the hair: the head layer's cut-out leaves finger-shaped
+  // gaps wider than the replacement body's fingers. Skin-coloured original pixels inside
+  // the box are put back into the head layer.
+  async function restoreSkin(headSrc, origSrc, { box }) {
+    const h = await pixels(headSrc); const o = await pixels(origSrc); const W = h.W; let n = 0;
+    for (let y = Math.floor(box.y0); y <= box.y1; y += 1) for (let x = Math.floor(box.x0); x <= box.x1; x += 1) { const p = (y * W + x) * 4; if (h.im.data[p + 3] > 20 || o.im.data[p + 3] < 200) continue;
+      const r = o.im.data[p]; const g = o.im.data[p + 1]; const b = o.im.data[p + 2]; const mx = Math.max(r, g, b); const mn = Math.min(r, g, b); const lum = 0.3 * r + 0.59 * g + 0.11 * b;
+      if (r >= g && g >= b && (mx - mn) / (mx || 1) > 0.25 && lum > 120) { for (let c = 0; c < 4; c += 1) h.im.data[p + c] = o.im.data[p + c]; n += 1; } }
+    h.g.putImageData(h.im, 0, 0); return { png: out(h.c), pixels: n };
+  }
+  // Floating pieces beside the head in a garment layer (strands of the edit's hair that
+  // hang in the air): components that end above yMax, are small, and are not the main body.
+  async function dropFloaters(src, { yMax, maxArea = 3000 }) {
+    const o = await pixels(src); const W = o.W; const H = o.H; const N = W * H; const d = o.im.data; const lab = new Int32Array(N); const comps = [];
+    for (let s0 = 0; s0 < N; s0 += 1) { if (d[s0 * 4 + 3] < 60 || lab[s0]) continue; const id = comps.length + 1; const c = { id, px: [], y1: 0 }; const st = [s0]; lab[s0] = id;
+      while (st.length) { const q = st.pop(); c.px.push(q); const y = (q / W) | 0; if (y > c.y1) c.y1 = y; const x = q % W; for (const t of [x > 0 ? q - 1 : -1, x < W - 1 ? q + 1 : -1, q - W, q + W]) if (t >= 0 && t < N && !lab[t] && d[t * 4 + 3] >= 60) { lab[t] = id; st.push(t); } }
+      comps.push(c); }
+    const big = comps.reduce((a, c) => (c.px.length > a.px.length ? c : a), { px: [] }); let n = 0;
+    for (const c of comps) if (c !== big && c.y1 < yMax && c.px.length < maxArea) for (const p of c.px) { d[p * 4 + 3] = 0; n += 1; }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // Hair-coloured (dark orange-brown) strands in a garment layer beside the neck: outside
+  // the neck column and above yMax, warm dark pixels are not garment (maroon has B >= G).
+  async function dropHairTone(src, { yMax, xMid, xOut }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0;
+    for (let y = 0; y < yMax; y += 1) for (let x = 0; x < W; x += 1) { if (Math.abs(x - xMid) < xOut) continue; const p = (y * W + x) * 4; if (d[p + 3] === 0) continue;
+      const r = d[p]; const g = d[p + 1]; const b = d[p + 2]; const lum = 0.3 * r + 0.59 * g + 0.11 * b;
+      if (b < g * 0.75 && r > g * 1.9 && lum < 140) { d[p + 3] = 0; n += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // Clears a rectangle of a layer (a leftover tip of the edit's neck beside the jaw).
+  async function clearBox(src, { x0, x1, y0, y1 }) {
+    const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0;
+    for (let y = Math.max(0, Math.floor(y0)); y <= y1; y += 1) for (let x = Math.max(0, Math.floor(x0)); x <= x1 && x < W; x += 1) { const p = (y * W + x) * 4; if (d[p + 3]) { d[p + 3] = 0; n += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
+  // Pale backdrop pockets inside a head layer (cream wash between hand and ear):
+  // light, weakly saturated pixels reachable from the layer's transparent edge.
+  async function dropEdgeLight(src, { lumMin = 205, satMax = 0.2, minFrac = 0.001 }) {
+    const o = await pixels(src); const W = o.W; const N = W * o.H; const d = o.im.data; const seen = new Uint8Array(N); const q = [];
+    const pale = (p) => { if (d[p * 4 + 3] < 20) return false; const r = d[p * 4]; const g = d[p * 4 + 1]; const b = d[p * 4 + 2]; const mx = Math.max(r, g, b); const mn = Math.min(r, g, b); return 0.3 * r + 0.59 * g + 0.11 * b > lumMin && (mx - mn) / (mx || 1) < satMax; };
+    for (let p = W + 1; p < N - W - 1; p += 1) if (pale(p) && (d[(p - 1) * 4 + 3] < 20 || d[(p + 1) * 4 + 3] < 20 || d[(p - W) * 4 + 3] < 20 || d[(p + W) * 4 + 3] < 20)) { seen[p] = 1; q.push(p); }
+    let n = 0; while (q.length) { const p = q.pop(); d[p * 4 + 3] = 0; n += 1; for (const t of [p - 1, p + 1, p - W, p + W]) if (t > 0 && t < N && !seen[t] && pale(t)) { seen[t] = 1; q.push(t); } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
   // Headscarf characters: the scarf colourways are recolours of the ORIGINAL's scarf,
   // so the scarf must be the original's, not the edit's slightly different one.
   //  scarfHead: the head layer plus every original pixel of the scarf mask.
@@ -1449,7 +1551,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { clearBox, dropHairTone, dropFloaters, restoreSkin, dropBlue, rimLight, rimDrop, dropPocket, dropNonSkin, dropEdgeLight, scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

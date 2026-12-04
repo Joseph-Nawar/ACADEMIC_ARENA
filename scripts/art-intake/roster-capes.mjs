@@ -17,12 +17,12 @@ const TUNE = {};
 const cv = await openCanvas();
 for (const key of process.argv.slice(2)) {
   const g = geometry(key);
-  const v = Object.values(L).find((s) => s.character === key && s.kind === "rewards" && s.registration === "pass");
+  const v = Object.values(L).find((s) => s.character === key && s.kind === "rewards");
   if (!v) { console.log(key, "no combined source"); continue; }
   const reg = dataUrl(path.join(IN, "registered", key, `${path.basename(v.archive, ".png")}.registered.png`));
   const t = TUNE[key] || {};
   const head = { cx: g.mx, cy: g.my - 0.5 * g.d, rx: 2.0 * g.d, ry: 1.5 * g.d };
-  const r = await cv.call("capeCut", reg, { exclude: [head, g.face, ...(t.exclude || [])], maroon: t.maroon || {} });
+  const r = await cv.call("capeCut", reg, { exclude: [head, g.face, ...(t.exclude || [])], minIsland: t.minIsland || 1500, maroon: { bOverG: 0.95, ...(t.maroon || {}) } });
   writeDataUrl(path.join(IN, "overlays", key, "back-cape.png"), r.png);
   console.log(key, "cape", r.pixels, "px");
 }

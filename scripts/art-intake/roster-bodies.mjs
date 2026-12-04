@@ -27,8 +27,8 @@ const REWARD = { "elite-varsity": "varsity", "champion-coat": "coat" };
 // body. A combined look carries a new hairstyle that can fall over the
 // shoulder (Mira's braids); the generic depth stops at the mouth.
 // Characters whose garments are whole-body replacements (rolled out one by one).
-export const REPLACED = ["mira", "mariam", "nour2", "amani", "ari", "dina", "habiba2", "hassan", "ines", "malek", "salwa", "sara", "tobi", "zahra", "zein", "rana"];
-export const BODY_HAIR_DEPTH = { mira: 3.2, nour2: 3.2, mariam: 2.4 };
+export const REPLACED = ["mira", "mariam", "nour2", "amani", "ari", "dina", "habiba2", "hassan", "ines", "malek", "salwa", "sara", "tobi", "zahra", "zein", "rana", "amara", "jude", "kofi", "rami", "tariq", "youssef", "leo"];
+export const BODY_HAIR_DEPTH = { mira: 3.2, nour2: 3.2, mariam: 2.4, amara: 3, kofi: 3, jude: 2.2 };
 // Mean colour of the character's hair (the deeper removal follows only hair-coloured pixels, never a dark garment).
 // Objects that are dark or hair-coloured but not hair (headphone cups): never taken off.
 export const PROTECT = { nour2: [{ cx: 228, cy: 172, rx: 62, ry: 30 }], mira: [{ cx: 228, cy: 215, rx: 70, ry: 40 }] };

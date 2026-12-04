@@ -96,7 +96,10 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
             const skipD = []; for (const h of hs) if (/\/(head|hair-[a-z0-9-]+(\.h\d+)?|haircolor-[a-z0-9]+)\.webp$/u.test(h)) skipD.push(await pix(h));
             let n = 0; let tot = 0; let bx0 = W; let bx1 = 0; let by0 = W; let by1 = 0;
             for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (comp[p + 3] < 230 || skipD.some((dd) => dd[p + 3] > 40)) continue; tot += 1; if (dist([comp[p], comp[p + 1], comp[p + 2]], origColour) < 36) { n += 1; bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); } }
-            if (tot && n / tot > 0.03) fails.push(`${tag}: ${(100 * n / tot).toFixed(1)}% of the torso still shows the previous garment colour rgb(${origColour.map(Math.round)}) at x${bx0}-${bx1} y${by0}-${by1}`);
+            // Colour the replacement garment itself legitimately has (a sage hoodie over a green overshirt) is not a remnant.
+            let own = 0; let ownTot = 0; for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (newD[p + 3] < 230) continue; ownTot += 1; if (dist([newD[p], newD[p + 1], newD[p + 2]], origColour) < 36) own += 1; }
+            const ownShare = ownTot ? own / ownTot : 0;
+            if (tot && n / tot > 0.03 + ownShare) fails.push(`${tag}: ${(100 * n / tot).toFixed(1)}% of the torso still shows the previous garment colour rgb(${origColour.map(Math.round)}) at x${bx0}-${bx1} y${by0}-${by1}`);
           }
         }
       }

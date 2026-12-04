@@ -529,6 +529,9 @@
         }
       },
       "body": "avatar-v2/illustrated/youssef/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/youssef/head.webp",
       "topColours": {
         "denim": {
           "c02": "avatar-v2/illustrated/youssef/top-denim.c02.webp",
@@ -607,6 +610,9 @@
         }
       },
       "body": "avatar-v2/illustrated/amara/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/amara/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/amara/top-hoodie.c06.webp",
@@ -686,6 +692,9 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/tariq/portrait.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/tariq/head.webp",
       "topColours": {
         "sweater": {
           "c06": "avatar-v2/illustrated/tariq/top-sweater.c06.webp",
@@ -1032,6 +1041,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/kofi/portrait.webp",
       "body": "avatar-v2/illustrated/kofi/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/kofi/head.webp",
       "topColours": {
         "denim": {
           "c02": "avatar-v2/illustrated/kofi/top-denim.c02.webp",
@@ -1265,6 +1277,9 @@
         }
       },
       "body": "avatar-v2/illustrated/rami/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/rami/head.webp",
       "topColours": {
         "denim": {
           "c02": "avatar-v2/illustrated/rami/top-denim.c02.webp",
@@ -1404,6 +1419,9 @@
         }
       },
       "body": "avatar-v2/illustrated/jude/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/jude/head.webp",
       "topColours": {
         "sweater": {
           "c06": "avatar-v2/illustrated/jude/top-sweater.c06.webp",
@@ -1827,6 +1845,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/leo/portrait.webp",
       "body": "avatar-v2/illustrated/leo/body.webp",
+      "capeOver": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/leo/head.webp",
       "styleColours": {
         "shag": {
           "h01": "avatar-v2/illustrated/leo/hair-shag.h01.webp",

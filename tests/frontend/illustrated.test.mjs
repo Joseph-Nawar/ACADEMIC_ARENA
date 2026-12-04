@@ -159,9 +159,25 @@ test("roster outfit colours: drawn over their outfit only, hidden under the Cham
   const hoodie = { ...own, top: "hoodie", topColor: "c13" };
   assert.equal(I.available("kofi", "topColor", "c13", hoodie), true);
   assert.equal(I.available("kofi", "topColor", "c03", hoodie), false, "no art, not offered");
-  assert.deepEqual(I.layers(hoodie).slice(-2), ["avatar-v2/illustrated/kofi/top-hoodie.webp", "avatar-v2/illustrated/kofi/top-hoodie.c13.webp"]);
-  assert.equal(I.layers({ ...hoodie, back: "cape" }).some((f) => f.includes("top-hoodie")), false);
-  assert.equal(I.available("kofi", "topColor", "c13", { ...hoodie, back: "cape" }), false);
+  // The character's own head sits right after the replacement body, before any colourway.
+  assert.deepEqual(I.layers(hoodie).slice(-3), ["avatar-v2/illustrated/kofi/top-hoodie.webp", "avatar-v2/illustrated/kofi/head.webp", "avatar-v2/illustrated/kofi/top-hoodie.c13.webp"]);
+  // Kofi's cloak is worn over the outfit (capeOver): the outfit stays under it.
+  assert.equal(M.bases.kofi.capeOver, true);
+  assert.equal(I.layers({ ...hoodie, back: "cape" }).some((f) => f.includes("top-hoodie")), true);
+  // A character whose Champion coat is a whole replacement body hides the outfit and its colour under it.
+  const colours = [...Array(20).keys()].map((n) => `c${String(n).padStart(2, "0")}`);
+  let checked = 0;
+  for (const key of Object.keys(M.bases).filter((k) => M.bases[k].coatBody)) {
+    const pOwn = { ...look({}), ...I.nativeLook(key), character: key };
+    for (const top of Object.keys(M.bases[key].overlays.top || {})) {
+      const colour = colours.find((c) => I.available(key, "topColor", c, { ...pOwn, top }));
+      if (!colour) continue;
+      checked += 1;
+      assert.equal(I.layers({ ...pOwn, top, topColor: colour, back: "cape" }).some((f) => f.includes(`top-${top}`)), false, `${key} ${top}: the coat replaces the outfit`);
+      assert.equal(I.layers({ ...pOwn, top, topColor: colour, back: "cape" }).some((f) => /top-[a-z]+\.c\d\d\.webp$/u.test(f)), false, `${key} ${top}: no outfit colour is drawn under the coat`);
+    }
+  }
+  assert.ok(checked > 0, "a coat-body character with outfit colours is covered");
 });
 
 test("roster colourways never repaint a look that keeps the character's own colour keys", () => {

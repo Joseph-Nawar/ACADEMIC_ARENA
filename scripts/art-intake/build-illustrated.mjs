@@ -209,12 +209,16 @@ const colourways = (list, native) => list.filter((c) => c !== native && !near(c,
 const poc = (name) => dataUrl(path.join(root, "poc/illustrated/layers", name));
 const POC_OVERLAYS = { habiba2: { headwearColor: { c14: "habiba2-3d.scarf.lilac.png", c09: "habiba2-3d.scarf.sage.png", c13: "habiba2-3d.scarf.navy.png" } } };
 const bases = {};
+const POCKET = { youssef: { seed: { fx: 0.36, fy: 0.36 }, box: { fx0: 0.22, fx1: 0.52, fy0: 0.24, fy1: 0.5 }, tol: 24 } };
 for (const key of C.bases) {
   const native = { ...NATIVE[key] };
   const entry = { native, portrait: portraitOf(key) };
   // Every character also ships a compressed full figure and a small portrait
   // crop (the production PNGs stay untouched for the classic look).
-  const production = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
+  let production = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
+  // The original cut-out left an enclosed cream pocket beside a raised hand: it is
+  // removed from the shipped full figure only (the production PNG stays untouched).
+  if (POCKET[key]) production = (await cv.call("dropPocket", production, POCKET[key])).png;
   const [pcx, pcy, psize] = entry.portrait;
   const portraitSrc = await cv.call("crop", production, { cx: pcx, cy: pcy, size: psize, out: 200 });
   if (key === "omar") Object.assign(entry, omar);

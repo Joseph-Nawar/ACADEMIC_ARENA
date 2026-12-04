@@ -15,7 +15,7 @@ const TUNE = { rana: { chromaMax: 170, lumMin: 70, lumMax: 250, diff: 60 } };
 const cv = await openCanvas();
 for (const key of process.argv.slice(2)) {
   const g = geometry(key);
-  const v = Object.values(L).find((s) => s.character === key && s.kind === "reward" && s.archive.includes("__podium-medal__"));
+  const v = Object.values(L).find((s) => s.character === key && s.kind === "reward" && s.archive.includes("__podium-medal__")) || Object.values(L).find((s) => s.character === key && s.kind === "rewards");
   if (!v) { console.log(key, "no medal source"); continue; }
   const original = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
   const reg = dataUrl(path.join(IN, "registered", key, `${path.basename(v.archive, ".png")}.registered.png`));
