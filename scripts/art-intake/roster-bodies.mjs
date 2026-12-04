@@ -14,6 +14,7 @@ import { mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { openCanvas, dataUrl, writeDataUrl } from "./canvas.mjs";
 import { geometry, SCARF } from "./roster-geometry.mjs";
+import { existsSync as exists, readdirSync as ls } from "node:fs";
 import { regions } from "./roster-styles.mjs";
 import { OUTFITS } from "./roster-accepted.mjs";
 
@@ -65,7 +66,11 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const own = await cv.call("headSwap", original, original, { ...r, oldHairTo: 0, oldHairFade: 0, ...(dd ? { hairTo: Math.round(g.chin + dd * g.d), hairRef, hairTol: 75, hairLum: 150, hairClose: 3, keep: PROTECT[key] || [] } : {}) });
     // Below the chin the head layer keeps only the neck (not the old garment's collar or hood).
     const nk = dd || !NECK[key] ? { png: own.head } : await cv.call("keepNeck", own.head, { sample: { cx: Math.round(g.mx), cy: Math.round(g.chin + 0.3 * g.d) }, y0: Math.round(g.chin + (NECK[key]?.dy ?? 0) * g.d + 0.05 * g.d), tol: NECK[key]?.tol ?? 55, keepDark: Boolean(NECK[key]) });
-    writeDataUrl(path.join(out, "head.png"), nk.png);
+    // Headscarf characters: the scarf colourways recolour the ORIGINAL's scarf, so the scarf is part of the head layer
+    // (every original pixel of the colourway mask), and the bodies lose any second scarf tone (canvas scarfClean).
+    const maskFile = SCARF.includes(key) ? (ls(path.join(root, "assets/avatar-v2/illustrated", key)).find((f) => /^headwearcolor-.*\.webp$/u.test(f))) : null;
+    const maskUrl = maskFile ? dataUrl(path.join(root, "assets/avatar-v2/illustrated", key, maskFile)) : null;
+    writeDataUrl(path.join(out, "head.png"), maskUrl ? (await cv.call("scarfHead", nk.png, original, maskUrl, {})).png : nk.png);
     // The original outfit's body, for other hairstyles: the old hair removed as deep as the replaced outfits.
     if (dd) writeDataUrl(path.join(out, "body.png"), (await cv.call("headSwap", original, original, { ...r, oldHairTo: Math.round(g.chin + dd * g.d), oldHairFade: 0, hairRef, hairTol: 75, hairLum: 150, hairClose: 3, keep: PROTECT[key] || [] })).body);
     for (const value of [...(OUTFITS[key] || []), "varsity", "coat"]) {
@@ -74,6 +79,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const depth = BODY_HAIR_DEPTH[key]; const res = await cv.call("headSwap", edit, edit, depth ? { ...r, oldHairTo: Math.round(g.chin + depth * g.d), oldHairFade: 0, hairRef, hairTol: 45, keep: PROTECT[key] || [] } : r);
       let bodyUrl = res.body;
       if (JAW[key]) { const j = JAW[key]; bodyUrl = (await cv.call("dropColour", bodyUrl, original, { box: { x0: g.mx + j.x0 * g.d, x1: g.mx + j.x1 * g.d, y0: g.my + j.y0 * g.d, y1: g.chin + j.y1 * g.d }, at: { x: g.mx + 0.5 * g.d, y: g.my + 0.4 * g.d }, tol: j.tol, darkLum: j.darkLum })).png; }
+      if (maskUrl) bodyUrl = (await cv.call("scarfClean", bodyUrl, original, maskUrl, {})).png;
       writeDataUrl(path.join(out, `top-${value}.png`), bodyUrl);
       console.log(`${key} top.${value}`);
     }

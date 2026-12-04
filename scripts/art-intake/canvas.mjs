@@ -1341,6 +1341,37 @@ function pageLibrary() {
       if (Math.hypot(d[p] - ref[0], d[p + 1] - ref[1], d[p + 2] - ref[2]) < tol || (darkLum && lum < darkLum)) { d[p + 3] = 0; n += 1; } }
     o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
   }
+  // Headscarf characters: the scarf colourways are recolours of the ORIGINAL's scarf,
+  // so the scarf must be the original's, not the edit's slightly different one.
+  //  scarfHead: the head layer plus every original pixel of the scarf mask.
+  //  scarfClean: pixels of a body that have the scarf's colour outside the mask are removed
+  //  and refilled from the body's own neighbouring colours (no second scarf tone shows).
+  async function scarfHead(headSrc, origSrc, maskSrc, { grow = 2 }) {
+    const h = await pixels(headSrc); const o = await pixels(origSrc); const m = await pixels(maskSrc); const W = h.W; const N = W * h.H;
+    const k = new Uint8Array(N); for (let p = 0; p < N; p += 1) k[p] = m.im.data[p * 4 + 3] > 40 ? 1 : 0;
+    for (let i = 0; i < grow; i += 1) { const c = k.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) k[p] = 1; }
+    for (let p = 0; p < N; p += 1) if (k[p] && h.im.data[p * 4 + 3] < 255 && o.im.data[p * 4 + 3] > 0) { for (let c = 0; c < 4; c += 1) h.im.data[p * 4 + c] = o.im.data[p * 4 + c]; }
+    h.g.putImageData(h.im, 0, 0); return { png: out(h.c) };
+  }
+  async function scarfClean(bodySrc, origSrc, maskSrc, { tol = 40, grow = 3 }) {
+    const b = await pixels(bodySrc); const o = await pixels(origSrc); const m = await pixels(maskSrc); const W = b.W; const N = W * b.H; const d = b.im.data;
+    const k = new Uint8Array(N); let r = 0; let g2 = 0; let bb = 0; let n = 0;
+    for (let p = 0; p < N; p += 1) if (m.im.data[p * 4 + 3] > 200 && o.im.data[p * 4 + 3] > 200) { k[p] = 1; r += o.im.data[p * 4]; g2 += o.im.data[p * 4 + 1]; bb += o.im.data[p * 4 + 2]; n += 1; }
+    if (!n) return { png: out(b.c), pixels: 0 }; const ref = [r / n, g2 / n, bb / n];
+    for (let i = 0; i < grow; i += 1) { const c = k.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) k[p] = 1; }
+    // Only slivers next to the scarf are candidates (a grey tablet elsewhere is not scarf).
+    const near = k.slice(); for (let i = 0; i < 8; i += 1) { const c = near.slice(); for (let p = W; p < N - W; p += 1) if (!c[p] && (c[p - 1] || c[p + 1] || c[p - W] || c[p + W])) near[p] = 1; }
+    const hole = new Uint8Array(N); let cnt = 0;
+    for (let p = 0; p < N; p += 1) { if (k[p] || !near[p] || d[p * 4 + 3] < 200) continue; if (Math.hypot(d[p * 4] - ref[0], d[p * 4 + 1] - ref[1], d[p * 4 + 2] - ref[2]) < tol) { hole[p] = 1; cnt += 1; } }
+    const known = new Uint8Array(N); for (let p = 0; p < N; p += 1) known[p] = d[p * 4 + 3] > 200 && !hole[p] && !k[p] ? 1 : 0;
+    let left = cnt; let guard = 0;
+    while (left > 0 && guard < 60) { guard += 1; const fill = [];
+      for (let p = W; p < N - W; p += 1) { if (!hole[p]) continue; let c = 0; let a = 0; let e = 0; let f = 0; for (const q of [p - 1, p + 1, p - W, p + W, p - W - 1, p - W + 1, p + W - 1, p + W + 1]) if (known[q]) { c += 1; a += d[q * 4]; e += d[q * 4 + 1]; f += d[q * 4 + 2]; } if (c) fill.push([p, a / c, e / c, f / c]); }
+      if (!fill.length) break; for (const [p, a, e, f] of fill) { d[p * 4] = a; d[p * 4 + 1] = e; d[p * 4 + 2] = f; hole[p] = 0; known[p] = 1; left -= 1; } }
+    // Anything still unfilled (enclosed by the head layer's scarf) is dropped.
+    for (let p = 0; p < N; p += 1) if (hole[p]) d[p * 4 + 3] = 0;
+    b.g.putImageData(b.im, 0, 0); return { png: out(b.c), pixels: cnt };
+  }
   // Mean colour of the hair: dark, low-chroma pixels of the zone above `yMax`.
   async function hairMean(src, { zone, yMax }) {
     const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0; const sum = [0, 0, 0];
@@ -1418,7 +1449,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { scarfHead, scarfClean, dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

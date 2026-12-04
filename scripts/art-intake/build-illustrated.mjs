@@ -267,7 +267,7 @@ for (const key of C.bases) {
     // Whole-body garments (roster-bodies.mjs): the garment layer replaces the
     // original body, and the character's own head is a layer of its own.
     // A combined-look cloak (back.cape cut from the cloak's own material) is worn over the outfit.
-    if ((ROSTER_REWARDS_ONLY[key] || []).some(([f, v]) => f === "neck" && v === "elitepin") && entry.overlays.back?.cape) entry.capeOver = true;
+    if (REPLACED.includes(key) && (ROSTER_REWARDS_ONLY[key] || []).some(([f, v]) => f === "neck" && v === "elitepin") && entry.overlays.back?.cape) entry.capeOver = true;
     // The individual Champion coat is a replacement body (overlays/<key>/top-coat.png), drawn as back.cape.
     if (REPLACED.includes(key) && existsSync(path.join(root, "art-intake/roster-171/overlays", key, "top-coat.png")) && !entry.capeOver) {
       (entry.overlays.back ||= {}).cape = await save(`${key}/back-cape.webp`, dataUrl(path.join(root, "art-intake/roster-171/overlays", key, "top-coat.png")), { quality: 0.85 });

@@ -166,6 +166,8 @@
     const coat = entry.coatBody && config.back === "cape" && entry.overlays.back?.cape ? entry.overlays.back.cape : null;
     const body = coat || (entry.replaceTop && config.top !== entry.native.top && entry.overlays.top?.[config.top] && !overlayHidden(entry, config, "top") ? entry.overlays.top[config.top] : null);
     const out = [body || (swapped ? entry.body : entry.image)];
+    // The character's own head is drawn right over a replacement body, below every colourway layer.
+    if (body && !swapped) out.push(entry.head);
     if (entry.model === "overlay") {
       for (const [field, map] of Object.entries(entry.overlays)) {
         if ((field === "top" && body && !coat) || (field === "back" && coat)) { /* drawn as the base */ }
@@ -173,7 +175,6 @@
         else if (config[field] !== entry.native[field] && map[config[field]] && !overlayHidden(entry, config, field)) out.push(map[config[field]]);
         // An outfit's colourway goes straight over the outfit.
         if (field === "top" && !coat && !overlayHidden(entry, config, "top") && config.top !== entry.native.top && entry.topColours?.[config.top]?.[config.topColor]) out.push(entry.topColours[config.top][config.topColor]);
-        if (field === "top" && body && !swapped) out.push(entry.head);
         // A head-swap style's hair colour goes straight over its head.
         if (field === "hair" && swappedHair(entry, config) && entry.styleColours?.[config.hair]?.[config.hairColor]) out.push(entry.styleColours[config.hair][config.hairColor]);
       }
