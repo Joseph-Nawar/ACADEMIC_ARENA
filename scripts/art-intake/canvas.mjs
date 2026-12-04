@@ -1315,6 +1315,32 @@ function pageLibrary() {
     }
     b.g.putImageData(b.im, 0, 0); return { png: out(b.c), pixels: n - left };
   }
+  // The original's head layer below the chin keeps only the neck: pixels near
+  // the neck's own colour (and the beard/hair already above y0). Whatever else
+  // the head zone caught (the old garment's collar or hood) is dropped, so it
+  // can never show under a replacement garment.
+  async function keepNeck(src, { sample, y0, tol = 55, keepDark = false }) {
+    const o = await pixels(src); const W = o.W; const H = o.H; const d = o.im.data; const N = W * H;
+    let r = 0; let g2 = 0; let b = 0; let n = 0;
+    for (let y = sample.cy - 4; y <= sample.cy + 4; y += 1) for (let x = sample.cx - 4; x <= sample.cx + 4; x += 1) { const p = (Math.round(y) * W + Math.round(x)) * 4; if (d[p + 3] > 200) { r += d[p]; g2 += d[p + 1]; b += d[p + 2]; n += 1; } }
+    if (!n) return { png: out(o.c), dropped: 0 };
+    const ref = [r / n, g2 / n, b / n]; let dropped = 0;
+    for (let p = 0; p < N; p += 1) { if ((p / W | 0) < y0 || d[p * 4 + 3] === 0) continue;
+      const dd = Math.hypot(d[p * 4] - ref[0], d[p * 4 + 1] - ref[1], d[p * 4 + 2] - ref[2]);
+      const lum = 0.3 * d[p * 4] + 0.59 * d[p * 4 + 1] + 0.11 * d[p * 4 + 2];
+      if (dd > tol && !(keepDark && lum < 70)) { d[p * 4 + 3] = 0; dropped += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), dropped };
+  }
+  // Removes pixels of a given colour (skin of the face) and very dark pixels (beard)
+  // inside a box: the re-rendered jaw an edit leaves outside the cleared head zone.
+  async function dropColour(src, refSrc, { box, at, tol = 70, darkLum = 0 }) {
+    const o = await pixels(src); const rf = await pixels(refSrc); const W = o.W; const d = o.im.data;
+    const rp = (Math.round(at.y) * W + Math.round(at.x)) * 4; const ref = [rf.im.data[rp], rf.im.data[rp + 1], rf.im.data[rp + 2]]; let n = 0;
+    for (let y = Math.floor(box.y0); y <= box.y1; y += 1) for (let x = Math.floor(box.x0); x <= box.x1; x += 1) { const p = (y * W + x) * 4; if (d[p + 3] === 0) continue;
+      const lum = 0.3 * d[p] + 0.59 * d[p + 1] + 0.11 * d[p + 2];
+      if (Math.hypot(d[p] - ref[0], d[p + 1] - ref[1], d[p + 2] - ref[2]) < tol || (darkLum && lum < darkLum)) { d[p + 3] = 0; n += 1; } }
+    o.g.putImageData(o.im, 0, 0); return { png: out(o.c), pixels: n };
+  }
   // Mean colour of the hair: dark, low-chroma pixels of the zone above `yMax`.
   async function hairMean(src, { zone, yMax }) {
     const o = await pixels(src); const W = o.W; const d = o.im.data; let n = 0; const sum = [0, 0, 0];
@@ -1392,7 +1418,7 @@ function pageLibrary() {
     hg.putImageData(him, 0, 0); bg.putImageData(bim, 0, 0);
     return { head: out(hc), body: out(bc) };
   }
-  window.AA = { donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
+  window.AA = { dropColour, keepNeck, donorFill, medalCut, capeCut, despeckle, hairMean, solidObject, cutout, dominantSeeds, hairRecolour, hairSeeds, headSwap, regionSplit, rewardSplit, shapeMask, bigComponents, browMask, diffMask, maskBy, hatSolid, materialFilter, largestComponent, headTop, framesOnly, affine, deltaLayer, frontHair, recolorLayer, encode, edgeStats, hairInFace, applyCut, slotMask, slotLayer, compose, fillMask, closeMask, spill, analyze, keyOut, place, crop, registerEdit, protectedMask, editKit };
 }
 
 const MIME = { ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp" };

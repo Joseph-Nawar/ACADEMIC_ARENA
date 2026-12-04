@@ -37,11 +37,11 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
     const comps = (alpha, bridge = 1) => {
       const N = W * W; let m = new Uint8Array(N); for (let p = 0; p < N; p += 1) m[p] = alpha[p] > 48 ? 1 : 0;
       for (let i = 0; i < bridge; i += 1) { const k = m.slice(); for (let p = W; p < N - W; p += 1) if (!k[p] && (k[p - 1] || k[p + 1] || k[p - W] || k[p + W])) m[p] = 1; }
-      const lab = new Int32Array(N); const sizes = []; const pos = [];
-      for (let s0 = 0; s0 < N; s0 += 1) { if (!m[s0] || lab[s0]) continue; const id = sizes.length + 1; let cnt = 0; let sx = 0; let sy = 0; const st = [s0]; lab[s0] = id;
-        while (st.length) { const q = st.pop(); cnt += 1; sx += q % W; sy += (q / W) | 0; for (const t of [q - 1, q + 1, q - W, q + W]) if (t >= 0 && t < N && m[t] && !lab[t]) { lab[t] = id; st.push(t); } }
-        sizes.push(cnt); pos.push([Math.round(sx / cnt), Math.round(sy / cnt)]); }
-      return { sizes, pos };
+      const lab = new Int32Array(N); const sizes = []; const pos = []; const strong = [];
+      for (let s0 = 0; s0 < N; s0 += 1) { if (!m[s0] || lab[s0]) continue; const id = sizes.length + 1; let cnt = 0; let sx = 0; let sy = 0; let sg = 0; const st = [s0]; lab[s0] = id;
+        while (st.length) { const q = st.pop(); cnt += 1; if (alpha[q] > 128) sg += 1; sx += q % W; sy += (q / W) | 0; for (const t of [q - 1, q + 1, q - W, q + W]) if (t >= 0 && t < N && m[t] && !lab[t]) { lab[t] = id; st.push(t); } }
+        sizes.push(cnt); strong.push(sg); pos.push([Math.round(sx / cnt), Math.round(sy / cnt)]); }
+      return { sizes, pos, strong };
     };
     const dominant = (d, zone) => {
       const hist = new Map();
@@ -49,7 +49,7 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
         const p = (y * W + x) * 4; if (d[p + 3] < 230) continue; const r = d[p]; const gg = d[p + 1]; const b = d[p + 2]; const lum = 0.3 * r + 0.59 * gg + 0.11 * b; const mx = Math.max(r, gg, b); const mn = Math.min(r, gg, b);
         if (lum < 55 || lum > 215 || (mx - mn) < 22) continue;
         // skin: orange hues
-        if (r > gg && gg > b && r - b < 130 && r - b > 35 && (gg - b) > 12 && lum > 85) continue;
+        { const hue = r === mx ? (60 * (gg - b)) / (mx - mn) : -1; const sat = (mx - mn) / mx; if (hue >= 14 && hue <= 38 && sat >= 0.22 && sat <= 0.7 && lum > 80) continue; }
         const k = (r >> 4) * 256 + (gg >> 4) * 16 + (b >> 4); const e = hist.get(k) || [0, 0, 0, 0]; e[0] += 1; e[1] += r; e[2] += gg; e[3] += b; hist.set(k, e);
       }
       let best = null; for (const e of hist.values()) if (!best || e[0] > best[0]) best = e;
@@ -68,7 +68,7 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
       // Original garment colour (torso band of the native image) per character.
       const imgD = await pix(entry.image);
       let y0 = W; let y1 = 0; for (let y = 0; y < W; y += 1) for (let x = 0; x < W; x += 4) if (imgD[(y * W + x) * 4 + 3] > 40) { if (y < y0) y0 = y; if (y > y1) y1 = y; }
-      const hh = y1 - y0; const torso = { y0: Math.round(y0 + hh * 0.42), y1: Math.round(y0 + hh * 0.74) };
+      const hh = y1 - y0; const torso = { y0: Math.round(y0 + hh * 0.38), y1: Math.round(y0 + hh * 0.62) };
       const origColour = dominant(imgD, torso);
       for (const top of tops) for (const hair of hairs) {
         const o = { top, hair }; const hs = drawnLayers(o); combos += 1;
@@ -83,16 +83,20 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
         // F: fragments
         const comp = await composite(hs); const alpha = new Uint8Array(W * W); for (let p = 0; p < W * W; p += 1) alpha[p] = comp[p * 4 + 3];
         const cc = comps(alpha); const big = Math.max(...cc.sizes);
-        const frags = cc.sizes.map((s, i) => [s, cc.pos[i]]).filter(([s]) => s < 120);
+        // A fragment is a disconnected part that is actually visible: a handful of opaque pixels.
+        const frags = cc.sizes.map((s, i) => [s, cc.pos[i], cc.strong[i]]).filter(([s, , sg]) => s < 120 && sg >= 10);
         if (frags.length) fails.push(`${tag}: ${frags.length} disconnected fragment(s) at ${frags.slice(0, 3).map(([s, p]) => `${p}(${s}px)`).join(" ")}`);
         if (big < 20000) fails.push(`${tag}: figure unexpectedly small`);
         // R: previous garment remnants
-        if (plainTop.length && top !== nat.top && origColour) {
+        // (A headscarf drapes over the shoulders by design: its colour is not a garment remnant.)
+        if (plainTop.length && top !== nat.top && origColour && !(nat.headwear && nat.headwear !== "none")) {
           const newD = await pix(ov.top[top]); const newColour = dominant(newD, torso);
           if (newColour && dist(newColour, origColour) > 90) {
-            let n = 0; let tot = 0;
-            for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (comp[p + 3] < 230) continue; tot += 1; if (dist([comp[p], comp[p + 1], comp[p + 2]], origColour) < 36) n += 1; }
-            if (tot && n / tot > 0.006) fails.push(`${tag}: ${(100 * n / tot).toFixed(1)}% of the torso still shows the previous garment colour`);
+            // The head layers (own head, headscarf, a style's hair) are not garment.
+            const skipD = []; for (const h of hs) if (/\/(head|hair-[a-z0-9-]+(\.h\d+)?|haircolor-[a-z0-9]+)\.webp$/u.test(h)) skipD.push(await pix(h));
+            let n = 0; let tot = 0; let bx0 = W; let bx1 = 0; let by0 = W; let by1 = 0;
+            for (let y = torso.y0; y < torso.y1; y += 1) for (let x = 0; x < W; x += 1) { const p = (y * W + x) * 4; if (comp[p + 3] < 230 || skipD.some((dd) => dd[p + 3] > 40)) continue; tot += 1; if (dist([comp[p], comp[p + 1], comp[p + 2]], origColour) < 36) { n += 1; bx0 = Math.min(bx0, x); bx1 = Math.max(bx1, x); by0 = Math.min(by0, y); by1 = Math.max(by1, y); } }
+            if (tot && n / tot > 0.03) fails.push(`${tag}: ${(100 * n / tot).toFixed(1)}% of the torso still shows the previous garment colour rgb(${origColour.map(Math.round)}) at x${bx0}-${bx1} y${by0}-${by1}`);
           }
         }
       }

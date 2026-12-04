@@ -739,6 +739,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/habiba2/portrait.webp",
       "body": "avatar-v2/illustrated/habiba2/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/habiba2/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/habiba2/top-hoodie.c06.webp",
@@ -793,6 +796,9 @@
         }
       },
       "body": "avatar-v2/illustrated/malek/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/malek/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/malek/top-hoodie.c06.webp",
@@ -953,6 +959,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/zein/portrait.webp",
       "body": "avatar-v2/illustrated/zein/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/zein/head.webp",
       "styleColours": {
         "crop": {
           "h01": "avatar-v2/illustrated/zein/hair-crop.h01.webp",
@@ -1118,6 +1127,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/salwa/portrait.webp",
       "body": "avatar-v2/illustrated/salwa/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/salwa/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/salwa/top-hoodie.c06.webp",
@@ -1174,6 +1186,9 @@
         }
       },
       "body": "avatar-v2/illustrated/dina/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/dina/head.webp",
       "topColours": {
         "hoodie": {
           "c05": "avatar-v2/illustrated/dina/top-hoodie.c05.webp",
@@ -1347,7 +1362,10 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/amani/portrait.webp",
-      "body": "avatar-v2/illustrated/amani/body.webp"
+      "body": "avatar-v2/illustrated/amani/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/amani/head.webp"
     },
     "jude": {
       "native": {
@@ -1468,6 +1486,9 @@
         }
       },
       "body": "avatar-v2/illustrated/zahra/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/zahra/head.webp",
       "topColours": {
         "hoodie": {
           "c02": "avatar-v2/illustrated/zahra/top-hoodie.c02.webp",
@@ -1541,6 +1562,9 @@
         }
       },
       "body": "avatar-v2/illustrated/hassan/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/hassan/head.webp",
       "topColours": {
         "hoodie": {
           "c06": "avatar-v2/illustrated/hassan/top-hoodie.c06.webp",
@@ -1669,9 +1693,6 @@
           "c14": "avatar-v2/illustrated/tobi/topcolor-c14.webp"
         },
         "top": {
-          "blazer": "avatar-v2/illustrated/tobi/top-blazer.webp",
-          "cardigan": "avatar-v2/illustrated/tobi/top-cardigan.webp",
-          "hoodie": "avatar-v2/illustrated/tobi/top-hoodie.webp",
           "varsity": "avatar-v2/illustrated/tobi/top-varsity.webp"
         },
         "back": {
@@ -1692,15 +1713,9 @@
       },
       "portraitImage": "avatar-v2/illustrated/tobi/portrait.webp",
       "body": "avatar-v2/illustrated/tobi/body.webp",
-      "topColours": {
-        "hoodie": {
-          "c02": "avatar-v2/illustrated/tobi/top-hoodie.c02.webp",
-          "c06": "avatar-v2/illustrated/tobi/top-hoodie.c06.webp",
-          "c08": "avatar-v2/illustrated/tobi/top-hoodie.c08.webp",
-          "c10": "avatar-v2/illustrated/tobi/top-hoodie.c10.webp",
-          "c15": "avatar-v2/illustrated/tobi/top-hoodie.c15.webp"
-        }
-      },
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/tobi/head.webp",
       "styleColours": {
         "cornrows": {
           "h03": "avatar-v2/illustrated/tobi/hair-cornrows.h03.webp",
@@ -1761,7 +1776,10 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/rana/portrait.webp",
-      "body": "avatar-v2/illustrated/rana/body.webp"
+      "body": "avatar-v2/illustrated/rana/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/rana/head.webp"
     },
     "leo": {
       "native": {
@@ -1874,6 +1892,9 @@
         }
       },
       "body": "avatar-v2/illustrated/ines/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/ines/head.webp",
       "styleColours": {
         "braids": {
           "h03": "avatar-v2/illustrated/ines/hair-braids.h03.webp",
@@ -1934,7 +1955,10 @@
         }
       },
       "portraitImage": "avatar-v2/illustrated/sara/portrait.webp",
-      "body": "avatar-v2/illustrated/sara/body.webp"
+      "body": "avatar-v2/illustrated/sara/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/sara/head.webp"
     },
     "ari": {
       "native": {
@@ -1981,6 +2005,9 @@
         }
       },
       "body": "avatar-v2/illustrated/ari/body.webp",
+      "coatBody": true,
+      "replaceTop": true,
+      "head": "avatar-v2/illustrated/ari/head.webp",
       "topColours": {
         "hoodie": {
           "c05": "avatar-v2/illustrated/ari/top-hoodie.c05.webp",

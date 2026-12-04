@@ -10,7 +10,8 @@ import { geometry } from "./roster-geometry.mjs";
 const root = path.resolve(import.meta.dirname, "../..");
 const IN = path.join(root, "art-intake/roster-171");
 const L = JSON.parse(readFileSync(path.join(root, "docs/design/roster-intake-ledger.json"), "utf8")).sources;
-const TUNE = {};
+// rana's medal is drawn gold (roster-silver.mjs then recolours it to silver).
+const TUNE = { rana: { chromaMax: 170, lumMin: 70, lumMax: 250, diff: 60 } };
 const cv = await openCanvas();
 for (const key of process.argv.slice(2)) {
   const g = geometry(key);

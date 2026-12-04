@@ -26,11 +26,17 @@ const REWARD = { "elite-varsity": "varsity", "champion-coat": "coat" };
 // body. A combined look carries a new hairstyle that can fall over the
 // shoulder (Mira's braids); the generic depth stops at the mouth.
 // Characters whose garments are whole-body replacements (rolled out one by one).
-export const REPLACED = ["mira", "mariam", "nour2"];
+export const REPLACED = ["mira", "mariam", "nour2", "amani", "ari", "dina", "habiba2", "hassan", "ines", "malek", "salwa", "sara", "tobi", "zahra", "zein", "rana"];
 export const BODY_HAIR_DEPTH = { mira: 3.2, nour2: 3.2, mariam: 2.4 };
 // Mean colour of the character's hair (the deeper removal follows only hair-coloured pixels, never a dark garment).
 // Objects that are dark or hair-coloured but not hair (headphone cups): never taken off.
 export const PROTECT = { nour2: [{ cx: 228, cy: 172, rx: 62, ry: 30 }], mira: [{ cx: 228, cy: 215, rx: 70, ry: 40 }] };
+// Beards reach below the chin: the original's head layer keeps a larger neck/jaw ellipse (in d) so the body's re-rendered beard never shows.
+export const NECK = {};
+// Characters whose re-rendered head sits off the original's: the cleared head zone and face are scaled (and shifted) so no part of the edit's face stays on a body.
+export const ZONE = {};
+// Face the edit leaves on a body beside the jaw: everything in the box (in d from the mouth and the chin) is dropped; the original's head layer draws that area.
+export const JAW = {};
 export const HAIR_REF = { mira: [42, 26, 19] };
 // The edit that shows `value` on this character: individual edits and the
 // combined looks (their own new hairstyle is removed with the head zone).
@@ -49,21 +55,26 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const g = geometry(key);
     const out = path.join(IN, "overlays", key); mkdirSync(out, { recursive: true });
     const original = dataUrl(path.join(root, "assets/characters", `${key}-3d.png`));
-    const r = regions(g, key);
+    const zr = (e) => (ZONE[key] ? { cx: e.cx + ZONE[key].dx * g.d, cy: e.cy + ZONE[key].dy * g.d, rx: e.rx * ZONE[key].s, ry: e.ry * ZONE[key].s } : e);
+    const rr = regions(g, key); const r = { ...rr, ...(ZONE[key] ? { zone: zr(rr.zone), face: zr(rr.face) } : {}), ...(NECK[key] ? { neck: { cx: g.mx, cy: g.chin + NECK[key].dy * g.d, rx: NECK[key].rx * g.d, ry: NECK[key].ry * g.d } } : {}) };
     // The original's own head, with its own hair kept (hair beyond the zone
     // follows the zone outward, as in the head-swap styles).
     const dd = BODY_HAIR_DEPTH[key];
     const hairRef = HAIR_REF[key] || (dd ? await cv.call("hairMean", original, { zone: r.zone, yMax: Math.round(g.my) }) : null);
     // Own hair that falls below the zone is part of the head layer, as deep as the body's removal.
     const own = await cv.call("headSwap", original, original, { ...r, oldHairTo: 0, oldHairFade: 0, ...(dd ? { hairTo: Math.round(g.chin + dd * g.d), hairRef, hairTol: 75, hairLum: 150, hairClose: 3, keep: PROTECT[key] || [] } : {}) });
-    writeDataUrl(path.join(out, "head.png"), own.head);
+    // Below the chin the head layer keeps only the neck (not the old garment's collar or hood).
+    const nk = dd || !NECK[key] ? { png: own.head } : await cv.call("keepNeck", own.head, { sample: { cx: Math.round(g.mx), cy: Math.round(g.chin + 0.3 * g.d) }, y0: Math.round(g.chin + (NECK[key]?.dy ?? 0) * g.d + 0.05 * g.d), tol: NECK[key]?.tol ?? 55, keepDark: Boolean(NECK[key]) });
+    writeDataUrl(path.join(out, "head.png"), nk.png);
     // The original outfit's body, for other hairstyles: the old hair removed as deep as the replaced outfits.
     if (dd) writeDataUrl(path.join(out, "body.png"), (await cv.call("headSwap", original, original, { ...r, oldHairTo: Math.round(g.chin + dd * g.d), oldHairFade: 0, hairRef, hairTol: 75, hairLum: 150, hairClose: 3, keep: PROTECT[key] || [] })).body);
     for (const value of [...(OUTFITS[key] || []), "varsity", "coat"]) {
       const src = garmentSource(key, value); if (!src) { console.log(`${key} ${value}: no source`); continue; }
       const edit = dataUrl(src);
       const depth = BODY_HAIR_DEPTH[key]; const res = await cv.call("headSwap", edit, edit, depth ? { ...r, oldHairTo: Math.round(g.chin + depth * g.d), oldHairFade: 0, hairRef, hairTol: 45, keep: PROTECT[key] || [] } : r);
-      writeDataUrl(path.join(out, `top-${value}.png`), res.body);
+      let bodyUrl = res.body;
+      if (JAW[key]) { const j = JAW[key]; bodyUrl = (await cv.call("dropColour", bodyUrl, original, { box: { x0: g.mx + j.x0 * g.d, x1: g.mx + j.x1 * g.d, y0: g.my + j.y0 * g.d, y1: g.chin + j.y1 * g.d }, at: { x: g.mx + 0.5 * g.d, y: g.my + 0.4 * g.d }, tol: j.tol, darkLum: j.darkLum })).png; }
+      writeDataUrl(path.join(out, `top-${value}.png`), bodyUrl);
       console.log(`${key} top.${value}`);
     }
   }

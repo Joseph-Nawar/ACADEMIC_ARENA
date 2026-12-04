@@ -34,10 +34,13 @@ export const NOTES = {
 // Everyday outfits (roster-outfits.mjs): the outfit edit's body region over
 // the character's own head, inspected at sheet scale and at the head and
 // shoulders. top.<value> overlays (existing catalogue keys).
-export const OUTFITS = {"amani":["blazer","cardigan","hoodie"],"amara":["cardigan","denim","hoodie"],"ari":["blazer","cardigan","hoodie"],"dina":["blazer","cardigan","hoodie"],"habiba2":["blazer","cardigan","hoodie"],"hassan":["cardigan","hoodie"],"ines":["blazer","cardigan"],"jude":["denim","sweater"],"kofi":["denim","hoodie","sweater"],"leo":["denim","sweater"],"malek":["blazer","cardigan","hoodie"],"mariam":["blazer","cardigan","hoodie"],"mira":["cardigan","hoodie","sweater"],"nour2":["cardigan","hoodie","sweater"],"rami":["denim","hoodie","sweater"],"rana":["blazer","hoodie"],"salwa":["blazer","cardigan","hoodie"],"sara":["blazer","hoodie"],"tariq":["overshirt","sweater"],"tobi":["blazer","cardigan","hoodie"],"youssef":["denim","hoodie","sweater"],"zahra":["blazer","cardigan","hoodie"],"zein":["blazer","cardigan","hoodie"]};
+export const OUTFITS = {"amani":["blazer","cardigan","hoodie"],"amara":["cardigan","denim","hoodie"],"ari":["blazer","cardigan","hoodie"],"dina":["blazer","cardigan","hoodie"],"habiba2":["blazer","cardigan","hoodie"],"hassan":["cardigan","hoodie"],"ines":["blazer","cardigan"],"jude":["denim","sweater"],"kofi":["denim","hoodie","sweater"],"leo":["denim","sweater"],"malek":["blazer","cardigan","hoodie"],"mariam":["blazer","cardigan","hoodie"],"mira":["cardigan","hoodie","sweater"],"nour2":["cardigan","hoodie","sweater"],"rami":["denim","hoodie","sweater"],"rana":["blazer","hoodie"],"salwa":["blazer","cardigan","hoodie"],"sara":["blazer","hoodie"],"tariq":["overshirt","sweater"],"tobi":[],"youssef":["denim","hoodie","sweater"],"zahra":["blazer","cardigan","hoodie"],"zein":["blazer","cardigan","hoodie"]};
 // Held: these combined looks carry their own new hairstyle over the shoulders,
 // so the outfit cannot be worn independently of that hairstyle.
 export const OUTFITS_HELD = {
+  "tobi/top.blazer": "the edit's re-rendered jaw sits off the original head: a wedge of lower face/beard shows beside the chin (needs a bespoke head alignment)",
+  "tobi/top.cardigan": "the edit's re-rendered jaw sits off the original head: a wedge of lower face/beard shows beside the chin (needs a bespoke head alignment)",
+  "tobi/top.hoodie": "the edit's re-rendered jaw sits off the original head: a wedge of lower face/beard shows beside the chin (needs a bespoke head alignment)",
   "jude/top.overshirt": "the look's locs fall over the shoulder",
   "leo/top.hoodie": "the look's long waves fall over the shoulders",
   "tariq/top.denim": "the look's braid falls over the shoulder",
