@@ -79,11 +79,12 @@
       .sort((a, b) => (a.m.extra.length + a.m.extra.patches.length * 0.5) - (b.m.extra.length + b.m.extra.patches.length * 0.5));
     if (exact.length) return { look: exact[0].look, extra: exact[0].m.extra, exact: true, def };
     const nearest = [...def.looks].sort((a, b) => distance(def, a, config) - distance(def, b, config))[0];
-    return { look: nearest, extra: [], exact: false, def };
+    const none = []; none.patches = [];
+    return { look: nearest, extra: none, exact: false, def };
   }
 
   // Files of the colour patches this resolution needs, in one size profile ("image", "thumb" or "portrait").
-  const patchFiles = (r, profile) => r.extra.patches.map(([field, colour]) => r.look.materials[field].patches[colour][profile]);
+  const patchFiles = (r, profile) => (r.extra.patches || []).map(([field, colour]) => r.look.materials[field].patches[colour][profile]);
   // Files drawn, in order: the complete picture, the prepared colour patches of its own materials, then verified additive layers.
   function layers(config) {
     const r = resolve(config);

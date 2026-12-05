@@ -121,3 +121,14 @@ test("an unprepared colour never fits and is never approximated by tinting", () 
   assert.equal(H.fit(id, field, unavailable, base(id, H.patch(id, look.id))), "none");
   assert.notEqual(H.resolve({ ...base(id, H.patch(id, look.id)), [field]: unavailable }).exact, true);
 });
+
+test("a legacy saved config that matches no look still draws (nearest look, no patches)", () => {
+  for (const id of Object.keys(M.characters)) {
+    const config = base(id, { top: "hoodie", hair: "locs", headwear: "none", glasses: "round", neck: "none", topColor: "c06", hairColor: "h04" });
+    const r = H.resolve(config);
+    if (!r || r.exact) continue;
+    assert.deepEqual(r.extra.patches, [], id);
+    assert.ok(H.layers(config).length >= 1, id);
+    assert.ok(H.draw(config, "full").files.length >= 1, id);
+  }
+});
