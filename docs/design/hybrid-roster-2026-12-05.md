@@ -9,21 +9,32 @@ Omar keeps his modular implementation. The previous RC stays on `:8788`.
   1254 px original (920 px studio, 320 px thumb, 320 px portrait crop). 184 looks in total, generated from the intake
   inventory by `scripts/hybrid/gen-looks.mjs`, reviewed by contact sheet; quality gate
   (`scripts/hybrid/verify.mjs`): max RMSE 3.35, 0 holes, 0 spill, no new islands.
-- **Garment colours (major priority):** 30 looks (hoodies, blazers, sweaters and college jackets) have 5 extra colours each:
-  **150 prepared colour pictures**, made offline from the complete picture (`scripts/hybrid/recolour.mjs`,
-  `colourise.mjs`): soft mask measured on that very picture, OKLab hue/chroma shift with lightness (folds, highlights)
-  kept. Pixels outside the mask and the whole alpha channel are verified identical before encoding (`colours.json`,
-  asserted in `hybrid-quality.test.mjs`). Hands, skin, hair, bags, straps, laptops, cameras, jewellery, mobility
-  equipment and buttons were not touched in any shipped variant (reviewed on contact sheets).
-- **Restricted after review (no clean mask):** denim, cream cardigans, the pale sage hoodie, olive overshirts, Tariq's
-  burgundy sweater (mask 65 % of the figure), Nour2's sweater, Zahra's blazer (navy trousers share the hue), Ines's
-  hoodies (hood rim next to skin). These are offered in their own colour only.
+- **Colours are material patches, not flattened copies.** Per look and per material (garment, headscarf) a transparent
+  WebP holds only the recoloured pixels of that exact picture (alpha = soft mask) in three profiles (920 / thumb / portrait);
+  it is drawn over the complete look. Garment and headscarf colours therefore combine freely with no stored
+  combination (verified: over(patch, look) equals the direct recolour, max error 1; 0 pixels change outside the mask;
+  masks never overlap). Pilot comparison with flattened variants: a patch is 3-50 KB (avg 22 KB over 615 files) against
+  a full 920 px picture per colour combination; storage grows with the sum of colours, not the product. Cost at runtime
+  is one extra `<image>` per active colour, no canvas work.
+- **Coverage:** garment colours on **30 looks (150 patches)** across 20 characters; headscarf colours on **11 looks
+  (55 patches)**: Habiba2 (native, blazer, cardigan, draped, sport, hoodie) and Amani (blazer, draped, sport, wrap, hoodie).
+  Both can be chosen on the same look (e.g. Habiba2 native: jacket Plum + hijab Forest).
+  Habiba2's neck wrap keeps a rust fold on some colours (documented, not tuned further).
+- **Hair colour: not shipped.** After the bounded attempt the hair masks leaked onto shoulders and bags (Ari, Malek, Rami,
+  Youssef, Hassan reviewed on sheets) and Jude's copper hair is indistinguishable from skin. Per the brief the hair stays
+  in its original colour; the patch schema and resolver already support `hairColor` when a clean mask exists.
+- **Restricted after review (kept in original colour):** denim, cream cardigans, pale sage hoodie, olive overshirts, Tariq's
+  burgundy sweater, Nour2's sweater, Zahra's blazer, Ines's hoodies; scarf on Amani native/cardigan (patterned wrap, leak)
+  and Salwa (cuff leak). Reasons are in `scripts/hybrid/colours.json` (`restricted`).
 - **Resolver:** `headwear` is a matched field where a character has headscarf looks; hair is ignored where a covering
   hides it; an outfit drawn in another colour than the one held switches to that colour **with a notice** (no greyed
   outfit cards); unprepared colours do not fit (never tinted at runtime).
-- **High-resolution natives:** recovered for six characters whose original delivery registers to the shipped native
-  (Leo, Mira, Rana, Ines, Hassan, Jude; residual <= 14.6, `nativefit.mjs`). The other 17 keep the shipped 418 px
-  native: the original deliveries do not register to it (residual 36-58 in the bounded attempt) or no delivery exists.
+- **Source resolution, stated precisely.** Every non-native look (all 184 minus the 23 natives = 161) is derived from an
+  original 1254 px picture. The native appearance of 13 characters is also high resolution (recovered by registering the
+  original delivery to the shipped native with a widened search; accepted only when residual < 22 and silhouette
+  difference <= 3.5 %): Leo, Mira, Rana, Ines, Hassan, Jude, Dina, Kofi, Rami, Salwa, Sara, Tobi, Zahra. Amani and Ari
+  were tried and rejected (do not register). **Eight characters have no local original and keep a 418 px native:** Mariam,
+  Tariq, Zein, Youssef, Amara, Habiba2, Malek, Nour2. No regeneration or generative upscaling was used.
 - **Studio:** a hybrid character starts from its own native picture (earlier choices are no longer carried across
   characters, which had picked unrelated looks).
 
@@ -61,21 +72,23 @@ Dina, Hassan, Malek, Tobi, Zahra, Zein for hair; most of the rest for outfit). C
 (Leo, Mira, Jude, Tariq, Amara, Kofi, Nour2, Rami, Youssef) offer complete looks only, with no manufactured
 combinations. Elite, Podium and Champion scenes and badges are universal for every character.
 
-## Payload per view (Chromium, DPR 2)
+## Payload and storage
 
-Select a character 22-68 KB; open Outfit with colours 58-72 KB; open Looks 37-86 KB. Whole roster on disk 46 MB
-(about 20 MB of it colour pictures); a student loads one character at a time.
+Image payload to select a character is about 22-68 KB; the Colours tab adds 3-50 KB per colour chosen. Roster on disk:
+48 MB under `assets/avatar-v2/illustrated` (patches 13.7 MB); a student loads one character at a time.
 
-## Remaining gaps and the minimal artwork request
+## Colours tab and UI
 
-1. **Podium medal as a complete look for Leo, Jude and Mira** (3 pictures): the medal collides with the camera, the
-   laptop and the crossed arms in every overlay placement; Podium stays scene and badge only for them.
-2. **Tariq Elite item** (1 picture: Elite pin or varsity jacket worn over the strap).
-3. **Native originals** for the 17 characters whose natives are 418 px (the 1024x1536 delivery with the production
-   framing, or the 1254 px original), so the default look matches the other looks' sharpness.
-4. **Independent hair and outfit** for the nine combined-look characters: one native-outfit picture in an alternative
-   hairstyle and one native-hair picture in an alternative outfit each (18 pictures; lowest priority).
-5. Hair and headscarf **colour** were not delivered: separable scarves are the next recolour target
-   (`recolour.mjs` already supports it; the colour x garment combinations need a storage decision).
+Tabs: Character, Looks, Hair, Outfit, Headscarf, Colours, Extras, Scene & badge. A tab appears only when it offers more than
+one fitting value. Colours shows "Outfit colour" and "Headscarf colour" swatches; choosing an outfit that exists only in one
+colour switches colour with a notice; nothing changes a student's hairstyle or outfit silently. Omar keeps his own studio.
 
-No paid services, runtime AI, generative upscaling or new artwork were used.
+## Four remaining artwork requests
+
+Leo Podium, Jude Podium, Mira Podium and Tariq Elite: `docs/design/artwork-requests-2026-12-05.md` (exact source image,
+filename, tier, appearance, preserved props, transparency, entitlement and catalogue mapping). Drop the PNGs into
+`art-intake/deliveries/` and run `node scripts/hybrid/nativefit.mjs --deliveries && node scripts/hybrid/compile.mjs`.
+
+## Not done, by decision
+
+18 alternative hair/outfit pictures and 17 native regenerations (deferred by the owner); hair recolour (masks unclean).

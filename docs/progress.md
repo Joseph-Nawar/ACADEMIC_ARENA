@@ -6,9 +6,11 @@ Keep short. Newest first.
 
 - **Report:** `docs/design/hybrid-roster-2026-12-05.md` (coverage matrix, restricted colours, payload, artwork request);
   evidence `docs/design/evidence/hybrid-roster-2026-12-05/`.
-- **Done:** 23 hybrid characters (184 complete looks), 150 recoloured garment pictures (outside-mask pixels verified
-  identical), hi-res natives for 6 characters, outfit switch states its colour change, studio starts from the native look.
-- **Open:** hair/headscarf colour; Podium for Leo/Jude/Mira and Tariq Elite (need artwork); 17 natives still 418 px.
+- **Done:** 23 hybrid characters (184 complete looks); garment (30 looks) and headscarf (11 looks) colours as transparent
+  material patches over the complete look, independently selectable; 13 hi-res natives; Colours tab; four artwork requests
+  (`docs/design/artwork-requests-2026-12-05.md`) with mechanical ingest.
+- **Open:** hair colour (masks unclean, left original); Podium for Leo/Jude/Mira and Tariq Elite need artwork; 8 characters
+  have no local original for a hi-res native.
 - **Demo:** `http://127.0.0.1:8789/`. Nothing pushed, merged, deployed or migrated.
 
 ## 2026-12-05 — Source-quality investigation and hybrid extension (branch `art/hybrid-pilot`, local)
