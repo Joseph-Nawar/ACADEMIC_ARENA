@@ -18,7 +18,7 @@ Omar keeps his modular implementation. The previous RC stays on `:8788`.
   is one extra `<image>` per active colour, no canvas work.
 - **Coverage:** garment colours on **30 looks (150 patches)** across 20 characters; headscarf colours on **11 looks
   (55 patches)**: Habiba2 (native, blazer, cardigan, draped, sport, hoodie) and Amani (blazer, draped, sport, wrap, hoodie).
-  Both can be chosen on the same look (e.g. Habiba2 native: jacket Plum + hijab Forest).
+  Both can be chosen on the same look (e.g. Habiba2 native: jacket and hijab each recoloured, verified in the rendered studio).
   Habiba2's neck wrap keeps a rust fold on some colours (documented, not tuned further).
 - **Hair colour: not shipped.** After the bounded attempt the hair masks leaked onto shoulders and bags (Ari, Malek, Rami,
   Youssef, Hassan reviewed on sheets) and Jude's copper hair is indistinguishable from skin. Per the brief the hair stays
