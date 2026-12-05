@@ -149,7 +149,7 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
     const checked = Object.values(result.checked);
     assert.equal(checked.length, 23, "the visual checks covered all 23 overlay-model characters");
     assert.ok(checked.every((entry) => entry.hybrid || (entry.migrated && entry.combos >= 3)), "every overlay character was checked strictly over at least three hairstyle x outfit combinations (hybrid characters are gated separately)");
-    assert.ok(checked.filter((entry) => entry.hybrid).length === 6, "the six hybrid characters are the ones skipped");
+    assert.ok(checked.filter((entry) => entry.hybrid).length === 23, "the 23 hybrid characters are the ones skipped");
   }
   assert.deepEqual(result.failures, [], `visual regression failures:\n${result.failures.join("\n")}`);
   return result;

@@ -501,6 +501,1515 @@
      "reward": "back.cape"
     }
    ]
+  },
+  "amani": {
+   "native": {
+    "headwear": "turban",
+    "headwearColor": "c08",
+    "top": "denim",
+    "topColor": "c16",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Head wrap · Denim jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "amani-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "amani-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "amani-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "amani-3d__elite-varsity__v01"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "src": "amani-3d__headscarf-draped__v01"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "src": "amani-3d__headscarf-sport__v01"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "src": "amani-3d__headscarf-wrap__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "amani-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "amani-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "amara": {
+   "native": {
+    "hair": "curlylong",
+    "hairColor": "h02",
+    "top": "overshirt",
+    "topColor": "c10",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/amara/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curlylong · Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "src": "amara-3d__accessories__v01"
+    },
+    {
+     "id": "braids-denim",
+     "label": "braids · Denim jacket",
+     "set": {
+      "hair": "braids",
+      "top": "denim"
+     },
+     "src": "amara-3d__hair-braids--top-denim__v01"
+    },
+    {
+     "id": "bun-cardigan",
+     "label": "bun · Long cardigan",
+     "set": {
+      "hair": "bun",
+      "top": "cardigan"
+     },
+     "src": "amara-3d__hair-bun--top-cardigan__v01"
+    },
+    {
+     "id": "puff-hoodie",
+     "label": "puff · Hoodie",
+     "set": {
+      "hair": "puff",
+      "top": "hoodie"
+     },
+     "src": "amara-3d__hair-puff--top-hoodie__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion laurel, coat and medal",
+     "set": {
+      "back": "cape",
+      "neck": "medal",
+      "headwear": "laurel"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "amara-3d__rewards__v01"
+    }
+   ]
+  },
+  "ari": {
+   "native": {
+    "hair": "bald",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c15",
+    "mobility": "crutches",
+    "earrings": "hoops",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "ari-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "ari-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "ari-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "ari-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-afro",
+     "label": "afro · original outfit",
+     "set": {
+      "hair": "afro"
+     },
+     "src": "ari-3d__hair-afro__v01"
+    },
+    {
+     "id": "hair-cornrows",
+     "label": "cornrows · original outfit",
+     "set": {
+      "hair": "cornrows"
+     },
+     "src": "ari-3d__hair-cornrows__v01"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "src": "ari-3d__hair-fade__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "ari-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "ari-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "dina": {
+   "native": {
+    "hair": "straightlong",
+    "hairColor": "h01",
+    "top": "dress",
+    "topColor": "c16",
+    "glasses": "round",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "straightlong · Full-length dress",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "dina-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "dina-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "dina-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "dina-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-bob",
+     "label": "bob · original outfit",
+     "set": {
+      "hair": "bob"
+     },
+     "src": "dina-3d__hair-bob__v01"
+    },
+    {
+     "id": "hair-bun",
+     "label": "bun · original outfit",
+     "set": {
+      "hair": "bun"
+     },
+     "src": "dina-3d__hair-bun__v01"
+    },
+    {
+     "id": "hair-wavylong",
+     "label": "wavylong · original outfit",
+     "set": {
+      "hair": "wavylong"
+     },
+     "src": "dina-3d__hair-wavylong__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "dina-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "dina-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "habiba2": {
+   "native": {
+    "headwear": "wrap",
+    "headwearColor": "c06",
+    "top": "college",
+    "topColor": "c01",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Wrapped headscarf · College jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "habiba2-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "habiba2-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "habiba2-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "habiba2-3d__elite-varsity__v01"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "src": "habiba2-3d__headscarf-draped__v01"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "src": "habiba2-3d__headscarf-sport__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "habiba2-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "habiba2-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "hassan": {
+   "native": {
+    "hair": "sidepart",
+    "hairColor": "h12",
+    "top": "blazer",
+    "topColor": "c01",
+    "glasses": "square",
+    "mobility": "cane",
+    "facialHair": "full",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "sidepart · Blazer",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "hassan-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "hassan-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "hassan-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "src": "hassan-3d__hair-crop__v01"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "src": "hassan-3d__hair-fade__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "hassan-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "hassan-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "kofi": {
+   "native": {
+    "hair": "locs",
+    "hairColor": "h01",
+    "top": "cardigan",
+    "topColor": "c04",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/kofi/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "locs · Long cardigan",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "src": "kofi-3d__accessories__v01"
+    },
+    {
+     "id": "afro-sweater",
+     "label": "afro · Crew sweater",
+     "set": {
+      "hair": "afro",
+      "top": "sweater"
+     },
+     "src": "kofi-3d__hair-afro--top-sweater__v01"
+    },
+    {
+     "id": "braids-hoodie",
+     "label": "braids · Hoodie",
+     "set": {
+      "hair": "braids",
+      "top": "hoodie"
+     },
+     "src": "kofi-3d__hair-braids--top-hoodie__v01"
+    },
+    {
+     "id": "fade-denim",
+     "label": "fade · Denim jacket",
+     "set": {
+      "hair": "fade",
+      "top": "denim"
+     },
+     "src": "kofi-3d__hair-fade--top-denim__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "kofi-3d__rewards__v01"
+    }
+   ]
+  },
+  "malek": {
+   "native": {
+    "hair": "curltop",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c08",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curltop · Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "malek-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "malek-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "malek-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "malek-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "src": "malek-3d__hair-crop__v01"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "src": "malek-3d__hair-fade__v01"
+    },
+    {
+     "id": "hair-sidepart",
+     "label": "sidepart · original outfit",
+     "set": {
+      "hair": "sidepart"
+     },
+     "src": "malek-3d__hair-sidepart__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "malek-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "malek-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "nour2": {
+   "native": {
+    "hair": "wavylong",
+    "hairColor": "h02",
+    "top": "denim",
+    "topColor": "c16",
+    "neck": "headphones",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/nour2/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "wavylong · Denim jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Campus lanyard",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "lanyard"
+     },
+     "src": "nour2-3d__accessories__v01"
+    },
+    {
+     "id": "braids-cardigan",
+     "label": "braids · Long cardigan",
+     "set": {
+      "hair": "braids",
+      "top": "cardigan"
+     },
+     "src": "nour2-3d__hair-braids--top-cardigan__v01"
+    },
+    {
+     "id": "bun-sweater",
+     "label": "bun · Crew sweater",
+     "set": {
+      "hair": "bun",
+      "top": "sweater"
+     },
+     "src": "nour2-3d__hair-bun--top-sweater__v01"
+    },
+    {
+     "id": "ponytail-hoodie",
+     "label": "ponytail · Hoodie",
+     "set": {
+      "hair": "ponytail",
+      "top": "hoodie"
+     },
+     "src": "nour2-3d__hair-ponytail--top-hoodie__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "nour2-3d__rewards__v01"
+    }
+   ]
+  },
+  "rami": {
+   "native": {
+    "hair": "buzz",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c04",
+    "hearing": "btecolor",
+    "facialHair": "short",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/rami/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "buzz · Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "src": "rami-3d__accessories__v01"
+    },
+    {
+     "id": "crop-sweater",
+     "label": "crop · Crew sweater",
+     "set": {
+      "hair": "crop",
+      "top": "sweater"
+     },
+     "src": "rami-3d__hair-crop--top-sweater__v01"
+    },
+    {
+     "id": "fade-hoodie",
+     "label": "fade · Hoodie",
+     "set": {
+      "hair": "fade",
+      "top": "hoodie"
+     },
+     "src": "rami-3d__hair-fade--top-hoodie__v01"
+    },
+    {
+     "id": "locs-denim",
+     "label": "locs · Denim jacket",
+     "set": {
+      "hair": "locs",
+      "top": "denim"
+     },
+     "src": "rami-3d__hair-locs--top-denim__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "rami-3d__rewards__v01"
+    }
+   ]
+  },
+  "rana": {
+   "native": {
+    "headwear": "khimar",
+    "headwearColor": "c13",
+    "top": "cardigan",
+    "topColor": "c15",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Full-coverage wrap · Long cardigan",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "rana-3d__blazer__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "rana-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "rana-3d__elite-varsity__v01"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "src": "rana-3d__headscarf-draped__v01"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "src": "rana-3d__headscarf-sport__v01"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "src": "rana-3d__headscarf-wrap__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "rana-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "rana-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "salwa": {
+   "native": {
+    "headwear": "sport",
+    "headwearColor": "c05",
+    "top": "track",
+    "topColor": "c01",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Sport headscarf · Track jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "salwa-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "salwa-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "salwa-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "salwa-3d__elite-varsity__v01"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "src": "salwa-3d__headscarf-draped__v01"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "src": "salwa-3d__headscarf-wrap__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "salwa-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "salwa-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "sara": {
+   "native": {
+    "headwear": "draped",
+    "headwearColor": "c11",
+    "glasses": "cateye",
+    "top": "cardigan",
+    "topColor": "c04",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Draped shawl · Long cardigan",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "sara-3d__blazer__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "sara-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "sara-3d__elite-varsity__v01"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "src": "sara-3d__headscarf-sport__v01"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "src": "sara-3d__headscarf-wrap__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "sara-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "sara-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "tobi": {
+   "native": {
+    "hair": "afro",
+    "hairColor": "h01",
+    "top": "track",
+    "topColor": "c13",
+    "facialHair": "short",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "afro · Track jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "tobi-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "tobi-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "tobi-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "tobi-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-cornrows",
+     "label": "cornrows · original outfit",
+     "set": {
+      "hair": "cornrows"
+     },
+     "src": "tobi-3d__hair-cornrows__v01"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "src": "tobi-3d__hair-fade__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "tobi-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "tobi-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "youssef": {
+   "native": {
+    "hair": "curltop",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c10",
+    "glasses": "round",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/youssef/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curltop · Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "accessories",
+     "label": "Square, Studs and Headphones",
+     "set": {
+      "glasses": "square",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "src": "youssef-3d__accessories__v01"
+    },
+    {
+     "id": "crop-hoodie",
+     "label": "crop · Hoodie",
+     "set": {
+      "hair": "crop",
+      "top": "hoodie"
+     },
+     "src": "youssef-3d__hair-crop--top-hoodie__v01"
+    },
+    {
+     "id": "locs-denim",
+     "label": "locs · Denim jacket",
+     "set": {
+      "hair": "locs",
+      "top": "denim"
+     },
+     "src": "youssef-3d__hair-locs--top-denim__v01"
+    },
+    {
+     "id": "sidepart-sweater",
+     "label": "sidepart · Crew sweater",
+     "set": {
+      "hair": "sidepart",
+      "top": "sweater"
+     },
+     "src": "youssef-3d__hair-sidepart--top-sweater__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion laurel, coat and medal",
+     "set": {
+      "back": "cape",
+      "neck": "medal",
+      "headwear": "laurel"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "youssef-3d__rewards__v01"
+    }
+   ]
+  },
+  "zahra": {
+   "native": {
+    "hair": "braids",
+    "hairColor": "h01",
+    "top": "puffer",
+    "topColor": "c15",
+    "earrings": "hoops",
+    "mobility": "wheelchair"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "braids · Puffer vest",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "zahra-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "zahra-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "zahra-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "zahra-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-afro",
+     "label": "afro · original outfit",
+     "set": {
+      "hair": "afro"
+     },
+     "src": "zahra-3d__hair-afro__v01"
+    },
+    {
+     "id": "hair-bun",
+     "label": "bun · original outfit",
+     "set": {
+      "hair": "bun"
+     },
+     "src": "zahra-3d__hair-bun__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "zahra-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "zahra-3d__sage-hoodie__v01"
+    }
+   ]
+  },
+  "zein": {
+   "native": {
+    "hair": "sidepart",
+    "hairColor": "h04",
+    "top": "sweater",
+    "topColor": "c09",
+    "mobility": "wheelchair"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "sidepart · Crew sweater",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "zein-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "zein-3d__cardigan__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "src": "zein-3d__champion-coat__v01"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "src": "zein-3d__elite-varsity__v01"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "src": "zein-3d__hair-crop__v01"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "src": "zein-3d__hair-fade__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "src": "zein-3d__podium-medal__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "zein-3d__sage-hoodie__v01"
+    }
+   ]
   }
  },
  "_notes": "Additive extras were reviewed at studio size on every look: a medal on a lanyard is hidden/removed where the figure holds a prop in front of the chest (Leo camera, Jude laptop, Mira crossed arms) and the pin is removed for Tariq (it lands on the shoulder strap). Those pictures need a complete image for the combination, not an overlay."

@@ -27,3 +27,5 @@ data/*
 # Artwork intake workspace (reference copies, unreviewed generated art)
 /art-intake/
 .test-build-illustrated/
+.hybrid-native/
+.hybrid-audit/

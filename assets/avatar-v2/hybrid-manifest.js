@@ -778,6 +778,2260 @@ globalThis.AcademicArenaHybridManifest = {
      "provenance": "tariq-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tariq\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/tariq/tariq-3d__rewards__v01.png\",\"sha256\":\"ccbb72e60bdb9a818584b8820667dd8a4ce41a1cfad4a8a58e4f4c66716fd67d\",\"intended\":\"neck.elitepin;neck.medal;back.cape;headwear.laurel\",\"residual\":18.29,\"scale\":0.3437,\"dx\":-7,\"dy\":-2.3,\"protectedDrift\":0.0554,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
     }
    ]
+  },
+  "amani": {
+   "native": {
+    "headwear": "turban",
+    "headwearColor": "c08",
+    "top": "denim",
+    "topColor": "c16",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Head wrap · Denim jacket",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/full.webp",
+     "thumb": "avatar-v2/illustrated/amani/full.webp",
+     "portrait": "avatar-v2/illustrated/amani/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/blazer.p.webp",
+     "provenance": "amani-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__blazer__v01.png\",\"sha256\":\"26dfc735450f590c87765cfe2ba25c913da684dd6cb7b6cb79bdb161fd68b89a\",\"intended\":\"blazer\",\"residual\":27.88,\"scale\":0.3449,\"dx\":-7.5,\"dy\":0.5,\"protectedDrift\":0.1674,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/cardigan.p.webp",
+     "provenance": "amani-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__cardigan__v01.png\",\"sha256\":\"bdd9ecf36c56b1d1624439f356625a3c6e1ca164b9311ff7ad305167f9c56564\",\"intended\":\"cardigan\",\"residual\":20.36,\"scale\":0.3323,\"dx\":0.8,\"dy\":3.2,\"protectedDrift\":0.089,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/amani/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/reward-coat.p.webp",
+     "provenance": "amani-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/amani/amani-3d__champion-coat__v01.png\",\"sha256\":\"0cad08d06b788a03c5d536493106fbd2d14dcfb7f4d96725c9a37e3b331405ec\",\"intended\":\"champion-coat\",\"residual\":8.38,\"scale\":0.3325,\"dx\":1,\"dy\":0.5,\"protectedDrift\":0.0039,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/amani/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/reward-varsity.p.webp",
+     "provenance": "amani-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/amani/amani-3d__elite-varsity__v01.png\",\"sha256\":\"fc793417de98a72d662c19baec6d6e0e351843db81f29bf7c6f3f82021b3e27a\",\"intended\":\"elite-varsity\",\"residual\":24.72,\"scale\":0.3271,\"dx\":4,\"dy\":4.9,\"protectedDrift\":0.068,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.p.webp",
+     "provenance": "amani-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-draped__v01.png\",\"sha256\":\"e3df68bd846f2d6c07a38a91201cbd0263af9dd79439c89091e82e2862731440\",\"intended\":\"headscarf-draped\",\"residual\":11.83,\"scale\":0.3348,\"dx\":-1.5,\"dy\":0.5,\"protectedDrift\":0.0225,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.p.webp",
+     "provenance": "amani-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-sport__v01.png\",\"sha256\":\"e8c09a2f15bc157a8f1a4cb9736e9bc10cf4dcbe2651309f8720614e8a2e0c24\",\"intended\":\"headscarf-sport\",\"residual\":14.55,\"scale\":0.3317,\"dx\":0,\"dy\":2.5,\"protectedDrift\":0.0431,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.p.webp",
+     "provenance": "amani-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-wrap__v01.png\",\"sha256\":\"cc104670da029146b3eba4056f6d532b15550e6c86053ee254b664e08532e7d6\",\"intended\":\"headscarf-wrap\",\"residual\":14.1,\"scale\":0.3317,\"dx\":-0.5,\"dy\":5.5,\"protectedDrift\":0.0284,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/amani/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/reward-medal.p.webp",
+     "provenance": "amani-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/amani/amani-3d__podium-medal__v01.png\",\"sha256\":\"f5535696c75c1413a28efa1419537d552133ecf9d7b3ccdd129b992cd64ba074\",\"intended\":\"podium-medal\",\"residual\":19.21,\"scale\":0.3308,\"dx\":1.2,\"dy\":3.9,\"protectedDrift\":0.0447,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/amani/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/amani/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/amani/looks/hoodie.p.webp",
+     "provenance": "amani-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__sage-hoodie__v01.png\",\"sha256\":\"1de07b4cd6e8ca23740d915a0d1e84c4bdfe1c7c1e29040dd44edbc96985484b\",\"intended\":\"sage-hoodie\",\"residual\":30.39,\"scale\":0.3181,\"dx\":9.8,\"dy\":5.7,\"protectedDrift\":0.2083,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "amara": {
+   "native": {
+    "hair": "curlylong",
+    "hairColor": "h02",
+    "top": "overshirt",
+    "topColor": "c10",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/amara/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curlylong · Open overshirt",
+     "set": {},
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/amara/full.webp",
+     "thumb": "avatar-v2/illustrated/amara/full.webp",
+     "portrait": "avatar-v2/illustrated/amara/portrait.webp"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "image": "avatar-v2/illustrated/amara/looks/accessories.webp",
+     "thumb": "avatar-v2/illustrated/amara/looks/accessories.t.webp",
+     "portrait": "avatar-v2/illustrated/amara/looks/accessories.p.webp",
+     "provenance": "amara-3d__accessories__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amara\",\"batch\":\"combined\",\"kind\":\"accessories\",\"archive\":\"candidates/amara/amara-3d__accessories__v01.png\",\"sha256\":\"01e7c7759c2df6902d44507096c832921be2e9cd6ac7470db7f4ce0cf98ae88e\",\"intended\":\"glasses.round;earrings.studs;neck.headphones\",\"residual\":24.12,\"scale\":0.3391,\"dx\":-5,\"dy\":-1,\"protectedDrift\":0.1138,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"neck.headphones\"],\"held\":[\"glasses.round\",\"earrings.studs\"]}})"
+    },
+    {
+     "id": "braids-denim",
+     "label": "braids · Denim jacket",
+     "set": {
+      "hair": "braids",
+      "top": "denim"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/amara/looks/braids-denim.webp",
+     "thumb": "avatar-v2/illustrated/amara/looks/braids-denim.t.webp",
+     "portrait": "avatar-v2/illustrated/amara/looks/braids-denim.p.webp",
+     "provenance": "amara-3d__hair-braids--top-denim__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amara\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/amara/amara-3d__hair-braids--top-denim__v01.png\",\"sha256\":\"155ad74f5b9aca9590f143b7f7d494a5e411e85cbefe94869ebcbb86cf06475f\",\"intended\":\"hair.braids;top.denim\",\"residual\":17.2,\"scale\":0.3317,\"dx\":0.5,\"dy\":0.5,\"protectedDrift\":0.131,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.denim\",\"hair.braids\"],\"held\":[]}})"
+    },
+    {
+     "id": "bun-cardigan",
+     "label": "bun · Long cardigan",
+     "set": {
+      "hair": "bun",
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/amara/looks/bun-cardigan.webp",
+     "thumb": "avatar-v2/illustrated/amara/looks/bun-cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/amara/looks/bun-cardigan.p.webp",
+     "provenance": "amara-3d__hair-bun--top-cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amara\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/amara/amara-3d__hair-bun--top-cardigan__v01.png\",\"sha256\":\"f77c44efdc055475b4ca371d2bd6eb5321a30c233723cc697cef63b5e57c7fa2\",\"intended\":\"hair.bun;top.cardigan\",\"residual\":17.88,\"scale\":0.3333,\"dx\":6,\"dy\":-1.5,\"protectedDrift\":0.1064,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.cardigan\",\"hair.bun\"],\"held\":[]}})"
+    },
+    {
+     "id": "puff-hoodie",
+     "label": "puff · Hoodie",
+     "set": {
+      "hair": "puff",
+      "top": "hoodie"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/amara/looks/puff-hoodie.webp",
+     "thumb": "avatar-v2/illustrated/amara/looks/puff-hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/amara/looks/puff-hoodie.p.webp",
+     "provenance": "amara-3d__hair-puff--top-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amara\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/amara/amara-3d__hair-puff--top-hoodie__v01.png\",\"sha256\":\"18e51832800e899000ac259c1c504f867f4cf84ba2cb7889ee837578b7aa87c4\",\"intended\":\"hair.puff;top.hoodie\",\"residual\":30.97,\"scale\":0.3668,\"dx\":-16.5,\"dy\":-14,\"protectedDrift\":0.2344,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.hoodie\",\"hair.puff\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion laurel, coat and medal",
+     "set": {
+      "back": "cape",
+      "neck": "medal",
+      "headwear": "laurel"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/amara/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/amara/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/amara/looks/reward-coat.p.webp",
+     "provenance": "amara-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amara\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/amara/amara-3d__rewards__v01.png\",\"sha256\":\"0aed90b9b379463a787ef5043f0a4563102ab0345105ca07689e1d88690f2558\",\"intended\":\"neck.elitepin;neck.medal;back.cape;headwear.laurel\",\"residual\":15.19,\"scale\":0.3402,\"dx\":-1.5,\"dy\":0,\"protectedDrift\":0.0707,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "ari": {
+   "native": {
+    "hair": "bald",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c15",
+    "mobility": "crutches",
+    "earrings": "hoops",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Open overshirt",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/full.webp",
+     "thumb": "avatar-v2/illustrated/ari/full.webp",
+     "portrait": "avatar-v2/illustrated/ari/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/blazer.p.webp",
+     "provenance": "ari-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/ari/ari-3d__blazer__v01.png\",\"sha256\":\"16e85d88cc9ab97597358c520ae948e78e29415e64e42d7027a4ba2ba0acd736\",\"intended\":\"blazer\",\"residual\":18.37,\"scale\":0.344,\"dx\":-2,\"dy\":-2,\"protectedDrift\":0.0327,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/cardigan.p.webp",
+     "provenance": "ari-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/ari/ari-3d__cardigan__v01.png\",\"sha256\":\"a96f1118c8a4a2f246a718890ee2e91ec4b9b4ba7f45273cb85c201ee386a715\",\"intended\":\"cardigan\",\"residual\":16.03,\"scale\":0.3562,\"dx\":-10.2,\"dy\":-4.6,\"protectedDrift\":0.0284,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/ari/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/reward-coat.p.webp",
+     "provenance": "ari-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/ari/ari-3d__champion-coat__v01.png\",\"sha256\":\"a46eee9e34202a374565362532bafc7034c651c48ef9101ab6e2d44532fc6eae\",\"intended\":\"champion-coat\",\"residual\":20.11,\"scale\":0.3453,\"dx\":-2.5,\"dy\":-2,\"protectedDrift\":0.0343,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/ari/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/reward-varsity.p.webp",
+     "provenance": "ari-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/ari/ari-3d__elite-varsity__v01.png\",\"sha256\":\"266054b08b1bb180ae79308a25148660093ceed8da1950f68a3f6bbe6644664c\",\"intended\":\"elite-varsity\",\"residual\":18.89,\"scale\":0.3458,\"dx\":-3,\"dy\":-2.5,\"protectedDrift\":0.0393,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-afro",
+     "label": "afro · original outfit",
+     "set": {
+      "hair": "afro"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/hair-afro.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/hair-afro.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/hair-afro.p.webp",
+     "provenance": "ari-3d__hair-afro__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/ari/ari-3d__hair-afro__v01.png\",\"sha256\":\"be12eb680d1e106268117a3aec0a9a0fab57a11ace2619522d16e76974ae0991\",\"intended\":\"hair-afro\",\"residual\":10.66,\"scale\":0.3369,\"dx\":-1.5,\"dy\":-1,\"protectedDrift\":0.0323,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.afro\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-cornrows",
+     "label": "cornrows · original outfit",
+     "set": {
+      "hair": "cornrows"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/hair-cornrows.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/hair-cornrows.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/hair-cornrows.p.webp",
+     "provenance": "ari-3d__hair-cornrows__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/ari/ari-3d__hair-cornrows__v01.png\",\"sha256\":\"dd78116488f9951195db6ff65e757c6e1aa35d4008f329e705b07e61ac8a6a42\",\"intended\":\"hair-cornrows\",\"residual\":6.98,\"scale\":0.3356,\"dx\":-0.5,\"dy\":-0.5,\"protectedDrift\":0.0137,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.cornrows\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/hair-fade.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/hair-fade.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/hair-fade.p.webp",
+     "provenance": "ari-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/ari/ari-3d__hair-fade__v01.png\",\"sha256\":\"8fc043ec234313961c1fbb1f783fed6a7505a2f414f14c94cddc10b580997bd7\",\"intended\":\"hair-fade\",\"residual\":8.7,\"scale\":0.3367,\"dx\":-1,\"dy\":-1.5,\"protectedDrift\":0.0145,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/ari/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/reward-medal.p.webp",
+     "provenance": "ari-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/ari/ari-3d__podium-medal__v01.png\",\"sha256\":\"afdc17f7d3903ee81d6ff1e8821f422e278b439bde83f5192eb1b04839ec5011\",\"intended\":\"podium-medal\",\"residual\":18.57,\"scale\":0.3471,\"dx\":-4,\"dy\":-2.5,\"protectedDrift\":0.0223,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/ari/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/ari/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/ari/looks/hoodie.p.webp",
+     "provenance": "ari-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/ari/ari-3d__sage-hoodie__v01.png\",\"sha256\":\"36990c8687caecad1d572ad175659632f8620982999b26d2d6ec20cb03556af3\",\"intended\":\"sage-hoodie\",\"residual\":19.58,\"scale\":0.344,\"dx\":-1.5,\"dy\":-2,\"protectedDrift\":0.041,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "dina": {
+   "native": {
+    "hair": "straightlong",
+    "hairColor": "h01",
+    "top": "dress",
+    "topColor": "c16",
+    "glasses": "round",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "straightlong · Full-length dress",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/full.webp",
+     "thumb": "avatar-v2/illustrated/dina/full.webp",
+     "portrait": "avatar-v2/illustrated/dina/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/blazer.p.webp",
+     "provenance": "dina-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/dina/dina-3d__blazer__v01.png\",\"sha256\":\"222f806c6d1fd9e4ea32a9cd6318f76e9438b65035ee98f997b496c81c60b0f1\",\"intended\":\"blazer\",\"residual\":9.89,\"scale\":0.3342,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0044,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/cardigan.p.webp",
+     "provenance": "dina-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/dina/dina-3d__cardigan__v01.png\",\"sha256\":\"fe70b406c3e044a0a9eef0dbe2f2adc6e32b59fcc2a7d85101ff608aab026b1d\",\"intended\":\"cardigan\",\"residual\":16.89,\"scale\":0.334,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0564,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/dina/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/reward-coat.p.webp",
+     "provenance": "dina-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/dina/dina-3d__champion-coat__v01.png\",\"sha256\":\"5da7a3ded68d1bc4601ffd4489d5a6efc7063b8f33de4ff093e7a1c2fc726abd\",\"intended\":\"champion-coat\",\"residual\":9.23,\"scale\":0.3337,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0024,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/dina/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/reward-varsity.p.webp",
+     "provenance": "dina-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/dina/dina-3d__elite-varsity__v01.png\",\"sha256\":\"ad376beeaf0f269094b6b39fcbaf4acd2015e19bb66c6cd73f7e27484a2deaa3\",\"intended\":\"elite-varsity\",\"residual\":14.39,\"scale\":0.3337,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.024,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-bob",
+     "label": "bob · original outfit",
+     "set": {
+      "hair": "bob"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/hair-bob.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/hair-bob.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/hair-bob.p.webp",
+     "provenance": "dina-3d__hair-bob__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/dina/dina-3d__hair-bob__v01.png\",\"sha256\":\"6032f14493e458016f044a9e774d0b8a16610df2e28c92ee92abd2b34e0444b2\",\"intended\":\"hair-bob\",\"residual\":27.09,\"scale\":0.3501,\"dx\":-11,\"dy\":-15.5,\"protectedDrift\":0.1237,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.wavybob\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-bun",
+     "label": "bun · original outfit",
+     "set": {
+      "hair": "bun"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/hair-bun.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/hair-bun.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/hair-bun.p.webp",
+     "provenance": "dina-3d__hair-bun__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/dina/dina-3d__hair-bun__v01.png\",\"sha256\":\"9e70f58d73c396cf25fea28dcb233ef40f7b799e4495fcaf938005ac166c39e0\",\"intended\":\"hair-bun\",\"residual\":24.61,\"scale\":0.3507,\"dx\":-11,\"dy\":-16,\"protectedDrift\":0.0976,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.bun\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-wavylong",
+     "label": "wavylong · original outfit",
+     "set": {
+      "hair": "wavylong"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/hair-wavylong.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/hair-wavylong.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/hair-wavylong.p.webp",
+     "provenance": "dina-3d__hair-wavylong__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/dina/dina-3d__hair-wavylong__v01.png\",\"sha256\":\"6823739e1d8c5df00662ae7add0f8d37dbe0fd9995404ad8ecb3e2f5759c36b7\",\"intended\":\"hair-wavylong\",\"residual\":20.93,\"scale\":0.3337,\"dx\":0,\"dy\":0.5,\"protectedDrift\":0.0599,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.wavylong\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/dina/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/reward-medal.p.webp",
+     "provenance": "dina-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/dina/dina-3d__podium-medal__v01.png\",\"sha256\":\"42ad2871cb39704ffab2d9fc50bdd3395643564aec4e9a4c806f12a2ab311ee7\",\"intended\":\"podium-medal\",\"residual\":13.32,\"scale\":0.3344,\"dx\":0,\"dy\":0,\"protectedDrift\":0.0248,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/dina/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/hoodie.p.webp",
+     "provenance": "dina-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/dina/dina-3d__sage-hoodie__v01.png\",\"sha256\":\"0375187e78339f24d0b713522e2fa3aa32bd5b5b2dd7a03ebee1ce934f63adf2\",\"intended\":\"sage-hoodie\",\"residual\":16,\"scale\":0.3346,\"dx\":0,\"dy\":-0.5,\"protectedDrift\":0.0533,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "habiba2": {
+   "native": {
+    "headwear": "wrap",
+    "headwearColor": "c06",
+    "top": "college",
+    "topColor": "c01",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Wrapped headscarf · College jacket",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/full.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/full.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.p.webp",
+     "provenance": "habiba2-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__blazer__v01.png\",\"sha256\":\"217d1a771d5650cf00d7c9960b19d0dc91801af6283f44d0c341dd41d1dde165\",\"intended\":\"blazer\",\"residual\":13.23,\"scale\":0.3237,\"dx\":2,\"dy\":-0.3,\"protectedDrift\":0.0264,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.p.webp",
+     "provenance": "habiba2-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__cardigan__v01.png\",\"sha256\":\"978a115f8f6f0616528b5ae2c9f06032cda34ffee8ab823236a2731905b9e6fd\",\"intended\":\"cardigan\",\"residual\":8.21,\"scale\":0.3327,\"dx\":-0.2,\"dy\":-0.2,\"protectedDrift\":0.0031,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/habiba2/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/reward-coat.p.webp",
+     "provenance": "habiba2-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/habiba2/habiba2-3d__champion-coat__v01.png\",\"sha256\":\"4395d6f3799fa6869f0d05c3083bdb2650be761ad097a0f45ef96880786bf595\",\"intended\":\"champion-coat\",\"residual\":11.38,\"scale\":0.3335,\"dx\":-1.5,\"dy\":0,\"protectedDrift\":0.0041,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/habiba2/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/reward-varsity.p.webp",
+     "provenance": "habiba2-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/habiba2/habiba2-3d__elite-varsity__v01.png\",\"sha256\":\"9fdae87a2b737c525ed1b44cd37b4d5c0c99208ad87351859843643333f98dcb\",\"intended\":\"elite-varsity\",\"residual\":11.86,\"scale\":0.3295,\"dx\":1.2,\"dy\":1,\"protectedDrift\":0.0094,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.p.webp",
+     "provenance": "habiba2-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/habiba2/habiba2-3d__headscarf-draped__v01.png\",\"sha256\":\"043f5c951de2f27f7e35ea06f3f139c60df57eac080ce14253a70c1082084405\",\"intended\":\"headscarf-draped\",\"residual\":11.47,\"scale\":0.3336,\"dx\":-2.5,\"dy\":-1,\"protectedDrift\":0.0319,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.p.webp",
+     "provenance": "habiba2-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/habiba2/habiba2-3d__headscarf-sport__v01.png\",\"sha256\":\"834a20bd7c7da12739020fd270bb6fbc7a8102d20a1379764dd606534315bc87\",\"intended\":\"headscarf-sport\",\"residual\":18.39,\"scale\":0.3339,\"dx\":-2.7,\"dy\":-0.8,\"protectedDrift\":0.0533,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/habiba2/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/reward-medal.p.webp",
+     "provenance": "habiba2-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/habiba2/habiba2-3d__podium-medal__v01.png\",\"sha256\":\"4839a432110be0c92100d29fc99cda585692f96dac0609c4600c0c1218faa518\",\"intended\":\"podium-medal\",\"residual\":10.21,\"scale\":0.3321,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0081,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/habiba2/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.p.webp",
+     "provenance": "habiba2-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__sage-hoodie__v01.png\",\"sha256\":\"0fb8efb4b5ee003077fac6b05970dbe24191e2ceba892db8fcb8c8d1a09e132f\",\"intended\":\"sage-hoodie\",\"residual\":9.47,\"scale\":0.3317,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0035,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "hassan": {
+   "native": {
+    "hair": "sidepart",
+    "hairColor": "h12",
+    "top": "blazer",
+    "topColor": "c01",
+    "glasses": "square",
+    "mobility": "cane",
+    "facialHair": "full",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "sidepart · Blazer",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/hassan/full.webp",
+     "thumb": "avatar-v2/illustrated/hassan/full.webp",
+     "portrait": "avatar-v2/illustrated/hassan/portrait.webp"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/hassan/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/cardigan.p.webp",
+     "provenance": "hassan-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/hassan/hassan-3d__cardigan__v01.png\",\"sha256\":\"d32264f742f3317dc6a8acfe18c0656a7925e7a7a5ebb9796bd4a8f99252feba\",\"intended\":\"cardigan\",\"residual\":19.93,\"scale\":0.33,\"dx\":2,\"dy\":0.5,\"protectedDrift\":0.0787,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/hassan/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/reward-coat.p.webp",
+     "provenance": "hassan-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/hassan/hassan-3d__champion-coat__v01.png\",\"sha256\":\"a4c1bdc052d343379153ac3a3594883447f69619ebbaec75eab2038635cf4e2e\",\"intended\":\"champion-coat\",\"residual\":19.52,\"scale\":0.335,\"dx\":-6,\"dy\":-0.5,\"protectedDrift\":0.0865,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/hassan/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/reward-varsity.p.webp",
+     "provenance": "hassan-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/hassan/hassan-3d__elite-varsity__v01.png\",\"sha256\":\"df65d27a0b8a961be5ea5f03f089e4fd8738f833ed04e44c6b03d203fa49d865\",\"intended\":\"elite-varsity\",\"residual\":18.98,\"scale\":0.3335,\"dx\":-0.5,\"dy\":-0.5,\"protectedDrift\":0.0793,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/hassan/looks/hair-crop.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.p.webp",
+     "provenance": "hassan-3d__hair-crop__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/hassan/hassan-3d__hair-crop__v01.png\",\"sha256\":\"d785c4f9ceafa0b8beba846318a859fccf8fa3dcddd252bf44af99b5a49bded0\",\"intended\":\"hair-crop\",\"residual\":9.24,\"scale\":0.3352,\"dx\":-2,\"dy\":-0.5,\"protectedDrift\":0.008,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.crop\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/hassan/looks/hair-fade.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.p.webp",
+     "provenance": "hassan-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/hassan/hassan-3d__hair-fade__v01.png\",\"sha256\":\"e71e516595ac975d0db8e10a516ff0c95f01038928d1dba777766a727ce04c64\",\"intended\":\"hair-fade\",\"residual\":12.05,\"scale\":0.3352,\"dx\":-2.5,\"dy\":0,\"protectedDrift\":0.0177,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/hassan/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/reward-medal.p.webp",
+     "provenance": "hassan-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/hassan/hassan-3d__podium-medal__v01.png\",\"sha256\":\"ae7f4b725d03ac703dcc2c4cff757ef74d6bd5b49550e6df322f9a917984e3fe\",\"intended\":\"podium-medal\",\"residual\":18.21,\"scale\":0.3335,\"dx\":-0.5,\"dy\":-0.5,\"protectedDrift\":0.0833,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/hassan/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/hoodie.p.webp",
+     "provenance": "hassan-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/hassan/hassan-3d__sage-hoodie__v01.png\",\"sha256\":\"33d525b1a82a56cbe75c799e71f137287d408f03fe55afab56d0d53fdbdac4a4\",\"intended\":\"sage-hoodie\",\"residual\":19.69,\"scale\":0.3335,\"dx\":0,\"dy\":-0.5,\"protectedDrift\":0.1046,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "kofi": {
+   "native": {
+    "hair": "locs",
+    "hairColor": "h01",
+    "top": "cardigan",
+    "topColor": "c04",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/kofi/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "locs · Long cardigan",
+     "set": {},
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/kofi/full.webp",
+     "thumb": "avatar-v2/illustrated/kofi/full.webp",
+     "portrait": "avatar-v2/illustrated/kofi/portrait.webp"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "image": "avatar-v2/illustrated/kofi/looks/accessories.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/accessories.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/accessories.p.webp",
+     "provenance": "kofi-3d__accessories__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"accessories\",\"archive\":\"candidates/kofi/kofi-3d__accessories__v01.png\",\"sha256\":\"01b9035190d94fa91dd9e44ead3ba1066d66d2c532a57897133888503234d5b5\",\"intended\":\"glasses.round;earrings.studs;neck.headphones\",\"residual\":17.23,\"scale\":0.3407,\"dx\":-2,\"dy\":-4,\"protectedDrift\":0.0715,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"neck.headphones\"],\"held\":[\"glasses.round\",\"earrings.studs\"]}})"
+    },
+    {
+     "id": "afro-sweater",
+     "label": "afro · Crew sweater",
+     "set": {
+      "hair": "afro",
+      "top": "sweater"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.p.webp",
+     "provenance": "kofi-3d__hair-afro--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/kofi/kofi-3d__hair-afro--top-sweater__v01.png\",\"sha256\":\"f089ee75f63c518b22bf444a3e4a8ab07697d2ba49f3bb834bff6a41caab374a\",\"intended\":\"hair.afro;top.sweater\",\"residual\":15.14,\"scale\":0.3354,\"dx\":0,\"dy\":0,\"protectedDrift\":0.084,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"top.sweater\"],\"held\":[\"hair.afro\"]}})"
+    },
+    {
+     "id": "braids-hoodie",
+     "label": "braids · Hoodie",
+     "set": {
+      "hair": "braids",
+      "top": "hoodie"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/kofi/looks/braids-hoodie.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/braids-hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/braids-hoodie.p.webp",
+     "provenance": "kofi-3d__hair-braids--top-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/kofi/kofi-3d__hair-braids--top-hoodie__v01.png\",\"sha256\":\"96a74623a5b12217672c565bb26d42b127509eb4d96c2fa7024b71c813dcfafc\",\"intended\":\"hair.braids;top.hoodie\",\"residual\":7.6,\"scale\":0.3352,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.013,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.hoodie\",\"hair.braids\"],\"held\":[]}})"
+    },
+    {
+     "id": "fade-denim",
+     "label": "fade · Denim jacket",
+     "set": {
+      "hair": "fade",
+      "top": "denim"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/kofi/looks/fade-denim.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/fade-denim.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/fade-denim.p.webp",
+     "provenance": "kofi-3d__hair-fade--top-denim__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/kofi/kofi-3d__hair-fade--top-denim__v01.png\",\"sha256\":\"5a61020f6610c5152b8b26170b771a4486fd94dfdddbe21ee56025cbb892e810\",\"intended\":\"hair.fade;top.denim\",\"residual\":11.97,\"scale\":0.3355,\"dx\":0.2,\"dy\":0,\"protectedDrift\":0.0719,\"registration\":\"pass\",\"recovery\":{\"class\":\"D\",\"ships\":[\"top.denim\"],\"held\":[\"hair.fade\"]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/kofi/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/reward-coat.p.webp",
+     "provenance": "kofi-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/kofi/kofi-3d__rewards__v01.png\",\"sha256\":\"7f27f1110e8ea4e4b47f68ae3fc3d6ece6d1b55f5dce3fdf1d199f258aae0c1d\",\"intended\":\"neck.elitepin;neck.medal;back.cape\",\"residual\":9.64,\"scale\":0.3365,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0118,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "malek": {
+   "native": {
+    "hair": "curltop",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c08",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curltop · Open overshirt",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/full.webp",
+     "thumb": "avatar-v2/illustrated/malek/full.webp",
+     "portrait": "avatar-v2/illustrated/malek/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/blazer.p.webp",
+     "provenance": "malek-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/malek/malek-3d__blazer__v01.png\",\"sha256\":\"63418ea033c96f2287face720abb3e4be255006356a458188b00d82fddfffe35\",\"intended\":\"blazer\",\"residual\":32.84,\"scale\":0.337,\"dx\":-5,\"dy\":-0.5,\"protectedDrift\":0.119,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/cardigan.p.webp",
+     "provenance": "malek-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/malek/malek-3d__cardigan__v01.png\",\"sha256\":\"31d96fe25b0f359d03c18f24605a7b90a56f2e43351ea92ecbc52e8202cc92b0\",\"intended\":\"cardigan\",\"residual\":30.19,\"scale\":0.3331,\"dx\":-3,\"dy\":0.5,\"protectedDrift\":0.1013,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/malek/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/reward-coat.p.webp",
+     "provenance": "malek-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/malek/malek-3d__champion-coat__v01.png\",\"sha256\":\"771e348a486cc77b81482ac181da9e666ea32d5878171182f634b7ecc4178a53\",\"intended\":\"champion-coat\",\"residual\":27.66,\"scale\":0.3331,\"dx\":-3,\"dy\":0.5,\"protectedDrift\":0.0859,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/malek/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/reward-varsity.p.webp",
+     "provenance": "malek-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/malek/malek-3d__elite-varsity__v01.png\",\"sha256\":\"32b90e57cf72093527e4b515268fae135983813156334fa8efead428e54ed2f5\",\"intended\":\"elite-varsity\",\"residual\":29.45,\"scale\":0.3331,\"dx\":-3,\"dy\":0.5,\"protectedDrift\":0.0852,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/hair-crop.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/hair-crop.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/hair-crop.p.webp",
+     "provenance": "malek-3d__hair-crop__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/malek/malek-3d__hair-crop__v01.png\",\"sha256\":\"613cb2300dcf0e7280f8a23eb799d532126bd079600378b8f36c3011d5d36f84\",\"intended\":\"hair-crop\",\"residual\":12.85,\"scale\":0.3327,\"dx\":-2,\"dy\":0.5,\"protectedDrift\":0.0221,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.crop\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/hair-fade.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/hair-fade.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/hair-fade.p.webp",
+     "provenance": "malek-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/malek/malek-3d__hair-fade__v01.png\",\"sha256\":\"4c9686809accd49556db482855f4d774373eb0587ac06b8813f99e6eaaea2a78\",\"intended\":\"hair-fade\",\"residual\":15.31,\"scale\":0.3325,\"dx\":-2.1,\"dy\":0.9,\"protectedDrift\":0.0298,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-sidepart",
+     "label": "sidepart · original outfit",
+     "set": {
+      "hair": "sidepart"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/hair-sidepart.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/hair-sidepart.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/hair-sidepart.p.webp",
+     "provenance": "malek-3d__hair-sidepart__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/malek/malek-3d__hair-sidepart__v01.png\",\"sha256\":\"88d4ea202a67aea1d6612f42bf3f4e78878930e03b2f82163e593aae8cc9ee7d\",\"intended\":\"hair-sidepart\",\"residual\":14.11,\"scale\":0.3323,\"dx\":-1.6,\"dy\":0.9,\"protectedDrift\":0.0202,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.sidepart\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/malek/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/reward-medal.p.webp",
+     "provenance": "malek-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/malek/malek-3d__podium-medal__v01.png\",\"sha256\":\"6f5ecc33a0c1f0970fb3b4a703ce878f5bea17635ce91bfced2f998c015bae22\",\"intended\":\"podium-medal\",\"residual\":28.23,\"scale\":0.3329,\"dx\":-2.5,\"dy\":0.5,\"protectedDrift\":0.0817,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/malek/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/malek/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/malek/looks/hoodie.p.webp",
+     "provenance": "malek-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/malek/malek-3d__sage-hoodie__v01.png\",\"sha256\":\"01c8a2be9d1180981275e5a0fbfa30edbcbfe2bd0e0802104f7ce21ce7fb6ad5\",\"intended\":\"sage-hoodie\",\"residual\":29.72,\"scale\":0.3339,\"dx\":-3,\"dy\":0,\"protectedDrift\":0.1112,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "nour2": {
+   "native": {
+    "hair": "wavylong",
+    "hairColor": "h02",
+    "top": "denim",
+    "topColor": "c16",
+    "neck": "headphones",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/nour2/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "wavylong · Denim jacket",
+     "set": {},
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/nour2/full.webp",
+     "thumb": "avatar-v2/illustrated/nour2/full.webp",
+     "portrait": "avatar-v2/illustrated/nour2/portrait.webp"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Campus lanyard",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "lanyard"
+     },
+     "image": "avatar-v2/illustrated/nour2/looks/accessories.webp",
+     "thumb": "avatar-v2/illustrated/nour2/looks/accessories.t.webp",
+     "portrait": "avatar-v2/illustrated/nour2/looks/accessories.p.webp",
+     "provenance": "nour2-3d__accessories__v01 (roster intake v01, original 1254 px, registration {\"character\":\"nour2\",\"batch\":\"combined\",\"kind\":\"accessories\",\"archive\":\"candidates/nour2/nour2-3d__accessories__v01.png\",\"sha256\":\"e1e1e4712378578e91bfc9340145222dab1c7ac39394de6b355eb3526d28f070\",\"intended\":\"glasses.round;earrings.studs;neck.lanyard\",\"residual\":25.09,\"scale\":0.3522,\"dx\":-13.1,\"dy\":-4.6,\"protectedDrift\":0.1346,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"neck.lanyard\"],\"held\":[\"glasses.round\",\"earrings.studs\"]}})"
+    },
+    {
+     "id": "braids-cardigan",
+     "label": "braids · Long cardigan",
+     "set": {
+      "hair": "braids",
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/nour2/looks/braids-cardigan.webp",
+     "thumb": "avatar-v2/illustrated/nour2/looks/braids-cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/nour2/looks/braids-cardigan.p.webp",
+     "provenance": "nour2-3d__hair-braids--top-cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"nour2\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/nour2/nour2-3d__hair-braids--top-cardigan__v01.png\",\"sha256\":\"fd55db6c45c3e9f9eaec3f726f427218d745d42ce9bddbd687129f43b8250172\",\"intended\":\"hair.braids;top.cardigan\",\"residual\":9.81,\"scale\":0.3323,\"dx\":0,\"dy\":0,\"protectedDrift\":0.0139,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.cardigan\",\"hair.braids\"],\"held\":[]}})"
+    },
+    {
+     "id": "bun-sweater",
+     "label": "bun · Crew sweater",
+     "set": {
+      "hair": "bun",
+      "top": "sweater"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/nour2/looks/bun-sweater.webp",
+     "thumb": "avatar-v2/illustrated/nour2/looks/bun-sweater.t.webp",
+     "portrait": "avatar-v2/illustrated/nour2/looks/bun-sweater.p.webp",
+     "provenance": "nour2-3d__hair-bun--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"nour2\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/nour2/nour2-3d__hair-bun--top-sweater__v01.png\",\"sha256\":\"acbccb9bf8932039bc7c4e643438e9cd6883475de8284f3e5c5117a47c62c980\",\"intended\":\"hair.bun;top.sweater\",\"residual\":25.61,\"scale\":0.3668,\"dx\":-19.5,\"dy\":-15,\"protectedDrift\":0.1147,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.bun\"],\"held\":[]}})"
+    },
+    {
+     "id": "ponytail-hoodie",
+     "label": "ponytail · Hoodie",
+     "set": {
+      "hair": "ponytail",
+      "top": "hoodie"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/nour2/looks/ponytail-hoodie.webp",
+     "thumb": "avatar-v2/illustrated/nour2/looks/ponytail-hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/nour2/looks/ponytail-hoodie.p.webp",
+     "provenance": "nour2-3d__hair-ponytail--top-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"nour2\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/nour2/nour2-3d__hair-ponytail--top-hoodie__v01.png\",\"sha256\":\"b54de746f935293143fe882428260f640e9de77137d0d5051f116834df5c2550\",\"intended\":\"hair.ponytail;top.hoodie\",\"residual\":15.76,\"scale\":0.3331,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0519,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.hoodie\",\"hair.ponytail\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/nour2/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/nour2/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/nour2/looks/reward-coat.p.webp",
+     "provenance": "nour2-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"nour2\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/nour2/nour2-3d__rewards__v01.png\",\"sha256\":\"cee529feeaf04e1828a11bd6894edf9ee3d871802c6aed378d2d8514366ebf3b\",\"intended\":\"neck.elitepin;neck.medal;back.cape\",\"residual\":9.37,\"scale\":0.3429,\"dx\":-7.3,\"dy\":1.4,\"protectedDrift\":0.0084,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "rami": {
+   "native": {
+    "hair": "buzz",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c04",
+    "hearing": "btecolor",
+    "facialHair": "short",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/rami/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "buzz · Open overshirt",
+     "set": {},
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/rami/full.webp",
+     "thumb": "avatar-v2/illustrated/rami/full.webp",
+     "portrait": "avatar-v2/illustrated/rami/portrait.webp"
+    },
+    {
+     "id": "accessories",
+     "label": "Round, Studs and Headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "image": "avatar-v2/illustrated/rami/looks/accessories.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/accessories.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/accessories.p.webp",
+     "provenance": "rami-3d__accessories__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"accessories\",\"archive\":\"candidates/rami/rami-3d__accessories__v01.png\",\"sha256\":\"a095e2dba34bb083cf8127171b15dbbcbbfcc3d1c6427191c8ad57c3a017541a\",\"intended\":\"glasses.round;earrings.studs;neck.headphones\",\"residual\":21.05,\"scale\":0.3555,\"dx\":-14.5,\"dy\":-19,\"protectedDrift\":0.1099,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"neck.headphones\"],\"held\":[\"glasses.round\",\"earrings.studs\"]}})"
+    },
+    {
+     "id": "crop-sweater",
+     "label": "crop · Crew sweater",
+     "set": {
+      "hair": "crop",
+      "top": "sweater"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/rami/looks/crop-sweater.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.p.webp",
+     "provenance": "rami-3d__hair-crop--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/rami/rami-3d__hair-crop--top-sweater__v01.png\",\"sha256\":\"5ac5fb6dc41c3e082ea6d19d2e4a403e4f215d9d2908e8919beb82397c9bff45\",\"intended\":\"hair.crop;top.sweater\",\"residual\":6.79,\"scale\":0.334,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0013,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.crop\"],\"held\":[]}})"
+    },
+    {
+     "id": "fade-hoodie",
+     "label": "fade · Hoodie",
+     "set": {
+      "hair": "fade",
+      "top": "hoodie"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/rami/looks/fade-hoodie.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/fade-hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/fade-hoodie.p.webp",
+     "provenance": "rami-3d__hair-fade--top-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/rami/rami-3d__hair-fade--top-hoodie__v01.png\",\"sha256\":\"8fa606e1c5bcb86d9225a3d2d50301dfc049e4317ddf47f86bf7dbd709b5e8eb\",\"intended\":\"hair.fade;top.hoodie\",\"residual\":7.13,\"scale\":0.335,\"dx\":-0.5,\"dy\":-0.5,\"protectedDrift\":0.001,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.hoodie\",\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "locs-denim",
+     "label": "locs · Denim jacket",
+     "set": {
+      "hair": "locs",
+      "top": "denim"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/rami/looks/locs-denim.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/locs-denim.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/locs-denim.p.webp",
+     "provenance": "rami-3d__hair-locs--top-denim__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/rami/rami-3d__hair-locs--top-denim__v01.png\",\"sha256\":\"cfb09a0e6d11f7153f06e0030cb52db55c14f1d9a0d258bde507bd7282ff4f7a\",\"intended\":\"hair.locs;top.denim\",\"residual\":5.74,\"scale\":0.3333,\"dx\":0,\"dy\":0,\"protectedDrift\":0.0013,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.denim\",\"hair.locs\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/rami/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/reward-coat.p.webp",
+     "provenance": "rami-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/rami/rami-3d__rewards__v01.png\",\"sha256\":\"ad19b11556b2896841cade11fd9fbb4a9c931a7f1944ccd52dee1cc58c098a27\",\"intended\":\"neck.elitepin;neck.medal;back.cape\",\"residual\":8.88,\"scale\":0.3342,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0044,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "rana": {
+   "native": {
+    "headwear": "khimar",
+    "headwearColor": "c13",
+    "top": "cardigan",
+    "topColor": "c15",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Full-coverage wrap · Long cardigan",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/full.webp",
+     "thumb": "avatar-v2/illustrated/rana/full.webp",
+     "portrait": "avatar-v2/illustrated/rana/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/blazer.p.webp",
+     "provenance": "rana-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/rana/rana-3d__blazer__v01.png\",\"sha256\":\"f31bb17b6158c2f5e18f7368aca9902e78e530291082bfc948b614bb0f2da3c6\",\"intended\":\"blazer\",\"residual\":13.11,\"scale\":0.3323,\"dx\":-0.5,\"dy\":0.5,\"protectedDrift\":0.0698,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/rana/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/reward-coat.p.webp",
+     "provenance": "rana-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/rana/rana-3d__champion-coat__v01.png\",\"sha256\":\"e9821960705daa5278b594e5b216a5d66f2e6219324c32138851a8aeb842240b\",\"intended\":\"champion-coat\",\"residual\":11.75,\"scale\":0.3344,\"dx\":-2,\"dy\":0,\"protectedDrift\":0.0082,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/rana/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/reward-varsity.p.webp",
+     "provenance": "rana-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/rana/rana-3d__elite-varsity__v01.png\",\"sha256\":\"8f478ccebe1237b53a74421b55ae1a15e8f0b3cfe05c6f33348725a47fcaa2fb\",\"intended\":\"elite-varsity\",\"residual\":10.22,\"scale\":0.3354,\"dx\":-2.5,\"dy\":0,\"protectedDrift\":0.0064,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/looks/headscarf-draped.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/headscarf-draped.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/headscarf-draped.p.webp",
+     "provenance": "rana-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/rana/rana-3d__headscarf-draped__v01.png\",\"sha256\":\"2ea4ade2005d16fa2291668ae0432ff4a3bd6ca42329e4b5137798092b73ca8b\",\"intended\":\"headscarf-draped\",\"residual\":12.53,\"scale\":0.3346,\"dx\":-2,\"dy\":0,\"protectedDrift\":0.036,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/looks/headscarf-sport.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/headscarf-sport.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/headscarf-sport.p.webp",
+     "provenance": "rana-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/rana/rana-3d__headscarf-sport__v01.png\",\"sha256\":\"f33d16e574cafe606d2dcd31a2e583fdefbcd3cf8947267422a2bf8e8ca21a73\",\"intended\":\"headscarf-sport\",\"residual\":8.86,\"scale\":0.3346,\"dx\":-2,\"dy\":0,\"protectedDrift\":0.0128,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/looks/headscarf-wrap.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/headscarf-wrap.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/headscarf-wrap.p.webp",
+     "provenance": "rana-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/rana/rana-3d__headscarf-wrap__v01.png\",\"sha256\":\"ac147ce80b0c3b28cf899b71ab558952ee1b45723cf838609cdd7be210f191b1\",\"intended\":\"headscarf-wrap\",\"residual\":13.19,\"scale\":0.3346,\"dx\":-2,\"dy\":0,\"protectedDrift\":0.0347,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/rana/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/reward-medal.p.webp",
+     "provenance": "rana-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/rana/rana-3d__podium-medal__v01.png\",\"sha256\":\"741183c78935326839afb4220e2aa1cde436bfae72a14dc95926335929224a13\",\"intended\":\"podium-medal\",\"residual\":10.67,\"scale\":0.3344,\"dx\":-2,\"dy\":0,\"protectedDrift\":0.0054,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/rana/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/hoodie.p.webp",
+     "provenance": "rana-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/rana/rana-3d__sage-hoodie__v01.png\",\"sha256\":\"4388e4d077c7d94a362c6b6eefbcbbe847f42bbd631096fdddf1b8ea60f1b8a5\",\"intended\":\"sage-hoodie\",\"residual\":11.91,\"scale\":0.3342,\"dx\":-1.5,\"dy\":0,\"protectedDrift\":0.0733,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "salwa": {
+   "native": {
+    "headwear": "sport",
+    "headwearColor": "c05",
+    "top": "track",
+    "topColor": "c01",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Sport headscarf · Track jacket",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/full.webp",
+     "thumb": "avatar-v2/illustrated/salwa/full.webp",
+     "portrait": "avatar-v2/illustrated/salwa/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/blazer.p.webp",
+     "provenance": "salwa-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/salwa/salwa-3d__blazer__v01.png\",\"sha256\":\"6dc646a4873490f10561a0445723e1b356049d2125f0f5713905de787610dca6\",\"intended\":\"blazer\",\"residual\":18.29,\"scale\":0.3209,\"dx\":7.5,\"dy\":4.4,\"protectedDrift\":0.0425,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/cardigan.p.webp",
+     "provenance": "salwa-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/salwa/salwa-3d__cardigan__v01.png\",\"sha256\":\"632d8b0600515316ac39a2d68e4431f203acf7633ae7edc37dcec6cedc5b36c2\",\"intended\":\"cardigan\",\"residual\":15.54,\"scale\":0.3204,\"dx\":7.9,\"dy\":4.7,\"protectedDrift\":0.032,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/salwa/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/reward-coat.p.webp",
+     "provenance": "salwa-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/salwa/salwa-3d__champion-coat__v01.png\",\"sha256\":\"2cf1d62000ea4f05ea12089671e84773b9779d3fefe772d3749e82351fcb9cda\",\"intended\":\"champion-coat\",\"residual\":20.89,\"scale\":0.3383,\"dx\":-5.5,\"dy\":0.5,\"protectedDrift\":0.0287,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/salwa/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/reward-varsity.p.webp",
+     "provenance": "salwa-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/salwa/salwa-3d__elite-varsity__v01.png\",\"sha256\":\"33c462ec9d225149c4c99f1db8bb8f4d197531532988a979de066cd126aa44c3\",\"intended\":\"elite-varsity\",\"residual\":20.51,\"scale\":0.3387,\"dx\":-5.5,\"dy\":0,\"protectedDrift\":0.0378,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-draped",
+     "label": "Draped shawl · original outfit",
+     "set": {
+      "headwear": "draped"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/looks/headscarf-draped.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/headscarf-draped.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/headscarf-draped.p.webp",
+     "provenance": "salwa-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/salwa/salwa-3d__headscarf-draped__v01.png\",\"sha256\":\"723453adb95e2f6ceef880c7decf7b0b1352df96f4f6b30c57da0655ab18a4f7\",\"intended\":\"headscarf-draped\",\"residual\":12.96,\"scale\":0.3344,\"dx\":-2,\"dy\":0.5,\"protectedDrift\":0.0163,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/looks/headscarf-wrap.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/headscarf-wrap.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/headscarf-wrap.p.webp",
+     "provenance": "salwa-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/salwa/salwa-3d__headscarf-wrap__v01.png\",\"sha256\":\"3ecf51c7768512a24f742d7057762902b502e0da2d5bd52284d809a668a3d71a\",\"intended\":\"headscarf-wrap\",\"residual\":17.56,\"scale\":0.3353,\"dx\":-2.8,\"dy\":0.1,\"protectedDrift\":0.0323,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/salwa/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/reward-medal.p.webp",
+     "provenance": "salwa-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/salwa/salwa-3d__podium-medal__v01.png\",\"sha256\":\"875561dca26d13a51e3501c83b9c3f69d80ec2851d524f924920e7cc23e16d35\",\"intended\":\"podium-medal\",\"residual\":17.68,\"scale\":0.3383,\"dx\":-5.5,\"dy\":0.5,\"protectedDrift\":0.0287,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/salwa/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/hoodie.p.webp",
+     "provenance": "salwa-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/salwa/salwa-3d__sage-hoodie__v01.png\",\"sha256\":\"d41ea3872c0e4ab4af344469fb6c4b4105a669fc1b2a7965d2c47028cf6865cd\",\"intended\":\"sage-hoodie\",\"residual\":18.67,\"scale\":0.3209,\"dx\":7.4,\"dy\":4.4,\"protectedDrift\":0.0513,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "sara": {
+   "native": {
+    "headwear": "draped",
+    "headwearColor": "c11",
+    "glasses": "cateye",
+    "top": "cardigan",
+    "topColor": "c04",
+    "earrings": "hoops",
+    "back": "tote"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Draped shawl · Long cardigan",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/sara/full.webp",
+     "thumb": "avatar-v2/illustrated/sara/full.webp",
+     "portrait": "avatar-v2/illustrated/sara/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/sara/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/blazer.p.webp",
+     "provenance": "sara-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/sara/sara-3d__blazer__v01.png\",\"sha256\":\"c0e061e2cead03571ac66e363bc06727cfb407a32b002ecde2e1cfc0c0b54296\",\"intended\":\"blazer\",\"residual\":17.05,\"scale\":0.3339,\"dx\":1,\"dy\":0.2,\"protectedDrift\":0.0659,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/sara/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/reward-coat.p.webp",
+     "provenance": "sara-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/sara/sara-3d__champion-coat__v01.png\",\"sha256\":\"d12a5df9cd3843e19a8c4e6280d58fee576c4b42d22a6f00606c76e356140ea7\",\"intended\":\"champion-coat\",\"residual\":15.21,\"scale\":0.3346,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0225,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/sara/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/reward-varsity.p.webp",
+     "provenance": "sara-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/sara/sara-3d__elite-varsity__v01.png\",\"sha256\":\"03ad4d1db9df93de1feaedd938253fd4c694f75870b5cccd095954e521a5b2f4\",\"intended\":\"elite-varsity\",\"residual\":15.52,\"scale\":0.3346,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.025,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-sport",
+     "label": "Sport headscarf · original outfit",
+     "set": {
+      "headwear": "sport"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/sara/looks/headscarf-sport.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/headscarf-sport.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/headscarf-sport.p.webp",
+     "provenance": "sara-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/sara/sara-3d__headscarf-sport__v01.png\",\"sha256\":\"87df88330ea6af3fc6ef3f1cdc659c4ab1b38b5571602bfdcae2ffd38c7d5321\",\"intended\":\"headscarf-sport\",\"residual\":16.62,\"scale\":0.3369,\"dx\":-2,\"dy\":-2,\"protectedDrift\":0.0375,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})"
+    },
+    {
+     "id": "headscarf-wrap",
+     "label": "Wrapped headscarf · original outfit",
+     "set": {
+      "headwear": "wrap"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/sara/looks/headscarf-wrap.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/headscarf-wrap.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/headscarf-wrap.p.webp",
+     "provenance": "sara-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/sara/sara-3d__headscarf-wrap__v01.png\",\"sha256\":\"fca377ff10ea34ec27d757a3d77d58738ca800e8f3bd1900580e4d82d87bbb00\",\"intended\":\"headscarf-wrap\",\"residual\":14.21,\"scale\":0.3345,\"dx\":0,\"dy\":0,\"protectedDrift\":0.026,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/sara/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/reward-medal.p.webp",
+     "provenance": "sara-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/sara/sara-3d__podium-medal__v01.png\",\"sha256\":\"e8df6045cc2423ba8169f91fd68a4dd0531142307b0878bfcea5d99e114464e8\",\"intended\":\"podium-medal\",\"residual\":14.85,\"scale\":0.3283,\"dx\":4.7,\"dy\":1.7,\"protectedDrift\":0.019,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/sara/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/hoodie.p.webp",
+     "provenance": "sara-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/sara/sara-3d__sage-hoodie__v01.png\",\"sha256\":\"6b2d2827cc30820dfb51fd8e26b7330600890ac5fabd3c59ab9e3e5c7a70f3ed\",\"intended\":\"sage-hoodie\",\"residual\":15.81,\"scale\":0.3339,\"dx\":1.3,\"dy\":0,\"protectedDrift\":0.0585,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "tobi": {
+   "native": {
+    "hair": "afro",
+    "hairColor": "h01",
+    "top": "track",
+    "topColor": "c13",
+    "facialHair": "short",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "afro · Track jacket",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/full.webp",
+     "thumb": "avatar-v2/illustrated/tobi/full.webp",
+     "portrait": "avatar-v2/illustrated/tobi/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/blazer.p.webp",
+     "provenance": "tobi-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/tobi/tobi-3d__blazer__v01.png\",\"sha256\":\"2b7a7936dda09ba9716be2e51efda6b07cd7f886d86a3c952ad0380406da11d0\",\"intended\":\"blazer\",\"residual\":40.05,\"scale\":0.3838,\"dx\":-22.5,\"dy\":-1,\"protectedDrift\":0.3338,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/cardigan.p.webp",
+     "provenance": "tobi-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/tobi/tobi-3d__cardigan__v01.png\",\"sha256\":\"9e80dd8b57a0a8e17bed19f793ee0fd102f97c84538f14709924beefe3b889c1\",\"intended\":\"cardigan\",\"residual\":40.12,\"scale\":0.3864,\"dx\":-25,\"dy\":0,\"protectedDrift\":0.3301,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/tobi/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/reward-coat.p.webp",
+     "provenance": "tobi-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/tobi/tobi-3d__champion-coat__v01.png\",\"sha256\":\"3d02d73e2e7f3189b0984e5b9e27bb958790bf68fe7289cb5c24dcf6a38f4340\",\"intended\":\"champion-coat\",\"residual\":32.18,\"scale\":0.3089,\"dx\":11.5,\"dy\":18,\"protectedDrift\":0.1505,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/tobi/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/reward-varsity.p.webp",
+     "provenance": "tobi-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/tobi/tobi-3d__elite-varsity__v01.png\",\"sha256\":\"4d79b5c041db3babf9a7ee39e499cfa46eb11061ad9da2342a87268fffdab368\",\"intended\":\"elite-varsity\",\"residual\":34.52,\"scale\":0.3089,\"dx\":12,\"dy\":18,\"protectedDrift\":0.1592,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-cornrows",
+     "label": "cornrows · original outfit",
+     "set": {
+      "hair": "cornrows"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/looks/hair-cornrows.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/hair-cornrows.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/hair-cornrows.p.webp",
+     "provenance": "tobi-3d__hair-cornrows__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/tobi/tobi-3d__hair-cornrows__v01.png\",\"sha256\":\"2d53be9b795abe680c66d6aa6f471e952f64bf8b7c37adb858132901168452a0\",\"intended\":\"hair-cornrows\",\"residual\":10.47,\"scale\":0.3317,\"dx\":-0.5,\"dy\":3,\"protectedDrift\":0.025,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.cornrows\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/looks/hair-fade.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/hair-fade.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/hair-fade.p.webp",
+     "provenance": "tobi-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/tobi/tobi-3d__hair-fade__v01.png\",\"sha256\":\"c25cfc1f417c72bc2c803ecaf01d79ba89072ed0b39db7750abc59927c1c9e93\",\"intended\":\"hair-fade\",\"residual\":20.37,\"scale\":0.3448,\"dx\":-12,\"dy\":3,\"protectedDrift\":0.1107,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/tobi/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/reward-medal.p.webp",
+     "provenance": "tobi-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/tobi/tobi-3d__podium-medal__v01.png\",\"sha256\":\"87b07104314c39eb0cfdccfb2c17b4db18537d531f9bb1fa7fffaff13994b01e\",\"intended\":\"podium-medal\",\"residual\":34,\"scale\":0.3089,\"dx\":12,\"dy\":18,\"protectedDrift\":0.1606,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/tobi/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/hoodie.p.webp",
+     "provenance": "tobi-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/tobi/tobi-3d__sage-hoodie__v01.png\",\"sha256\":\"161e1866b427794b892e2eb9478d96dc578b3c8f1d1b81b1cacf2f9e94b106d5\",\"intended\":\"sage-hoodie\",\"residual\":39.05,\"scale\":0.384,\"dx\":-23.5,\"dy\":0.5,\"protectedDrift\":0.3186,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "youssef": {
+   "native": {
+    "hair": "curltop",
+    "hairColor": "h01",
+    "top": "overshirt",
+    "topColor": "c10",
+    "glasses": "round",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/youssef/neck-medal.webp",
+     "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "curltop · Open overshirt",
+     "set": {},
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/youssef/full.webp",
+     "thumb": "avatar-v2/illustrated/youssef/full.webp",
+     "portrait": "avatar-v2/illustrated/youssef/portrait.webp"
+    },
+    {
+     "id": "accessories",
+     "label": "Square, Studs and Headphones",
+     "set": {
+      "glasses": "square",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "image": "avatar-v2/illustrated/youssef/looks/accessories.webp",
+     "thumb": "avatar-v2/illustrated/youssef/looks/accessories.t.webp",
+     "portrait": "avatar-v2/illustrated/youssef/looks/accessories.p.webp",
+     "provenance": "youssef-3d__accessories__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"accessories\",\"archive\":\"candidates/youssef/youssef-3d__accessories__v01.png\",\"sha256\":\"91cbcd8a4d4e84d95940e07560d055a8c4ab9e01963c851f85833eca9ad4e22a\",\"intended\":\"glasses.square;earrings.studs;neck.headphones\",\"residual\":16.51,\"scale\":0.3399,\"dx\":-6,\"dy\":-4,\"protectedDrift\":0.0708,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"neck.headphones\"],\"held\":[\"glasses.square\",\"earrings.studs\"]}})"
+    },
+    {
+     "id": "crop-hoodie",
+     "label": "crop · Hoodie",
+     "set": {
+      "hair": "crop",
+      "top": "hoodie"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/youssef/looks/crop-hoodie.webp",
+     "thumb": "avatar-v2/illustrated/youssef/looks/crop-hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/youssef/looks/crop-hoodie.p.webp",
+     "provenance": "youssef-3d__hair-crop--top-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/youssef/youssef-3d__hair-crop--top-hoodie__v01.png\",\"sha256\":\"7ccc6fb83720336f5bb39517102903dfb46733aae8e996184cc4401c03ec6f93\",\"intended\":\"hair.crop;top.hoodie\",\"residual\":18.76,\"scale\":0.3325,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0355,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.hoodie\",\"hair.crop\"],\"held\":[]}})"
+    },
+    {
+     "id": "locs-denim",
+     "label": "locs · Denim jacket",
+     "set": {
+      "hair": "locs",
+      "top": "denim"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/youssef/looks/locs-denim.webp",
+     "thumb": "avatar-v2/illustrated/youssef/looks/locs-denim.t.webp",
+     "portrait": "avatar-v2/illustrated/youssef/looks/locs-denim.p.webp",
+     "provenance": "youssef-3d__hair-locs--top-denim__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/youssef/youssef-3d__hair-locs--top-denim__v01.png\",\"sha256\":\"41d41e5f87d574175c437ce9d67d59100505f88e25b585c2570311053bb3bcff\",\"intended\":\"hair.locs;top.denim\",\"residual\":21.43,\"scale\":0.3323,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0458,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.denim\",\"hair.locs\"],\"held\":[]}})"
+    },
+    {
+     "id": "sidepart-sweater",
+     "label": "sidepart · Crew sweater",
+     "set": {
+      "hair": "sidepart",
+      "top": "sweater"
+     },
+     "accepts": {
+      "neck": [
+       "medal",
+       "elitepin"
+      ]
+     },
+     "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.webp",
+     "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.t.webp",
+     "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.p.webp",
+     "provenance": "youssef-3d__hair-sidepart--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/youssef/youssef-3d__hair-sidepart--top-sweater__v01.png\",\"sha256\":\"c33f99581b1b89132e109d28a44628610e8e4d7a0e4d380ca614260bca0bc344\",\"intended\":\"hair.sidepart;top.sweater\",\"residual\":22.92,\"scale\":0.3325,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0535,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.sidepart\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion laurel, coat and medal",
+     "set": {
+      "back": "cape",
+      "neck": "medal",
+      "headwear": "laurel"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/youssef/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/youssef/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/youssef/looks/reward-coat.p.webp",
+     "provenance": "youssef-3d__rewards__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"rewards\",\"archive\":\"candidates/youssef/youssef-3d__rewards__v01.png\",\"sha256\":\"0ba9ea559bf201b606b75b660039f5d17a88f8d361153cfe01ce510d7a161476\",\"intended\":\"neck.elitepin;neck.medal;back.cape;headwear.laurel\",\"residual\":20.37,\"scale\":0.3323,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0447,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"back.cape\",\"neck.medal\",\"neck.elitepin\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "zahra": {
+   "native": {
+    "hair": "braids",
+    "hairColor": "h01",
+    "top": "puffer",
+    "topColor": "c15",
+    "earrings": "hoops",
+    "mobility": "wheelchair"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "braids · Puffer vest",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/full.webp",
+     "thumb": "avatar-v2/illustrated/zahra/full.webp",
+     "portrait": "avatar-v2/illustrated/zahra/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/blazer.p.webp",
+     "provenance": "zahra-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zahra/zahra-3d__blazer__v01.png\",\"sha256\":\"712446c1c3f7fa70c94d8c26fd1fafe9828b0db73ae33b39d0d284e60924a617\",\"intended\":\"blazer\",\"residual\":19.33,\"scale\":0.3292,\"dx\":1,\"dy\":2,\"protectedDrift\":0.0963,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/cardigan.p.webp",
+     "provenance": "zahra-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zahra/zahra-3d__cardigan__v01.png\",\"sha256\":\"99c57d9a0952e4ce650f5ded52e5eb5fa4f7751828fc99458b4082ae0fca3aa0\",\"intended\":\"cardigan\",\"residual\":8.24,\"scale\":0.3329,\"dx\":0,\"dy\":0,\"protectedDrift\":0.003,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/zahra/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/reward-coat.p.webp",
+     "provenance": "zahra-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zahra/zahra-3d__champion-coat__v01.png\",\"sha256\":\"c14c3253a7f3888e5512acf838c534672f5508626380d118f6662fc99ef159e6\",\"intended\":\"champion-coat\",\"residual\":12.95,\"scale\":0.335,\"dx\":-3,\"dy\":0.5,\"protectedDrift\":0.0073,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/zahra/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/reward-varsity.p.webp",
+     "provenance": "zahra-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zahra/zahra-3d__elite-varsity__v01.png\",\"sha256\":\"62ead4ad8cf9802d4773908d8a1dd325df26a9f8ae390dbd9e8374901a64fd05\",\"intended\":\"elite-varsity\",\"residual\":10.33,\"scale\":0.3337,\"dx\":-2,\"dy\":0.5,\"protectedDrift\":0.0067,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-afro",
+     "label": "afro · original outfit",
+     "set": {
+      "hair": "afro"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/looks/hair-afro.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/hair-afro.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/hair-afro.p.webp",
+     "provenance": "zahra-3d__hair-afro__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/zahra/zahra-3d__hair-afro__v01.png\",\"sha256\":\"b9728dff593896fce3d792f979576cc9c0ae10b5eed399fe6c6ac343c2efcef3\",\"intended\":\"hair-afro\",\"residual\":8.66,\"scale\":0.3321,\"dx\":-0.5,\"dy\":1.5,\"protectedDrift\":0.0125,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.afro\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-bun",
+     "label": "bun · original outfit",
+     "set": {
+      "hair": "bun"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/looks/hair-bun.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/hair-bun.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/hair-bun.p.webp",
+     "provenance": "zahra-3d__hair-bun__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/zahra/zahra-3d__hair-bun__v01.png\",\"sha256\":\"6d99e87dd6889af04231e25707644fd5b2ce04400a6b37becb6bfdf051bbf3bf\",\"intended\":\"hair-bun\",\"residual\":8.34,\"scale\":0.3344,\"dx\":0.5,\"dy\":0.5,\"protectedDrift\":0.0106,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.bun\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/zahra/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/reward-medal.p.webp",
+     "provenance": "zahra-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zahra/zahra-3d__podium-medal__v01.png\",\"sha256\":\"95bf57a1515e431b67dfe41445ebc55b6b4c54d57f3f7fa2d030a186309cf0a3\",\"intended\":\"podium-medal\",\"residual\":10.25,\"scale\":0.3294,\"dx\":1,\"dy\":2,\"protectedDrift\":0.0058,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zahra/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/hoodie.p.webp",
+     "provenance": "zahra-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zahra\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zahra/zahra-3d__sage-hoodie__v01.png\",\"sha256\":\"c2cee8f8d5135572e2ef0e44c14ad4cb5a9ca2f222019fb6912b7d0371c5b084\",\"intended\":\"sage-hoodie\",\"residual\":14.72,\"scale\":0.3294,\"dx\":1.5,\"dy\":2,\"protectedDrift\":0.0614,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
+  },
+  "zein": {
+   "native": {
+    "hair": "sidepart",
+    "hairColor": "h04",
+    "top": "sweater",
+    "topColor": "c09",
+    "mobility": "wheelchair"
+   },
+   "additive": {
+    "neck": {}
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "sidepart · Crew sweater",
+     "set": {},
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/full.webp",
+     "thumb": "avatar-v2/illustrated/zein/full.webp",
+     "portrait": "avatar-v2/illustrated/zein/portrait.webp"
+    },
+    {
+     "id": "blazer",
+     "label": "Blazer · original hair",
+     "set": {
+      "top": "blazer"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/looks/blazer.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/blazer.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/blazer.p.webp",
+     "provenance": "zein-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zein/zein-3d__blazer__v01.png\",\"sha256\":\"9217fa9c8895ea95bc9895252020024ea98b4d84818fa2b12e1272cee6457034\",\"intended\":\"blazer\",\"residual\":18.04,\"scale\":0.3292,\"dx\":0.5,\"dy\":0.5,\"protectedDrift\":0.0715,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})"
+    },
+    {
+     "id": "cardigan",
+     "label": "Long cardigan · original hair",
+     "set": {
+      "top": "cardigan"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/looks/cardigan.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/cardigan.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/cardigan.p.webp",
+     "provenance": "zein-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zein/zein-3d__cardigan__v01.png\",\"sha256\":\"7c5549fba78356141e50e559c32829c98c32355c9836b8c6dfb80a0185f41fee\",\"intended\":\"cardigan\",\"residual\":16.58,\"scale\":0.3308,\"dx\":0,\"dy\":0,\"protectedDrift\":0.0642,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape",
+     "image": "avatar-v2/illustrated/zein/looks/reward-coat.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/reward-coat.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/reward-coat.p.webp",
+     "provenance": "zein-3d__champion-coat__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zein/zein-3d__champion-coat__v01.png\",\"sha256\":\"d412f3f34ca9e20763589a59477235ce1bae9c65dd717b23596bfde12845b926\",\"intended\":\"champion-coat\",\"residual\":12.51,\"scale\":0.3317,\"dx\":-1,\"dy\":0,\"protectedDrift\":0.0279,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"back.cape\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "image": "avatar-v2/illustrated/zein/looks/reward-varsity.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/reward-varsity.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/reward-varsity.p.webp",
+     "provenance": "zein-3d__elite-varsity__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zein/zein-3d__elite-varsity__v01.png\",\"sha256\":\"04f6e213bc2a79af913d8a9c52e3c2431451ea234b6eabf5e5a49130c26b213f\",\"intended\":\"elite-varsity\",\"residual\":11.6,\"scale\":0.331,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0169,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.varsity\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-crop",
+     "label": "crop · original outfit",
+     "set": {
+      "hair": "crop"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/looks/hair-crop.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/hair-crop.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/hair-crop.p.webp",
+     "provenance": "zein-3d__hair-crop__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/zein/zein-3d__hair-crop__v01.png\",\"sha256\":\"11947ab274e0911e06282c7b9df9320ad3ea1d2aa61c6331638ecbfe5e269459\",\"intended\":\"hair-crop\",\"residual\":8.53,\"scale\":0.3329,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0054,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.crop\"],\"held\":[]}})"
+    },
+    {
+     "id": "hair-fade",
+     "label": "fade · original outfit",
+     "set": {
+      "hair": "fade"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/looks/hair-fade.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/hair-fade.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/hair-fade.p.webp",
+     "provenance": "zein-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/zein/zein-3d__hair-fade__v01.png\",\"sha256\":\"aa35c8d1954f0739812bf534215a6451abf067331ca24ee03e2f811f46688242\",\"intended\":\"hair-fade\",\"residual\":10.18,\"scale\":0.3317,\"dx\":0,\"dy\":1.5,\"protectedDrift\":0.0138,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "image": "avatar-v2/illustrated/zein/looks/reward-medal.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/reward-medal.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/reward-medal.p.webp",
+     "provenance": "zein-3d__podium-medal__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"reward\",\"archive\":\"candidates/zein/zein-3d__podium-medal__v01.png\",\"sha256\":\"d39998bded8968a747a561f562291c88c69ef469f8a2f96e9e14c4179be60221\",\"intended\":\"podium-medal\",\"residual\":11.32,\"scale\":0.3308,\"dx\":0,\"dy\":0,\"protectedDrift\":0.0127,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"neck.medal\"],\"held\":[]}})"
+    },
+    {
+     "id": "hoodie",
+     "label": "Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "accepts": {
+      "neck": []
+     },
+     "image": "avatar-v2/illustrated/zein/looks/hoodie.webp",
+     "thumb": "avatar-v2/illustrated/zein/looks/hoodie.t.webp",
+     "portrait": "avatar-v2/illustrated/zein/looks/hoodie.p.webp",
+     "provenance": "zein-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zein/zein-3d__sage-hoodie__v01.png\",\"sha256\":\"a8a8cba28a031b4ba37a0dec89178b14e8a261f0a98b10573c1c803cb6fb1584\",\"intended\":\"sage-hoodie\",\"residual\":17.91,\"scale\":0.3308,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0741,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+    }
+   ]
   }
  }
 };

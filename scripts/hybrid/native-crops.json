@@ -1,0 +1,22 @@
+{
+ "jude": {
+  "scale": 0.63366,
+  "dx": -109.51,
+  "dy": 9,
+  "residual": 14.5,
+  "coarse": {
+   "s": 31.65922736152167,
+   "x0": 192,
+   "y0": 0,
+   "size": 624
+  },
+  "source": "jude__3d__v01.png"
+ },
+ "ines": {
+  "scale": 0.49862,
+  "dx": -60,
+  "dy": -72,
+  "residual": 101.74,
+  "source": "ines__3d__v01.png"
+ }
+}

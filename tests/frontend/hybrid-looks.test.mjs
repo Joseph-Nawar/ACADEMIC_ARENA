@@ -17,7 +17,7 @@ const H = globalThis.AcademicArenaHybrid;
 const M = globalThis.AcademicArenaHybridManifest;
 const assets = new URL("../../assets/", import.meta.url);
 const base = (character, patch = {}) => ({ ...C.normalizeForRender(C.DEFAULT_CONFIG), character, ...patch });
-const pilots = ["ines", "jude", "leo", "mariam", "mira", "tariq"];
+const pilots = ["amani","amara","ari","dina","habiba2","hassan","ines","jude","kofi","leo","malek","mariam","mira","nour2","rami","rana","salwa","sara","tariq","tobi","youssef","zahra","zein"];
 
 test("every look self-resolves exactly, validates, and is a real file within budget", () => {
   for (const id of pilots) {
@@ -39,14 +39,15 @@ test("every look self-resolves exactly, validates, and is a real file within bud
   }
 });
 
-test("every manifest file exists and the whole pilot payload stays small", () => {
+test("every manifest file exists and the whole roster stays within its disk budget", () => {
   let total = 0;
   for (const path of H.files()) {
     const file = new URL(path, assets);
     assert.ok(existsSync(file), path);
     total += statSync(file).size;
   }
-  assert.ok(total < 8_000_000, `pilot payload ${total} bytes`);
+  // Whole-roster budget on disk (about 14 looks-MB of studio pictures; a student only ever loads one character, see per-view payload in the evidence).
+  assert.ok(total < 24_000_000, `roster payload ${total} bytes`);
 });
 
 test("a hairstyle drawn only inside another look is reported as linked, never approximated", () => {
@@ -59,7 +60,7 @@ test("a hairstyle drawn only inside another look is reported as linked, never ap
   assert.notEqual(H.fit("leo", "top", "tee", { ...denim, hair: "bun" }), "fits");
 });
 
-test("untouched characters outside the pilot are not hybrid", () => {
+test("only the migrated characters are hybrid (Omar keeps its modular implementation)", () => {
   assert.equal(H.has("none"), false);
   assert.equal(Object.keys(M.characters).sort().join(), pilots.join());
 });

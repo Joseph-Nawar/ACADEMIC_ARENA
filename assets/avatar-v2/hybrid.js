@@ -21,11 +21,14 @@
   // when a saved look has no exact picture (nearest look, never silent in the studio).
   const WEIGHT = { hair: 4, top: 4, back: 3, neck: 2, glasses: 1, earrings: 1, topColor: 1 };
   const FIELDS = Object.keys(WEIGHT);
+  WEIGHT.headwear = 3;
+  // A hat/headscarf is a matched field only for characters where some complete picture draws a different one (headscarf styles).
+  const fieldsOf = (def) => (def.headwearLooks ??= def.looks.some((look) => look.set.headwear !== undefined && look.set.headwear !== (def.native.headwear ?? "none")) ? [...FIELDS, "headwear"] : FIELDS);
 
   const has = (character) => Object.hasOwn(manifest.characters, character);
   const baseline = (def) => ({
     hair: def.native.hair, top: def.native.top, topColor: def.native.topColor, back: def.native.back || "none",
-    neck: def.native.neck || "none", glasses: "none", earrings: "none",
+    neck: def.native.neck || "none", glasses: "none", earrings: "none", headwear: def.native.headwear || "none",
   });
   const signature = (def, look) => ({ ...baseline(def), ...look.set });
   // A garment colour is part of a look's signature only where the look is the
@@ -37,7 +40,7 @@
   // verified additive layers needed (fields the picture does not depict).
   function match(def, look, config, character) {
     const sig = signature(def, look); const skip = ignored(def, look); const extra = []; extra.recolour = false;
-    for (const field of FIELDS) {
+    for (const field of fieldsOf(def)) {
       if (skip.has(field)) continue;
       const want = valueOf(config, def, field);
       if (sig[field] === want) continue;
@@ -53,7 +56,7 @@
   }
   const distance = (def, look, config) => {
     const sig = signature(def, look); const skip = ignored(def, look); let d = 0;
-    for (const field of FIELDS) if (!skip.has(field) && sig[field] !== valueOf(config, def, field)) d += WEIGHT[field];
+    for (const field of fieldsOf(def)) if (!skip.has(field) && sig[field] !== valueOf(config, def, field)) d += WEIGHT[field];
     return d;
   };
 
@@ -82,7 +85,7 @@
     return out;
   }
 
-  const sameFields = (def, a, b) => FIELDS.every((field) => valueOf(a, def, field) === valueOf(b, def, field));
+  const sameFields = (def, a, b) => fieldsOf(def).every((field) => valueOf(a, def, field) === valueOf(b, def, field));
 
   // "fits" (a recipe exists with this value over the rest of the look),
   // "look" (a picture exists with this value, but not over the rest of the
@@ -91,8 +94,8 @@
     const def = manifest.characters[character];
     if (!def) return "none";
     // A hat drawn in every picture is part of the pictures, not a choice: only the value already held is offered.
-    if (field === "headwear") return value === (config.headwear ?? def.native.headwear ?? "none") ? "fits" : "none";
-    if (!FIELDS.includes(field)) return def.native[field] === value || value === "none" ? "fits" : "none";
+    if (field === "headwear" && !fieldsOf(def).includes("headwear")) return value === (config.headwear ?? def.native.headwear ?? "none") ? "fits" : "none";
+    if (!fieldsOf(def).includes(field)) return def.native[field] === value || value === "none" ? "fits" : "none";
     const trial = { ...config, character, [field]: value };
     if (field === "topColor") {
       const r = resolve({ ...config, character });
