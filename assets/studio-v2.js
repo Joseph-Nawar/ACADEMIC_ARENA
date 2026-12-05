@@ -178,7 +178,7 @@
     const key = JSON.stringify([config, options]);
     if (!thumbCache.has(key)) {
       if (thumbCache.size > 600) thumbCache.clear();
-      thumbCache.set(key, R.render(config, { decorative: true, backdrop: false, ...options }));
+      thumbCache.set(key, R.render(config, { decorative: true, backdrop: false, small: true, ...options }));
     }
     return thumbCache.get(key);
   }
@@ -357,7 +357,7 @@
       svgInto($("v2-stage-art"), "");
       const board = $("v2-stage-board");
       board.hidden = false;
-      svgInto(board.querySelector(".v2-board-podium"), R.render(draft, { context: "full", backdrop: false, decorative: true }));
+      svgInto(board.querySelector(".v2-board-podium"), R.render(draft, { context: "full", backdrop: false, decorative: true, small: true }));
       svgInto(board.querySelector(".v2-board-thumb"), R.render(draft, { context: "portrait", decorative: true }));
     } else {
       $("v2-stage-board").hidden = true;

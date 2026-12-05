@@ -1,261 +1,507 @@
 {
-  "_doc": "Declarative source for the hybrid appearance pilot. A 'look' is a complete approved illustration (registered to the character's original at 418 px) that depicts exactly the catalogue fields listed in `set`, on top of the character's native look. `ignore` lists fields the picture does not depend on. `colours` lists offline material recolours of the look's garment (seed points in the 418 frame).",
-  "sourceRoot": "/Users/nawar/Downloads/ACADEMIC_ARENA/.worktrees/roster-intake/art-intake/roster-171/registered",
-  "characters": {
-    "ines": {
-      "native": {
-        "hair": "cornrows",
-        "top": "hoodie",
-        "topColor": "c06",
-        "back": "backpack"
-      },
-      "looks": [
-        {
-          "id": "native",
-          "label": "Long braids \u00b7 Hoodie",
-          "set": {},
-          "image": "native"
-        },
-        {
-          "id": "hair-braids",
-          "label": "Box braids \u00b7 Hoodie",
-          "set": {
-            "hair": "braids"
-          },
-          "src": "ines-3d__hair-braids__v01"
-        },
-        {
-          "id": "hair-bun",
-          "label": "Top bun \u00b7 Hoodie",
-          "set": {
-            "hair": "bun"
-          },
-          "src": "ines-3d__hair-bun__v01"
-        },
-        {
-          "id": "hair-wavylong",
-          "label": "Long waves \u00b7 Hoodie",
-          "set": {
-            "hair": "wavylong"
-          },
-          "src": "ines-3d__hair-wavylong__v01"
-        },
-        {
-          "id": "top-blazer",
-          "label": "Long braids \u00b7 Blazer",
-          "set": {
-            "top": "blazer"
-          },
-          "src": "ines-3d__blazer__v01"
-        },
-        {
-          "id": "top-cardigan",
-          "label": "Long braids \u00b7 Cardigan",
-          "set": {
-            "top": "cardigan"
-          },
-          "src": "ines-3d__cardigan__v01"
-        },
-        {
-          "id": "top-sage",
-          "label": "Long braids \u00b7 Sage hoodie",
-          "set": {
-            "topColor": "c09"
-          },
-          "src": "ines-3d__sage-hoodie__v01"
-        },
-        {
-          "id": "reward-medal",
-          "label": "Podium medal",
-          "set": {
-            "neck": "medal"
-          },
-          "src": "ines-3d__podium-medal__v01",
-          "reward": "neck.medal"
-        },
-        {
-          "id": "reward-varsity",
-          "label": "Elite varsity jacket",
-          "set": {
-            "top": "varsity"
-          },
-          "src": "ines-3d__elite-varsity__v01",
-          "reward": "top.varsity"
-        },
-        {
-          "id": "reward-coat",
-          "label": "Champion coat & cape",
-          "set": {
-            "back": "cape"
-          },
-          "ignore": [
-            "top",
-            "topColor"
-          ],
-          "src": "ines-3d__champion-coat__v01",
-          "reward": "back.cape"
-        }
-      ],
-      "additive": {
-        "neck": {
-          "medal": "avatar-v2/illustrated/ines/neck-medal.webp"
-        }
-      }
+ "_doc": "Declarative source for the hybrid appearance pilot. A 'look' is a complete approved illustration (registered to the character's original at 418 px) that depicts exactly the catalogue fields listed in `set`, on top of the character's native look. `ignore` lists fields the picture does not depend on. `colours` lists offline material recolours of the look's garment (seed points in the 418 frame).",
+ "sourceRoot": "/Users/nawar/Downloads/ACADEMIC_ARENA/.worktrees/roster-intake/art-intake/roster-171/registered",
+ "characters": {
+  "ines": {
+   "native": {
+    "hair": "cornrows",
+    "top": "hoodie",
+    "topColor": "c06",
+    "back": "backpack"
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Long braids · Hoodie",
+     "set": {},
+     "image": "native"
     },
-    "leo": {
-      "native": {
-        "hair": "ponytail",
-        "hairColor": "h04",
-        "headwear": "bucket",
-        "headwearColor": "c04",
-        "top": "overshirt",
-        "topColor": "c06",
-        "back": "messenger"
-      },
-      "looks": [
-        {
-          "id": "native",
-          "label": "Ponytail \u00b7 Open overshirt",
-          "set": {},
-          "image": "native"
-        },
-        {
-          "id": "denim",
-          "label": "Bun \u00b7 Denim jacket",
-          "set": {
-            "hair": "bun",
-            "top": "denim",
-            "headwear": "none"
-          },
-          "src": "leo-3d__hair-bun--top-denim__v01"
-        },
-        {
-          "id": "sweater",
-          "label": "Shag \u00b7 Crew sweater",
-          "set": {
-            "hair": "shag",
-            "top": "sweater"
-          },
-          "src": "leo-3d__hair-shag--top-sweater__v01"
-        },
-        {
-          "id": "hoodie",
-          "label": "Long waves \u00b7 Hoodie",
-          "set": {
-            "hair": "wavylong",
-            "top": "hoodie"
-          },
-          "src": "leo-3d__hair-wavylong--top-hoodie__v01"
-        },
-        {
-          "id": "accessories",
-          "label": "Glasses, studs and headphones",
-          "set": {
-            "glasses": "round",
-            "earrings": "studs",
-            "neck": "headphones"
-          },
-          "src": "leo-3d__accessories__v01"
-        },
-        {
-          "id": "reward-coat",
-          "label": "Champion coat, medal and pin",
-          "set": {
-            "back": "cape",
-            "neck": "medal"
-          },
-          "ignore": [
-            "top",
-            "topColor"
-          ],
-          "src": "leo-3d__rewards__v01",
-          "reward": "back.cape"
-        }
-      ],
-      "additive": {
-        "neck": {
-          "medal": "avatar-v2/illustrated/leo/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/leo/neck-elitepin.webp"
-        }
-      }
+    {
+     "id": "hair-braids",
+     "label": "Box braids · Hoodie",
+     "set": {
+      "hair": "braids"
+     },
+     "src": "ines-3d__hair-braids__v01"
     },
-    "mira": {
-      "native": {
-        "hair": "curlybob",
-        "hairColor": "h03",
-        "top": "overshirt",
-        "topColor": "c11",
-        "neck": "headphones",
-        "details": [
-          "vitiligo"
-        ],
-        "back": "backpack"
-      },
-      "looks": [
-        {
-          "id": "native",
-          "label": "Curls \u00b7 Denim overshirt",
-          "set": {},
-          "image": "native"
-        },
-        {
-          "id": "braids",
-          "label": "Braids \u00b7 Hoodie",
-          "set": {
-            "hair": "braids",
-            "top": "hoodie"
-          },
-          "src": "mira-3d__hair-braids--top-hoodie__v01"
-        },
-        {
-          "id": "puff",
-          "label": "Puff \u00b7 Cardigan",
-          "set": {
-            "hair": "puff",
-            "top": "cardigan"
-          },
-          "src": "mira-3d__hair-puff--top-cardigan__v01"
-        },
-        {
-          "id": "waves",
-          "label": "Long waves \u00b7 Sweater",
-          "set": {
-            "hair": "wavylong",
-            "top": "sweater"
-          },
-          "src": "mira-3d__hair-wavylong--top-sweater__v01"
-        },
-        {
-          "id": "accessories",
-          "label": "Glasses, studs and lanyard",
-          "set": {
-            "glasses": "round",
-            "earrings": "studs",
-            "neck": "lanyard"
-          },
-          "src": "mira-3d__accessories__v01"
-        },
-        {
-          "id": "reward-coat",
-          "label": "Champion coat, medal and pin",
-          "set": {
-            "back": "cape",
-            "neck": "medal"
-          },
-          "ignore": [
-            "top",
-            "topColor"
-          ],
-          "src": "mira-3d__rewards__v01",
-          "reward": "back.cape"
-        }
-      ],
-      "additive": {
-        "neck": {
-          "medal": "avatar-v2/illustrated/mira/neck-medal.webp",
-          "elitepin": "avatar-v2/illustrated/mira/neck-elitepin.webp"
-        }
-      }
+    {
+     "id": "hair-bun",
+     "label": "Top bun · Hoodie",
+     "set": {
+      "hair": "bun"
+     },
+     "src": "ines-3d__hair-bun__v01"
+    },
+    {
+     "id": "hair-wavylong",
+     "label": "Long waves · Hoodie",
+     "set": {
+      "hair": "wavylong"
+     },
+     "src": "ines-3d__hair-wavylong__v01"
+    },
+    {
+     "id": "top-blazer",
+     "label": "Long braids · Blazer",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "ines-3d__blazer__v01"
+    },
+    {
+     "id": "top-cardigan",
+     "label": "Long braids · Cardigan",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "ines-3d__cardigan__v01"
+    },
+    {
+     "id": "top-sage",
+     "label": "Long braids · Sage hoodie",
+     "set": {
+      "topColor": "c09"
+     },
+     "src": "ines-3d__sage-hoodie__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "src": "ines-3d__podium-medal__v01",
+     "reward": "neck.medal"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "src": "ines-3d__elite-varsity__v01",
+     "reward": "top.varsity"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "src": "ines-3d__champion-coat__v01",
+     "reward": "back.cape"
     }
+   ],
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/ines/neck-medal.webp"
+    }
+   }
+  },
+  "leo": {
+   "native": {
+    "hair": "ponytail",
+    "hairColor": "h04",
+    "headwear": "bucket",
+    "headwearColor": "c04",
+    "top": "overshirt",
+    "topColor": "c06",
+    "back": "messenger"
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Ponytail · Open overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "denim",
+     "label": "Bun · Denim jacket",
+     "set": {
+      "hair": "bun",
+      "top": "denim",
+      "headwear": "none"
+     },
+     "src": "leo-3d__hair-bun--top-denim__v01"
+    },
+    {
+     "id": "sweater",
+     "label": "Shag · Crew sweater",
+     "set": {
+      "hair": "shag",
+      "top": "sweater"
+     },
+     "src": "leo-3d__hair-shag--top-sweater__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Long waves · Hoodie",
+     "set": {
+      "hair": "wavylong",
+      "top": "hoodie"
+     },
+     "src": "leo-3d__hair-wavylong--top-hoodie__v01"
+    },
+    {
+     "id": "accessories",
+     "label": "Glasses, studs and headphones",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "headphones"
+     },
+     "src": "leo-3d__accessories__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "src": "leo-3d__rewards__v01",
+     "reward": "back.cape"
+    }
+   ],
+   "additive": {
+    "neck": {
+     "elitepin": "avatar-v2/illustrated/leo/neck-elitepin.webp"
+    }
+   }
+  },
+  "mira": {
+   "native": {
+    "hair": "curlybob",
+    "hairColor": "h03",
+    "top": "overshirt",
+    "topColor": "c11",
+    "neck": "headphones",
+    "details": [
+     "vitiligo"
+    ],
+    "back": "backpack"
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Curls · Denim overshirt",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "braids",
+     "label": "Braids · Hoodie",
+     "set": {
+      "hair": "braids",
+      "top": "hoodie"
+     },
+     "src": "mira-3d__hair-braids--top-hoodie__v01"
+    },
+    {
+     "id": "puff",
+     "label": "Puff · Cardigan",
+     "set": {
+      "hair": "puff",
+      "top": "cardigan"
+     },
+     "src": "mira-3d__hair-puff--top-cardigan__v01"
+    },
+    {
+     "id": "waves",
+     "label": "Long waves · Sweater",
+     "set": {
+      "hair": "wavylong",
+      "top": "sweater"
+     },
+     "src": "mira-3d__hair-wavylong--top-sweater__v01"
+    },
+    {
+     "id": "accessories",
+     "label": "Glasses, studs and lanyard",
+     "set": {
+      "glasses": "round",
+      "earrings": "studs",
+      "neck": "lanyard"
+     },
+     "src": "mira-3d__accessories__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "src": "mira-3d__rewards__v01",
+     "reward": "back.cape"
+    }
+   ],
+   "additive": {
+    "neck": {
+     "elitepin": "avatar-v2/illustrated/mira/neck-elitepin.webp"
+    }
+   }
+  },
+  "mariam": {
+   "native": {
+    "hair": "ponytail",
+    "hairColor": "h03",
+    "top": "college",
+    "topColor": "c05",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/mariam/neck-medal.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Ponytail · College jacket",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "blazer",
+     "label": "Ponytail · Blazer",
+     "set": {
+      "top": "blazer"
+     },
+     "src": "mariam-3d__blazer__v01"
+    },
+    {
+     "id": "cardigan",
+     "label": "Ponytail · Cardigan",
+     "set": {
+      "top": "cardigan"
+     },
+     "src": "mariam-3d__cardigan__v01"
+    },
+    {
+     "id": "hoodie",
+     "label": "Ponytail · Sage hoodie",
+     "set": {
+      "top": "hoodie",
+      "topColor": "c09"
+     },
+     "src": "mariam-3d__sage-hoodie__v01"
+    },
+    {
+     "id": "hair-bob",
+     "label": "Wavy bob · College jacket",
+     "set": {
+      "hair": "wavybob"
+     },
+     "src": "mariam-3d__hair-bob__v01"
+    },
+    {
+     "id": "hair-bun",
+     "label": "Top bun · College jacket",
+     "set": {
+      "hair": "bun"
+     },
+     "src": "mariam-3d__hair-bun__v01"
+    },
+    {
+     "id": "hair-wavylong",
+     "label": "Long waves · College jacket",
+     "set": {
+      "hair": "wavylong"
+     },
+     "src": "mariam-3d__hair-wavylong__v01"
+    },
+    {
+     "id": "reward-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "src": "mariam-3d__podium-medal__v01",
+     "reward": "neck.medal"
+    },
+    {
+     "id": "reward-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "src": "mariam-3d__elite-varsity__v01",
+     "reward": "top.varsity"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat & cape",
+     "set": {
+      "back": "cape"
+     },
+     "src": "mariam-3d__champion-coat__v01",
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape"
+    }
+   ]
+  },
+  "jude": {
+   "native": {
+    "hair": "quiff",
+    "hairColor": "h07",
+    "top": "hoodie",
+    "topColor": "c14",
+    "back": "backpack"
+   },
+   "additive": {
+    "neck": {
+     "elitepin": "avatar-v2/illustrated/jude/neck-elitepin.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Quiff · Hoodie",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "denim",
+     "label": "Buzz cut · Denim jacket",
+     "set": {
+      "hair": "buzz",
+      "top": "denim"
+     },
+     "src": "jude-3d__hair-buzz--top-denim__v01"
+    },
+    {
+     "id": "overshirt",
+     "label": "Locs · Open overshirt",
+     "set": {
+      "hair": "locs",
+      "top": "overshirt"
+     },
+     "src": "jude-3d__hair-locs--top-overshirt__v01"
+    },
+    {
+     "id": "sweater",
+     "label": "Wavy bob · Crew sweater",
+     "set": {
+      "hair": "wavybob",
+      "top": "sweater"
+     },
+     "src": "jude-3d__hair-wavybob--top-sweater__v01"
+    },
+    {
+     "id": "accessories",
+     "label": "Glasses and lanyard",
+     "set": {
+      "glasses": "round",
+      "neck": "lanyard"
+     },
+     "src": "jude-3d__accessories__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion coat, medal and pin",
+     "set": {
+      "back": "cape",
+      "neck": "medal"
+     },
+     "src": "jude-3d__rewards__v01",
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape"
+    }
+   ]
+  },
+  "tariq": {
+   "native": {
+    "hair": "bun",
+    "hairColor": "h01",
+    "top": "hoodie",
+    "topColor": "c13",
+    "back": "messenger"
+   },
+   "additive": {
+    "neck": {
+     "medal": "avatar-v2/illustrated/tariq/neck-medal.webp"
+    }
+   },
+   "looks": [
+    {
+     "id": "native",
+     "label": "Bun · Hoodie",
+     "set": {},
+     "image": "native"
+    },
+    {
+     "id": "overshirt",
+     "label": "Short crop · Open overshirt",
+     "set": {
+      "hair": "crop",
+      "top": "overshirt"
+     },
+     "src": "tariq-3d__hair-crop--top-overshirt__v01"
+    },
+    {
+     "id": "denim",
+     "label": "Locs · Denim jacket",
+     "set": {
+      "hair": "locs",
+      "top": "denim"
+     },
+     "src": "tariq-3d__hair-locs--top-denim__v01"
+    },
+    {
+     "id": "sweater",
+     "label": "Long waves · Crew sweater",
+     "set": {
+      "hair": "wavylong",
+      "top": "sweater"
+     },
+     "src": "tariq-3d__hair-wavylong--top-sweater__v01"
+    },
+    {
+     "id": "accessories",
+     "label": "Glasses and headphones",
+     "set": {
+      "glasses": "round",
+      "neck": "headphones"
+     },
+     "src": "tariq-3d__accessories__v01"
+    },
+    {
+     "id": "reward-coat",
+     "label": "Champion laurel, coat and medal",
+     "set": {
+      "back": "cape",
+      "neck": "medal",
+      "headwear": "laurel"
+     },
+     "src": "tariq-3d__rewards__v01",
+     "ignore": [
+      "top",
+      "topColor"
+     ],
+     "reward": "back.cape"
+    }
+   ]
   }
+ },
+ "_notes": "Additive extras were reviewed at studio size on every look: a medal on a lanyard is hidden/removed where the figure holds a prop in front of the chest (Leo camera, Jude laptop, Mira crossed arms) and the pin is removed for Tariq (it lands on the shoulder strap). Those pictures need a complete image for the combination, not an overlay."
 }

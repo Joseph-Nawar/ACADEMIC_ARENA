@@ -8,10 +8,15 @@ import { mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 import { recolour } from "./recolour.mjs";
+import { frame, encode, transformOf } from "./derive.mjs";
+import { existsSync } from "node:fs";
+import vm from "node:vm";
 
 const root = path.resolve(import.meta.dirname, "../..");
 const spec = JSON.parse(readFileSync(path.join(import.meta.dirname, "looks.json"), "utf8"));
-const out = { version: 1, generated: new Date().toISOString().slice(0, 10), characters: {} };
+const illu = {}; vm.runInNewContext(readFileSync(path.join(root, "assets/avatar-v2/illustrated-manifest.js"), "utf8"), { globalThis: illu });
+const PROFILES = { image: { size: 920, quality: 86 }, thumb: { size: 320, quality: 80 }, portrait: { size: 320, quality: 84 } };
+const out = { version: 2, generated: new Date().toISOString().slice(0, 10), characters: {} };
 let bytes = 0; let files = 0;
 for (const [key, def] of Object.entries(spec.characters)) {
   const dir = path.join(root, "assets/avatar-v2/illustrated", key, "looks");
@@ -20,14 +25,26 @@ for (const [key, def] of Object.entries(spec.characters)) {
   for (const look of def.looks) {
     const accepts = look.accepts || (def.additive?.neck && !look.reward && !look.set.neck && !look.set.back ? { neck: Object.keys(def.additive.neck) } : null);
     const entry = { id: look.id, label: look.label, set: look.set, ...(look.ignore ? { ignore: look.ignore } : {}), ...(look.reward ? { reward: look.reward } : {}), ...(accepts ? { accepts } : {}) };
-    if (look.image === "native") entry.image = `avatar-v2/illustrated/${key}/full.webp`;
-    else {
-      const src = path.join(spec.sourceRoot, key, `${look.src}.registered.png`);
-      const dest = path.join(dir, `${look.id}.webp`);
-      await sharp(src).ensureAlpha().webp({ quality: 84, alphaQuality: 92, effort: 5 }).toFile(dest);
-      entry.image = `avatar-v2/illustrated/${key}/looks/${look.id}.webp`;
-      entry.provenance = `${look.src} (roster intake v01, registered)`;
-      bytes += statSync(dest).size; files += 1;
+    if (look.image === "native") {
+      entry.image = `avatar-v2/illustrated/${key}/full.webp`; entry.thumb = entry.image;
+      if (existsSync(path.join(root, "assets/avatar-v2/illustrated", key, "portrait.webp"))) entry.portrait = `avatar-v2/illustrated/${key}/portrait.webp`;
+    } else {
+      // Three size profiles, each made once, directly from the original 1254 px illustration.
+      const box = illu.AcademicArenaIllustratedManifest.bases[key].portrait; // [cx, cy, size] in the 418 frame
+      const have = ["", ".t", ".p"].every((x) => existsSync(path.join(dir, `${look.id}${x}.webp`))) && !process.env.REDERIVE; // REDERIVE=1 after changing sizes or quality
+      if (have) { entry.image = `avatar-v2/illustrated/${key}/looks/${look.id}.webp`; entry.thumb = entry.image.replace(/\.webp$/, ".t.webp"); entry.portrait = entry.image.replace(/\.webp$/, ".p.webp"); entry.provenance = `${look.src} (roster intake v01, original 1254 px, registration ${JSON.stringify(transformOf(key, look.src))})`; looks.push(entry); continue; }
+      const big = await frame(key, look.src, 1254);
+      const bigPng = await sharp(big.data, { raw: big.info }).png().toBuffer();
+      const rel = (suffix) => `avatar-v2/illustrated/${key}/looks/${look.id}${suffix}.webp`;
+      const full = await frame(key, look.src, PROFILES.image.size); await encode(full, path.join(dir, `${look.id}.webp`), { quality: PROFILES.image.quality });
+      const thumb = await sharp(bigPng).resize(PROFILES.thumb.size, PROFILES.thumb.size, { kernel: "lanczos3" }).webp({ quality: PROFILES.thumb.quality, alphaQuality: 100, effort: 6, smartSubsample: true }).toFile(path.join(dir, `${look.id}.t.webp`));
+      const k = 1254 / 418; const sz = box[2] * k;
+      const left = Math.max(0, Math.round((box[0] - box[2] / 2) * k)); const top = Math.max(0, Math.round((box[1] - box[2] / 2) * k));
+      const w = Math.min(Math.round(sz), 1254 - left); const h = Math.min(Math.round(sz), 1254 - top);
+      await sharp(bigPng).extract({ left, top, width: w, height: h }).resize(PROFILES.portrait.size, Math.round(PROFILES.portrait.size * h / w), { kernel: "lanczos3" }).webp({ quality: PROFILES.portrait.quality, alphaQuality: 100, effort: 6, smartSubsample: true }).toFile(path.join(dir, `${look.id}.p.webp`));
+      entry.image = rel(""); entry.thumb = rel(".t"); entry.portrait = rel(".p");
+      entry.provenance = `${look.src} (roster intake v01, original 1254 px, registration ${JSON.stringify(transformOf(key, look.src))})`;
+      for (const f of [entry.image, entry.thumb, entry.portrait]) { bytes += statSync(path.join(root, "assets", f)).size; files += 1; }
     }
     if (look.colours) {
       entry.colours = {};

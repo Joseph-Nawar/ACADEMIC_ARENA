@@ -17,7 +17,7 @@ const H = globalThis.AcademicArenaHybrid;
 const M = globalThis.AcademicArenaHybridManifest;
 const assets = new URL("../../assets/", import.meta.url);
 const base = (character, patch = {}) => ({ ...C.normalizeForRender(C.DEFAULT_CONFIG), character, ...patch });
-const pilots = ["ines", "leo", "mira"];
+const pilots = ["ines", "jude", "leo", "mariam", "mira", "tariq"];
 
 test("every look self-resolves exactly, validates, and is a real file within budget", () => {
   for (const id of pilots) {
@@ -28,9 +28,13 @@ test("every look self-resolves exactly, validates, and is a real file within bud
       const r = H.resolve(config);
       assert.ok(r && r.exact, `${id}/${look.id} resolves exactly`);
       assert.equal(r.look.id, look.id);
-      const file = new URL(look.image, assets);
-      assert.ok(existsSync(file), look.image);
-      assert.ok(statSync(file).size < 60_000, `${look.image} under 60 KB`);
+      // Studio-size pictures are complete 2x illustrations (budget per view, not per layer); thumbs and crops stay small.
+      for (const [profile, limit] of [["image", 160_000], ["thumb", 45_000], ["portrait", 45_000]]) {
+        if (!look[profile]) continue;
+        const file = new URL(look[profile], assets);
+        assert.ok(existsSync(file), look[profile]);
+        assert.ok(statSync(file).size < limit, `${look[profile]} under ${limit} bytes`);
+      }
     }
   }
 });
@@ -42,7 +46,7 @@ test("every manifest file exists and the whole pilot payload stays small", () =>
     assert.ok(existsSync(file), path);
     total += statSync(file).size;
   }
-  assert.ok(total < 900_000, `pilot payload ${total} bytes`);
+  assert.ok(total < 8_000_000, `pilot payload ${total} bytes`);
 });
 
 test("a hairstyle drawn only inside another look is reported as linked, never approximated", () => {

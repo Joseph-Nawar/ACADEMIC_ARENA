@@ -235,10 +235,11 @@
     const [cx, cy, size] = entry.portrait;
     // Only the untouched illustration is drawn (no colourway or crown): the
     // small portrait crop serves portraits (the picker and the top ten).
-    const drawnLayers = layers(config);
-    const plain = drawnLayers.length === 1 && drawnLayers[0] === entry.image;
-    if (entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head")) {
-      const href = asset(entry.portraitImage);
+    const wantHybrid = isHybrid(config.character) ? hybrid.draw(config, context, options.small === true) : null;
+    const drawnLayers = wantHybrid ? wantHybrid.files : layers(config);
+    const plain = wantHybrid ? wantHybrid.crop : drawnLayers.length === 1 && drawnLayers[0] === entry.image;
+    if ((wantHybrid ? wantHybrid.crop : entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head"))) {
+      const href = asset(wantHybrid ? drawnLayers[0] : entry.portraitImage);
       if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
     } else {
       const cut = hatCut(entry, config);

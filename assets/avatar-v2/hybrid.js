@@ -127,7 +127,19 @@
   const looks = (character) => (has(character) ? manifest.characters[character].looks : []);
   const drawnField = (config, field) => { const r = resolve(config); return r ? (signature(r.def, r.look)[field] ?? null) : null; };
   const colours = (character, config) => { const r = resolve({ ...config, character }); return r?.look.colours ? Object.keys(r.look.colours) : []; };
-  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, ...Object.values(look.colours || {})]).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
+  // Size profiles of the same approved picture: "image" (studio stage, 2x Retina), "thumb" (whole frame, cards and
+  // small figures) and "portrait" (head-and-shoulders crop for boards and pickers). Additive layers are full-frame, so a look
+  // with an extra is drawn from its thumb/image, never from the crop.
+  function draw(config, context, small = false) {
+    const r = resolve(config);
+    if (!r) return null;
+    const { look } = r;
+    const heads = context === "portrait" || context === "face" || context === "head";
+    if (heads && !r.extra.length && !look.colours && look.portrait) return { files: [look.portrait], crop: true };
+    if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...r.extra], crop: false };
+    return { files: layers(config), crop: false };
+  }
+  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.colours || {})].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
 
-  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, fit, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
+  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);
