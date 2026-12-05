@@ -91,8 +91,10 @@
   const I = R.illustrated || null;
   const illustratedMode = (config = draft) => Boolean(I && config.character && config.character !== "none");
   const characterCategory = { id: "character", label: "Character", sections: [S("character", "base", { title: "Choose your character" })] };
+  const looksCategory = { id: "looks", label: "Looks", sections: [{ field: "hair", kind: "looks", title: "Complete looks" }] };
   const illustratedCategories = [
     characterCategory,
+    looksCategory,
     { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "head" }), S("hairColor", "swatch", { title: "Hair colour" })] },
     { id: "top", label: "Outfit", sections: [S("top", "thumb", { title: "Outfit", context: "torso" }), S("topColor", "swatch", { title: "Colour" })] },
     { id: "headwear", label: "Headwear", sections: [S("headwear", "thumb", { title: "Hats & crowns", context: "head" }), S("headwearColor", "swatch", { title: "Colour" })] },
@@ -125,8 +127,9 @@
     // owner sees the neutral trophy and chooses an illustrated character.
     if (!illustratedMode()) return [characterCategory];
     // A category appears only when something in it works for this character.
-    return illustratedCategories.filter((cat) => cat.id === "character" || cat.id === "scene" ||
-      cat.sections.some((sec) => C.fields[sec.field].values.filter((value) => I.available(draft.character, sec.field, value, draft)).length > 1));
+    const hybrid = I.isHybrid(draft.character);
+    return illustratedCategories.filter((cat) => cat.id === "character" || cat.id === "scene" || (cat.id === "looks" && hybrid) ||
+      (cat.id !== "looks" && cat.sections.some((sec) => C.fields[sec.field].values.filter((value) => (hybrid ? I.fit(draft.character, sec.field, value, draft) !== "none" : I.available(draft.character, sec.field, value, draft))).length > 1)));
   };
   // Mood words only (never identity): the same labels as the classic picker.
   const MOODS = { omar: "Wave", mariam: "Bold", youssef: "Chill", amara: "Spark", tariq: "Casual", habiba2: "Brave", malek: "Sunny", nour2: "Creative", zein: "Calm",
@@ -477,6 +480,7 @@
     const illustrated = illustratedMode();
     for (const sec of cat.sections) {
       if (sec.kind === "base") { container.append(baseSection()); continue; }
+      if (sec.kind === "looks") { container.append(looksSection()); continue; }
       if (sec.kind === "swatch" && !colorApplies(sec.field, draft) && !(illustrated && I.available(draft.character, sec.field, draft[sec.field], draft))) continue;
       const block = document.createElement("div");
       block.className = "v2-section";
@@ -500,18 +504,21 @@
           grid.append(optionButton({ selected: draft[sec.field] === value, label: optionLabel(sec.field, value), swatch: { color: swatchColor(sec.field, value) }, onClick: () => setField(sec.field, value) }));
           continue;
         }
-        const preview = illustrated ? neutralPreview(sec.field) : clone(draft);
+        const hybridFit = illustrated && I.isHybrid(draft.character) ? I.fit(draft.character, sec.field, value, draft) : null;
+        const partnerLook = hybridFit === "look" ? I.partner(draft.character, sec.field, value, draft) : null;
+        // A hybrid character's option is previewed on the complete picture it belongs to, never on a mixed look.
+        const preview = partnerLook ? { ...clone(draft), ...I.lookPatch(draft.character, partnerLook.id), character: draft.character } : illustrated && !hybridFit ? neutralPreview(sec.field) : clone(draft);
         if (sec.kind === "toggles") preview.details = draft.details.includes(value) ? draft.details : [...draft.details, value].slice(-3);
-        else preview[sec.field] = value;
-        const notForHair = illustrated && I.fit(draft.character, sec.field, value, draft) === "hairstyle";
-        const incompatible = C.compatibilityErrors(preview).length > 0 || notForHair;
+        else if (!partnerLook) preview[sec.field] = value;
+        const notForHair = illustrated && (hybridFit ? hybridFit === "look" : I.fit(draft.character, sec.field, value, draft) === "hairstyle");
+        const incompatible = (!partnerLook && C.compatibilityErrors(preview).length > 0) || notForHair;
         const locked = itemKey ? !isOwned(itemKey) : false;
         const selected = sec.kind === "toggles" ? draft.details.includes(value) : draft[sec.field] === value;
         const label = sec.kind === "toggles" ? C.options.details[value] : optionLabel(sec.field, value);
         grid.append(optionButton({
           selected, label, locked, unlock: itemKey ? C.collections[C.items[itemKey].collection] : null, rarity: itemKey ? C.items[itemKey].rarity : null,
-          disabled: incompatible, reason: notForHair ? "not drawn for this hairstyle; try a shorter style" : "doesn't fit over this hairstyle",
-          svg: thumb(incompatible ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false, frame: sec.field !== "backdrop" }),
+          disabled: incompatible, reason: partnerLook ? `only drawn as part of "${partnerLook.label}" in Looks` : notForHair ? "not drawn for this hairstyle; try a shorter style" : "doesn't fit over this hairstyle",
+          svg: thumb(incompatible && !partnerLook ? { ...preview, headwear: "none" } : preview, { context: sec.context, backdrop: sec.backdrop === true, sticker: sec.sticker ? true : false, frame: sec.field !== "backdrop" }),
           onClick: () => setField(sec.field, value),
         }));
       }
@@ -524,6 +531,43 @@
       }
       container.append(block);
     }
+  }
+
+  // Complete approved illustrations of the chosen character (hybrid pilot): each
+  // card is one finished picture; choosing it sets every field it depicts.
+  function looksSection() {
+    const block = document.createElement("div");
+    block.className = "v2-section v2-looks";
+    const head = document.createElement("h3");
+    head.textContent = "Complete looks";
+    const note = document.createElement("p");
+    note.className = "v2-fineprint";
+    const list = I.looks(draft.character);
+    note.textContent = `This character has ${list.length} finished illustrations. Each is one picture, so some hairstyles and outfits come together. Greyed options in Hair, Outfit and Extras exist only inside a different look. Medals and pins can be added to a look where they were checked to sit cleanly.`;
+    const grid = document.createElement("div");
+    grid.className = "v2-grid";
+    grid.setAttribute("role", "group");
+    grid.setAttribute("aria-label", "Complete looks");
+    const current = I.resolve(draft);
+    for (const look of list) {
+      const patch = I.lookPatch(draft.character, look.id);
+      const next = { ...clone(draft), ...patch, character: draft.character };
+      const itemKey = look.reward && C.items[look.reward] ? look.reward : null;
+      grid.append(optionButton({
+        selected: Boolean(current?.exact && current.look.id === look.id), label: look.label, locked: itemKey ? !isOwned(itemKey) : false,
+        unlock: itemKey ? C.collections[C.items[itemKey].collection] : null, rarity: itemKey ? C.items[itemKey].rarity : null,
+        svg: thumb(next, { context: "full", backdrop: false, sticker: false, frame: false }),
+        onClick: () => commit(next, `Now wearing the "${look.label}" look.`),
+      }));
+    }
+    block.append(head, note, grid);
+    if (current && !current.exact) {
+      const warn = document.createElement("p");
+      warn.className = "v2-fineprint v2-coming";
+      warn.textContent = `This saved look has no matching picture, so the closest one ("${current.look.label}") is shown. Choose a look to confirm.`;
+      block.append(warn);
+    }
+    return block;
   }
 
   // The 24 illustrated characters (identity: always free) and "build your own".

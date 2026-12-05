@@ -34,6 +34,9 @@
   let counter = 0;
 
   const supports = (config) => Object.hasOwn(manifest.bases, config?.character);
+  // Characters drawn from complete approved illustrations (hybrid.js).
+  const hybrid = root.AcademicArenaHybrid || null;
+  const isHybrid = (character) => Boolean(hybrid?.has(character));
 
   // Fields a slot-model character can change with fitted layers.
   const EXTRAS = ["glasses", "earrings", "neck"];
@@ -88,6 +91,7 @@
     const entry = manifest.bases[character];
     if (!entry) return "none";
     if (["backdrop", "sticker"].includes(field)) return "fits";
+    if (isHybrid(character)) return hybrid.fit(character, field, value, config);
     // A colour is offered only where the drawn item has it (a fixed-colour
     // reward garment has none, even the character's own colour).
     const colourField = ["hairColor", "topColor", "glassesColor", "headwearColor"].includes(field);
@@ -134,6 +138,7 @@
   // Slot order: top (or the Champion coat), neck, hat underlay, hair, face,
   // hair that falls in front of the outfit, earrings, glasses, headwear.
   function layers(config) {
+    if (isHybrid(config.character)) return hybrid.layers(config);
     const entry = manifest.bases[config.character];
     if (entry.model === "slots") {
       const hair = drawn(entry, config, "hair");
@@ -230,7 +235,8 @@
     const [cx, cy, size] = entry.portrait;
     // Only the untouched illustration is drawn (no colourway or crown): the
     // small portrait crop serves portraits (the picker and the top ten).
-    const plain = layers(config).length === 1;
+    const drawnLayers = layers(config);
+    const plain = drawnLayers.length === 1 && drawnLayers[0] === entry.image;
     if (entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head")) {
       const href = asset(entry.portraitImage);
       if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
@@ -238,7 +244,7 @@
       const cut = hatCut(entry, config);
       const cutHref = cut && asset(cut[1]);
       if (cutHref) parts.push(`<defs><mask id="${id}-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="${SIZE}" height="${SIZE}"><image href="${cutHref}" x="0" y="0" width="${SIZE}" height="${SIZE}"/></mask></defs>`);
-      for (const rel of layers(config)) {
+      for (const rel of drawnLayers) {
         const href = asset(rel);
         const masked = cutHref && rel === cut[0] ? ` mask="url(#${id}-cut)"` : "";
         if (href) parts.push(`<image href="${href}" x="0" y="0" width="${SIZE}" height="${SIZE}"${masked}/>`);
@@ -285,6 +291,7 @@
         for (const map of Object.values(hw.layers)) for (const rel of Object.values(map)) list.add(rel);
       }
     }
+    if (hybrid) for (const rel of hybrid.files()) list.add(rel);
     for (const rel of [...Object.values(manifest.scenes), ...Object.values(manifest.frames), ...Object.values(manifest.neutral || {})]) list.add(rel);
     return [...list];
   }
@@ -293,8 +300,12 @@
   // catalogue label written for the code-built figure (null otherwise).
   const label = (itemKey) => (Object.hasOwn(manifest.labels || {}, itemKey) ? manifest.labels[itemKey] : null);
 
-  const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, drawn: (input, field) => {
-    const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? drawn(entry, config, field) : null;
+  const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, isHybrid,
+    looks: (character) => (isHybrid(character) ? hybrid.looks(character) : []), partner: (character, field, value, config) => (isHybrid(character) ? hybrid.partner(character, field, value, config) : null),
+    lookPatch: (character, id) => (isHybrid(character) ? hybrid.patch(character, id) : null), resolve: (input) => { const config = catalog.normalizeForRender(input); return isHybrid(config.character) ? hybrid.resolve(config) : null; },
+    colours: (character, config) => (isHybrid(character) ? hybrid.colours(character, config) : []),
+    drawn: (input, field) => {
+    const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; if (isHybrid(config.character)) return hybrid.drawn(config, field) ?? entry.native[field] ?? null; return entry ? drawn(entry, config, field) : null;
   }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files, hatCut: (input) => { const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? hatCut(entry, config) : null; } });
 
   // A look saved with the retired code-built figure (character "none") is

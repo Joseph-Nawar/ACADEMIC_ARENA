@@ -34,7 +34,7 @@ await copyFile(join(root, "public", "_headers"), join(outDir, "_headers"));
 
 const sourceAssets = join(root, "assets");
 const targetAssets = join(outDir, "assets");
-const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "display-names.js", "character-suggestions.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js"]);
+const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "display-names.js", "character-suggestions.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
 await mkdir(targetAssets, { recursive: true });
 await cp(sourceAssets, targetAssets, {
   recursive: true,

@@ -1,0 +1,133 @@
+// Academic Arena Character V2: hybrid appearance resolver (pilot).
+//
+// Some illustrated characters are drawn from COMPLETE approved illustrations
+// ("looks"), not from layers recovered out of flattened pictures. A look is
+// one finished picture that depicts exactly the catalogue fields in its `set`
+// (on top of the character's native look). The manifest
+// (hybrid-manifest.js, generated offline) lists which looks exist; a selected
+// combination resolves to one of them, optionally with a verified additive
+// layer (a medal, a pin) or a prepared recolour of the garment. If no recipe
+// exists the studio says so; nothing is approximated with pixel overlays.
+//
+// Pure functions over the manifest: no DOM, no network. The same resolution
+// is used by the studio, the podium, the top ten and Campus Wins because they
+// all draw through the illustrated renderer.
+(function attachHybrid(root) {
+  "use strict";
+  const manifest = root.AcademicArenaHybridManifest;
+  if (!manifest) return;
+
+  // Catalogue fields a look can depict, with how strongly a mismatch counts
+  // when a saved look has no exact picture (nearest look, never silent in the studio).
+  const WEIGHT = { hair: 4, top: 4, back: 3, neck: 2, glasses: 1, earrings: 1, topColor: 1 };
+  const FIELDS = Object.keys(WEIGHT);
+
+  const has = (character) => Object.hasOwn(manifest.characters, character);
+  const baseline = (def) => ({
+    hair: def.native.hair, top: def.native.top, topColor: def.native.topColor, back: def.native.back || "none",
+    neck: def.native.neck || "none", glasses: "none", earrings: "none",
+  });
+  const signature = (def, look) => ({ ...baseline(def), ...look.set });
+  // A garment colour is part of a look's signature only where the look is the
+  // native garment or sets a colour itself; a different outfit has its own colour.
+  const ignored = (def, look) => new Set([...(look.ignore || []), ...(look.set.top && look.set.top !== def.native.top && !look.set.topColor ? ["topColor"] : [])]);
+  const valueOf = (config, def, field) => config[field] ?? baseline(def)[field];
+
+  // Does `look` draw `config`? Returns { ok, extra } where extra lists the
+  // verified additive layers needed (fields the picture does not depict).
+  function match(def, look, config, character) {
+    const sig = signature(def, look); const skip = ignored(def, look); const extra = []; extra.recolour = false;
+    for (const field of FIELDS) {
+      if (skip.has(field)) continue;
+      const want = valueOf(config, def, field);
+      if (sig[field] === want) continue;
+      if (field === "topColor" && look.colours?.[want]) { extra.recolour = true; continue; }
+      const layer = look.accepts?.[field]?.includes(want) ? def.additive?.[field]?.[want] : null;
+      if (!layer) return { ok: false, extra };
+      extra.push(layer);
+    }
+    // Colour variants: a prepared recolour of this look's garment.
+    const colourWanted = look.colours && look.colourField === "topColor" ? valueOf(config, def, "topColor") : null;
+    if (colourWanted && colourWanted !== sig.topColor && look.colours[colourWanted] && !skip.has("topColor")) { /* handled in layers */ }
+    return { ok: true, extra };
+  }
+  const distance = (def, look, config) => {
+    const sig = signature(def, look); const skip = ignored(def, look); let d = 0;
+    for (const field of FIELDS) if (!skip.has(field) && sig[field] !== valueOf(config, def, field)) d += WEIGHT[field];
+    return d;
+  };
+
+  // The look to draw for a config: an exact recipe when one exists, otherwise
+  // the nearest picture (saved looks from before hybrid mode; the studio shows
+  // a notice and never offers the nearest picture as a choice).
+  function resolve(config) {
+    const def = manifest.characters[config.character];
+    if (!def) return null;
+    const exact = def.looks.map((look) => ({ look, m: match(def, look, config) })).filter((entry) => entry.m.ok)
+      .sort((a, b) => (a.m.extra.length + (a.m.extra.recolour ? 0.5 : 0)) - (b.m.extra.length + (b.m.extra.recolour ? 0.5 : 0)));
+    if (exact.length) return { look: exact[0].look, extra: exact[0].m.extra, exact: true, def };
+    const nearest = [...def.looks].sort((a, b) => distance(def, a, config) - distance(def, b, config))[0];
+    return { look: nearest, extra: [], exact: false, def };
+  }
+
+  // Files drawn, in order: the picture, a recolour of its garment if the
+  // student chose one, then verified additive layers.
+  function layers(config) {
+    const r = resolve(config);
+    if (!r) return [];
+    const { look, def } = r; const out = [look.image];
+    const colour = look.colours && valueOf(config, def, "topColor");
+    if (colour && look.colours[colour] && colour !== signature(def, look).topColor && look.colourField === "topColor") out.push(look.colours[colour]);
+    out.push(...r.extra);
+    return out;
+  }
+
+  const sameFields = (def, a, b) => FIELDS.every((field) => valueOf(a, def, field) === valueOf(b, def, field));
+
+  // "fits" (a recipe exists with this value over the rest of the look),
+  // "look" (a picture exists with this value, but not over the rest of the
+  // current look) or "none" (no picture draws it for this character yet).
+  function fit(character, field, value, config = {}) {
+    const def = manifest.characters[character];
+    if (!def) return "none";
+    // A hat drawn in every picture is part of the pictures, not a choice: only the value already held is offered.
+    if (field === "headwear") return value === (config.headwear ?? def.native.headwear ?? "none") ? "fits" : "none";
+    if (!FIELDS.includes(field)) return def.native[field] === value || value === "none" ? "fits" : "none";
+    const trial = { ...config, character, [field]: value };
+    if (field === "topColor") {
+      const r = resolve({ ...config, character });
+      if (r.exact && (signature(def, r.look).topColor === value || r.look.colours?.[value])) return "fits";
+    }
+    if (resolve(trial).exact) return "fits";
+    // Does any picture (or additive layer) draw this value at all?
+    const anywhere = def.looks.some((look) => signature(def, look)[field] === value || look.accepts?.[field]?.includes(value) || look.colours?.[value] && field === "topColor");
+    return anywhere ? "look" : "none";
+  }
+
+  // The picture a disabled option belongs to (for its preview and its reason).
+  function partner(character, field, value, config = {}) {
+    const def = manifest.characters[character];
+    const withValue = def.looks.filter((look) => signature(def, look)[field] === value && !ignored(def, look).has(field));
+    if (!withValue.length) return null;
+    return withValue.sort((a, b) => distance(def, a, { ...config, [field]: value }) - distance(def, b, { ...config, [field]: value }))[0];
+  }
+
+  // Catalogue fields to store when a complete look is chosen: the depicted
+  // values over the character's native look (and, for an outfit swap, the garment colour).
+  function patch(character, lookId) {
+    const def = manifest.characters[character];
+    const look = def.looks.find((entry) => entry.id === lookId);
+    if (!look) return null;
+    const sig = signature(def, look);
+    // A hat drawn inside the picture is stored as "none" where the catalogue would not allow it over this hairstyle (set.headwear).
+    const out = { hair: sig.hair, top: sig.top, back: sig.back, headwear: look.set.headwear ?? def.native.headwear ?? "none", neck: sig.neck, glasses: sig.glasses, earrings: sig.earrings };
+    if (!ignored(def, look).has("topColor")) out.topColor = sig.topColor;
+    return out;
+  }
+  const looks = (character) => (has(character) ? manifest.characters[character].looks : []);
+  const drawnField = (config, field) => { const r = resolve(config); return r ? (signature(r.def, r.look)[field] ?? null) : null; };
+  const colours = (character, config) => { const r = resolve({ ...config, character }); return r?.look.colours ? Object.keys(r.look.colours) : []; };
+  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, ...Object.values(look.colours || {})]).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
+
+  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, fit, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
+})(typeof window !== "undefined" ? window : globalThis);
