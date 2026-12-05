@@ -103,9 +103,26 @@
       if (r.exact && (signature(def, r.look).topColor === value || r.look.colours?.[value])) return "fits";
     }
     if (resolve(trial).exact) return "fits";
+    if (adjust(character, field, value, config)) return "fits";
     // Does any picture (or additive layer) draw this value at all?
     const anywhere = def.looks.some((look) => signature(def, look)[field] === value || look.accepts?.[field]?.includes(value) || look.colours?.[value] && field === "topColor");
     return anywhere ? "look" : "none";
+  }
+
+  // An outfit that exists in other colours than the one currently held: choosing it switches the garment colour to the
+  // colour that outfit is drawn in (stated to the student), never a silent change. Returns the extra fields to set, or null.
+  function adjust(character, field, value, config = {}) {
+    const def = manifest.characters[character];
+    if (!def || field !== "top") return null;
+    const trial = { ...config, character, top: value };
+    if (resolve(trial).exact) return {};
+    for (const look of def.looks) {
+      const sig = signature(def, look);
+      if (sig.top !== value || ignored(def, look).has("top")) continue;
+      const colour = sig.topColor;
+      if (resolve({ ...trial, topColor: colour }).exact) return { topColor: colour };
+    }
+    return null;
   }
 
   // The picture a disabled option belongs to (for its preview and its reason).
@@ -145,5 +162,5 @@
   }
   const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.colours || {}).flatMap((v) => [v.image, v.thumb, v.portrait])].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
 
-  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
+  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, adjust, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);

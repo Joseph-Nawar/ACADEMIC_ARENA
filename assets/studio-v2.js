@@ -250,6 +250,9 @@
       else { toast = "Up to three details at a time."; renderAll(); return; }
       next.details = C.fields.details.values.filter((entry) => list.has(entry));
     } else next[field] = value;
+    // A hybrid outfit drawn in another colour than the one held: say so, and switch to the colour it is drawn in.
+    const extra = illustratedMode(next) && I.isHybrid(next.character) ? I.adjust(next.character, field, value, draft) : null;
+    if (extra && Object.keys(extra).length) { Object.assign(next, extra); commit(next, `Colour changed to ${optionLabel("topColor", next.topColor)}: that is the colour this outfit is drawn in.`); return; }
     commit(next);
   }
   function undo() { if (cursor > 0) { draft = clone(history[--cursor]); toast = "Undone."; renderAll(); } }

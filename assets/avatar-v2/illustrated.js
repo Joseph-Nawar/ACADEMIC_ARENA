@@ -302,7 +302,7 @@
   const label = (itemKey) => (Object.hasOwn(manifest.labels || {}, itemKey) ? manifest.labels[itemKey] : null);
 
   const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, isHybrid,
-    looks: (character) => (isHybrid(character) ? hybrid.looks(character) : []), partner: (character, field, value, config) => (isHybrid(character) ? hybrid.partner(character, field, value, config) : null),
+    looks: (character) => (isHybrid(character) ? hybrid.looks(character) : []), adjust: (character, field, value, config) => (isHybrid(character) ? hybrid.adjust(character, field, value, config) : null), partner: (character, field, value, config) => (isHybrid(character) ? hybrid.partner(character, field, value, config) : null),
     lookPatch: (character, id) => (isHybrid(character) ? hybrid.patch(character, id) : null), resolve: (input) => { const config = catalog.normalizeForRender(input); return isHybrid(config.character) ? hybrid.resolve(config) : null; },
     colours: (character, config) => (isHybrid(character) ? hybrid.colours(character, config) : []),
     drawn: (input, field) => {
