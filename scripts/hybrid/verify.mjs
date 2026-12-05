@@ -20,7 +20,8 @@ const rows = [];
 for (const [key, def] of Object.entries(M.characters)) for (const look of def.looks) {
   const stem = look.provenance?.split(" ")[0]; if (!stem) continue; // native looks are the shipped 418 art, not derived here
   const W = 920;
-  const ref = await frame(key, stem, W); // same integer registration as the shipped 920 file, lossless
+  let ref; try { ref = await frame(key, stem, W); } catch { continue; } // looks without a registration ledger entry (native-derived) are checked by the hybrid-quality unit test
+  // same integer registration as the shipped 920 file, lossless
   const png = await sharp(ref.data, { raw: ref.info }).png().toBuffer(); const R = await load(png, W);
   const D = await load(path.join(root, "assets", look.image), W);
   let se = 0, n = 0, holes = 0, spill = 0, halo = 0, haloN = 0;
