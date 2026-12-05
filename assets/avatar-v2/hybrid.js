@@ -29,6 +29,7 @@
   const baseline = (def) => ({
     hair: def.native.hair, top: def.native.top, topColor: def.native.topColor, back: def.native.back || "none",
     neck: def.native.neck || "none", glasses: "none", earrings: "none", headwear: def.native.headwear || "none",
+    hairColor: def.native.hairColor, headwearColor: def.native.headwearColor,
   });
   const signature = (def, look) => ({ ...baseline(def), ...look.set });
   // A garment colour is part of a look's signature only where the look is the
@@ -38,22 +39,28 @@
   const ignored = (def, look) => new Set([...(look.ignore || []), ...(hairless(def) ? ["hair"] : []), ...(look.set.top && look.set.top !== def.native.top && !look.set.topColor ? ["topColor"] : [])]);
   const valueOf = (config, def, field) => config[field] ?? baseline(def)[field];
 
-  // Does `look` draw `config`? Returns { ok, extra } where extra lists the
-  // verified additive layers needed (fields the picture does not depict).
-  function match(def, look, config, character) {
-    const sig = signature(def, look); const skip = ignored(def, look); const extra = []; extra.recolour = false;
+  // Does `look` draw `config`? Returns { ok, extra } where extra lists the verified additive layers needed (fields the
+  // picture does not depict) and extra.patches the prepared colour patches of this picture's own materials, as
+  // [field, colour] pairs. Garment, headscarf and hair colours are matched independently: each is either the picture's own
+  // colour or one of its prepared patches; a colour with neither does not match (it is never approximated by tinting).
+  function match(def, look, config) {
+    const sig = signature(def, look); const skip = ignored(def, look); const extra = []; extra.patches = [];
     for (const field of fieldsOf(def)) {
       if (skip.has(field)) continue;
       const want = valueOf(config, def, field);
       if (sig[field] === want) continue;
-      if (field === "topColor" && look.colours?.[want]) { extra.recolour = true; continue; }
+      if (field === "topColor" && look.materials?.topColor?.patches[want]) { extra.patches.push(["topColor", want]); continue; }
       const layer = look.accepts?.[field]?.includes(want) ? def.additive?.[field]?.[want] : null;
       if (!layer) return { ok: false, extra };
       extra.push(layer);
     }
-    // Colour variants: a prepared recolour of this look's garment.
-    const colourWanted = look.colours && look.colourField === "topColor" ? valueOf(config, def, "topColor") : null;
-    if (colourWanted && colourWanted !== sig.topColor && look.colours[colourWanted] && !skip.has("topColor")) { /* handled in layers */ }
+    for (const field of ["headwearColor", "hairColor"]) {
+      const mat = look.materials?.[field]; if (!mat) continue;
+      const want = valueOf(config, def, field);
+      if (want === mat.base) continue;
+      if (!mat.patches[want]) return { ok: false, extra };
+      extra.patches.push([field, want]);
+    }
     return { ok: true, extra };
   }
   const distance = (def, look, config) => {
@@ -69,23 +76,19 @@
     const def = manifest.characters[config.character];
     if (!def) return null;
     const exact = def.looks.map((look) => ({ look, m: match(def, look, config) })).filter((entry) => entry.m.ok)
-      .sort((a, b) => (a.m.extra.length + (a.m.extra.recolour ? 0.5 : 0)) - (b.m.extra.length + (b.m.extra.recolour ? 0.5 : 0)));
+      .sort((a, b) => (a.m.extra.length + a.m.extra.patches.length * 0.5) - (b.m.extra.length + b.m.extra.patches.length * 0.5));
     if (exact.length) return { look: exact[0].look, extra: exact[0].m.extra, exact: true, def };
     const nearest = [...def.looks].sort((a, b) => distance(def, a, config) - distance(def, b, config))[0];
     return { look: nearest, extra: [], exact: false, def };
   }
 
-  // The prepared recolour of this look's garment for the chosen colour: a complete picture of its own (same artwork, only the
-  // garment pixels recoloured offline), used in place of the look's picture in every size profile. Null for the look's own colour.
-  function variant(r, config) {
-    const { look, def } = r; const colour = look.colours && valueOf(config, def, "topColor");
-    return colour && colour !== signature(def, look).topColor && look.colours[colour] ? look.colours[colour] : null;
-  }
-  // Files drawn, in order: the picture (recoloured if the student chose another colour), then verified additive layers.
+  // Files of the colour patches this resolution needs, in one size profile ("image", "thumb" or "portrait").
+  const patchFiles = (r, profile) => r.extra.patches.map(([field, colour]) => r.look.materials[field].patches[colour][profile]);
+  // Files drawn, in order: the complete picture, the prepared colour patches of its own materials, then verified additive layers.
   function layers(config) {
     const r = resolve(config);
     if (!r) return [];
-    return [(variant(r, config) || r.look).image, ...r.extra];
+    return [r.look.image, ...patchFiles(r, "image"), ...r.extra];
   }
 
   const sameFields = (def, a, b) => fieldsOf(def).every((field) => valueOf(a, def, field) === valueOf(b, def, field));
@@ -97,6 +100,13 @@
     const def = manifest.characters[character];
     if (!def) return "none";
     // A hat drawn in every picture is part of the pictures, not a choice: only the value already held is offered.
+    // Headscarf and hair colours exist only as prepared patches of the picture being worn: the held colour, the picture's own
+    // colour, and each patch. Looks without that material offer no choice.
+    if (field === "hairColor" || field === "headwearColor") {
+      const r = resolve({ ...config, character }); const mat = r?.exact ? r.look.materials?.[field] : null;
+      if (!mat) return value === (config[field] ?? baseline(def)[field]) ? "fits" : "none";
+      return value === mat.base || mat.patches[value] ? "fits" : "none";
+    }
     // Hair hidden by the head covering in every picture: there is no hairstyle to choose, only the value already held.
     if (field === "hair" && hairless(def)) return value === config.hair ? "fits" : "none";
     if (field === "headwear" && !fieldsOf(def).includes("headwear")) return value === (config.headwear ?? def.native.headwear ?? "none") ? "fits" : "none";
@@ -104,12 +114,12 @@
     const trial = { ...config, character, [field]: value };
     if (field === "topColor") {
       const r = resolve({ ...config, character });
-      if (r.exact && (signature(def, r.look).topColor === value || r.look.colours?.[value])) return "fits";
+      if (r.exact && (signature(def, r.look).topColor === value || r.look.materials?.topColor?.patches[value])) return "fits";
     }
     if (resolve(trial).exact) return "fits";
     if (adjust(character, field, value, config)) return "fits";
     // Does any picture (or additive layer) draw this value at all?
-    const anywhere = def.looks.some((look) => signature(def, look)[field] === value || look.accepts?.[field]?.includes(value) || look.colours?.[value] && field === "topColor");
+    const anywhere = def.looks.some((look) => signature(def, look)[field] === value || look.accepts?.[field]?.includes(value) || look.materials?.topColor?.patches[value] && field === "topColor");
     return anywhere ? "look" : "none";
   }
 
@@ -147,25 +157,27 @@
     // A hat drawn inside the picture is stored as "none" where the catalogue would not allow it over this hairstyle (set.headwear).
     const out = { hair: sig.hair, top: sig.top, back: sig.back, headwear: look.set.headwear ?? def.native.headwear ?? "none", neck: sig.neck, glasses: sig.glasses, earrings: sig.earrings };
     if (!ignored(def, look).has("topColor")) out.topColor = sig.topColor;
+    if (look.materials?.hairColor) out.hairColor = look.materials.hairColor.base;
+    if (look.materials?.headwearColor) out.headwearColor = look.materials.headwearColor.base;
     for (const key of Object.keys(out)) if (out[key] === undefined) delete out[key];
     return out;
   }
   const looks = (character) => (has(character) ? manifest.characters[character].looks : []);
   const drawnField = (config, field) => { const r = resolve(config); return r ? (signature(r.def, r.look)[field] ?? null) : null; };
-  const colours = (character, config) => { const r = resolve({ ...config, character }); return r?.look.colours ? [signature(r.def, r.look).topColor, ...Object.keys(r.look.colours)] : []; };
+  const colours = (character, config, field = "topColor") => { const r = resolve({ ...config, character }); const mat = r?.exact ? r.look.materials?.[field] : null; return mat ? [mat.base, ...Object.keys(mat.patches)] : []; };
   // Size profiles of the same approved picture: "image" (studio stage, 2x Retina), "thumb" (whole frame, cards and
   // small figures) and "portrait" (head-and-shoulders crop for boards and pickers). Additive layers are full-frame, so a look
   // with an extra is drawn from its thumb/image, never from the crop.
   function draw(config, context, small = false) {
     const r = resolve(config);
     if (!r) return null;
-    const look = variant(r, config) || r.look;
+    const { look } = r;
     const heads = context === "portrait" || context === "face" || context === "head";
-    if (heads && !r.extra.length && look.portrait) return { files: [look.portrait], crop: true };
-    if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...r.extra], crop: false };
-    return { files: [look.image, ...r.extra], crop: false };
+    if (heads && !r.extra.length && look.portrait && patchFiles(r, "portrait").every(Boolean)) return { files: [look.portrait, ...patchFiles(r, "portrait")], crop: true };
+    if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...patchFiles(r, "thumb"), ...r.extra], crop: false };
+    return { files: layers(config), crop: false };
   }
-  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.colours || {}).flatMap((v) => [v.image, v.thumb, v.portrait])].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
+  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.materials || {}).flatMap((m) => Object.values(m.patches).flatMap((v) => [v.image, v.thumb, v.portrait]))].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
 
   root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, adjust, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);

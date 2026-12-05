@@ -239,8 +239,11 @@
     const drawnLayers = wantHybrid ? wantHybrid.files : layers(config);
     const plain = wantHybrid ? wantHybrid.crop : drawnLayers.length === 1 && drawnLayers[0] === entry.image;
     if ((wantHybrid ? wantHybrid.crop : entry.portraitImage && plain && (context === "portrait" || context === "face" || context === "head"))) {
-      const href = asset(wantHybrid ? drawnLayers[0] : entry.portraitImage);
-      if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
+      // A complete picture's head-and-shoulders crop, then the same crop of each prepared colour patch (identical frame).
+      for (const rel of wantHybrid ? drawnLayers : [entry.portraitImage]) {
+        const href = asset(rel);
+        if (href) parts.push(`<image href="${href}" x="${cx - size / 2}" y="${cy - size / 2}" width="${size}" height="${size}"/>`);
+      }
     } else {
       const cut = hatCut(entry, config);
       const cutHref = cut && asset(cut[1]);
@@ -304,7 +307,7 @@
   const illustrated = Object.freeze({ supports: (input) => supports(catalog.normalizeForRender(input)), available, fit, label, nativeLook, isHybrid,
     looks: (character) => (isHybrid(character) ? hybrid.looks(character) : []), adjust: (character, field, value, config) => (isHybrid(character) ? hybrid.adjust(character, field, value, config) : null), partner: (character, field, value, config) => (isHybrid(character) ? hybrid.partner(character, field, value, config) : null),
     lookPatch: (character, id) => (isHybrid(character) ? hybrid.patch(character, id) : null), resolve: (input) => { const config = catalog.normalizeForRender(input); return isHybrid(config.character) ? hybrid.resolve(config) : null; },
-    colours: (character, config) => (isHybrid(character) ? hybrid.colours(character, config) : []),
+    colours: (character, config, field) => (isHybrid(character) ? hybrid.colours(character, config, field) : []),
     drawn: (input, field) => {
     const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; if (isHybrid(config.character)) return hybrid.drawn(config, field) ?? entry.native[field] ?? null; return entry ? drawn(entry, config, field) : null;
   }, layers: (input) => { const config = catalog.normalizeForRender(input); return supports(config) ? layers(config) : []; }, render, files, hatCut: (input) => { const config = catalog.normalizeForRender(input); const entry = manifest.bases[config.character]; return entry ? hatCut(entry, config) : null; } });

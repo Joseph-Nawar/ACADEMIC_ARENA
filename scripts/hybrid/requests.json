@@ -1,0 +1,65 @@
+{
+ "_doc": "Four pending reward appearances. Drop the PNG named in `filename` into the delivery directory (art-intake/deliveries/, git-ignored), then: node scripts/hybrid/nativefit.mjs --deliveries && node scripts/hybrid/compile.mjs && node scripts/hybrid/colourise.mjs <character>. Looks with a `delivery` id in looks.json stay pending (and are skipped) until their file exists.",
+ "requests": [
+  {
+   "id": "leo-podium",
+   "character": "leo",
+   "tier": "podium",
+   "filename": "leo__podium__v01.png",
+   "lookId": "podium-medal",
+   "label": "Podium medal",
+   "set": {
+    "neck": "medal"
+   },
+   "reward": "neck.medal",
+   "basedOn": "/Users/nawar/projects/ACADEMIC_ARENA/.worktrees/art-prod/art-intake/inbox/Academic_Arena_Artwork_Handoff/inbox/leo__3d__v01.png",
+   "size": "1024x1536",
+   "deliveryDir": "art-intake/deliveries"
+  },
+  {
+   "id": "jude-podium",
+   "character": "jude",
+   "tier": "podium",
+   "filename": "jude__podium__v01.png",
+   "lookId": "podium-medal",
+   "label": "Podium medal",
+   "set": {
+    "neck": "medal"
+   },
+   "reward": "neck.medal",
+   "basedOn": "/Users/nawar/projects/ACADEMIC_ARENA/.worktrees/art-prod/art-intake/inbox/Academic_Arena_Artwork_Handoff/inbox/jude__3d__v01.png",
+   "size": "1024x1536",
+   "deliveryDir": "art-intake/deliveries"
+  },
+  {
+   "id": "mira-podium",
+   "character": "mira",
+   "tier": "podium",
+   "filename": "mira__podium__v01.png",
+   "lookId": "podium-medal",
+   "label": "Podium medal",
+   "set": {
+    "neck": "medal"
+   },
+   "reward": "neck.medal",
+   "basedOn": "/Users/nawar/projects/ACADEMIC_ARENA/.worktrees/art-prod/art-intake/inbox/Academic_Arena_Artwork_Handoff/inbox/mira__3d__v01.png",
+   "size": "1024x1536",
+   "deliveryDir": "art-intake/deliveries"
+  },
+  {
+   "id": "tariq-elite",
+   "character": "tariq",
+   "tier": "elite",
+   "filename": "tariq__elite__v01.png",
+   "lookId": "elite-varsity",
+   "label": "Elite varsity jacket",
+   "set": {
+    "top": "varsity"
+   },
+   "reward": "top.varsity",
+   "basedOn": "/Users/nawar/projects/ACADEMIC_ARENA/.worktrees/art-prod/assets/characters/tariq-3d.png",
+   "size": "1254x1254 (same framing as the shipped 418 px native)",
+   "deliveryDir": "art-intake/deliveries"
+  }
+ ]
+}

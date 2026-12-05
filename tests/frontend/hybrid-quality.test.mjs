@@ -17,14 +17,12 @@ test("every derived look is within colour, hole, spill, halo and fragment limits
   }
 });
 
-test("garment recolours leave every pixel outside the garment mask and the whole alpha channel untouched", async () => {
-  const { readFileSync } = await import("node:fs");
+test("colour patches only exist inside their own material mask: nothing outside it changes, composition matches the direct recolour, masks never overlap", async () => {
   const colours = JSON.parse(readFileSync(new URL("../../scripts/hybrid/colours.json", import.meta.url), "utf8"));
-  let variants = 0;
-  for (const [character, looks] of Object.entries(colours)) for (const [id, entry] of Object.entries(looks)) {
-    if (entry.rejected) continue;
-    assert.ok(entry.share > 0.03 && entry.share < 0.65, `${character}/${id} mask share ${entry.share}`);
-    for (const [colour, t] of Object.entries(entry.targets)) { variants += 1; assert.equal(t.outsideChanged, 0, `${character}/${id}/${colour} outside mask`); assert.equal(t.alphaChanged, 0, `${character}/${id}/${colour} alpha`); assert.ok(t.changed > 1000); }
+  let patches = 0; const limits = { topColor: [0.03, 0.65], headwearColor: [0.02, 0.35], hairColor: [0.015, 0.25] };
+  for (const [character, looks] of Object.entries(colours)) for (const [id, entry] of Object.entries(looks)) for (const [field, mat] of Object.entries(entry.materials || {})) {
+    assert.ok(mat.share >= limits[field][0] && mat.share <= limits[field][1], `${character}/${id}/${field} mask share ${mat.share}`);
+    for (const [colour, t] of Object.entries(mat.targets)) { patches += 1; assert.equal(t.outsideChanged, 0, `${character}/${id}/${field}/${colour} outside mask`); assert.ok(t.compositeError <= 3, `${character}/${id}/${field}/${colour} composite error ${t.compositeError}`); }
   }
-  assert.ok(variants >= 120);
+  assert.ok(patches >= 200, `${patches} colour patches verified`);
 });

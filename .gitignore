@@ -29,3 +29,5 @@ data/*
 .test-build-illustrated/
 .hybrid-native/
 .hybrid-audit/
+# Supplied reward artwork (scripts/hybrid/requests.json); sources stay out of the repository
+art-intake/deliveries/

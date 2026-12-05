@@ -102,6 +102,18 @@
     { id: "extras", label: "Extras", sections: [S("neck", "thumb", { title: "Around the neck", context: "torso" }), S("earrings", "thumb", { title: "Earrings", context: "head" }), S("back", "thumb", { title: "Back & cape", context: "torso" })] },
     { id: "scene", label: "Scene & badge", sections: [S("backdrop", "thumb", { title: "Scene", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Badge & portrait frame", context: "portrait", sticker: true })] },
   ];
+  // Complete-look characters: styles are chosen where a verified picture exists, every colour lives in one Colours tab
+  // (outfit, headscarf and hair colours are independent), and a tab appears only when it offers a real choice.
+  const hybridCategories = [
+    characterCategory,
+    looksCategory,
+    { id: "hair", label: "Hair", sections: [S("hair", "thumb", { title: "Hairstyle", context: "head" })] },
+    { id: "top", label: "Outfit", sections: [S("top", "thumb", { title: "Outfit", context: "torso" })] },
+    { id: "headwear", label: "Headscarf", sections: [S("headwear", "thumb", { title: "Headscarf style", context: "head" })] },
+    { id: "colours", label: "Colours", sections: [S("topColor", "swatch", { title: "Outfit colour" }), S("headwearColor", "swatch", { title: "Headscarf colour" }), S("hairColor", "swatch", { title: "Hair colour" })] },
+    { id: "extras", label: "Extras", sections: [S("glasses", "thumb", { title: "Glasses", context: "head" }), S("neck", "thumb", { title: "Around the neck", context: "torso" }), S("earrings", "thumb", { title: "Earrings", context: "head" }), S("back", "thumb", { title: "Back & cape", context: "torso" })] },
+    { id: "scene", label: "Scene & badge", sections: [S("backdrop", "thumb", { title: "Scene", context: "portrait", backdrop: true }), S("sticker", "thumb", { title: "Badge & portrait frame", context: "portrait", sticker: true })] },
+  ];
   const categories = [
     characterCategory,
     { id: "body", label: "Body", sections: [S("skin", "swatch", { title: "Skin tone" }), S("face", "thumb", { title: "Face shape", context: "portrait" }), S("build", "thumb", { title: "Build", context: "full" })] },
@@ -128,7 +140,7 @@
     if (!illustratedMode()) return [characterCategory];
     // A category appears only when something in it works for this character.
     const hybrid = I.isHybrid(draft.character);
-    return illustratedCategories.filter((cat) => cat.id === "character" || cat.id === "scene" || (cat.id === "looks" && hybrid) ||
+    return (hybrid ? hybridCategories : illustratedCategories).filter((cat) => cat.id === "character" || cat.id === "scene" || (cat.id === "looks" && hybrid) ||
       (cat.id !== "looks" && cat.sections.some((sec) => C.fields[sec.field].values.filter((value) => (hybrid ? I.fit(draft.character, sec.field, value, draft) !== "none" : I.available(draft.character, sec.field, value, draft))).length > 1)));
   };
   // Mood words only (never identity): the same labels as the classic picker.
@@ -527,7 +539,7 @@
         }));
       }
       block.append(head, grid);
-      if (illustrated && missing > 0 && !["backdrop", "sticker"].includes(sec.field)) {
+      if (illustrated && missing > 0 && !I.isHybrid(draft.character) && !["backdrop", "sticker"].includes(sec.field)) {
         const note = document.createElement("p");
         note.className = "v2-fineprint v2-coming";
         note.textContent = `Showing what's ready for this character. ${missing} more ${sec.kind === "swatch" ? "colours" : "styles"} are in the catalogue but not drawn for this character yet.`;
@@ -547,7 +559,7 @@
     const note = document.createElement("p");
     note.className = "v2-fineprint";
     const list = I.looks(draft.character);
-    note.textContent = `This character has ${list.length} finished illustrations. Each is one picture, so some hairstyles and outfits come together. Greyed options in Hair, Outfit and Extras exist only inside a different look. Medals and pins can be added to a look where they were checked to sit cleanly.`;
+    note.textContent = `${list.length} finished illustrations: start from one, then adjust its colours in Colours. Hairstyles and outfits that come as a pair are chosen here; ones that exist only inside another look are marked in Hair and Outfit. Medals and pins are added only where they were checked to sit cleanly.`;
     const grid = document.createElement("div");
     grid.className = "v2-grid";
     grid.setAttribute("role", "group");

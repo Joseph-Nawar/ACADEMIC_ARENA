@@ -94,34 +94,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.t.webp",
      "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.p.webp",
      "provenance": "ines-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ines\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/ines/ines-3d__blazer__v01.png\",\"sha256\":\"9957cc2f8779484205be66bc78d1f5e96ca7d528d2aa272a0f50e6ae835b8dae\",\"intended\":\"blazer\",\"residual\":22.45,\"scale\":0.3358,\"dx\":-4,\"dy\":2.5,\"protectedDrift\":0.0879,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/ines/looks/top-blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/ines/looks/top-blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/ines/looks/top-blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/ines/looks/top-blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/ines/looks/top-blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "top-cardigan",
@@ -262,34 +266,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/leo/looks/sweater.t.webp",
      "portrait": "avatar-v2/illustrated/leo/looks/sweater.p.webp",
      "provenance": "leo-3d__hair-shag--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"leo\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/leo/leo-3d__hair-shag--top-sweater__v01.png\",\"sha256\":\"1e81bde305a7658d7e13b9df21d6091658acf4a7ed6b47bb4078829c62af8e1f\",\"intended\":\"hair.shag;top.sweater\",\"residual\":18.86,\"scale\":0.3367,\"dx\":-2,\"dy\":-0.5,\"protectedDrift\":0.1487,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.shag\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.c13.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.c10.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.c15.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.c11.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.c08.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/leo/looks/sweater.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/leo/looks/sweater.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/leo/looks/sweater.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/leo/looks/sweater.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/leo/looks/sweater.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "hoodie",
@@ -423,34 +431,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/mira/looks/waves.t.webp",
      "portrait": "avatar-v2/illustrated/mira/looks/waves.p.webp",
      "provenance": "mira-3d__hair-wavylong--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"mira\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/mira/mira-3d__hair-wavylong--top-sweater__v01.png\",\"sha256\":\"70da4baaad4ccf8726e80150ea6fe7368ec35496ccc917a3e8a617dfa25518b9\",\"intended\":\"hair.wavylong;top.sweater\",\"residual\":12.69,\"scale\":0.335,\"dx\":-0.5,\"dy\":-0.5,\"protectedDrift\":0.0672,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.wavylong\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/mira/looks/waves.c13.webp",
-       "thumb": "avatar-v2/illustrated/mira/looks/waves.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/mira/looks/waves.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/mira/looks/waves.c10.webp",
-       "thumb": "avatar-v2/illustrated/mira/looks/waves.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mira/looks/waves.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mira/looks/waves.c15.webp",
-       "thumb": "avatar-v2/illustrated/mira/looks/waves.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mira/looks/waves.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mira/looks/waves.c11.webp",
-       "thumb": "avatar-v2/illustrated/mira/looks/waves.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mira/looks/waves.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/mira/looks/waves.c08.webp",
-       "thumb": "avatar-v2/illustrated/mira/looks/waves.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/mira/looks/waves.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/mira/looks/waves.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/mira/looks/waves.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mira/looks/waves.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mira/looks/waves.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/mira/looks/waves.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "accessories",
@@ -510,34 +522,38 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/mariam/full.webp",
      "thumb": "avatar-v2/illustrated/mariam/full.webp",
      "portrait": "avatar-v2/illustrated/mariam/portrait.webp",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/mariam/looks/native.c13.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/native.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/native.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/mariam/looks/native.c10.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/native.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/native.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/mariam/looks/native.c06.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/native.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/native.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mariam/looks/native.c15.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/native.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/native.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mariam/looks/native.c11.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/native.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/native.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c05",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/mariam/looks/native.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/mariam/looks/native.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/mariam/looks/native.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mariam/looks/native.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mariam/looks/native.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "blazer",
@@ -555,34 +571,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/mariam/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/mariam/looks/blazer.p.webp",
      "provenance": "mariam-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"mariam\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/mariam/mariam-3d__blazer__v01.png\",\"sha256\":\"369959742d5f483ed9700abbf1cc5c064aa7378efc2d2f47400c798a2f907cc4\",\"intended\":\"blazer\",\"residual\":24.74,\"scale\":0.3327,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.079,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/mariam/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/mariam/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mariam/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mariam/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/mariam/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -633,34 +653,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.t.webp",
      "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.p.webp",
      "provenance": "mariam-3d__hair-bob__v01 (roster intake v01, original 1254 px, registration {\"character\":\"mariam\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/mariam/mariam-3d__hair-bob__v01.png\",\"sha256\":\"3522a0ebcff633c9315e2f2a3e640397bdc22a57d488f695cbcd8f4f3e960df7\",\"intended\":\"hair-bob\",\"residual\":10.21,\"scale\":0.3337,\"dx\":-1,\"dy\":0,\"protectedDrift\":0.011,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.wavybob\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.c13.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.c10.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.c06.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.c15.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.c11.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c05",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "hair-bun",
@@ -678,34 +702,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.t.webp",
      "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.p.webp",
      "provenance": "mariam-3d__hair-bun__v01 (roster intake v01, original 1254 px, registration {\"character\":\"mariam\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/mariam/mariam-3d__hair-bun__v01.png\",\"sha256\":\"1302d452fb5a32c145fd0dff7aaac69711753f34060bc541407f10b8980a8ca5\",\"intended\":\"hair-bun\",\"residual\":10.4,\"scale\":0.3337,\"dx\":-1,\"dy\":0,\"protectedDrift\":0.013,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.bun\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.c13.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.c10.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.c06.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.c15.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.c11.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c05",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "hair-wavylong",
@@ -723,34 +751,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.t.webp",
      "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.p.webp",
      "provenance": "mariam-3d__hair-wavylong__v01 (roster intake v01, original 1254 px, registration {\"character\":\"mariam\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/mariam/mariam-3d__hair-wavylong__v01.png\",\"sha256\":\"e2b3e8a89e0f04783ff6eb9a45cccef2d626213509c7c9f654572132678d8560\",\"intended\":\"hair-wavylong\",\"residual\":8.73,\"scale\":0.3337,\"dx\":-1,\"dy\":0,\"protectedDrift\":0.0083,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.wavylong\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c13.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c10.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c06.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c15.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c11.webp",
-       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c05",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-medal",
@@ -821,34 +853,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/jude/looks/native.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.p.webp",
      "provenance": "jude__3d__v01.png (native delivery, original 1024x1536, registration residual 14.5)",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/jude/looks/native.c13.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/jude/looks/native.c10.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/jude/looks/native.c06.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/jude/looks/native.c15.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/jude/looks/native.c11.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c14",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/jude/looks/native.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/native.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/native.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/jude/looks/native.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/native.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/native.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/jude/looks/native.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/native.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/native.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/jude/looks/native.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/native.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/native.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/jude/looks/native.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/native.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/native.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "denim",
@@ -901,34 +937,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/jude/looks/sweater.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/sweater.p.webp",
      "provenance": "jude-3d__hair-wavybob--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"jude\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/jude/jude-3d__hair-wavybob--top-sweater__v01.png\",\"sha256\":\"6bc3d8a2c25cee652fbb7dd8cd86dd86494c0ef82003d0bd7c8eb8cf83d21a01\",\"intended\":\"hair.wavybob;top.sweater\",\"residual\":14.21,\"scale\":0.3234,\"dx\":10.5,\"dy\":9.4,\"protectedDrift\":0.0902,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.wavybob\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.c13.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.c10.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.c15.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.c11.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.c08.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/jude/looks/sweater.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/jude/looks/sweater.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/jude/looks/sweater.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/jude/looks/sweater.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/jude/looks/sweater.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "accessories",
@@ -987,34 +1027,38 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/tariq/full.webp",
      "thumb": "avatar-v2/illustrated/tariq/full.webp",
      "portrait": "avatar-v2/illustrated/tariq/portrait.webp",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/tariq/looks/native.c10.webp",
-       "thumb": "avatar-v2/illustrated/tariq/looks/native.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/tariq/looks/native.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/tariq/looks/native.c06.webp",
-       "thumb": "avatar-v2/illustrated/tariq/looks/native.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/tariq/looks/native.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/tariq/looks/native.c15.webp",
-       "thumb": "avatar-v2/illustrated/tariq/looks/native.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/tariq/looks/native.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/tariq/looks/native.c11.webp",
-       "thumb": "avatar-v2/illustrated/tariq/looks/native.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/tariq/looks/native.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/tariq/looks/native.c08.webp",
-       "thumb": "avatar-v2/illustrated/tariq/looks/native.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/tariq/looks/native.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/tariq/looks/native.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/tariq/looks/native.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/tariq/looks/native.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/tariq/looks/native.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/tariq/looks/native.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "overshirt",
@@ -1137,34 +1181,68 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/amani/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/amani/looks/blazer.p.webp",
      "provenance": "amani-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__blazer__v01.png\",\"sha256\":\"26dfc735450f590c87765cfe2ba25c913da684dd6cb7b6cb79bdb161fd68b89a\",\"intended\":\"blazer\",\"residual\":27.88,\"scale\":0.3449,\"dx\":-7.5,\"dy\":0.5,\"protectedDrift\":0.1674,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/amani/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/blazer.c10.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c08.p.webp"
+        }
+       }
       },
-      "c06": {
-       "image": "avatar-v2/illustrated/amani/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/amani/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/amani/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/amani/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/blazer.c08.p.webp"
+      "headwearColor": {
+       "base": "c08",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c11.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/blazer.s-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c06.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -1220,7 +1298,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.webp",
      "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.t.webp",
      "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.p.webp",
-     "provenance": "amani-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-draped__v01.png\",\"sha256\":\"e3df68bd846f2d6c07a38a91201cbd0263af9dd79439c89091e82e2862731440\",\"intended\":\"headscarf-draped\",\"residual\":11.83,\"scale\":0.3348,\"dx\":-1.5,\"dy\":0.5,\"protectedDrift\":0.0225,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})"
+     "provenance": "amani-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-draped__v01.png\",\"sha256\":\"e3df68bd846f2d6c07a38a91201cbd0263af9dd79439c89091e82e2862731440\",\"intended\":\"headscarf-draped\",\"residual\":11.83,\"scale\":0.3348,\"dx\":-1.5,\"dy\":0.5,\"protectedDrift\":0.0225,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c08",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.p.webp"
+        }
+       }
+      }
+     }
     },
     {
      "id": "headscarf-sport",
@@ -1234,7 +1344,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.webp",
      "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.t.webp",
      "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.p.webp",
-     "provenance": "amani-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-sport__v01.png\",\"sha256\":\"e8c09a2f15bc157a8f1a4cb9736e9bc10cf4dcbe2651309f8720614e8a2e0c24\",\"intended\":\"headscarf-sport\",\"residual\":14.55,\"scale\":0.3317,\"dx\":0,\"dy\":2.5,\"protectedDrift\":0.0431,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})"
+     "provenance": "amani-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-sport__v01.png\",\"sha256\":\"e8c09a2f15bc157a8f1a4cb9736e9bc10cf4dcbe2651309f8720614e8a2e0c24\",\"intended\":\"headscarf-sport\",\"residual\":14.55,\"scale\":0.3317,\"dx\":0,\"dy\":2.5,\"protectedDrift\":0.0431,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c08",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.p.webp"
+        }
+       }
+      }
+     }
     },
     {
      "id": "headscarf-wrap",
@@ -1248,7 +1390,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.webp",
      "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.t.webp",
      "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.p.webp",
-     "provenance": "amani-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-wrap__v01.png\",\"sha256\":\"cc104670da029146b3eba4056f6d532b15550e6c86053ee254b664e08532e7d6\",\"intended\":\"headscarf-wrap\",\"residual\":14.1,\"scale\":0.3317,\"dx\":-0.5,\"dy\":5.5,\"protectedDrift\":0.0284,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})"
+     "provenance": "amani-3d__headscarf-wrap__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/amani/amani-3d__headscarf-wrap__v01.png\",\"sha256\":\"cc104670da029146b3eba4056f6d532b15550e6c86053ee254b664e08532e7d6\",\"intended\":\"headscarf-wrap\",\"residual\":14.1,\"scale\":0.3317,\"dx\":-0.5,\"dy\":5.5,\"protectedDrift\":0.0284,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.wrap\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c08",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.p.webp"
+        }
+       }
+      }
+     }
     },
     {
      "id": "reward-medal",
@@ -1275,7 +1449,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/amani/looks/hoodie.webp",
      "thumb": "avatar-v2/illustrated/amani/looks/hoodie.t.webp",
      "portrait": "avatar-v2/illustrated/amani/looks/hoodie.p.webp",
-     "provenance": "amani-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__sage-hoodie__v01.png\",\"sha256\":\"1de07b4cd6e8ca23740d915a0d1e84c4bdfe1c7c1e29040dd44edbc96985484b\",\"intended\":\"sage-hoodie\",\"residual\":30.39,\"scale\":0.3181,\"dx\":9.8,\"dy\":5.7,\"protectedDrift\":0.2083,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+     "provenance": "amani-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"amani\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/amani/amani-3d__sage-hoodie__v01.png\",\"sha256\":\"1de07b4cd6e8ca23740d915a0d1e84c4bdfe1c7c1e29040dd44edbc96985484b\",\"intended\":\"sage-hoodie\",\"residual\":30.39,\"scale\":0.3181,\"dx\":9.8,\"dy\":5.7,\"protectedDrift\":0.2083,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.hoodie\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c08",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.webp",
+         "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.p.webp"
+        }
+       }
+      }
+     }
     }
    ]
   },
@@ -1435,34 +1641,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/ari/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/ari/looks/blazer.p.webp",
      "provenance": "ari-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"ari\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/ari/ari-3d__blazer__v01.png\",\"sha256\":\"16e85d88cc9ab97597358c520ae948e78e29415e64e42d7027a4ba2ba0acd736\",\"intended\":\"blazer\",\"residual\":18.37,\"scale\":0.344,\"dx\":-2,\"dy\":-2,\"protectedDrift\":0.0327,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/ari/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/ari/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/ari/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/ari/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/ari/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/ari/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/ari/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/ari/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/ari/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/ari/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/ari/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/ari/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/ari/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/ari/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/ari/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/ari/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/ari/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/ari/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/ari/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/ari/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -1598,9 +1808,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/dina/full.webp",
-     "thumb": "avatar-v2/illustrated/dina/full.webp",
-     "portrait": "avatar-v2/illustrated/dina/portrait.webp"
+     "image": "avatar-v2/illustrated/dina/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/dina/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/dina/looks/native.p.webp",
+     "provenance": "dina__3d__v01.png (native delivery, original 1024x1536, registration residual 21.08)"
     },
     {
      "id": "blazer",
@@ -1616,34 +1827,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/dina/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/dina/looks/blazer.p.webp",
      "provenance": "dina-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"dina\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/dina/dina-3d__blazer__v01.png\",\"sha256\":\"222f806c6d1fd9e4ea32a9cd6318f76e9438b65035ee98f997b496c81c60b0f1\",\"intended\":\"blazer\",\"residual\":9.89,\"scale\":0.3342,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0044,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/dina/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/dina/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/dina/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/dina/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/dina/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/dina/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/dina/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/dina/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/dina/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/dina/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/dina/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/dina/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/dina/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/dina/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/dina/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/dina/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/dina/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/dina/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/dina/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/dina/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -1780,34 +1995,68 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/habiba2/full.webp",
      "thumb": "avatar-v2/illustrated/habiba2/full.webp",
      "portrait": "avatar-v2/illustrated/habiba2/portrait.webp",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/habiba2/looks/native.c13.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/native.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/native.c13.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c11.p.webp"
+        }
+       }
       },
-      "c10": {
-       "image": "avatar-v2/illustrated/habiba2/looks/native.c10.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/native.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/native.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/habiba2/looks/native.c06.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/native.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/native.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/habiba2/looks/native.c15.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/native.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/native.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/habiba2/looks/native.c11.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/native.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/native.c11.p.webp"
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/native.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "blazer",
@@ -1823,34 +2072,68 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.p.webp",
      "provenance": "habiba2-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__blazer__v01.png\",\"sha256\":\"217d1a771d5650cf00d7c9960b19d0dc91801af6283f44d0c341dd41d1dde165\",\"intended\":\"blazer\",\"residual\":13.23,\"scale\":0.3237,\"dx\":2,\"dy\":-0.3,\"protectedDrift\":0.0264,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/habiba2/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.c10.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.p.webp"
+        }
+       }
       },
-      "c06": {
-       "image": "avatar-v2/illustrated/habiba2/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/habiba2/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/habiba2/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/habiba2/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.c08.p.webp"
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -1864,7 +2147,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/habiba2/looks/cardigan.webp",
      "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.t.webp",
      "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.p.webp",
-     "provenance": "habiba2-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__cardigan__v01.png\",\"sha256\":\"978a115f8f6f0616528b5ae2c9f06032cda34ffee8ab823236a2731905b9e6fd\",\"intended\":\"cardigan\",\"residual\":8.21,\"scale\":0.3327,\"dx\":-0.2,\"dy\":-0.2,\"protectedDrift\":0.0031,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.cardigan\"],\"held\":[]}})"
+     "provenance": "habiba2-3d__cardigan__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__cardigan__v01.png\",\"sha256\":\"978a115f8f6f0616528b5ae2c9f06032cda34ffee8ab823236a2731905b9e6fd\",\"intended\":\"cardigan\",\"residual\":8.21,\"scale\":0.3327,\"dx\":-0.2,\"dy\":-0.2,\"protectedDrift\":0.0031,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.cardigan\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.p.webp"
+        }
+       }
+      }
+     }
     },
     {
      "id": "reward-coat",
@@ -1908,34 +2223,68 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.t.webp",
      "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.p.webp",
      "provenance": "habiba2-3d__headscarf-draped__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/habiba2/habiba2-3d__headscarf-draped__v01.png\",\"sha256\":\"043f5c951de2f27f7e35ea06f3f139c60df57eac080ce14253a70c1082084405\",\"intended\":\"headscarf-draped\",\"residual\":11.47,\"scale\":0.3336,\"dx\":-2.5,\"dy\":-1,\"protectedDrift\":0.0319,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.draped\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c13.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c13.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.p.webp"
+        }
+       }
       },
-      "c10": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c10.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c06.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c15.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c11.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.c11.p.webp"
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "headscarf-sport",
@@ -1951,34 +2300,68 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.t.webp",
      "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.p.webp",
      "provenance": "habiba2-3d__headscarf-sport__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/habiba2/habiba2-3d__headscarf-sport__v01.png\",\"sha256\":\"834a20bd7c7da12739020fd270bb6fbc7a8102d20a1379764dd606534315bc87\",\"intended\":\"headscarf-sport\",\"residual\":18.39,\"scale\":0.3339,\"dx\":-2.7,\"dy\":-0.8,\"protectedDrift\":0.0533,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"headwear.sport\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c13.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c13.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.p.webp"
+        }
+       }
       },
-      "c10": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c10.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c06.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c15.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c11.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.c11.p.webp"
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-medal",
@@ -2005,7 +2388,39 @@ globalThis.AcademicArenaHybridManifest = {
      "image": "avatar-v2/illustrated/habiba2/looks/hoodie.webp",
      "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.t.webp",
      "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.p.webp",
-     "provenance": "habiba2-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__sage-hoodie__v01.png\",\"sha256\":\"0fb8efb4b5ee003077fac6b05970dbe24191e2ceba892db8fcb8c8d1a09e132f\",\"intended\":\"sage-hoodie\",\"residual\":9.47,\"scale\":0.3317,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0035,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.hoodie\"],\"held\":[]}})"
+     "provenance": "habiba2-3d__sage-hoodie__v01 (roster intake v01, original 1254 px, registration {\"character\":\"habiba2\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/habiba2/habiba2-3d__sage-hoodie__v01.png\",\"sha256\":\"0fb8efb4b5ee003077fac6b05970dbe24191e2ceba892db8fcb8c8d1a09e132f\",\"intended\":\"sage-hoodie\",\"residual\":9.47,\"scale\":0.3317,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0035,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.hoodie\"],\"held\":[]}})",
+     "materials": {
+      "headwearColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.webp",
+         "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.p.webp"
+        }
+       }
+      }
+     }
     }
    ]
   },
@@ -2035,34 +2450,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/hassan/looks/native.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.p.webp",
      "provenance": "hassan__3d__v01.png (native delivery, original 1024x1536, registration residual 14.62)",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/hassan/looks/native.c13.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/native.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/native.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/hassan/looks/native.c10.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/native.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/native.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/hassan/looks/native.c06.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/native.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/native.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/hassan/looks/native.c15.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/native.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/native.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/hassan/looks/native.c11.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/native.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/native.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/hassan/looks/native.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/hassan/looks/native.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/hassan/looks/native.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/hassan/looks/native.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/hassan/looks/native.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -2120,34 +2539,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.p.webp",
      "provenance": "hassan-3d__hair-crop__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/hassan/hassan-3d__hair-crop__v01.png\",\"sha256\":\"d785c4f9ceafa0b8beba846318a859fccf8fa3dcddd252bf44af99b5a49bded0\",\"intended\":\"hair-crop\",\"residual\":9.24,\"scale\":0.3352,\"dx\":-2,\"dy\":-0.5,\"protectedDrift\":0.008,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.crop\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.c13.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.c10.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.c06.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.c15.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.c11.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "hair-fade",
@@ -2163,34 +2586,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.p.webp",
      "provenance": "hassan-3d__hair-fade__v01 (roster intake v01, original 1254 px, registration {\"character\":\"hassan\",\"batch\":\"individual\",\"kind\":\"style\",\"archive\":\"candidates/hassan/hassan-3d__hair-fade__v01.png\",\"sha256\":\"e71e516595ac975d0db8e10a516ff0c95f01038928d1dba777766a727ce04c64\",\"intended\":\"hair-fade\",\"residual\":12.05,\"scale\":0.3352,\"dx\":-2.5,\"dy\":0,\"protectedDrift\":0.0177,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"hair.fade\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.c13.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.c10.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.c06.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.c15.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.c11.webp",
-       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.c11.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c01",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-medal",
@@ -2246,9 +2673,10 @@ globalThis.AcademicArenaHybridManifest = {
        "elitepin"
       ]
      },
-     "image": "avatar-v2/illustrated/kofi/full.webp",
-     "thumb": "avatar-v2/illustrated/kofi/full.webp",
-     "portrait": "avatar-v2/illustrated/kofi/portrait.webp"
+     "image": "avatar-v2/illustrated/kofi/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/kofi/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/kofi/looks/native.p.webp",
+     "provenance": "kofi__3d__v01.png (native delivery, original 1024x1536, registration residual 6.9)"
     },
     {
      "id": "accessories",
@@ -2281,34 +2709,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.t.webp",
      "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.p.webp",
      "provenance": "kofi-3d__hair-afro--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"kofi\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/kofi/kofi-3d__hair-afro--top-sweater__v01.png\",\"sha256\":\"f089ee75f63c518b22bf444a3e4a8ab07697d2ba49f3bb834bff6a41caab374a\",\"intended\":\"hair.afro;top.sweater\",\"residual\":15.14,\"scale\":0.3354,\"dx\":0,\"dy\":0,\"protectedDrift\":0.084,\"registration\":\"fail\",\"recovery\":{\"class\":\"D\",\"ships\":[\"top.sweater\"],\"held\":[\"hair.afro\"]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.c13.webp",
-       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.c10.webp",
-       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.c15.webp",
-       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.c11.webp",
-       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.c08.webp",
-       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "braids-hoodie",
@@ -2402,34 +2834,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/malek/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/malek/looks/blazer.p.webp",
      "provenance": "malek-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"malek\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/malek/malek-3d__blazer__v01.png\",\"sha256\":\"63418ea033c96f2287face720abb3e4be255006356a458188b00d82fddfffe35\",\"intended\":\"blazer\",\"residual\":32.84,\"scale\":0.337,\"dx\":-5,\"dy\":-0.5,\"protectedDrift\":0.119,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/malek/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/malek/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/malek/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/malek/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/malek/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/malek/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/malek/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/malek/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/malek/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/malek/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/malek/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/malek/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/malek/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/malek/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/malek/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/malek/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/malek/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/malek/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/malek/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/malek/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -2687,9 +3123,10 @@ globalThis.AcademicArenaHybridManifest = {
        "elitepin"
       ]
      },
-     "image": "avatar-v2/illustrated/rami/full.webp",
-     "thumb": "avatar-v2/illustrated/rami/full.webp",
-     "portrait": "avatar-v2/illustrated/rami/portrait.webp"
+     "image": "avatar-v2/illustrated/rami/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/rami/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/rami/looks/native.p.webp",
+     "provenance": "rami__3d__v01.png (native delivery, original 1024x1536, registration residual 10.03)"
     },
     {
      "id": "accessories",
@@ -2722,34 +3159,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.t.webp",
      "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.p.webp",
      "provenance": "rami-3d__hair-crop--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rami\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/rami/rami-3d__hair-crop--top-sweater__v01.png\",\"sha256\":\"5ac5fb6dc41c3e082ea6d19d2e4a403e4f215d9d2908e8919beb82397c9bff45\",\"intended\":\"hair.crop;top.sweater\",\"residual\":6.79,\"scale\":0.334,\"dx\":0.5,\"dy\":0,\"protectedDrift\":0.0013,\"registration\":\"pass\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.crop\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.c13.webp",
-       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.c10.webp",
-       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.c15.webp",
-       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.c11.webp",
-       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.c08.webp",
-       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "fade-hoodie",
@@ -2844,34 +3285,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/rana/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/rana/looks/blazer.p.webp",
      "provenance": "rana-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"rana\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/rana/rana-3d__blazer__v01.png\",\"sha256\":\"f31bb17b6158c2f5e18f7368aca9902e78e530291082bfc948b614bb0f2da3c6\",\"intended\":\"blazer\",\"residual\":13.11,\"scale\":0.3323,\"dx\":-0.5,\"dy\":0.5,\"protectedDrift\":0.0698,\"registration\":\"pass\",\"recovery\":{\"class\":\"A\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/rana/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/rana/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/rana/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/rana/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/rana/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/rana/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/rana/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/rana/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/rana/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/rana/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/rana/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/rana/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/rana/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/rana/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/rana/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/rana/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/rana/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/rana/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/rana/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/rana/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-coat",
@@ -2991,9 +3436,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/salwa/full.webp",
-     "thumb": "avatar-v2/illustrated/salwa/full.webp",
-     "portrait": "avatar-v2/illustrated/salwa/portrait.webp"
+     "image": "avatar-v2/illustrated/salwa/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/salwa/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/salwa/looks/native.p.webp",
+     "provenance": "salwa__3d__v01.png (native delivery, original 1024x1536, registration residual 11.7)"
     },
     {
      "id": "blazer",
@@ -3009,34 +3455,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/salwa/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/salwa/looks/blazer.p.webp",
      "provenance": "salwa-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"salwa\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/salwa/salwa-3d__blazer__v01.png\",\"sha256\":\"6dc646a4873490f10561a0445723e1b356049d2125f0f5713905de787610dca6\",\"intended\":\"blazer\",\"residual\":18.29,\"scale\":0.3209,\"dx\":7.5,\"dy\":4.4,\"protectedDrift\":0.0425,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/salwa/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/salwa/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/salwa/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/salwa/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/salwa/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -3158,9 +3608,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/sara/full.webp",
-     "thumb": "avatar-v2/illustrated/sara/full.webp",
-     "portrait": "avatar-v2/illustrated/sara/portrait.webp"
+     "image": "avatar-v2/illustrated/sara/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/sara/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/sara/looks/native.p.webp",
+     "provenance": "sara__3d__v01.png (native delivery, original 1024x1536, registration residual 14.07)"
     },
     {
      "id": "blazer",
@@ -3176,34 +3627,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/sara/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/sara/looks/blazer.p.webp",
      "provenance": "sara-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"sara\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/sara/sara-3d__blazer__v01.png\",\"sha256\":\"c0e061e2cead03571ac66e363bc06727cfb407a32b002ecde2e1cfc0c0b54296\",\"intended\":\"blazer\",\"residual\":17.05,\"scale\":0.3339,\"dx\":1,\"dy\":0.2,\"protectedDrift\":0.0659,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/sara/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/sara/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/sara/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/sara/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/sara/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/sara/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/sara/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/sara/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/sara/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/sara/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/sara/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/sara/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/sara/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/sara/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/sara/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/sara/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/sara/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/sara/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/sara/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/sara/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-coat",
@@ -3310,9 +3765,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/tobi/full.webp",
-     "thumb": "avatar-v2/illustrated/tobi/full.webp",
-     "portrait": "avatar-v2/illustrated/tobi/portrait.webp"
+     "image": "avatar-v2/illustrated/tobi/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/tobi/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/tobi/looks/native.p.webp",
+     "provenance": "tobi__3d__v01.png (native delivery, original 1024x1536, registration residual 4.45)"
     },
     {
      "id": "blazer",
@@ -3328,34 +3784,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/tobi/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/tobi/looks/blazer.p.webp",
      "provenance": "tobi-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"tobi\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/tobi/tobi-3d__blazer__v01.png\",\"sha256\":\"2b7a7936dda09ba9716be2e51efda6b07cd7f886d86a3c952ad0380406da11d0\",\"intended\":\"blazer\",\"residual\":40.05,\"scale\":0.3838,\"dx\":-22.5,\"dy\":-1,\"protectedDrift\":0.3338,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/tobi/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/tobi/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/tobi/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/tobi/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/tobi/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",
@@ -3553,34 +4013,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.t.webp",
      "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.p.webp",
      "provenance": "youssef-3d__hair-sidepart--top-sweater__v01 (roster intake v01, original 1254 px, registration {\"character\":\"youssef\",\"batch\":\"combined\",\"kind\":\"combined_look\",\"archive\":\"candidates/youssef/youssef-3d__hair-sidepart--top-sweater__v01.png\",\"sha256\":\"c33f99581b1b89132e109d28a44628610e8e4d7a0e4d380ca614260bca0bc344\",\"intended\":\"hair.sidepart;top.sweater\",\"residual\":22.92,\"scale\":0.3325,\"dx\":-0.5,\"dy\":0,\"protectedDrift\":0.0535,\"registration\":\"fail\",\"recovery\":{\"class\":\"C\",\"ships\":[\"top.sweater\",\"hair.sidepart\"],\"held\":[]}})",
-     "colours": {
-      "c13": {
-       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c13.webp",
-       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c13.t.webp",
-       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c13.p.webp"
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c10.webp",
-       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c10.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c15.webp",
-       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c11.webp",
-       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c08.webp",
-       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c06",
+       "patches": {
+        "c13": {
+         "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.webp",
+         "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.t.webp",
+         "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.p.webp"
+        },
+        "c10": {
+         "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "reward-coat",
@@ -3622,9 +4086,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/zahra/full.webp",
-     "thumb": "avatar-v2/illustrated/zahra/full.webp",
-     "portrait": "avatar-v2/illustrated/zahra/portrait.webp"
+     "image": "avatar-v2/illustrated/zahra/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/zahra/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/zahra/looks/native.p.webp",
+     "provenance": "zahra__3d__v01.png (native delivery, original 1024x1536, registration residual 11.21)"
     },
     {
      "id": "blazer",
@@ -3776,34 +4241,38 @@ globalThis.AcademicArenaHybridManifest = {
      "thumb": "avatar-v2/illustrated/zein/looks/blazer.t.webp",
      "portrait": "avatar-v2/illustrated/zein/looks/blazer.p.webp",
      "provenance": "zein-3d__blazer__v01 (roster intake v01, original 1254 px, registration {\"character\":\"zein\",\"batch\":\"individual\",\"kind\":\"outfit\",\"archive\":\"candidates/zein/zein-3d__blazer__v01.png\",\"sha256\":\"9217fa9c8895ea95bc9895252020024ea98b4d84818fa2b12e1272cee6457034\",\"intended\":\"blazer\",\"residual\":18.04,\"scale\":0.3292,\"dx\":0.5,\"dy\":0.5,\"protectedDrift\":0.0715,\"registration\":\"fail\",\"recovery\":{\"class\":\"B\",\"ships\":[\"top.blazer\"],\"held\":[]}})",
-     "colours": {
-      "c10": {
-       "image": "avatar-v2/illustrated/zein/looks/blazer.c10.webp",
-       "thumb": "avatar-v2/illustrated/zein/looks/blazer.c10.t.webp",
-       "portrait": "avatar-v2/illustrated/zein/looks/blazer.c10.p.webp"
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/zein/looks/blazer.c06.webp",
-       "thumb": "avatar-v2/illustrated/zein/looks/blazer.c06.t.webp",
-       "portrait": "avatar-v2/illustrated/zein/looks/blazer.c06.p.webp"
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/zein/looks/blazer.c15.webp",
-       "thumb": "avatar-v2/illustrated/zein/looks/blazer.c15.t.webp",
-       "portrait": "avatar-v2/illustrated/zein/looks/blazer.c15.p.webp"
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/zein/looks/blazer.c11.webp",
-       "thumb": "avatar-v2/illustrated/zein/looks/blazer.c11.t.webp",
-       "portrait": "avatar-v2/illustrated/zein/looks/blazer.c11.p.webp"
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/zein/looks/blazer.c08.webp",
-       "thumb": "avatar-v2/illustrated/zein/looks/blazer.c08.t.webp",
-       "portrait": "avatar-v2/illustrated/zein/looks/blazer.c08.p.webp"
+     "materials": {
+      "topColor": {
+       "base": "c13",
+       "patches": {
+        "c10": {
+         "image": "avatar-v2/illustrated/zein/looks/blazer.g-c10.webp",
+         "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c10.t.webp",
+         "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c10.p.webp"
+        },
+        "c06": {
+         "image": "avatar-v2/illustrated/zein/looks/blazer.g-c06.webp",
+         "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c06.t.webp",
+         "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c06.p.webp"
+        },
+        "c15": {
+         "image": "avatar-v2/illustrated/zein/looks/blazer.g-c15.webp",
+         "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c15.t.webp",
+         "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c15.p.webp"
+        },
+        "c11": {
+         "image": "avatar-v2/illustrated/zein/looks/blazer.g-c11.webp",
+         "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c11.t.webp",
+         "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c11.p.webp"
+        },
+        "c08": {
+         "image": "avatar-v2/illustrated/zein/looks/blazer.g-c08.webp",
+         "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c08.t.webp",
+         "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c08.p.webp"
+        }
+       }
       }
-     },
-     "colourField": "topColor"
+     }
     },
     {
      "id": "cardigan",

@@ -12,13 +12,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Long braids · Hoodie",
+     "label": "Long braids \u00b7 Hoodie",
      "set": {},
      "image": "native"
     },
     {
      "id": "hair-braids",
-     "label": "Box braids · Hoodie",
+     "label": "Box braids \u00b7 Hoodie",
      "set": {
       "hair": "braids"
      },
@@ -26,7 +26,7 @@
     },
     {
      "id": "hair-bun",
-     "label": "Top bun · Hoodie",
+     "label": "Top bun \u00b7 Hoodie",
      "set": {
       "hair": "bun"
      },
@@ -34,7 +34,7 @@
     },
     {
      "id": "hair-wavylong",
-     "label": "Long waves · Hoodie",
+     "label": "Long waves \u00b7 Hoodie",
      "set": {
       "hair": "wavylong"
      },
@@ -42,7 +42,7 @@
     },
     {
      "id": "top-blazer",
-     "label": "Long braids · Blazer",
+     "label": "Long braids \u00b7 Blazer",
      "set": {
       "top": "blazer"
      },
@@ -50,7 +50,7 @@
     },
     {
      "id": "top-cardigan",
-     "label": "Long braids · Cardigan",
+     "label": "Long braids \u00b7 Cardigan",
      "set": {
       "top": "cardigan"
      },
@@ -58,7 +58,7 @@
     },
     {
      "id": "top-sage",
-     "label": "Long braids · Sage hoodie",
+     "label": "Long braids \u00b7 Sage hoodie",
      "set": {
       "topColor": "c09"
      },
@@ -115,13 +115,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Ponytail · Open overshirt",
+     "label": "Ponytail \u00b7 Open overshirt",
      "set": {},
      "image": "native"
     },
     {
      "id": "denim",
-     "label": "Bun · Denim jacket",
+     "label": "Bun \u00b7 Denim jacket",
      "set": {
       "hair": "bun",
       "top": "denim",
@@ -131,7 +131,7 @@
     },
     {
      "id": "sweater",
-     "label": "Shag · Crew sweater",
+     "label": "Shag \u00b7 Crew sweater",
      "set": {
       "hair": "shag",
       "top": "sweater"
@@ -140,7 +140,7 @@
     },
     {
      "id": "hoodie",
-     "label": "Long waves · Hoodie",
+     "label": "Long waves \u00b7 Hoodie",
      "set": {
       "hair": "wavylong",
       "top": "hoodie"
@@ -170,6 +170,17 @@
      ],
      "src": "leo-3d__rewards__v01",
      "reward": "back.cape"
+    },
+    {
+     "id": "podium-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "delivery": "leo-podium",
+     "pending": true,
+     "ignore": []
     }
    ],
    "additive": {
@@ -193,13 +204,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Curls · Denim overshirt",
+     "label": "Curls \u00b7 Denim overshirt",
      "set": {},
      "image": "native"
     },
     {
      "id": "braids",
-     "label": "Braids · Hoodie",
+     "label": "Braids \u00b7 Hoodie",
      "set": {
       "hair": "braids",
       "top": "hoodie"
@@ -208,7 +219,7 @@
     },
     {
      "id": "puff",
-     "label": "Puff · Cardigan",
+     "label": "Puff \u00b7 Cardigan",
      "set": {
       "hair": "puff",
       "top": "cardigan"
@@ -217,7 +228,7 @@
     },
     {
      "id": "waves",
-     "label": "Long waves · Sweater",
+     "label": "Long waves \u00b7 Sweater",
      "set": {
       "hair": "wavylong",
       "top": "sweater"
@@ -247,6 +258,17 @@
      ],
      "src": "mira-3d__rewards__v01",
      "reward": "back.cape"
+    },
+    {
+     "id": "podium-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "delivery": "mira-podium",
+     "pending": true,
+     "ignore": []
     }
    ],
    "additive": {
@@ -271,13 +293,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Ponytail · College jacket",
+     "label": "Ponytail \u00b7 College jacket",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Ponytail · Blazer",
+     "label": "Ponytail \u00b7 Blazer",
      "set": {
       "top": "blazer"
      },
@@ -285,7 +307,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Ponytail · Cardigan",
+     "label": "Ponytail \u00b7 Cardigan",
      "set": {
       "top": "cardigan"
      },
@@ -293,7 +315,7 @@
     },
     {
      "id": "hoodie",
-     "label": "Ponytail · Sage hoodie",
+     "label": "Ponytail \u00b7 Sage hoodie",
      "set": {
       "top": "hoodie",
       "topColor": "c09"
@@ -302,7 +324,7 @@
     },
     {
      "id": "hair-bob",
-     "label": "Wavy bob · College jacket",
+     "label": "Wavy bob \u00b7 College jacket",
      "set": {
       "hair": "wavybob"
      },
@@ -310,7 +332,7 @@
     },
     {
      "id": "hair-bun",
-     "label": "Top bun · College jacket",
+     "label": "Top bun \u00b7 College jacket",
      "set": {
       "hair": "bun"
      },
@@ -318,7 +340,7 @@
     },
     {
      "id": "hair-wavylong",
-     "label": "Long waves · College jacket",
+     "label": "Long waves \u00b7 College jacket",
      "set": {
       "hair": "wavylong"
      },
@@ -373,13 +395,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Quiff · Hoodie",
+     "label": "Quiff \u00b7 Hoodie",
      "set": {},
      "image": "native"
     },
     {
      "id": "denim",
-     "label": "Buzz cut · Denim jacket",
+     "label": "Buzz cut \u00b7 Denim jacket",
      "set": {
       "hair": "buzz",
       "top": "denim"
@@ -388,7 +410,7 @@
     },
     {
      "id": "overshirt",
-     "label": "Locs · Open overshirt",
+     "label": "Locs \u00b7 Open overshirt",
      "set": {
       "hair": "locs",
       "top": "overshirt"
@@ -397,7 +419,7 @@
     },
     {
      "id": "sweater",
-     "label": "Wavy bob · Crew sweater",
+     "label": "Wavy bob \u00b7 Crew sweater",
      "set": {
       "hair": "wavybob",
       "top": "sweater"
@@ -426,6 +448,17 @@
       "topColor"
      ],
      "reward": "back.cape"
+    },
+    {
+     "id": "podium-medal",
+     "label": "Podium medal",
+     "set": {
+      "neck": "medal"
+     },
+     "reward": "neck.medal",
+     "delivery": "jude-podium",
+     "pending": true,
+     "ignore": []
     }
    ]
   },
@@ -445,13 +478,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Bun · Hoodie",
+     "label": "Bun \u00b7 Hoodie",
      "set": {},
      "image": "native"
     },
     {
      "id": "overshirt",
-     "label": "Short crop · Open overshirt",
+     "label": "Short crop \u00b7 Open overshirt",
      "set": {
       "hair": "crop",
       "top": "overshirt"
@@ -460,7 +493,7 @@
     },
     {
      "id": "denim",
-     "label": "Locs · Denim jacket",
+     "label": "Locs \u00b7 Denim jacket",
      "set": {
       "hair": "locs",
       "top": "denim"
@@ -469,7 +502,7 @@
     },
     {
      "id": "sweater",
-     "label": "Long waves · Crew sweater",
+     "label": "Long waves \u00b7 Crew sweater",
      "set": {
       "hair": "wavylong",
       "top": "sweater"
@@ -499,6 +532,16 @@
       "topColor"
      ],
      "reward": "back.cape"
+    },
+    {
+     "id": "elite-varsity",
+     "label": "Elite varsity jacket",
+     "set": {
+      "top": "varsity"
+     },
+     "reward": "top.varsity",
+     "delivery": "tariq-elite",
+     "pending": true
     }
    ]
   },
@@ -517,13 +560,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Head wrap · Denim jacket",
+     "label": "Head wrap \u00b7 Denim jacket",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -531,7 +574,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -561,7 +604,7 @@
     },
     {
      "id": "headscarf-draped",
-     "label": "Draped shawl · original outfit",
+     "label": "Draped shawl \u00b7 original outfit",
      "set": {
       "headwear": "draped"
      },
@@ -569,7 +612,7 @@
     },
     {
      "id": "headscarf-sport",
-     "label": "Sport headscarf · original outfit",
+     "label": "Sport headscarf \u00b7 original outfit",
      "set": {
       "headwear": "sport"
      },
@@ -577,7 +620,7 @@
     },
     {
      "id": "headscarf-wrap",
-     "label": "Wrapped headscarf · original outfit",
+     "label": "Wrapped headscarf \u00b7 original outfit",
      "set": {
       "headwear": "wrap"
      },
@@ -621,7 +664,7 @@
    "looks": [
     {
      "id": "native",
-     "label": "curlylong · Open overshirt",
+     "label": "curlylong \u00b7 Open overshirt",
      "set": {},
      "image": "native"
     },
@@ -637,7 +680,7 @@
     },
     {
      "id": "braids-denim",
-     "label": "braids · Denim jacket",
+     "label": "braids \u00b7 Denim jacket",
      "set": {
       "hair": "braids",
       "top": "denim"
@@ -646,7 +689,7 @@
     },
     {
      "id": "bun-cardigan",
-     "label": "bun · Long cardigan",
+     "label": "bun \u00b7 Long cardigan",
      "set": {
       "hair": "bun",
       "top": "cardigan"
@@ -655,7 +698,7 @@
     },
     {
      "id": "puff-hoodie",
-     "label": "puff · Hoodie",
+     "label": "puff \u00b7 Hoodie",
      "set": {
       "hair": "puff",
       "top": "hoodie"
@@ -701,7 +744,7 @@
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -709,7 +752,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -739,7 +782,7 @@
     },
     {
      "id": "hair-afro",
-     "label": "afro · original outfit",
+     "label": "afro \u00b7 original outfit",
      "set": {
       "hair": "afro"
      },
@@ -747,7 +790,7 @@
     },
     {
      "id": "hair-cornrows",
-     "label": "cornrows · original outfit",
+     "label": "cornrows \u00b7 original outfit",
      "set": {
       "hair": "cornrows"
      },
@@ -755,7 +798,7 @@
     },
     {
      "id": "hair-fade",
-     "label": "fade · original outfit",
+     "label": "fade \u00b7 original outfit",
      "set": {
       "hair": "fade"
      },
@@ -797,13 +840,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "straightlong · Full-length dress",
+     "label": "straightlong \u00b7 Full-length dress",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -811,7 +854,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -841,7 +884,7 @@
     },
     {
      "id": "hair-bob",
-     "label": "bob · original outfit",
+     "label": "bob \u00b7 original outfit",
      "set": {
       "hair": "bob"
      },
@@ -849,7 +892,7 @@
     },
     {
      "id": "hair-bun",
-     "label": "bun · original outfit",
+     "label": "bun \u00b7 original outfit",
      "set": {
       "hair": "bun"
      },
@@ -857,7 +900,7 @@
     },
     {
      "id": "hair-wavylong",
-     "label": "wavylong · original outfit",
+     "label": "wavylong \u00b7 original outfit",
      "set": {
       "hair": "wavylong"
      },
@@ -897,13 +940,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Wrapped headscarf · College jacket",
+     "label": "Wrapped headscarf \u00b7 College jacket",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -911,7 +954,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -941,7 +984,7 @@
     },
     {
      "id": "headscarf-draped",
-     "label": "Draped shawl · original outfit",
+     "label": "Draped shawl \u00b7 original outfit",
      "set": {
       "headwear": "draped"
      },
@@ -949,7 +992,7 @@
     },
     {
      "id": "headscarf-sport",
-     "label": "Sport headscarf · original outfit",
+     "label": "Sport headscarf \u00b7 original outfit",
      "set": {
       "headwear": "sport"
      },
@@ -992,13 +1035,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "sidepart · Blazer",
+     "label": "sidepart \u00b7 Blazer",
      "set": {},
      "image": "native"
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1028,7 +1071,7 @@
     },
     {
      "id": "hair-crop",
-     "label": "crop · original outfit",
+     "label": "crop \u00b7 original outfit",
      "set": {
       "hair": "crop"
      },
@@ -1036,7 +1079,7 @@
     },
     {
      "id": "hair-fade",
-     "label": "fade · original outfit",
+     "label": "fade \u00b7 original outfit",
      "set": {
       "hair": "fade"
      },
@@ -1079,7 +1122,7 @@
    "looks": [
     {
      "id": "native",
-     "label": "locs · Long cardigan",
+     "label": "locs \u00b7 Long cardigan",
      "set": {},
      "image": "native"
     },
@@ -1095,7 +1138,7 @@
     },
     {
      "id": "afro-sweater",
-     "label": "afro · Crew sweater",
+     "label": "afro \u00b7 Crew sweater",
      "set": {
       "hair": "afro",
       "top": "sweater"
@@ -1104,7 +1147,7 @@
     },
     {
      "id": "braids-hoodie",
-     "label": "braids · Hoodie",
+     "label": "braids \u00b7 Hoodie",
      "set": {
       "hair": "braids",
       "top": "hoodie"
@@ -1113,7 +1156,7 @@
     },
     {
      "id": "fade-denim",
-     "label": "fade · Denim jacket",
+     "label": "fade \u00b7 Denim jacket",
      "set": {
       "hair": "fade",
       "top": "denim"
@@ -1150,13 +1193,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "curltop · Open overshirt",
+     "label": "curltop \u00b7 Open overshirt",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1164,7 +1207,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1194,7 +1237,7 @@
     },
     {
      "id": "hair-crop",
-     "label": "crop · original outfit",
+     "label": "crop \u00b7 original outfit",
      "set": {
       "hair": "crop"
      },
@@ -1202,7 +1245,7 @@
     },
     {
      "id": "hair-fade",
-     "label": "fade · original outfit",
+     "label": "fade \u00b7 original outfit",
      "set": {
       "hair": "fade"
      },
@@ -1210,7 +1253,7 @@
     },
     {
      "id": "hair-sidepart",
-     "label": "sidepart · original outfit",
+     "label": "sidepart \u00b7 original outfit",
      "set": {
       "hair": "sidepart"
      },
@@ -1254,7 +1297,7 @@
    "looks": [
     {
      "id": "native",
-     "label": "wavylong · Denim jacket",
+     "label": "wavylong \u00b7 Denim jacket",
      "set": {},
      "image": "native"
     },
@@ -1270,7 +1313,7 @@
     },
     {
      "id": "braids-cardigan",
-     "label": "braids · Long cardigan",
+     "label": "braids \u00b7 Long cardigan",
      "set": {
       "hair": "braids",
       "top": "cardigan"
@@ -1279,7 +1322,7 @@
     },
     {
      "id": "bun-sweater",
-     "label": "bun · Crew sweater",
+     "label": "bun \u00b7 Crew sweater",
      "set": {
       "hair": "bun",
       "top": "sweater"
@@ -1288,7 +1331,7 @@
     },
     {
      "id": "ponytail-hoodie",
-     "label": "ponytail · Hoodie",
+     "label": "ponytail \u00b7 Hoodie",
      "set": {
       "hair": "ponytail",
       "top": "hoodie"
@@ -1330,7 +1373,7 @@
    "looks": [
     {
      "id": "native",
-     "label": "buzz · Open overshirt",
+     "label": "buzz \u00b7 Open overshirt",
      "set": {},
      "image": "native"
     },
@@ -1346,7 +1389,7 @@
     },
     {
      "id": "crop-sweater",
-     "label": "crop · Crew sweater",
+     "label": "crop \u00b7 Crew sweater",
      "set": {
       "hair": "crop",
       "top": "sweater"
@@ -1355,7 +1398,7 @@
     },
     {
      "id": "fade-hoodie",
-     "label": "fade · Hoodie",
+     "label": "fade \u00b7 Hoodie",
      "set": {
       "hair": "fade",
       "top": "hoodie"
@@ -1364,7 +1407,7 @@
     },
     {
      "id": "locs-denim",
-     "label": "locs · Denim jacket",
+     "label": "locs \u00b7 Denim jacket",
      "set": {
       "hair": "locs",
       "top": "denim"
@@ -1401,13 +1444,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Full-coverage wrap · Long cardigan",
+     "label": "Full-coverage wrap \u00b7 Long cardigan",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1437,7 +1480,7 @@
     },
     {
      "id": "headscarf-draped",
-     "label": "Draped shawl · original outfit",
+     "label": "Draped shawl \u00b7 original outfit",
      "set": {
       "headwear": "draped"
      },
@@ -1445,7 +1488,7 @@
     },
     {
      "id": "headscarf-sport",
-     "label": "Sport headscarf · original outfit",
+     "label": "Sport headscarf \u00b7 original outfit",
      "set": {
       "headwear": "sport"
      },
@@ -1453,7 +1496,7 @@
     },
     {
      "id": "headscarf-wrap",
-     "label": "Wrapped headscarf · original outfit",
+     "label": "Wrapped headscarf \u00b7 original outfit",
      "set": {
       "headwear": "wrap"
      },
@@ -1493,13 +1536,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Sport headscarf · Track jacket",
+     "label": "Sport headscarf \u00b7 Track jacket",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1507,7 +1550,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1537,7 +1580,7 @@
     },
     {
      "id": "headscarf-draped",
-     "label": "Draped shawl · original outfit",
+     "label": "Draped shawl \u00b7 original outfit",
      "set": {
       "headwear": "draped"
      },
@@ -1545,7 +1588,7 @@
     },
     {
      "id": "headscarf-wrap",
-     "label": "Wrapped headscarf · original outfit",
+     "label": "Wrapped headscarf \u00b7 original outfit",
      "set": {
       "headwear": "wrap"
      },
@@ -1587,13 +1630,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Draped shawl · Long cardigan",
+     "label": "Draped shawl \u00b7 Long cardigan",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1623,7 +1666,7 @@
     },
     {
      "id": "headscarf-sport",
-     "label": "Sport headscarf · original outfit",
+     "label": "Sport headscarf \u00b7 original outfit",
      "set": {
       "headwear": "sport"
      },
@@ -1631,7 +1674,7 @@
     },
     {
      "id": "headscarf-wrap",
-     "label": "Wrapped headscarf · original outfit",
+     "label": "Wrapped headscarf \u00b7 original outfit",
      "set": {
       "headwear": "wrap"
      },
@@ -1672,13 +1715,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "afro · Track jacket",
+     "label": "afro \u00b7 Track jacket",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1686,7 +1729,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1716,7 +1759,7 @@
     },
     {
      "id": "hair-cornrows",
-     "label": "cornrows · original outfit",
+     "label": "cornrows \u00b7 original outfit",
      "set": {
       "hair": "cornrows"
      },
@@ -1724,7 +1767,7 @@
     },
     {
      "id": "hair-fade",
-     "label": "fade · original outfit",
+     "label": "fade \u00b7 original outfit",
      "set": {
       "hair": "fade"
      },
@@ -1768,7 +1811,7 @@
    "looks": [
     {
      "id": "native",
-     "label": "curltop · Open overshirt",
+     "label": "curltop \u00b7 Open overshirt",
      "set": {},
      "image": "native"
     },
@@ -1784,7 +1827,7 @@
     },
     {
      "id": "crop-hoodie",
-     "label": "crop · Hoodie",
+     "label": "crop \u00b7 Hoodie",
      "set": {
       "hair": "crop",
       "top": "hoodie"
@@ -1793,7 +1836,7 @@
     },
     {
      "id": "locs-denim",
-     "label": "locs · Denim jacket",
+     "label": "locs \u00b7 Denim jacket",
      "set": {
       "hair": "locs",
       "top": "denim"
@@ -1802,7 +1845,7 @@
     },
     {
      "id": "sidepart-sweater",
-     "label": "sidepart · Crew sweater",
+     "label": "sidepart \u00b7 Crew sweater",
      "set": {
       "hair": "sidepart",
       "top": "sweater"
@@ -1841,13 +1884,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "braids · Puffer vest",
+     "label": "braids \u00b7 Puffer vest",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1855,7 +1898,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1885,7 +1928,7 @@
     },
     {
      "id": "hair-afro",
-     "label": "afro · original outfit",
+     "label": "afro \u00b7 original outfit",
      "set": {
       "hair": "afro"
      },
@@ -1893,7 +1936,7 @@
     },
     {
      "id": "hair-bun",
-     "label": "bun · original outfit",
+     "label": "bun \u00b7 original outfit",
      "set": {
       "hair": "bun"
      },
@@ -1933,13 +1976,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "sidepart · Crew sweater",
+     "label": "sidepart \u00b7 Crew sweater",
      "set": {},
      "image": "native"
     },
     {
      "id": "blazer",
-     "label": "Blazer · original hair",
+     "label": "Blazer \u00b7 original hair",
      "set": {
       "top": "blazer"
      },
@@ -1947,7 +1990,7 @@
     },
     {
      "id": "cardigan",
-     "label": "Long cardigan · original hair",
+     "label": "Long cardigan \u00b7 original hair",
      "set": {
       "top": "cardigan"
      },
@@ -1977,7 +2020,7 @@
     },
     {
      "id": "hair-crop",
-     "label": "crop · original outfit",
+     "label": "crop \u00b7 original outfit",
      "set": {
       "hair": "crop"
      },
@@ -1985,7 +2028,7 @@
     },
     {
      "id": "hair-fade",
-     "label": "fade · original outfit",
+     "label": "fade \u00b7 original outfit",
      "set": {
       "hair": "fade"
      },
