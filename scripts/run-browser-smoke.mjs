@@ -118,4 +118,10 @@ try {
 } finally {
   await stopPages(server);
   await browser.close();
+  // The production checks above leave dist as a PRODUCTION build (no demo data, no demo session), which breaks any
+  // local preview server still serving dist. Put the fictional demo build back unless asked not to.
+  if (process.env.AA_KEEP_PRODUCTION_BUILD !== "1") {
+    const restored = spawnSync(process.execPath, [buildScript, "--mode", "demo", "--allow-demo-output"], { cwd: root, encoding: "utf8" });
+    if (restored.status !== 0) console.error("Could not restore the demo build: " + (restored.stderr || restored.stdout));
+  }
 }
