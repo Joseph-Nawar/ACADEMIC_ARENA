@@ -47,7 +47,8 @@ for (const [key, def] of Object.entries(spec.characters)) {
     const native = look.image === "native";
     const baseColour = look.set.topColor ?? (look.set.top && look.set.top !== def.native.top ? g.base : def.native.topColor);
     if (!baseColour || !CLOTH[baseColour] || LOW_CHROMA.has(baseColour)) continue;
-    const file = native ? path.join(root, "assets/avatar-v2/illustrated", key, "full.webp") : path.join(dir, `${look.id}.webp`);
+    const hiNative = path.join(dir, "native.webp");
+    const file = native ? (existsSync(hiNative) ? hiNative : path.join(root, "assets/avatar-v2/illustrated", key, "full.webp")) : path.join(dir, `${look.id}.webp`);
     if (!existsSync(file) || (native && look.id !== "native")) continue;
     const { data, info } = await sharp(file).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     const zoneTop = look.recolour?.zoneTop ?? ZONE_TOP[key] ?? 0.3;

@@ -416,14 +416,14 @@
    "base": "c14",
    "hint": "#A891CF",
    "zoneTop": 0.3,
-   "area": 28762,
-   "share": 0.354,
+   "area": 140168,
+   "share": 0.352,
    "targets": {
     "c13": {
      "image": "avatar-v2/illustrated/jude/looks/native.c13.webp",
      "thumb": "avatar-v2/illustrated/jude/looks/native.c13.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.c13.p.webp",
-     "changed": 32874,
+     "changed": 154918,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -431,7 +431,7 @@
      "image": "avatar-v2/illustrated/jude/looks/native.c10.webp",
      "thumb": "avatar-v2/illustrated/jude/looks/native.c10.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.c10.p.webp",
-     "changed": 32870,
+     "changed": 154889,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -439,7 +439,7 @@
      "image": "avatar-v2/illustrated/jude/looks/native.c06.webp",
      "thumb": "avatar-v2/illustrated/jude/looks/native.c06.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.c06.p.webp",
-     "changed": 32866,
+     "changed": 154883,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -447,7 +447,7 @@
      "image": "avatar-v2/illustrated/jude/looks/native.c15.webp",
      "thumb": "avatar-v2/illustrated/jude/looks/native.c15.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.c15.p.webp",
-     "changed": 32783,
+     "changed": 154639,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -455,7 +455,7 @@
      "image": "avatar-v2/illustrated/jude/looks/native.c11.webp",
      "thumb": "avatar-v2/illustrated/jude/looks/native.c11.t.webp",
      "portrait": "avatar-v2/illustrated/jude/looks/native.c11.p.webp",
-     "changed": 32875,
+     "changed": 154927,
      "outsideChanged": 0,
      "alphaChanged": 0
     }
@@ -922,14 +922,14 @@
    "base": "c01",
    "hint": "#2E4A7D",
    "zoneTop": 0.3,
-   "area": 22894,
-   "share": 0.351,
+   "area": 115687,
+   "share": 0.354,
    "targets": {
     "c13": {
      "image": "avatar-v2/illustrated/hassan/looks/native.c13.webp",
      "thumb": "avatar-v2/illustrated/hassan/looks/native.c13.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.c13.p.webp",
-     "changed": 25061,
+     "changed": 125344,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -937,7 +937,7 @@
      "image": "avatar-v2/illustrated/hassan/looks/native.c10.webp",
      "thumb": "avatar-v2/illustrated/hassan/looks/native.c10.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.c10.p.webp",
-     "changed": 25070,
+     "changed": 125313,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -945,7 +945,7 @@
      "image": "avatar-v2/illustrated/hassan/looks/native.c06.webp",
      "thumb": "avatar-v2/illustrated/hassan/looks/native.c06.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.c06.p.webp",
-     "changed": 25091,
+     "changed": 125502,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -953,7 +953,7 @@
      "image": "avatar-v2/illustrated/hassan/looks/native.c15.webp",
      "thumb": "avatar-v2/illustrated/hassan/looks/native.c15.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.c15.p.webp",
-     "changed": 25049,
+     "changed": 125286,
      "outsideChanged": 0,
      "alphaChanged": 0
     },
@@ -961,7 +961,7 @@
      "image": "avatar-v2/illustrated/hassan/looks/native.c11.webp",
      "thumb": "avatar-v2/illustrated/hassan/looks/native.c11.t.webp",
      "portrait": "avatar-v2/illustrated/hassan/looks/native.c11.p.webp",
-     "changed": 25093,
+     "changed": 125428,
      "outsideChanged": 0,
      "alphaChanged": 0
     }

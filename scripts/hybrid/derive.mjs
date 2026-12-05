@@ -11,17 +11,18 @@ const ledger = JSON.parse(readFileSync("/Users/nawar/Downloads/ACADEMIC_ARENA/.w
 export const transformOf = (char, stem) => { const s = ledger[`${char}/${stem}`]; if (!s) throw new Error(`no ledger entry ${char}/${stem}`); return s; };
 
 // size: output edge in px for the 418-unit frame. Returns a sharp RGBA raw {data,info} of that frame.
-export async function frame(char, stem, size, { snapAlpha = true } = {}) {
-  const t = transformOf(char, stem);
-  const srcPath = path.join(SRC, "candidates", char, `${stem}.png`);
+// opts.srcPath/opts.transform override the intake ledger (native deliveries registered by nativefit.mjs; not square).
+export async function frame(char, stem, size, { snapAlpha = true, srcPath: srcOverride, transform } = {}) {
+  const t = transform || transformOf(char, stem);
+  const srcPath = srcOverride || path.join(SRC, "candidates", char, `${stem}.png`);
   const meta = await sharp(srcPath).metadata();
   const k = size / 418;
-  const scaled = Math.round(meta.width * t.scale * k);
-  const resized = await sharp(srcPath).ensureAlpha().resize(scaled, scaled, { kernel: "lanczos3" }).raw().toBuffer({ resolveWithObject: true });
+  const scaled = Math.round(meta.width * t.scale * k); const scaledH = Math.round(meta.height * t.scale * k);
+  const resized = await sharp(srcPath).ensureAlpha().resize(scaled, scaledH, { kernel: "lanczos3" }).raw().toBuffer({ resolveWithObject: true });
   // paste into a transparent size x size canvas at (dx, dy) * k
   const ox = Math.round(t.dx * k); const oy = Math.round(t.dy * k);
   const out = Buffer.alloc(size * size * 4);
-  for (let y = 0; y < scaled; y += 1) {
+  for (let y = 0; y < scaledH; y += 1) {
     const ty = y + oy; if (ty < 0 || ty >= size) continue;
     for (let x = 0; x < scaled; x += 1) {
       const tx = x + ox; if (tx < 0 || tx >= size) continue;

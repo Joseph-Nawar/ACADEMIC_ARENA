@@ -25,9 +25,10 @@ globalThis.AcademicArenaHybridManifest = {
        "medal"
       ]
      },
-     "image": "avatar-v2/illustrated/ines/full.webp",
-     "thumb": "avatar-v2/illustrated/ines/full.webp",
-     "portrait": "avatar-v2/illustrated/ines/portrait.webp"
+     "image": "avatar-v2/illustrated/ines/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/ines/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/ines/looks/native.p.webp",
+     "provenance": "ines__3d__v01.png (native delivery, original 1024x1536, registration residual 8.04)"
     },
     {
      "id": "hair-braids",
@@ -221,9 +222,10 @@ globalThis.AcademicArenaHybridManifest = {
        "elitepin"
       ]
      },
-     "image": "avatar-v2/illustrated/leo/full.webp",
-     "thumb": "avatar-v2/illustrated/leo/full.webp",
-     "portrait": "avatar-v2/illustrated/leo/portrait.webp"
+     "image": "avatar-v2/illustrated/leo/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/leo/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/leo/looks/native.p.webp",
+     "provenance": "leo__3d__v01.png (native delivery, original 1024x1536, registration residual 3.7)"
     },
     {
      "id": "denim",
@@ -365,9 +367,10 @@ globalThis.AcademicArenaHybridManifest = {
        "elitepin"
       ]
      },
-     "image": "avatar-v2/illustrated/mira/full.webp",
-     "thumb": "avatar-v2/illustrated/mira/full.webp",
-     "portrait": "avatar-v2/illustrated/mira/portrait.webp"
+     "image": "avatar-v2/illustrated/mira/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/mira/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/mira/looks/native.p.webp",
+     "provenance": "mira__3d__v01.png (native delivery, original 1024x1536, registration residual 3.92)"
     },
     {
      "id": "braids",
@@ -814,9 +817,10 @@ globalThis.AcademicArenaHybridManifest = {
        "elitepin"
       ]
      },
-     "image": "avatar-v2/illustrated/jude/full.webp",
-     "thumb": "avatar-v2/illustrated/jude/full.webp",
-     "portrait": "avatar-v2/illustrated/jude/portrait.webp",
+     "image": "avatar-v2/illustrated/jude/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/jude/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/jude/looks/native.p.webp",
+     "provenance": "jude__3d__v01.png (native delivery, original 1024x1536, registration residual 14.5)",
      "colours": {
       "c13": {
        "image": "avatar-v2/illustrated/jude/looks/native.c13.webp",
@@ -2027,9 +2031,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/hassan/full.webp",
-     "thumb": "avatar-v2/illustrated/hassan/full.webp",
-     "portrait": "avatar-v2/illustrated/hassan/portrait.webp",
+     "image": "avatar-v2/illustrated/hassan/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/hassan/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/hassan/looks/native.p.webp",
+     "provenance": "hassan__3d__v01.png (native delivery, original 1024x1536, registration residual 14.62)",
      "colours": {
       "c13": {
        "image": "avatar-v2/illustrated/hassan/looks/native.c13.webp",
@@ -2820,9 +2825,10 @@ globalThis.AcademicArenaHybridManifest = {
      "accepts": {
       "neck": []
      },
-     "image": "avatar-v2/illustrated/rana/full.webp",
-     "thumb": "avatar-v2/illustrated/rana/full.webp",
-     "portrait": "avatar-v2/illustrated/rana/portrait.webp"
+     "image": "avatar-v2/illustrated/rana/looks/native.webp",
+     "thumb": "avatar-v2/illustrated/rana/looks/native.t.webp",
+     "portrait": "avatar-v2/illustrated/rana/looks/native.p.webp",
+     "provenance": "rana__3d__v01.png (native delivery, original 1024x1536, registration residual 4.6)"
     },
     {
      "id": "blazer",
