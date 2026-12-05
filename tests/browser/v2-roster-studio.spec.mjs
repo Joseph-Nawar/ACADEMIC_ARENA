@@ -53,7 +53,7 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
     assert.ok(character, `character ${index}: drawn from its own artwork: ${shot.hrefs.join(" ")}`);
     assert.deepEqual(shot.broken, [], `${character}: images load after selecting it`);
     // Switching characters never keeps a layer of the previous one.
-    if (previous) assert.ok(!shot.hrefs.some((href) => href.match(ART)?.[1] === previous), `${character}: no stale layer from ${previous}`);
+    if (previous) assert.ok(!shot.hrefs.some((href) => href.match(ART)?.[1] === previous), `${character}: no stale layer from ${previous} (index ${index}: ${shot.hrefs.join(" ")})`);
     previous = character;
     const row = { character, styles: 0, hairColours: 0, outfits: 0, outfitColours: 0, accessories: [], rewards: [] };
 
@@ -172,12 +172,10 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
   // Save a look and restore it after a reload.
   await open(page, "character");
   await page.locator("#v2-options button").nth(15).click();
-  await open(page, "hair");
-  const target = (await labels(page, "Hairstyle")).find((entry) => !entry.pressed && !entry.disabled);
-  await section(page, "Hairstyle").locator("button").nth(target.index).click();
-  await open(page, "top");
-  const outfitTarget = (await labels(page, "Outfit")).find((entry) => !entry.pressed && !entry.disabled && !entry.locked);
-  await section(page, "Outfit").locator("button").nth(outfitTarget.index).click();
+  // Zahra is a hybrid character: her looks are complete pictures, so the saved choice is one complete look.
+  await open(page, "looks");
+  const target = (await labels(page, "Complete looks")).find((entry) => !entry.pressed && !entry.disabled && !/\(locked/u.test(entry.label));
+  await section(page, "Complete looks").locator("button").nth(target.index).click();
   // Locked scenes and badges tried on above stay preview-only: choose owned ones to save.
   await open(page, "scene");
   for (let sec = 0; sec < 2; sec += 1) await page.locator("#v2-options .v2-section").nth(sec).locator("button").first().click();
@@ -190,10 +188,8 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
   await page.waitForSelector("#v2-stage svg");
   const restored = await stage(page);
   assert.deepEqual(restored.hrefs.filter((href) => ART.test(href)), saved.hrefs.filter((href) => ART.test(href)), "the saved look is restored after a reload");
-  await open(page, "hair");
-  assert.equal(await pressedLabel(page, "Hairstyle"), target.label, "the saved hairstyle is restored");
-  await open(page, "top");
-  assert.equal(await pressedLabel(page, "Outfit"), outfitTarget.label, "the saved outfit is restored");
+  await open(page, "looks");
+  assert.equal(await pressedLabel(page, "Complete looks"), target.label, "the saved complete look is restored");
   assert.deepEqual(errors, [], "no page errors or failed asset requests");
   if (!mobile) await page.screenshot({ path: join(root, "test-results", "v2-roster-studio.png") });
   await context.close();

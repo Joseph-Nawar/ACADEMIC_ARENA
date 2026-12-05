@@ -236,7 +236,8 @@
       Object.assign(next, own);
       next.details = Array.isArray(own.details) ? [...own.details] : [];
       // Keep the student's earlier hair/outfit choice where it fits this character.
-      for (const field of ["hair", "hairColor", "top", "topColor", "glasses", "glassesColor", "earrings", "neck", "back", "headwear", "headwearColor"]) if (draft[field] !== undefined && I.available(value, field, draft[field], next)) next[field] = draft[field];
+      // A hybrid character always starts from its own complete native picture: carrying fields across would pick an unrelated look.
+      if (!I.isHybrid(value)) for (const field of ["hair", "hairColor", "top", "topColor", "glasses", "glassesColor", "earrings", "neck", "back", "headwear", "headwearColor"]) if (draft[field] !== undefined && I.available(value, field, draft[field], next)) next[field] = draft[field];
     }
     commit(next, value === "none" ? "Building your own: every feature is yours to choose." : "");
   }

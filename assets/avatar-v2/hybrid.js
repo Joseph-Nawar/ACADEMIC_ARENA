@@ -33,7 +33,9 @@
   const signature = (def, look) => ({ ...baseline(def), ...look.set });
   // A garment colour is part of a look's signature only where the look is the
   // native garment or sets a colour itself; a different outfit has its own colour.
-  const ignored = (def, look) => new Set([...(look.ignore || []), ...(look.set.top && look.set.top !== def.native.top && !look.set.topColor ? ["topColor"] : [])]);
+  // A head covering that hides the hair means the picture does not depend on the hairstyle field at all.
+  const hairless = (def) => def.native.hair === undefined && !def.looks.some((look) => look.set.hair !== undefined);
+  const ignored = (def, look) => new Set([...(look.ignore || []), ...(hairless(def) ? ["hair"] : []), ...(look.set.top && look.set.top !== def.native.top && !look.set.topColor ? ["topColor"] : [])]);
   const valueOf = (config, def, field) => config[field] ?? baseline(def)[field];
 
   // Does `look` draw `config`? Returns { ok, extra } where extra lists the
@@ -95,6 +97,8 @@
     const def = manifest.characters[character];
     if (!def) return "none";
     // A hat drawn in every picture is part of the pictures, not a choice: only the value already held is offered.
+    // Hair hidden by the head covering in every picture: there is no hairstyle to choose, only the value already held.
+    if (field === "hair" && hairless(def)) return value === config.hair ? "fits" : "none";
     if (field === "headwear" && !fieldsOf(def).includes("headwear")) return value === (config.headwear ?? def.native.headwear ?? "none") ? "fits" : "none";
     if (!fieldsOf(def).includes(field)) return def.native[field] === value || value === "none" ? "fits" : "none";
     const trial = { ...config, character, [field]: value };
@@ -143,6 +147,7 @@
     // A hat drawn inside the picture is stored as "none" where the catalogue would not allow it over this hairstyle (set.headwear).
     const out = { hair: sig.hair, top: sig.top, back: sig.back, headwear: look.set.headwear ?? def.native.headwear ?? "none", neck: sig.neck, glasses: sig.glasses, earrings: sig.earrings };
     if (!ignored(def, look).has("topColor")) out.topColor = sig.topColor;
+    for (const key of Object.keys(out)) if (out[key] === undefined) delete out[key];
     return out;
   }
   const looks = (character) => (has(character) ? manifest.characters[character].looks : []);

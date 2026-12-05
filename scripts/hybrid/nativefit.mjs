@@ -21,7 +21,7 @@ async function coarse(ch, src) {
   const meta = await sharp(src).metadata();
   const P = toRGB(await sharp(path.join(root, "assets/characters", `${ch}-3d.png`)).ensureAlpha().resize(96, 96, { kernel: "lanczos3" }).raw().toBuffer(), 96);
   let best = { s: 1e9 };
-  for (let size = 480; size <= 1000; size += 24) for (let y0 = 0; y0 + size <= meta.height; y0 += 24) for (let x0 = 0; x0 + size <= meta.width; x0 += 24) {
+  for (let size = 480; size <= 1024; size += 24) for (let y0 = 0; y0 + size <= meta.height; y0 += 24) for (let x0 = 0; x0 + size <= meta.width; x0 += 24) {
     const o = toRGB(await sharp(src).extract({ left: x0, top: y0, width: size, height: size }).ensureAlpha().resize(96, 96, { kernel: "cubic" }).raw().toBuffer(), 96);
     let s = 0; for (let i = 0; i < o.length; i += 1) { const d = o[i] - P[i]; s += d * d; } s = Math.sqrt(s / o.length); if (s < best.s) best = { s, x0, y0, size };
   }
