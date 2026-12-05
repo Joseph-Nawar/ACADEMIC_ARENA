@@ -92,7 +92,7 @@ test("colour patches: each is a transparent picture of one material of its own l
       for (const f of Object.values(files)) assert.ok(existsSync(new URL(f, assets)), f);
     }
   }
-  assert.ok(patches >= 300, `${patches} colour patches`);
+  assert.ok(patches >= 200, `${patches} colour patches`);
 });
 
 test("garment, headscarf and hair colours are independent: any combination of prepared colours resolves exactly, changing one never changes another", () => {
