@@ -73,16 +73,17 @@
     return { look: nearest, extra: [], exact: false, def };
   }
 
-  // Files drawn, in order: the picture, a recolour of its garment if the
-  // student chose one, then verified additive layers.
+  // The prepared recolour of this look's garment for the chosen colour: a complete picture of its own (same artwork, only the
+  // garment pixels recoloured offline), used in place of the look's picture in every size profile. Null for the look's own colour.
+  function variant(r, config) {
+    const { look, def } = r; const colour = look.colours && valueOf(config, def, "topColor");
+    return colour && colour !== signature(def, look).topColor && look.colours[colour] ? look.colours[colour] : null;
+  }
+  // Files drawn, in order: the picture (recoloured if the student chose another colour), then verified additive layers.
   function layers(config) {
     const r = resolve(config);
     if (!r) return [];
-    const { look, def } = r; const out = [look.image];
-    const colour = look.colours && valueOf(config, def, "topColor");
-    if (colour && look.colours[colour] && colour !== signature(def, look).topColor && look.colourField === "topColor") out.push(look.colours[colour]);
-    out.push(...r.extra);
-    return out;
+    return [(variant(r, config) || r.look).image, ...r.extra];
   }
 
   const sameFields = (def, a, b) => fieldsOf(def).every((field) => valueOf(a, def, field) === valueOf(b, def, field));
@@ -129,20 +130,20 @@
   }
   const looks = (character) => (has(character) ? manifest.characters[character].looks : []);
   const drawnField = (config, field) => { const r = resolve(config); return r ? (signature(r.def, r.look)[field] ?? null) : null; };
-  const colours = (character, config) => { const r = resolve({ ...config, character }); return r?.look.colours ? Object.keys(r.look.colours) : []; };
+  const colours = (character, config) => { const r = resolve({ ...config, character }); return r?.look.colours ? [signature(r.def, r.look).topColor, ...Object.keys(r.look.colours)] : []; };
   // Size profiles of the same approved picture: "image" (studio stage, 2x Retina), "thumb" (whole frame, cards and
   // small figures) and "portrait" (head-and-shoulders crop for boards and pickers). Additive layers are full-frame, so a look
   // with an extra is drawn from its thumb/image, never from the crop.
   function draw(config, context, small = false) {
     const r = resolve(config);
     if (!r) return null;
-    const { look } = r;
+    const look = variant(r, config) || r.look;
     const heads = context === "portrait" || context === "face" || context === "head";
-    if (heads && !r.extra.length && !look.colours && look.portrait) return { files: [look.portrait], crop: true };
+    if (heads && !r.extra.length && look.portrait) return { files: [look.portrait], crop: true };
     if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...r.extra], crop: false };
-    return { files: layers(config), crop: false };
+    return { files: [look.image, ...r.extra], crop: false };
   }
-  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.colours || {})].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
+  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.colours || {}).flatMap((v) => [v.image, v.thumb, v.portrait])].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
 
   root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);

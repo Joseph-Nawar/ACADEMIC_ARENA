@@ -46,8 +46,8 @@ test("every manifest file exists and the whole roster stays within its disk budg
     assert.ok(existsSync(file), path);
     total += statSync(file).size;
   }
-  // Whole-roster budget on disk (about 14 looks-MB of studio pictures; a student only ever loads one character, see per-view payload in the evidence).
-  assert.ok(total < 24_000_000, `roster payload ${total} bytes`);
+  // Whole-roster budget on disk (looks plus about 150 prepared garment-colour variants; a student only ever loads one character, see per-view payload in the evidence).
+  assert.ok(total < 40_000_000, `roster payload ${total} bytes`);
 });
 
 test("a hairstyle drawn only inside another look is reported as linked, never approximated", () => {
@@ -63,4 +63,33 @@ test("a hairstyle drawn only inside another look is reported as linked, never ap
 test("only the migrated characters are hybrid (Omar keeps its modular implementation)", () => {
   assert.equal(H.has("none"), false);
   assert.equal(Object.keys(M.characters).sort().join(), pilots.join());
+});
+
+test("garment colours are prepared complete pictures: each validates, resolves exactly and replaces the look's picture in every profile", () => {
+  let variants = 0;
+  for (const [id, def] of Object.entries(M.characters)) for (const look of def.looks) {
+    if (!look.colours) continue;
+    assert.equal(look.colourField, "topColor");
+    assert.ok(Object.keys(look.colours).length >= 4, `${id}/${look.id} offers about 4-6 colours or none`);
+    for (const [colour, files] of Object.entries(look.colours)) {
+      variants += 1;
+      const config = base(id, { ...H.patch(id, look.id), topColor: colour });
+      assert.deepEqual(C.compatibilityErrors?.(config) ?? [], [], `${id}/${look.id}/${colour} compat`);
+      const r = H.resolve(config);
+      assert.ok(r.exact && r.look.id === look.id, `${id}/${look.id}/${colour} resolves exactly`);
+      assert.equal(H.layers(config)[0], files.image);
+      assert.equal(H.draw(config, "full").files[0], files.image);
+      assert.equal(H.draw(config, "portrait").files[0], files.portrait);
+      assert.equal(H.draw(config, "torso").files[0], files.thumb);
+      assert.equal(H.fit(id, "topColor", colour, base(id, H.patch(id, look.id))), "fits");
+      for (const f of Object.values(files)) assert.ok(existsSync(new URL(f, assets)), f);
+    }
+  }
+  assert.ok(variants >= 120, `${variants} prepared colour variants`);
+});
+
+test("an unprepared garment colour is never approximated by tinting: it does not fit", () => {
+  const id = "mariam"; const look = M.characters[id].looks.find((l) => l.colours);
+  const unavailable = Object.keys(C.palettes.clothColors).find((c) => c !== H.patch(id, look.id).topColor && !look.colours[c]);
+  assert.equal(H.fit(id, "topColor", unavailable, base(id, H.patch(id, look.id))), "none");
 });

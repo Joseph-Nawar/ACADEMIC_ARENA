@@ -16,3 +16,15 @@ test("every derived look is within colour, hole, spill, halo and fragment limits
     assert.equal(row.islandsShipped, row.islandsRef, `${id} detached fragments`);
   }
 });
+
+test("garment recolours leave every pixel outside the garment mask and the whole alpha channel untouched", async () => {
+  const { readFileSync } = await import("node:fs");
+  const colours = JSON.parse(readFileSync(new URL("../../scripts/hybrid/colours.json", import.meta.url), "utf8"));
+  let variants = 0;
+  for (const [character, looks] of Object.entries(colours)) for (const [id, entry] of Object.entries(looks)) {
+    if (entry.rejected) continue;
+    assert.ok(entry.share > 0.03 && entry.share < 0.65, `${character}/${id} mask share ${entry.share}`);
+    for (const [colour, t] of Object.entries(entry.targets)) { variants += 1; assert.equal(t.outsideChanged, 0, `${character}/${id}/${colour} outside mask`); assert.equal(t.alphaChanged, 0, `${character}/${id}/${colour} alpha`); assert.ok(t.changed > 1000); }
+  }
+  assert.ok(variants >= 120);
+});

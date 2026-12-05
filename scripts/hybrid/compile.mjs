@@ -7,7 +7,6 @@
 import { mkdirSync, readFileSync, writeFileSync, statSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { recolour } from "./recolour.mjs";
 import { frame, encode, transformOf } from "./derive.mjs";
 import { existsSync } from "node:fs";
 import vm from "node:vm";
@@ -16,7 +15,18 @@ const root = path.resolve(import.meta.dirname, "../..");
 const spec = JSON.parse(readFileSync(path.join(import.meta.dirname, "looks.json"), "utf8"));
 const illu = {}; vm.runInNewContext(readFileSync(path.join(root, "assets/avatar-v2/illustrated-manifest.js"), "utf8"), { globalThis: illu });
 const PROFILES = { image: { size: 920, quality: 86 }, thumb: { size: 320, quality: 80 }, portrait: { size: 320, quality: 84 } };
+const colourSpec = existsSync(path.join(import.meta.dirname, "colours.json")) ? JSON.parse(readFileSync(path.join(import.meta.dirname, "colours.json"), "utf8")) : {};
 const out = { version: 2, generated: new Date().toISOString().slice(0, 10), characters: {} };
+function addColours(entry, look, key) {
+  // Prepared garment colours (scripts/hybrid/colourise.mjs): complete recoloured pictures per size profile.
+  const pre = colourSpec[key]?.[look.id];
+  if (pre?.targets && Object.keys(pre.targets).length) {
+    entry.colours = Object.fromEntries(Object.entries(pre.targets).map(([c, t]) => [c, { image: t.image, thumb: t.thumb, portrait: t.portrait }]));
+    entry.colourField = "topColor";
+    if (look.image !== "native" && !entry.set.topColor) entry.set = { ...entry.set, topColor: pre.base };
+    for (const t of Object.values(pre.targets)) for (const f of [t.image, t.thumb, t.portrait]) { bytes += statSync(path.join(root, "assets", f)).size; files += 1; }
+  }
+}
 let bytes = 0; let files = 0;
 for (const [key, def] of Object.entries(spec.characters)) {
   const dir = path.join(root, "assets/avatar-v2/illustrated", key, "looks");
@@ -32,7 +42,7 @@ for (const [key, def] of Object.entries(spec.characters)) {
       // Three size profiles, each made once, directly from the original 1254 px illustration.
       const box = illu.AcademicArenaIllustratedManifest.bases[key].portrait; // [cx, cy, size] in the 418 frame
       const have = ["", ".t", ".p"].every((x) => existsSync(path.join(dir, `${look.id}${x}.webp`))) && !process.env.REDERIVE; // REDERIVE=1 after changing sizes or quality
-      if (have) { entry.image = `avatar-v2/illustrated/${key}/looks/${look.id}.webp`; entry.thumb = entry.image.replace(/\.webp$/, ".t.webp"); entry.portrait = entry.image.replace(/\.webp$/, ".p.webp"); entry.provenance = `${look.src} (roster intake v01, original 1254 px, registration ${JSON.stringify(transformOf(key, look.src))})`; looks.push(entry); continue; }
+      if (have) { entry.image = `avatar-v2/illustrated/${key}/looks/${look.id}.webp`; entry.thumb = entry.image.replace(/\.webp$/, ".t.webp"); entry.portrait = entry.image.replace(/\.webp$/, ".p.webp"); entry.provenance = `${look.src} (roster intake v01, original 1254 px, registration ${JSON.stringify(transformOf(key, look.src))})`; addColours(entry, look, key); looks.push(entry); continue; }
       const big = await frame(key, look.src, 1254);
       const bigPng = await sharp(big.data, { raw: big.info }).png().toBuffer();
       const rel = (suffix) => `avatar-v2/illustrated/${key}/looks/${look.id}${suffix}.webp`;
@@ -46,18 +56,7 @@ for (const [key, def] of Object.entries(spec.characters)) {
       entry.provenance = `${look.src} (roster intake v01, original 1254 px, registration ${JSON.stringify(transformOf(key, look.src))})`;
       for (const f of [entry.image, entry.thumb, entry.portrait]) { bytes += statSync(path.join(root, "assets", f)).size; files += 1; }
     }
-    if (look.colours) {
-      entry.colours = {};
-      const base = look.image === "native" ? path.join(root, "assets", entry.image) : path.join(spec.sourceRoot, key, `${look.src}.registered.png`);
-      for (const [colour, target] of Object.entries(look.colours.targets)) {
-        const dest = path.join(dir, `${look.id}.${colour}.webp`);
-        const r = await recolour(base, look.colours.seeds, target, dest);
-        entry.colours[colour] = `avatar-v2/illustrated/${key}/looks/${look.id}.${colour}.webp`;
-        bytes += statSync(dest).size; files += 1;
-        console.log(key, look.id, colour, r.pixels, "px");
-      }
-      entry.colourField = look.colours.field;
-    }
+    addColours(entry, look, key);
     looks.push(entry);
   }
   out.characters[key] = { native: def.native, ...(def.additive ? { additive: def.additive } : {}), looks };
