@@ -59,6 +59,7 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
 
     // Hybrid characters (complete approved illustrations) are chosen as complete looks: hair and outfit are linked by the
     // artwork, so the independence checks below do not apply; each look must draw and be an exact recipe.
+    await page.waitForTimeout(250); // categories re-render after a character change
     const hybrid = await has(page, "looks");
     if (hybrid) {
       await open(page, "looks");
@@ -72,6 +73,8 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
         assert.ok(shot.hrefs.some((href) => /\/(looks\/|full\.webp)/u.test(href)), `${character}: look ${card.label} is drawn from a complete picture`);
         if (/\(locked/u.test(card.label)) row.rewards.push(card.label.replace(/ \(locked.*/u, "")); else row.styles += 1;
       }
+      // Back to the first (native) look, so a reward look's cape or crown does not follow us to the next character.
+      await section(page, "Complete looks").locator("button").first().click();
     }
     // Hairstyles (or headscarf styles) and hair colours; the outfit never changes.
     if (!hybrid && await has(page, "hair")) {
@@ -103,6 +106,7 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
     }
     // Outfits and outfit colours; the hairstyle never changes.
     if (!hybrid) {
+    assert.ok(await has(page, "top"), `${character}: an Outfit category is offered (categories: ${(await page.locator(".v2-cat").allTextContents()).join(",")})`);
     await open(page, "top");
     const hair = await has(page, "hair") ? await (async () => { await open(page, "hair"); const value = await pressedLabel(page, "Hairstyle"); await open(page, "top"); return value; })() : null;
     const outfits = await labels(page, "Outfit");

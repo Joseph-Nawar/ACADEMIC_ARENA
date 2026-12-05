@@ -59,6 +59,8 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
     const out = { checked: {}, failures: [], report: [] };
     for (const key of Object.keys(M.bases)) {
       const entry = M.bases[key]; if (!entry.overlays || entry.model === "slots") continue;
+      // Hybrid characters are complete approved pictures, not overlays: they are gated by tests/frontend/hybrid-quality.test.mjs and the roster studio spec.
+      if (window.AcademicArenaHybrid?.has(key)) { out.checked[key] = { hybrid: true }; continue; }
       const migrated = strictList ? strictList.includes(key) : true;
       const fails = []; let combos = 0;
       const nat = entry.native; const ov = entry.overlays;
@@ -146,7 +148,8 @@ export async function runVisualRegressionTests(browser, baseUrl, { strict = null
   if (!strict) {
     const checked = Object.values(result.checked);
     assert.equal(checked.length, 23, "the visual checks covered all 23 overlay-model characters");
-    assert.ok(checked.every((entry) => entry.migrated && entry.combos >= 3), "every character was checked strictly over at least three hairstyle x outfit combinations");
+    assert.ok(checked.every((entry) => entry.hybrid || (entry.migrated && entry.combos >= 3)), "every overlay character was checked strictly over at least three hairstyle x outfit combinations (hybrid characters are gated separately)");
+    assert.ok(checked.filter((entry) => entry.hybrid).length === 6, "the six hybrid characters are the ones skipped");
   }
   assert.deepEqual(result.failures, [], `visual regression failures:\n${result.failures.join("\n")}`);
   return result;
