@@ -2,6 +2,15 @@
 
 Keep short. Newest first.
 
+## 2026-12-05 — Hybrid roster migration, colours, coverage (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/hybrid-roster-2026-12-05.md` (coverage matrix, restricted colours, payload, artwork request);
+  evidence `docs/design/evidence/hybrid-roster-2026-12-05/`.
+- **Done:** 23 hybrid characters (184 complete looks), 150 recoloured garment pictures (outside-mask pixels verified
+  identical), hi-res natives for 6 characters, outfit switch states its colour change, studio starts from the native look.
+- **Open:** hair/headscarf colour; Podium for Leo/Jude/Mira and Tariq Elite (need artwork); 17 natives still 418 px.
+- **Demo:** `http://127.0.0.1:8789/`. Nothing pushed, merged, deployed or migrated.
+
 ## 2026-12-05 — Source-quality investigation and hybrid extension (branch `art/hybrid-pilot`, local)
 
 - **Report:** `docs/design/hybrid-quality-2026-12-05.md`; evidence in
