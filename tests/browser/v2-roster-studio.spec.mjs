@@ -57,8 +57,24 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
     previous = character;
     const row = { character, styles: 0, hairColours: 0, outfits: 0, outfitColours: 0, accessories: [], rewards: [] };
 
+    // Hybrid characters (complete approved illustrations) are chosen as complete looks: hair and outfit are linked by the
+    // artwork, so the independence checks below do not apply; each look must draw and be an exact recipe.
+    const hybrid = await has(page, "looks");
+    if (hybrid) {
+      await open(page, "looks");
+      const cards = await labels(page, "Complete looks");
+      assert.ok(cards.length >= 4, `${character}: complete looks are offered`);
+      for (const card of cards) {
+        if (card.disabled) continue;
+        await section(page, "Complete looks").locator("button").nth(card.index).click();
+        shot = await stage(page);
+        assert.deepEqual(shot.broken, [], `${character}: look ${card.label} draws`);
+        assert.ok(shot.hrefs.some((href) => /\/(looks\/|full\.webp)/u.test(href)), `${character}: look ${card.label} is drawn from a complete picture`);
+        if (/\(locked/u.test(card.label)) row.rewards.push(card.label.replace(/ \(locked.*/u, "")); else row.styles += 1;
+      }
+    }
     // Hairstyles (or headscarf styles) and hair colours; the outfit never changes.
-    if (await has(page, "hair")) {
+    if (!hybrid && await has(page, "hair")) {
       await page.locator("#v2-cat-top").waitFor({ timeout: 3000 }).catch(() => {});
       assert.ok(await has(page, "top"), `${character}: an Outfit category is offered; tabs: ${(await page.locator(".v2-cat").allTextContents()).join(",")} layers: ${shot.hrefs.map((h) => h.split("/").slice(-1)[0]).join(" ")}`);
       await open(page, "top");
@@ -86,6 +102,7 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
       }
     }
     // Outfits and outfit colours; the hairstyle never changes.
+    if (!hybrid) {
     await open(page, "top");
     const hair = await has(page, "hair") ? await (async () => { await open(page, "hair"); const value = await pressedLabel(page, "Hairstyle"); await open(page, "top"); return value; })() : null;
     const outfits = await labels(page, "Outfit");
@@ -109,6 +126,7 @@ export async function runRosterStudioTests(browser, baseUrl, root, { viewport = 
       }
     }
     if (hair) { await open(page, "hair"); assert.equal(await pressedLabel(page, "Hairstyle"), hair, `${character}: changing the outfit keeps the hairstyle`); }
+    }
 
     // Accessories (glasses, extras) and earned rewards (locked items preview, never save).
     for (const cat of ["headwear", "glasses", "extras"]) {

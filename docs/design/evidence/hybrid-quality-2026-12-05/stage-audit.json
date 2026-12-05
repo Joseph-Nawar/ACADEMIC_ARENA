@@ -1,0 +1,282 @@
+[
+ {
+  "stem": "mariam-3d__blazer__v01",
+  "reference": {
+   "islands": 7
+  },
+  "stages": {
+   "S1 registered PNG (canvas, 418)": {
+    "px": 418,
+    "rmse916": 5.09,
+    "sharpness": 76,
+    "islands": 5,
+    "islandPx": 6,
+    "kb": 182.5
+   },
+   "S2 S1 -> WebP q84 (shipped today)": {
+    "px": 418,
+    "rmse916": 5.69,
+    "sharpness": 75,
+    "islands": 5,
+    "islandPx": 6,
+    "kb": 25.6
+   },
+   "direct 836 lossless PNG": {
+    "px": 836,
+    "rmse916": 3.38,
+    "sharpness": 95,
+    "islands": 13,
+    "islandPx": 41,
+    "kb": 694.7
+   },
+   "direct 836 WebP q82": {
+    "px": 836,
+    "rmse916": 3.87,
+    "sharpness": 87,
+    "islands": 13,
+    "islandPx": 41,
+    "kb": 51.8
+   },
+   "direct 1254 lossless PNG": {
+    "px": 1254,
+    "rmse916": 0.55,
+    "sharpness": 100,
+    "islands": 7,
+    "islandPx": 89,
+    "kb": 1528.4
+   },
+   "direct 1254 WebP q80": {
+    "px": 1254,
+    "rmse916": 2.07,
+    "sharpness": 87,
+    "islands": 7,
+    "islandPx": 89,
+    "kb": 87.4
+   }
+  }
+ },
+ {
+  "stem": "jude-3d__hair-buzz--top-denim__v01",
+  "reference": {
+   "islands": 0
+  },
+  "stages": {
+   "S1 registered PNG (canvas, 418)": {
+    "px": 418,
+    "rmse916": 5.56,
+    "sharpness": 68,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 201.6
+   },
+   "S2 S1 -> WebP q84 (shipped today)": {
+    "px": 418,
+    "rmse916": 6.44,
+    "sharpness": 67,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 23.5
+   },
+   "direct 836 lossless PNG": {
+    "px": 836,
+    "rmse916": 1.86,
+    "sharpness": 95,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 886.8
+   },
+   "direct 836 WebP q82": {
+    "px": 836,
+    "rmse916": 3.12,
+    "sharpness": 90,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 61.2
+   },
+   "direct 1254 lossless PNG": {
+    "px": 1254,
+    "rmse916": 0.44,
+    "sharpness": 100,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 1934
+   },
+   "direct 1254 WebP q80": {
+    "px": 1254,
+    "rmse916": 2.48,
+    "sharpness": 87,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 98.2
+   }
+  }
+ },
+ {
+  "stem": "jude-3d__hair-wavybob--top-sweater__v01",
+  "reference": {
+   "islands": 7
+  },
+  "stages": {
+   "S1 registered PNG (canvas, 418)": {
+    "px": 418,
+    "rmse916": 6.15,
+    "sharpness": 65,
+    "islands": 8,
+    "islandPx": 13,
+    "kb": 200.5
+   },
+   "S2 S1 -> WebP q84 (shipped today)": {
+    "px": 418,
+    "rmse916": 6.9,
+    "sharpness": 62,
+    "islands": 8,
+    "islandPx": 13,
+    "kb": 25.4
+   },
+   "direct 836 lossless PNG": {
+    "px": 836,
+    "rmse916": 6.11,
+    "sharpness": 93,
+    "islands": 4,
+    "islandPx": 6,
+    "kb": 827.3
+   },
+   "direct 836 WebP q82": {
+    "px": 836,
+    "rmse916": 6.44,
+    "sharpness": 88,
+    "islands": 4,
+    "islandPx": 6,
+    "kb": 61.1
+   },
+   "direct 1254 lossless PNG": {
+    "px": 1254,
+    "rmse916": 0.48,
+    "sharpness": 100,
+    "islands": 12,
+    "islandPx": 14,
+    "kb": 1845
+   },
+   "direct 1254 WebP q80": {
+    "px": 1254,
+    "rmse916": 2.46,
+    "sharpness": 87,
+    "islands": 12,
+    "islandPx": 14,
+    "kb": 103.4
+   }
+  }
+ },
+ {
+  "stem": "tariq-3d__hair-crop--top-overshirt__v01",
+  "reference": {
+   "islands": 1
+  },
+  "stages": {
+   "S1 registered PNG (canvas, 418)": {
+    "px": 418,
+    "rmse916": 3.94,
+    "sharpness": 76,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 178.3
+   },
+   "S2 S1 -> WebP q84 (shipped today)": {
+    "px": 418,
+    "rmse916": 4.5,
+    "sharpness": 74,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 19
+   },
+   "direct 836 lossless PNG": {
+    "px": 836,
+    "rmse916": 2.07,
+    "sharpness": 96,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 711.2
+   },
+   "direct 836 WebP q82": {
+    "px": 836,
+    "rmse916": 2.8,
+    "sharpness": 87,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 38.3
+   },
+   "direct 1254 lossless PNG": {
+    "px": 1254,
+    "rmse916": 0.38,
+    "sharpness": 100,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 1541.8
+   },
+   "direct 1254 WebP q80": {
+    "px": 1254,
+    "rmse916": 1.95,
+    "sharpness": 87,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 61.1
+   }
+  }
+ },
+ {
+  "stem": "zein-3d__blazer__v01",
+  "reference": {
+   "islands": 12
+  },
+  "stages": {
+   "S1 registered PNG (canvas, 418)": {
+    "px": 418,
+    "rmse916": 5.33,
+    "sharpness": 77,
+    "islands": 11,
+    "islandPx": 21,
+    "kb": 189.7
+   },
+   "S2 S1 -> WebP q84 (shipped today)": {
+    "px": 418,
+    "rmse916": 5.86,
+    "sharpness": 76,
+    "islands": 11,
+    "islandPx": 21,
+    "kb": 22.1
+   },
+   "direct 836 lossless PNG": {
+    "px": 836,
+    "rmse916": 6.79,
+    "sharpness": 96,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 760
+   },
+   "direct 836 WebP q82": {
+    "px": 836,
+    "rmse916": 6.93,
+    "sharpness": 90,
+    "islands": 0,
+    "islandPx": 0,
+    "kb": 44.5
+   },
+   "direct 1254 lossless PNG": {
+    "px": 1254,
+    "rmse916": 0.48,
+    "sharpness": 100,
+    "islands": 2,
+    "islandPx": 3,
+    "kb": 1683.3
+   },
+   "direct 1254 WebP q80": {
+    "px": 1254,
+    "rmse916": 2.16,
+    "sharpness": 89,
+    "islands": 2,
+    "islandPx": 3,
+    "kb": 74.3
+   }
+  }
+ }
+]

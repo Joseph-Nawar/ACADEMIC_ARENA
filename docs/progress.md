@@ -2,6 +2,22 @@
 
 Keep short. Newest first.
 
+## 2026-12-05 — Source-quality investigation and hybrid extension (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/hybrid-quality-2026-12-05.md`; evidence in
+  `docs/design/evidence/hybrid-quality-2026-12-05/` (A/B/C/D sheets, zooms,
+  additive reviews, quality.json). Earlier pilot: `docs/design/hybrid-pilot-2026-12-05.md`.
+- **Root causes:** soft figures = 418 px intake resolution shown at 916 device px
+  (not a masking problem); dotted edges, holes, detached blocks = modular
+  colour-threshold masks (not a resolution problem). Complete originals are clean.
+- **Done:** looks derived once from the 1254 px originals (920 px studio, 320 px
+  thumb, 320 px portrait crop, WebP); quality gate (0 holes/spill/fragments);
+  Mariam, Jude, Tariq added (6 hybrid characters); medal removed where it
+  overlaps a held prop (Leo, Jude, Mira), pin removed for Tariq.
+- **Open:** native looks still 418 px (need original 1254 px native files);
+  no recolour; semantics for owner decision (linked hair/outfit, Champion bundle).
+- **Demo:** hybrid `http://127.0.0.1:8789/`, RC `:8788`. Nothing pushed, merged, deployed or migrated.
+
 ## 2026-12-04 — Compositing rework: local release candidate (branch `art/roster-intake`, local)
 
 - **Report:** `docs/design/compositing-rework-2026-12-04.md` (root cause,
