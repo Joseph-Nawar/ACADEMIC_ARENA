@@ -9,8 +9,10 @@ Keep short. Newest first.
 - **Done:** 23 hybrid characters (184 complete looks); garment (30 looks) and headscarf (11 looks) colours as transparent
   material patches over the complete look, independently selectable; 13 hi-res natives; Colours tab; four artwork requests
   (`docs/design/artwork-requests-2026-12-05.md`) with mechanical ingest.
-- **Open:** hair colour (masks unclean, left original); Podium for Leo/Jude/Mira and Tariq Elite need artwork; 8 characters
-  have no local original for a hi-res native.
+- **Reward artwork ingested (2026-12-06):** Leo/Jude/Mira Podium medal and Tariq Elite varsity looks are live; every character now
+  has a wearable Podium, Elite and Champion appearance (Omar modular). Studio offers only prepared colours.
+- **Open:** hair colour (masks unclean, left original); 8 characters have no local original for a hi-res native.
+  Needs `npx playwright install` after a Playwright upgrade (browser cache was pruned).
 - **Demo:** `http://127.0.0.1:8789/`. Nothing pushed, merged, deployed or migrated.
 
 ## 2026-12-05 — Source-quality investigation and hybrid extension (branch `art/hybrid-pilot`, local)

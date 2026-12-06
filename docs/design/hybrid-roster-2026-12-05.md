@@ -83,11 +83,13 @@ Tabs: Character, Looks, Hair, Outfit, Headscarf, Colours, Extras, Scene & badge.
 one fitting value. Colours shows "Outfit colour" and "Headscarf colour" swatches; choosing an outfit that exists only in one
 colour switches colour with a notice; nothing changes a student's hairstyle or outfit silently. Omar keeps his own studio.
 
-## Four remaining artwork requests
+## Reward artwork requests: delivered (2026-12-06)
 
-Leo Podium, Jude Podium, Mira Podium and Tariq Elite: `docs/design/artwork-requests-2026-12-05.md` (exact source image,
-filename, tier, appearance, preserved props, transparency, entitlement and catalogue mapping). Drop the PNGs into
-`art-intake/deliveries/` and run `node scripts/hybrid/nativefit.mjs --deliveries && node scripts/hybrid/compile.mjs`.
+The four requested pictures (Leo, Jude, Mira Podium medal; Tariq Elite varsity) were supplied and ingested mechanically
+(`nativefit.mjs --deliveries`, then `compile.mjs`). Registration residual 11.3 / 14.3 / 15.9 for Leo / Jude / Mira; Tariq 61.7
+(expected: the jacket replaces the hoodie, so most of the garment differs from the native used for registration; the
+picture is used whole, so this only affects alignment and was reviewed on a contact sheet). Each look has its own tier
+entitlement (`neck.medal`, `top.varsity`); locked until the matching verified finish, save blocked until earned, Champion items stay locked.
 
 ## Not done, by decision
 
