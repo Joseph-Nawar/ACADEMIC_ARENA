@@ -511,7 +511,7 @@
       // Arena Pass (frozen) items are never offered, in any picker.
       const offered = field.values.filter((value) => { const key = itemKeyFor(sec.field, value); return !key || listedItem(key); });
       const values = illustrated && !["backdrop", "sticker"].includes(sec.field)
-        ? offered.filter((value) => I.fit(draft.character, sec.field, value, draft) !== "none") : offered;
+        ? offered.filter((value) => { const f = I.fit(draft.character, sec.field, value, draft); return sec.kind === "swatch" && I.isHybrid(draft.character) ? f === "fits" : f !== "none"; }) : offered;
       const missing = offered.length - values.length;
       if (illustrated && values.length <= 1 && !["backdrop", "sticker"].includes(sec.field)) continue;
       for (const value of values) {

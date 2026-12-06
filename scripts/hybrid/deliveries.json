@@ -1,0 +1,54 @@
+{
+ "leo-podium": {
+  "scale": 0.3385,
+  "dx": -3.5,
+  "dy": -0.5,
+  "residual": 11.26,
+  "coarse": {
+   "s": 16.680125122699675,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "leo__podium__v01.png"
+ },
+ "jude-podium": {
+  "scale": 0.33336,
+  "dx": -1.14,
+  "dy": 0.36,
+  "residual": 14.33,
+  "coarse": {
+   "s": 15.532654782208414,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "jude__podium__v01.png"
+ },
+ "mira-podium": {
+  "scale": 0.33523,
+  "dx": -2.64,
+  "dy": -0.14,
+  "residual": 15.86,
+  "coarse": {
+   "s": 22.571790591412103,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "mira__podium__v01.png"
+ },
+ "tariq-elite": {
+  "scale": 0.33955,
+  "dx": -2,
+  "dy": -1.5,
+  "residual": 61.72,
+  "coarse": {
+   "s": 46.155183839828275,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "tariq__elite__v01.png"
+ }
+}

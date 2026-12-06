@@ -13,6 +13,7 @@ import { runPublicCharacterBrowserTests } from "../tests/browser/v17-public-char
 import { runCharacterStudioV2DemoTests, runCharacterStudioV2ProductionTests } from "../tests/browser/v2-character-studio.spec.mjs";
 import { runIllustratedWardrobeTests } from "../tests/browser/v2-illustrated-wardrobe.spec.mjs";
 import { runRosterStudioTests } from "../tests/browser/v2-roster-studio.spec.mjs";
+import { runFinalRcTests } from "../tests/browser/v2-final-rc.spec.mjs";
 import { runVisualRegressionTests } from "../tests/browser/v2-visual.spec.mjs";
 import { runCharacterServerTests, runStaffDeskRaceTests } from "../tests/browser/b2-character-server.spec.mjs";
 
@@ -100,6 +101,7 @@ try {
   await runCharacterStudioV2DemoTests(browser, server.baseUrl, root);
   await runIllustratedWardrobeTests(browser, server.baseUrl, root);
   await runRosterStudioTests(browser, server.baseUrl, root);
+  await runFinalRcTests(browser, server.baseUrl, root);
   await runVisualRegressionTests(browser, server.baseUrl);
   await stopPages(server);
   server = null;

@@ -21,7 +21,7 @@
   },
   {
    "character": "leo",
-   "looks": 6,
+   "looks": 7,
    "hairstyles": 4,
    "outfits": 4,
    "independentHair": 0,
@@ -32,13 +32,13 @@
    "additiveNeck": "elitepin",
    "accessoryLooks": 1,
    "elite": "additive Elite pin",
-   "podium": "scene+badge only",
+   "podium": "look:podium-medal",
    "champion": "look:reward-coat",
    "nativeResolution": "high"
   },
   {
    "character": "mira",
-   "looks": 6,
+   "looks": 7,
    "hairstyles": 4,
    "outfits": 4,
    "independentHair": 0,
@@ -49,7 +49,7 @@
    "additiveNeck": "elitepin",
    "accessoryLooks": 1,
    "elite": "additive Elite pin",
-   "podium": "scene+badge only",
+   "podium": "look:podium-medal",
    "champion": "look:reward-coat",
    "nativeResolution": "high"
   },
@@ -72,7 +72,7 @@
   },
   {
    "character": "jude",
-   "looks": 6,
+   "looks": 7,
    "hairstyles": 4,
    "outfits": 4,
    "independentHair": 0,
@@ -83,15 +83,15 @@
    "additiveNeck": "elitepin",
    "accessoryLooks": 1,
    "elite": "additive Elite pin",
-   "podium": "scene+badge only",
+   "podium": "look:podium-medal",
    "champion": "look:reward-coat",
    "nativeResolution": "high"
   },
   {
    "character": "tariq",
-   "looks": 6,
+   "looks": 7,
    "hairstyles": 4,
-   "outfits": 4,
+   "outfits": 5,
    "independentHair": 0,
    "independentOutfit": 0,
    "scarfStyles": 0,
@@ -99,7 +99,7 @@
    "colourPictures": 0,
    "additiveNeck": "medal",
    "accessoryLooks": 1,
-   "elite": "scene+badge only",
+   "elite": "look:elite-varsity",
    "podium": "additive medal",
    "champion": "look:reward-coat",
    "nativeResolution": "418 px"
