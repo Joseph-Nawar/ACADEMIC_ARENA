@@ -2,6 +2,14 @@
 
 Keep short. Newest first.
 
+## 2026-12-07 — Medal / masking / selection-integrity correction (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/medal-quality-correction-2026-12-07.md`; evidence `docs/design/evidence/medal-audit-2026-12-06/`.
+- **Done:** authored sharp Podium medal and Elite pin overlays (9 characters, occluders), Rana medal silver, resolver fixes
+  (no silent outfit swap via cape, no phantom colours), five leaky colour patch sets withdrawn, regression tests.
+- **Open:** WebKit browser run flaky (also on previous commit); delivery looks lack ledger verification; baked ribbon colours differ.
+- **Demo:** `http://127.0.0.1:8789/`. Awaiting owner review. Nothing pushed, merged, deployed or migrated.
+
 ## 2026-12-05 — Hybrid roster migration, colours, coverage (branch `art/hybrid-pilot`, local)
 
 - **Report:** `docs/design/hybrid-roster-2026-12-05.md` (coverage matrix, restricted colours, payload, artwork request);
