@@ -24,5 +24,5 @@ test("colour patches only exist inside their own material mask: nothing outside 
     assert.ok(mat.share >= limits[field][0] && mat.share <= limits[field][1], `${character}/${id}/${field} mask share ${mat.share}`);
     for (const [colour, t] of Object.entries(mat.targets)) { patches += 1; assert.equal(t.outsideChanged, 0, `${character}/${id}/${field}/${colour} outside mask`); assert.ok(t.compositeError <= 3, `${character}/${id}/${field}/${colour} composite error ${t.compositeError}`); }
   }
-  assert.ok(patches >= 200, `${patches} colour patches verified`);
+  assert.ok(patches >= 175, `${patches} colour patches verified`);
 });

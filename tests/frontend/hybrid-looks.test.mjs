@@ -69,8 +69,9 @@ const FIELDS = ["topColor", "headwearColor", "hairColor"];
 const cases = [];
 for (const [id, def] of Object.entries(M.characters)) for (const look of def.looks) for (const [field, mat] of Object.entries(look.materials || {})) cases.push({ id, look, field, mat });
 
+// 2026-12-07: five patch sets whose masks leaked onto skin, prints or a second garment (jude native/sweater, leo sweater, amani and habiba2 sport scarf) were withdrawn, so those looks keep only their original colour: floor 41 -> 36.
 test("colour patches: each is a transparent picture of one material of its own look, valid, exact and drawn over the complete picture in every size profile", () => {
-  assert.ok(cases.length >= 40, `${cases.length} (look, material) pairs have prepared colours`);
+  assert.ok(cases.length >= 36, `${cases.length} (look, material) pairs have prepared colours`);
   let patches = 0;
   for (const { id, look, field, mat } of cases) {
     assert.ok(FIELDS.includes(field));
@@ -92,7 +93,7 @@ test("colour patches: each is a transparent picture of one material of its own l
       for (const f of Object.values(files)) assert.ok(existsSync(new URL(f, assets)), f);
     }
   }
-  assert.ok(patches >= 200, `${patches} colour patches`);
+  assert.ok(patches >= 175, `${patches} colour patches`);
 });
 
 test("garment, headscarf and hair colours are independent: any combination of prepared colours resolves exactly, changing one never changes another", () => {
@@ -111,7 +112,7 @@ test("garment, headscarf and hair colours are independent: any combination of pr
       checked += 1;
     }
   }
-  assert.ok(checked >= 5, `${checked} two-material looks`);
+  assert.ok(checked >= 4, `${checked} two-material looks`);
 });
 
 test("an unprepared colour never fits and is never approximated by tinting", () => {

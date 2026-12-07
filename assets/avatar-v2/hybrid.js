@@ -45,7 +45,11 @@
   // colour or one of its prepared patches; a colour with neither does not match (it is never approximated by tinting).
   function match(def, look, config) {
     const sig = signature(def, look); const skip = ignored(def, look); const extra = []; extra.patches = [];
+    // A complete reward look (the Champion coat) hides the outfit, but it is still only the student's choice when the outfit they
+    // hold is the one the look is built on: choosing the cape never swaps their outfit for another picture.
+    if (look.ignore?.includes("top")) skip.delete("top");
     for (const field of fieldsOf(def)) {
+      if (field === "topColor" && skip.has(field) && look.materials?.topColor?.patches[valueOf(config, def, field)]) { extra.patches.push([field, valueOf(config, def, field)]); continue; }
       if (skip.has(field)) continue;
       const want = valueOf(config, def, field);
       if (sig[field] === want) continue;
@@ -84,12 +88,14 @@
   }
 
   // Files of the colour patches this resolution needs, in one size profile ("image", "thumb" or "portrait").
+  // Authored overlays (medal, pin) are {image, thumb}; the thumb is used for every cropped or small surface.
+  const overlayFiles = (r, profile) => r.extra.map((layer) => (typeof layer === "string" ? layer : layer[profile === "image" ? "image" : "thumb"]));
   const patchFiles = (r, profile) => (r.extra.patches || []).map(([field, colour]) => r.look.materials[field].patches[colour][profile]);
   // Files drawn, in order: the complete picture, the prepared colour patches of its own materials, then verified additive layers.
   function layers(config) {
     const r = resolve(config);
     if (!r) return [];
-    return [r.look.image, ...patchFiles(r, "image"), ...r.extra];
+    return [r.look.image, ...patchFiles(r, "image"), ...overlayFiles(r, "image")];
   }
 
   const sameFields = (def, a, b) => fieldsOf(def).every((field) => valueOf(a, def, field) === valueOf(b, def, field));
@@ -114,8 +120,19 @@
     if (!fieldsOf(def).includes(field)) return def.native[field] === value || value === "none" ? "fits" : "none";
     const trial = { ...config, character, [field]: value };
     if (field === "topColor") {
+      // A garment colour is offered only where it is real: the picture's own colour or one of its prepared patches. A picture
+      // that has neither (denim, cardigans) offers nothing to choose, however many colours the catalogue lists.
       const r = resolve({ ...config, character });
-      if (r.exact && (signature(def, r.look).topColor === value || r.look.materials?.topColor?.patches[value])) return "fits";
+      if (r?.exact) {
+        const mat = r.look.materials?.topColor;
+        const own = mat ? mat.base : ignored(def, r.look).has("topColor") ? config.topColor : signature(def, r.look).topColor;
+        return value === own || mat?.patches[value] ? "fits" : "none";
+      }
+    }
+    // The Champion coat and cape is a complete appearance: it is chosen in Looks, never by adding a cape to another outfit.
+    if (field === "back" && value === "cape") {
+      const coat = def.looks.find((look) => look.set.back === "cape" && look.ignore?.includes("top"));
+      if (coat && resolve({ ...config, character }).look !== coat) return "look";
     }
     if (resolve(trial).exact) return "fits";
     if (adjust(character, field, value, config)) return "fits";
@@ -175,10 +192,10 @@
     const { look } = r;
     const heads = context === "portrait" || context === "face" || context === "head";
     if (heads && !r.extra.length && look.portrait && patchFiles(r, "portrait").every(Boolean)) return { files: [look.portrait, ...patchFiles(r, "portrait")], crop: true };
-    if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...patchFiles(r, "thumb"), ...r.extra], crop: false };
+    if ((small || heads || context === "torso" || context === "legs") && look.thumb) return { files: [look.thumb, ...patchFiles(r, "thumb"), ...overlayFiles(r, "thumb")], crop: false };
     return { files: layers(config), crop: false };
   }
-  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.materials || {}).flatMap((m) => Object.values(m.patches).flatMap((v) => [v.image, v.thumb, v.portrait]))].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m))));
+  const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.materials || {}).flatMap((m) => Object.values(m.patches).flatMap((v) => [v.image, v.thumb, v.portrait]))].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m).flatMap((layer) => (typeof layer === "string" ? [layer] : [layer.image, layer.thumb])))));
 
   root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, adjust, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);

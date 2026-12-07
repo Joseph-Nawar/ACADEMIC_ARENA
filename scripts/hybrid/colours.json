@@ -1,115 +1,27 @@
 {
  "jude": {
   "native": {
-   "materials": {
-    "topColor": {
-     "base": "c14",
-     "share": 0.352,
-     "skinCut": 0,
-     "targets": {
-      "c13": {
-       "image": "avatar-v2/illustrated/jude/looks/native.g-c13.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.g-c13.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.g-c13.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/jude/looks/native.g-c10.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.g-c10.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.g-c10.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/jude/looks/native.g-c06.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.g-c06.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.g-c06.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/jude/looks/native.g-c15.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.g-c15.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.g-c15.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/jude/looks/native.g-c11.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/native.g-c11.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/native.g-c11.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      }
-     }
-    }
-   },
+   "materials": {},
    "restricted": {
-    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+    "topColor": "hoodie mask is blotchy and reaches the copper hair"
    }
   },
   "denim": {
    "materials": {},
    "restricted": {
-    "topColor": "denim is not a flat soft garment",
-    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+    "topColor": "denim is not a flat soft garment"
    }
   },
   "overshirt": {
    "materials": {},
    "restricted": {
-    "topColor": "overshirt is not a flat soft garment",
-    "hairColor": "no material core found"
+    "topColor": "overshirt is not a flat soft garment"
    }
   },
   "sweater": {
-   "materials": {
-    "topColor": {
-     "base": "c06",
-     "share": 0.426,
-     "skinCut": 0,
-     "targets": {
-      "c13": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.g-c13.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c13.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c13.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.g-c10.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c10.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c10.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.g-c15.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c15.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c15.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.g-c11.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c11.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c11.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/jude/looks/sweater.g-c08.webp",
-       "thumb": "avatar-v2/illustrated/jude/looks/sweater.g-c08.t.webp",
-       "portrait": "avatar-v2/illustrated/jude/looks/sweater.g-c08.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      }
-     }
-    }
-   },
+   "materials": {},
    "restricted": {
-    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+    "topColor": "mask reaches the copper hair"
    }
   },
   "accessories": {
@@ -117,6 +29,12 @@
    "restricted": {}
   },
   "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "podium-medal": {
    "materials": {},
    "restricted": {
     "all": "reward look keeps its own colours"
@@ -495,51 +413,11 @@
        "compositeError": 1
       }
      }
-    },
-    "headwearColor": {
-     "base": "c06",
-     "share": 0.047,
-     "skinCut": 0,
-     "targets": {
-      "c13": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c13.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c10.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c15.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c11.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.webp",
-       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.t.webp",
-       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.s-c08.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      }
-     }
     }
    },
-   "restricted": {}
+   "restricted": {
+    "headwearColor": "the neck wrap would keep its old colour (two-tone)"
+   }
   },
   "reward-medal": {
    "materials": {},
@@ -704,71 +582,25 @@
   "native": {
    "materials": {},
    "restricted": {
-    "topColor": "overshirt is not a flat soft garment",
-    "hairColor": "no material core found"
+    "topColor": "overshirt is not a flat soft garment"
    }
   },
   "denim": {
    "materials": {},
    "restricted": {
-    "topColor": "denim is not a flat soft garment",
-    "hairColor": "no material core found"
+    "topColor": "denim is not a flat soft garment"
    }
   },
   "sweater": {
-   "materials": {
-    "topColor": {
-     "base": "c06",
-     "share": 0.469,
-     "skinCut": 0,
-     "targets": {
-      "c13": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.g-c13.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c13.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c13.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.g-c10.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c10.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c10.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.g-c15.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c15.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c15.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.g-c11.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c11.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c11.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c08": {
-       "image": "avatar-v2/illustrated/leo/looks/sweater.g-c08.webp",
-       "thumb": "avatar-v2/illustrated/leo/looks/sweater.g-c08.t.webp",
-       "portrait": "avatar-v2/illustrated/leo/looks/sweater.g-c08.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      }
-     }
-    }
-   },
+   "materials": {},
    "restricted": {
-    "hairColor": "no material core found"
+    "topColor": "mask reaches the hair strands at the nape"
    }
   },
   "hoodie": {
    "materials": {},
    "restricted": {
-    "topColor": "low-chroma or unknown base colour",
-    "hairColor": "no material core found"
+    "topColor": "low-chroma or unknown base colour"
    }
   },
   "accessories": {
@@ -778,6 +610,12 @@
    }
   },
   "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "podium-medal": {
    "materials": {},
    "restricted": {
     "all": "reward look keeps its own colours"
@@ -1283,7 +1121,7 @@
     },
     "headwearColor": {
      "base": "c08",
-     "share": 0.035,
+     "share": 0.031,
      "skinCut": 0,
      "targets": {
       "c13": {
@@ -1349,7 +1187,7 @@
    "materials": {
     "headwearColor": {
      "base": "c08",
-     "share": 0.065,
+     "share": 0.022,
      "skinCut": 0,
      "targets": {
       "c13": {
@@ -1395,59 +1233,17 @@
    }
   },
   "headscarf-sport": {
-   "materials": {
-    "headwearColor": {
-     "base": "c08",
-     "share": 0.056,
-     "skinCut": 0,
-     "targets": {
-      "c13": {
-       "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c13.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c10": {
-       "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c10.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c15": {
-       "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c15.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c11": {
-       "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c11.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      },
-      "c06": {
-       "image": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.webp",
-       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.t.webp",
-       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-sport.s-c06.p.webp",
-       "outsideChanged": 0,
-       "compositeError": 1
-      }
-     }
-    }
-   },
+   "materials": {},
    "restricted": {
-    "topColor": "denim is not a flat soft garment"
+    "topColor": "denim is not a flat soft garment",
+    "headwearColor": "mask 1.0% of the figure is outside 2-35%"
    }
   },
   "headscarf-wrap": {
    "materials": {
     "headwearColor": {
      "base": "c08",
-     "share": 0.034,
+     "share": 0.02,
      "skinCut": 0,
      "targets": {
       "c13": {
@@ -1502,7 +1298,7 @@
    "materials": {
     "headwearColor": {
      "base": "c08",
-     "share": 0.025,
+     "share": 0.023,
      "skinCut": 0,
      "targets": {
       "c13": {

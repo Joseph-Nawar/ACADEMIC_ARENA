@@ -95,12 +95,7 @@
      "src": "ines-3d__champion-coat__v01",
      "reward": "back.cape"
     }
-   ],
-   "additive": {
-    "neck": {
-     "medal": "avatar-v2/illustrated/ines/neck-medal.webp"
-    }
-   }
+   ]
   },
   "leo": {
    "native": {
@@ -185,7 +180,7 @@
    ],
    "additive": {
     "neck": {
-     "elitepin": "avatar-v2/illustrated/leo/neck-elitepin.webp"
+     "elitepin": "avatar-v2/illustrated/leo/overlay-elitepin.webp"
     }
    }
   },
@@ -273,7 +268,7 @@
    ],
    "additive": {
     "neck": {
-     "elitepin": "avatar-v2/illustrated/mira/neck-elitepin.webp"
+     "elitepin": "avatar-v2/illustrated/mira/overlay-elitepin.webp"
     }
    }
   },
@@ -284,11 +279,6 @@
     "top": "college",
     "topColor": "c05",
     "back": "backpack"
-   },
-   "additive": {
-    "neck": {
-     "medal": "avatar-v2/illustrated/mariam/neck-medal.webp"
-    }
    },
    "looks": [
     {
@@ -389,7 +379,7 @@
    },
    "additive": {
     "neck": {
-     "elitepin": "avatar-v2/illustrated/jude/neck-elitepin.webp"
+     "elitepin": "avatar-v2/illustrated/jude/overlay-elitepin.webp"
     }
    },
    "looks": [
@@ -472,7 +462,7 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/tariq/neck-medal.webp"
+     "medal": "avatar-v2/illustrated/tariq/overlay-medal.webp"
     }
    },
    "looks": [
@@ -657,8 +647,8 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/amara/neck-medal.webp",
-     "elitepin": "avatar-v2/illustrated/amara/neck-elitepin.webp"
+     "medal": "avatar-v2/illustrated/amara/overlay-medal.webp",
+     "elitepin": "avatar-v2/illustrated/amara/overlay-elitepin.webp"
     }
    },
    "looks": [
@@ -1115,8 +1105,8 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/kofi/neck-medal.webp",
-     "elitepin": "avatar-v2/illustrated/kofi/neck-elitepin.webp"
+     "medal": "avatar-v2/illustrated/kofi/overlay-medal.webp",
+     "elitepin": "avatar-v2/illustrated/kofi/overlay-elitepin.webp"
     }
    },
    "looks": [
@@ -1290,8 +1280,8 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/nour2/neck-medal.webp",
-     "elitepin": "avatar-v2/illustrated/nour2/neck-elitepin.webp"
+     "medal": "avatar-v2/illustrated/nour2/overlay-medal.webp",
+     "elitepin": "avatar-v2/illustrated/nour2/overlay-elitepin.webp"
     }
    },
    "looks": [
@@ -1366,8 +1356,8 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/rami/neck-medal.webp",
-     "elitepin": "avatar-v2/illustrated/rami/neck-elitepin.webp"
+     "medal": "avatar-v2/illustrated/rami/overlay-medal.webp",
+     "elitepin": "avatar-v2/illustrated/rami/overlay-elitepin.webp"
     }
    },
    "looks": [
@@ -1804,8 +1794,8 @@
    },
    "additive": {
     "neck": {
-     "medal": "avatar-v2/illustrated/youssef/neck-medal.webp",
-     "elitepin": "avatar-v2/illustrated/youssef/neck-elitepin.webp"
+     "medal": "avatar-v2/illustrated/youssef/overlay-medal.webp",
+     "elitepin": "avatar-v2/illustrated/youssef/overlay-elitepin.webp"
     }
    },
    "looks": [

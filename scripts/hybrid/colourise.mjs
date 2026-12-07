@@ -31,10 +31,13 @@ const LOW_CHROMA = new Set(["c09", "c03", "c04", "c12"]);
 const RESTRICT = {
   "ines/native": "hood rim keeps the old colour next to skin-toned face", "ines/hair-braids": "same hood and face", "ines/hair-bun": "same hood and face", "ines/hair-wavylong": "same hood and face",
   "zahra/blazer": "navy trousers share the blazer hue",
+  "jude/native": "hoodie mask is blotchy and reaches the copper hair", "jude/sweater": "mask reaches the copper hair",
+  "leo/sweater": "mask reaches the hair strands at the nape",
 };
 // Hair masks did not isolate hair cleanly after one bounded correction (they leaked onto shoulders and bags): hair stays original.
 const HAIR_COLOUR_ENABLED = false;
-const SCARF_RESTRICT = { "amani/native": "patterned wrap: no stable core", "amani/cardigan": "scarf mask leaks onto the cardigan", "salwa/cardigan": "scarf mask leaks onto cardigan cuffs" };
+const SCARF_ZONE = { amani: 0.4 }; // the wrap ends above the waist: the tote print and skirt share its hue
+const SCARF_RESTRICT = { "habiba2/headscarf-sport": "the neck wrap would keep its old colour (two-tone)", "amani/native": "patterned wrap: no stable core", "amani/cardigan": "scarf mask leaks onto the cardigan", "salwa/cardigan": "scarf mask leaks onto cardigan cuffs" };
 const OFFER = { topColor: ["c13", "c10", "c06", "c15", "c11", "c08"], headwearColor: ["c13", "c10", "c15", "c11", "c08", "c06"], hairColor: ["h01", "h04", "h07", "h09", "h12", "h14"] };
 const SHORT = { topColor: "g", headwearColor: "s", hairColor: "h" };
 const SCARF_STYLES = new Set(["wrap", "sport", "draped", "khimar", "turban"]);
@@ -92,7 +95,7 @@ for (const [key, def] of Object.entries(spec.characters)) {
     // 2. Headscarf (a scarf drawn in this picture).
     const head = look.set.headwear ?? def.native.headwear;
     if (SCARF_RESTRICT[`${key}/${look.id}`]) entry.restricted.headwearColor = SCARF_RESTRICT[`${key}/${look.id}`];
-    else if (SCARF_STYLES.has(head) && def.native.headwearColor && CLOTH[def.native.headwearColor]) jobs.push({ field: "headwearColor", base: def.native.headwearColor, hint: CLOTH[def.native.headwearColor], zone: [0, 0, 1, 0.9], skin: true });
+    else if (SCARF_STYLES.has(head) && def.native.headwearColor && CLOTH[def.native.headwearColor]) jobs.push({ field: "headwearColor", base: def.native.headwearColor, hint: CLOTH[def.native.headwearColor], zone: [0, 0, 1, SCARF_ZONE[key] ?? 0.9], skin: true });
     // 3. Hair (visible hair that is not hidden under a covering).
     else if (HAIR_COLOUR_ENABLED && def.native.hairColor && HAIR[def.native.hairColor] && (look.set.hair ?? def.native.hair) && !look.set.neck) jobs.push({ field: "hairColor", base: def.native.hairColor, hint: HAIR[def.native.hairColor], zone: [0, 0, 1, 0.5], skin: true });
 
