@@ -34,14 +34,47 @@ Two resolver root causes, both fixed and regression-tested:
 `resolve-audit`: 0 mismatches over 658 offered single changes. Unit tests: `tests/frontend/hybrid-preservation.test.mjs`
 (every offered change keeps all other attributes; Afro stays Afro; cape rule; real colours; overlay files).
 
-## 4. Catalogue/label accuracy (label sheets A–C)
-Labels match images except: Ari's catalogue hairstyle key is "bald" while the artwork shows closely cropped hair (key kept so
-saved appearances stay valid; picture titles say "original hair"); Ines "Long braids" and "Box braids" are near duplicates.
+## 4. Catalogue/label accuracy (label sheets A–C) — corrected 2026-12-07 (second pass)
+Display names only; stored identifiers and saved appearances are unchanged. Ari's catalogue key `bald` is now shown as
+"Close-cropped hair" (per-character `labels` in `looks.json` → `Hybrid.label()` → studio). Ines's native look is now "Braided
+ponytail" (stored `cornrows`, shown "Cornrows into a long braided ponytail") and her hair-braids look "Loose box braids", so no
+two Ines looks share a name. Tests: `hybrid-preservation.test.mjs` and a Chromium check on Ari's hair options.
 
-## 5. Gates
-`npm test` 174+5 pass; Chromium browser pass; `check:security` pass; `verify.mjs` pass; pgTAP 558 pass; live M2/M3 49+1 pass.
-WebKit: passed on three runs, then fails intermittently at the leaderboard level-tab click ("html intercepts pointer events",
-once "non-finite value") – the same failure reproduces on the previous commit `1f90c76`, so it is an environment flake in
-Playwright WebKit and not caused by these changes; unresolved.
-Not yet closed: delivery-aware visual verification for the four delivered reward looks (`verify.mjs` still skips them for lack of
-a ledger entry); an accepted-alternative flow in the studio (currently the option is disabled with the reason).
+## 5. Dina's complete Podium look (reviewed)
+The medal hangs on its ribbon against the chest and rests against the held books; the hands and forearm are below it and do not
+overlap it, the shading and contact are consistent, and the ribbon passes in front of the book tops exactly as it would if the
+medal hangs outside the books. It is baked into the supplied art, so the original supports that depth. Judged acceptable; no
+change made (`06_dina_podium/` in the review ZIP). Residual: the ribbon is grey/black rather than the authored navy/white.
+
+## 6. Afro — second finding
+After the cape fix, a remaining case: a saved or randomised combination with no picture (Afro + cardigan for Ari or Zahra) fell
+to the nearest look by a tie between hairstyle and outfit (both weight 4) and drew another hairstyle (Ari: cropped; Zahra:
+braids). Hairstyle now outweighs outfit in the nearest-look fallback, so the chosen hairstyle is kept (85 cases, 0 lost;
+13 problems before). Test: "a saved or randomised combination that has no picture keeps the chosen hairstyle". Evidence:
+`05_afro/`, reproducible with `node scripts/hybrid/afro-evidence.mjs [rootDir]`.
+
+## 7. Quality gate gap closed
+`verify.mjs` now measures the four supplied deliveries (Leo, Jude, Mira Podium; Tariq Elite) directly against their delivered
+source using the registration recorded in `deliveries.json` (no fabricated metrics, same thresholds). The report distinguishes
+passed / failed / skipped: **165 passed, 0 failed, 23 skipped**; each skip names its reason (17 native-derived looks with no
+registration ledger entry, 6 native looks covered by the native checks). Rana's deliberate gold→silver recolour is applied to
+the reference by the same function (`silver.mjs`) that made the shipped file. Test: "the quality report accounts for every look…".
+
+## 8. WebKit failure — root cause established: environmental
+Symptom: `locator.click … html intercepts pointer events`, and earlier once "The provided value is non-finite". The runner now
+dumps console, page errors with stacks, hit-test state and a screenshot on failure (`test-results/failure-*`).
+Evidence chain: (1) the target was visible and `elementFromPoint` returned the correct button; (2) a raw `mouse.click` at the right
+coordinates did nothing; (3) a mouse listener showed the page receiving (-1082,1195) for a click sent to (100,100) — an affine
+distortion of ×1.11 plus offset; (4) the same distortion on a **blank page with no application code**, while Chromium delivered exact
+coordinates; (5) at that moment macOS reported `Display Asleep: Yes`; waking the display (`caffeinate -u`) removed the distortion
+instantly, and the full WebKit suite then passed repeatedly. It also fails the previous commit identically. Classification: **not an
+application defect (current or pre-existing)**; a Playwright-WebKit-on-macOS environmental issue while the display sleeps (this
+also explains the on/off pattern over the day). The runner now has a WebKit pointer preflight that fails fast with that exact
+cause instead of a 30 s misleading timeout; nothing is skipped, retried or relaxed. Run WebKit under `caffeinate -d`.
+The single earlier "non-finite value" page error occurred once and was not reproduced in ~40 later runs; it is probably the same
+distorted-coordinate state (a scroll/layout computation fed a bogus point) but that is **unconfirmed**.
+
+## 9. Gates (final)
+`npm test` 182 pass; Chromium pass; WebKit pass (display awake); `check:security` pass; `verify.mjs` 165/0/23;
+pgTAP 558 pass and live M2/M3 49+1 pass (run earlier this phase; no backend files changed since).
+Remaining: ribbon colours differ between baked complete Podium looks; the accepted-alternative flow is intentionally not built.

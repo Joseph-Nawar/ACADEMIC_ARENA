@@ -120,6 +120,22 @@ async function dumpFailure(error) {
   }
   console.error(lines.join("\n"));
 }
+// Environment preflight (WebKit): Playwright's WebKit on macOS delivers pointer events at wrong coordinates while the Mac's display is
+// asleep (proved with a blank page and no application code: sent (100,100), received (-1082,1195)). Every click-based check then fails
+// after a 30 s timeout with a misleading "html intercepts pointer events". Fail fast and say what is wrong. This never skips or
+// relaxes a check: the run still fails, with the right cause.
+if (engineName === "webkit") {
+  const probe = await launched.newPage({ viewport: { width: 800, height: 600 } });
+  await probe.setContent("<body style='margin:0;height:2000px'></body>");
+  await probe.evaluate(() => { window.__hits = []; addEventListener("mousedown", (e) => window.__hits.push([e.clientX, e.clientY]), true); });
+  await probe.mouse.move(120, 140); await probe.mouse.down(); await probe.mouse.up();
+  const [hit] = await probe.evaluate(() => window.__hits); await probe.close();
+  if (!hit || Math.abs(hit[0] - 120) > 1 || Math.abs(hit[1] - 140) > 1) {
+    await browser.close();
+    console.error(`ENVIRONMENT: WebKit delivered a click meant for (120,140) at ${JSON.stringify(hit)} on a blank page. This is the known sleeping-display state of Playwright WebKit on macOS, not an application failure. Wake the display (for example run the suite under \`caffeinate -d\`) and re-run; no check was skipped or relaxed.`);
+    process.exit(2);
+  }
+}
 let server;
 try {
   server = await startPages();
