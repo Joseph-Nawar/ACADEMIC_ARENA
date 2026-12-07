@@ -99,3 +99,86 @@ Nothing below is filled in, deliberately.
 - [ ] Release gate: owner approval of the four corrected character portraits
       (Salwa, Amani, Ines, Ari) and of this release candidate after the
       second acceptance review. The blazer and overshirt remain deferred.
+
+## 7. Owner visual acceptance (2026-12-07)
+
+The owner accepted the Character Studio V1 checkpoint (`c526f1e`, tag
+`checkpoint/character-studio-v1`). **Visually** accepted were:
+
+- the current V1 cast: 24 characters as shipped at the checkpoint;
+- Ari's v02 replacement appearance;
+- the four reward deliveries of 2026-12-06 (Leo, Jude and Mira Podium medal;
+  Tariq Elite varsity);
+- the final visual review package (`AA_Final_Quality_Review.zip`, 79 files).
+
+**This is visual product acceptance only.** It is not a licence, legal or
+usage-rights approval, and it does not complete the licence items in
+section 6.
+
+## 8. Remaining provenance issues (not resolved by section 7)
+
+| # | Issue | Affects |
+|---|---|---|
+| R1 | No licence basis recorded for ChatGPT output used for university display, modification and public web use (section 5): terms version, account type | All 3D and illustrated art, including the V1 cast and the reward deliveries |
+| R2 | C2PA signatures present but **not cryptographically verified** (no C2PA tool) | The family sheet, v01 characters, Omar edits and the 2026-12-06 deliveries, whose files carry OpenAI C2PA text ("ChatGPT", `gpt-image`, `trainedAlgorithmicMedia`) |
+| R3 | Supplier-processed files have no metadata (C2PA stripped): Salwa, Amani and Ines v02 and Ari v02, the reward v02 pieces and the laurels | Generation chain asserted only by the supplier README |
+| R4 | Per-image prompts, conversation link and account are not recorded | All AI-generated art |
+| R5 | Human review for likeness, symbols and stereotypes is not recorded per image, with reviewer and date. Section 7 is the owner's visual acceptance, not this review record | All characters |
+| R6 | **Comic Original (`*-ink.png`) origin unknown**: see section 9 | The 9 original characters' Comic family |
+
+## 9. Comic Original artwork: investigation (2026-12-07)
+
+**Facts found:**
+
+- **Files:** nine `assets/characters/<key>-ink.png` files (omar, mariam,
+  youssef, amara, tariq, habiba2, malek, nour2, zein), imported with V6 in
+  `ad9c74c` (2026-11-15).
+- **Embedded metadata:** none. There is no C2PA, no OpenAI or ChatGPT
+  string, and no creator or software tag.
+- **Earliest copy:** the V4 director prototype
+  (`~/Downloads/Academic_Arena_V4_Visual_Prototype.zip`). Its
+  `assets/omar.png`, dated 2026-11-12, is byte-identical to today's
+  `omar-ink.png`.
+- **What the V4 README says:** the demo artwork "consists of newly
+  generated illustrative assets". It says it does not use screenshots or
+  copyrighted characters from Snapchat, Bitmoji or Duolingo.
+- **What it does not say:** the generator, the account and the terms.
+- **The other eight:** they first appear in the V5 prototype (2026-11-12 to
+  2026-11-14). The V6 README calls the style "director-approved comic-style"
+  and also gives no generator.
+- **Conclusion:** the usage rights **cannot be established** from the
+  repository or the local packages. They are "generated" by an unnamed tool,
+  probably the same ChatGPT workflow, but that is not evidenced.
+
+**Where it is live today (already in production since V1):**
+
+- **Classic studio:** the default style is `ink` (`assets/app.js`).
+- **Saved data:** `family` and `avatar_family` columns accept
+  `'ink' | 'cartoon3d'`. Campus Wins snapshots fall back to `'ink'`.
+- **Public boards:** these draw `cartoon3d` for non-personalized rows, and
+  the student's saved family for personalized rows.
+- **Not used by Character Studio V1:** the V2 studio uses the 3D/illustrated
+  library only.
+
+**Recommended safe release treatment (owner decision; not implemented,
+because the Character Studio is frozen):**
+
+1. **Keep all data.** Do not delete or rewrite any stored `ink` value. It
+   stays valid in every check constraint, so a saved choice can be shown
+   again if the rights are later established.
+2. **Display-time substitution.** Draw `ink` as the same character's 3D
+   Cartoon art (`familyFor()` already does this for the 15 Comic-deferred
+   characters). The change is frontend-only and reversible by redeploying.
+3. **Offer it to no one new.** Remove "Comic Original" from the Classic
+   style picker and set the default to `cartoon3d`.
+4. **Ship no unused files.** Drop the `*-ink.png` and `*-face.png` (Comic)
+   files from the production build, so that unlicensed files are not
+   served. Keep them in git history and in the backup.
+5. **Reconcile the documents.** This conflicts with the CLAUDE.md
+   non-negotiable "Preserve the approved UI: … Comic and 3D Cartoon avatar
+   families". It needs the owner's explicit decision, and the CLAUDE.md
+   wording should then be updated.
+
+If the origin is later confirmed (for example the original generation
+conversation) and the licence basis R1 covers it, nothing needs to be undone
+except step 2.

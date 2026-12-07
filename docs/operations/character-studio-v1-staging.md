@@ -18,13 +18,13 @@ Related documents:
 
 | # | Prerequisite | Owner | Status |
 |---|---|---|---|
-| P1 | Approve the artwork: the cast sheet (`docs/design/evidence/rc-2026-11-29/08-cast-approval.jpg`), the Ari v02 replacement identity, the four 2026-12-06 reward deliveries and the review ZIP (`~/Downloads/AA_Final_Quality_Review.zip`) | Owner | Open |
-| P2 | Complete the licence and review record: section 4 of `docs/design/artwork-provenance.md`. The Comic/V6 provenance is **unknown**, so decide whether those styles are in scope | Owner | Open |
-| P3 | Approve the reward policy (who earns what, and which wearable rewards each character has) before `cosmetic_rewards` is ever turned on | Owner | Open |
+| P1 | Approve the artwork: the cast sheet (`docs/design/evidence/rc-2026-11-29/08-cast-approval.jpg`), the Ari v02 replacement identity, the four 2026-12-06 reward deliveries and the review ZIP (`~/Downloads/AA_Final_Quality_Review.zip`) | Owner | **Visual acceptance recorded 2026-12-07** (`artwork-provenance.md` §7); this is not a licence approval |
+| P2 | Complete the licence and review record: section 4 of `docs/design/artwork-provenance.md`. The Comic/V6 provenance is **unknown**, so decide whether those styles are in scope | Owner | Open. Remaining issues are R1–R6 in `artwork-provenance.md` §8; the Comic treatment options are in §9 |
+| P3 | Approve the reward policy (who earns what, and which wearable rewards each character has) before `cosmetic_rewards` is ever turned on | Owner | Open. Presented for approval in `reward-policy-v1.md` |
 | P4 | Read-only hosted check of the migration ledger on staging (and production): confirm `202611200002`/`03` (PR #22) and `202611230001`; confirm `202611270001` and `202611280001` are absent | Owner (or Claude, with approval; read-only) | Not done |
-| P5 | Back up `art-intake/` (git-ignored; the only copy of the original sources the quality gate reads) to owner-controlled storage | Owner | Not done |
-| P6 | Branch strategy: `art/hybrid-pilot` carries Release B and 107 commits. Decide whether it is one PR into `main`, or Release B first and then V1 | Owner | Open |
-| P7 | Bring `scripts/b3-staging-acceptance.mjs` up to date. It was last changed 2026-11-27, before the illustrated and hybrid characters, and does not cover section 3, part B below. This is test tooling only and needs approval as work | Owner decides | Not done |
+| P5 | Back up `art-intake/` (git-ignored; the only copy of the original sources the quality gate reads) to owner-controlled storage | Owner | **Done locally 2026-12-07:** `~/AcademicArena-Backups/art-intake-2026-12-07/` (verified SHA-256, plus a git bundle of the checkpoint). Still to do: copy it off this disk |
+| P6 | Branch strategy: `art/hybrid-pilot` carries Release B and 107 commits. Decide whether it is one PR into `main`, or Release B first and then V1 | Owner | Recommended: **one PR, reviewed in two parts** (`integration-strategy-v1.md`). Awaiting the owner's decision |
+| P7 | Bring `scripts/b3-staging-acceptance.mjs` up to date. It was last changed 2026-11-27, before the illustrated and hybrid characters, and does not cover section 3, part B below. This is test tooling only and needs approval as work | Owner decides | **Updated 2026-12-07 (not run against hosted):** V1 studio flow, fixture looks built from the manifest; `--plan` checks them locally, and a unit test runs it |
 | P8 | Re-run the full local gates on the final PR head: `npm test`, `npm run check:security`, Chromium and WebKit (under `caffeinate -d`), pgTAP, live M2/M3, `verify.mjs` | Claude | Done at `f15f8e8` (pgTAP and M2 earlier the same day); repeat on the PR head |
 | P9 | The university's approval of real identities and public disclosure (CLAUDE.md). Without it, production stays on fictional or default art, with no real student shown with a V2 character | Owner and university | Open |
 

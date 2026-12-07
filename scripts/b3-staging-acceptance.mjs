@@ -1,10 +1,16 @@
 #!/usr/bin/env node
-// Release B hosted staging acceptance (fictional fixtures only). Refuses any
+// Release B + Character Studio V1 hosted staging acceptance (fictional fixtures only). Refuses any
 // project except staging. Real hosted Pages + Functions + Supabase; nothing
 // is mocked. Reuses suspended fictional fixtures, re-suspends and bans them
 // afterwards, deletes their MFA factors and revokes their app sessions.
 //
-//   node scripts/b3-staging-acceptance.mjs
+//   node scripts/b3-staging-acceptance.mjs           (hosted: needs the owner's approval)
+//   node scripts/b3-staging-acceptance.mjs --plan    (local only: builds and checks the fixture looks, contacts nothing)
+//
+// Character Studio V1 (2026-12-07): the fixture looks are built from the shipped hybrid manifest (complete approved
+// illustrations), and every one is checked locally (catalogue-valid, resolves EXACTLY to an approved look, colour patches
+// drawn) before anything hosted is touched. The studio is driven the V1 way: choose a character, then a complete look.
+// See docs/operations/character-studio-v1-staging.md for the checklist this script automates.
 //
 // Passwords are random, held in memory only, never printed or written.
 // Screenshots: test-results/b3-staging/. Results: printed, one line per check.
@@ -15,7 +21,53 @@ import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import * as OTPAuth from "otpauth";
 import { chromium, devices, webkit } from "playwright";
-import { connect, PRODUCTION_REF } from "./student-accounts.mjs";
+
+// ---- V1 fixture looks, from the shipped manifest (no hosted access needed)
+await import("../assets/avatar-v2/catalog.js");
+await import("../assets/avatar-v2/render.js");
+await import("../assets/avatar-v2/illustrated-manifest.js");
+await import("../assets/avatar-v2/hybrid-manifest.js");
+await import("../assets/avatar-v2/hybrid.js");
+const C = globalThis.AcademicArenaAvatarCatalog;
+const H = globalThis.AcademicArenaHybrid;
+const BASES = Object.keys(globalThis.AcademicArenaIllustratedManifest.bases);
+const lookOf = (character, id) => H.looks(character).find((entry) => entry.id === id);
+// `owns`: the collections the fixture will own when it saves this look (the server checks the same thing).
+const fixtureLook = (character, id, extra = {}, owns = []) => {
+  const config = { ...C.normalizeForRender(C.DEFAULT_CONFIG), character, ...H.patch(character, id), ...extra };
+  const ownedItems = new Set(owns.flatMap((collection) => C.itemsInCollection(collection)));
+  assert.deepEqual(C.validateConfig(config, { ownedItems }).errors ?? [], [], `${character}/${id} validates when owning [${owns}]`);
+  assert.deepEqual(C.compatibilityErrors?.(config) ?? [], [], `${character}/${id} compatible`);
+  const resolved = H.resolve(config);
+  assert.ok(resolved?.exact && resolved.look.id === id, `${character}/${id} resolves exactly to its approved look`);
+  return config;
+};
+const firstPatch = (character, id, field) => Object.keys(lookOf(character, id).materials[field].patches)[0];
+const LOOKS = {
+  alphaCharacter: "leo",
+  alphaStart: lookOf("leo", "denim").label, // chosen in the hosted UI
+  alphaStartConfig: fixtureLook("leo", "denim"), // the same look, checked locally: valid with no reward owned
+  alphaChampion: lookOf("leo", "reward-coat").label, // Champion: cape (+ Podium medal)
+  champion: fixtureLook("leo", "reward-coat", {}, ["elite", "podium", "champion"]),
+  later: fixtureLook("leo", "hoodie"),
+  later2: fixtureLook("leo", "sweater"),
+  bravo: fixtureLook("habiba2", "native", { topColor: firstPatch("habiba2", "native", "topColor"), headwearColor: firstPatch("habiba2", "native", "headwearColor") }),
+  charlieElite: fixtureLook("mariam", "reward-varsity", { backdrop: "spotlight" }, ["elite"]),
+};
+// Colour patches really are drawn for the bravo look (garment and headscarf, independently).
+const bravoLayers = H.layers(LOOKS.bravo);
+assert.ok(bravoLayers.length >= 3, `bravo look draws the look plus two colour patches: ${bravoLayers.join(" ")}`);
+const CHAMPION_ART = H.draw(LOOKS.champion, "full").files[0];
+assert.match(CHAMPION_ART, /leo\/looks\/reward-coat/u);
+assert.deepEqual([LOOKS.champion.back, LOOKS.champion.neck], ["cape", "medal"]);
+if (process.argv.includes("--plan")) {
+  console.log(JSON.stringify({ alpha: { character: LOOKS.alphaCharacter, uiLook: LOOKS.alphaStart, champion: LOOKS.alphaChampion, championArt: CHAMPION_ART },
+    bravo: { character: "habiba2", topColor: LOOKS.bravo.topColor, headwearColor: LOOKS.bravo.headwearColor, layers: bravoLayers },
+    charlie: { character: "mariam", top: LOOKS.charlieElite.top, backdrop: LOOKS.charlieElite.backdrop } }, null, 2));
+  console.log("PLAN OK: every fixture look is catalogue-valid and resolves exactly to an approved V1 illustration. Nothing hosted was contacted.");
+  process.exit(0);
+}
+const { connect, PRODUCTION_REF } = await import("./student-accounts.mjs");
 
 const REF = "cynfnxlbmthjxgivllkg";
 const SITE = "https://academic-arena-staging.pages.dev";
@@ -25,6 +77,7 @@ const shots = path.join(root, "test-results", "b3-staging");
 mkdirSync(shots, { recursive: true });
 const FIXTURES = { admin: "ra0b0305-qa-admin", alpha: "ra0b0305-alpha", bravo: "ra0b0305-bravo", charlie: "ra0b0305-charlie" };
 const results = [];
+const EXPECTED_CHECKS = 18;
 const check = (step, text, ok = true) => { results.push({ step, text, ok }); console.log(`  ${ok ? "✓" : "✗"} [${step}] ${text}`); if (!ok) throw new Error(`step ${step} failed: ${text}`); };
 const section = (text) => console.log(`\n▶ ${text}`);
 const lit = (value) => `'${String(value).replaceAll("'", "''")}'`;
@@ -103,7 +156,7 @@ try {
   check(1, "3/3 classic looks identical to the pre-migration snapshot; activeLook classic; leaderboard consent kept; Campus Wins consent off");
 
   // ---------------------------------------------------------------- 2. create V2 (UI)
-  section("2. Student A creates and saves a custom character in the hosted UI (Chromium)");
+  section("2. Student A chooses a character and a complete look in the hosted V1 studio (Chromium)");
   await feature("character_studio_v2", true);
   const chromiumBrowser = await chromium.launch();
   const webkitBrowser = await webkit.launch();
@@ -112,6 +165,15 @@ try {
   const student = await studentContext.newPage();
   const pageErrors = [];
   student.on("pageerror", (error) => pageErrors.push(error.message));
+  student.on("response", (response) => { if (response.status() >= 400 && /\/assets\//u.test(response.url())) pageErrors.push(`${response.status()} ${response.url()}`); });
+  const looksSection = (page) => page.locator("#v2-options .v2-section").filter({ has: page.locator("h3", { hasText: /^Complete looks$/u }) });
+  const lookButton = (page, label) => looksSection(page).getByRole("button", { name: new RegExp(`^${label.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&")}`, "u") });
+  const chooseCharacter = async (page, character) => {
+    await page.click("#v2-cat-character");
+    const names = await page.locator("#v2-options button").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("aria-label") || ""));
+    assert.ok(!names.some((name) => /build your own|code-built/iu.test(name)), "procedural (code-built) artwork is not offered");
+    await page.locator("#v2-options button").nth(BASES.indexOf(character)).click();
+  };
   const ready = async (page) => {
     await page.waitForFunction(() => document.documentElement.dataset.appReady === "true", null, { timeout: 20000 });
     if (await page.locator("#welcome-backdrop").isVisible()) await page.click("#welcome-close");
@@ -128,24 +190,24 @@ try {
   await student.waitForSelector("#look-switch:not([hidden])");
   await student.click("[data-look=v2]");
   await student.waitForSelector("#studio-v2:not([hidden]) #v2-stage svg");
-  await student.click("#v2-cat-body");
-  await student.getByRole("button", { name: "Skin tone 10 of 12" }).click();
-  await student.click("#v2-cat-hair");
-  await student.getByRole("button", { name: "Afro", exact: true }).click();
-  await student.getByRole("button", { name: "Copper" }).click();
-  await student.click("#v2-cat-top");
-  await student.getByRole("button", { name: "Track jacket", exact: true }).click();
+  assert.equal(await student.locator("#v2-tab-pass").isHidden(), true, "Arena Pass stays frozen: no tab");
+  assert.equal(await student.locator("#v2-pass").isHidden(), true, "Arena Pass stays frozen: no panel");
+  await chooseCharacter(student, LOOKS.alphaCharacter);
+  await student.click("#v2-cat-looks");
+  await lookButton(student, LOOKS.alphaStart).click();
+  const stageArt = await student.locator("#v2-stage-art image").evaluateAll((nodes) => nodes.map((node) => node.getAttribute("href") || ""));
+  assert.ok(stageArt.some((href) => /illustrated\/leo\/looks\/denim/u.test(href)), `the studio draws the approved look: ${stageArt.join(" ")}`);
   assert.equal(await student.locator("#v2-show-public").isChecked(), true, "the existing consent is shown");
   await student.click("#v2-save");
   await student.waitForFunction(() => /Saved/.test(document.getElementById("v2-toast").textContent), null, { timeout: 15000 });
   await student.screenshot({ path: path.join(shots, "02-student-created-chromium.png") });
   let alphaState = await me(alpha);
-  assert.deepEqual([alphaState.activeLook, alphaState.v2.hair, alphaState.classic.base], ["v2", "afro", "zein"]);
-  const bravoLook = { ...alphaState.v2, skin: "s03", hair: "wavylong", hairColor: "h09", headwear: "khimar", headwearColor: "c14", top: "abaya", topColor: "c13", glasses: "round", hearing: "cochlear" };
+  assert.deepEqual([alphaState.activeLook, alphaState.v2.character, alphaState.v2.hair, alphaState.v2.top, alphaState.classic.base], ["v2", "leo", "bun", "denim", "zein"]);
+  const bravoLook = LOOKS.bravo;
   let bravoState = await me(bravo);
   bravoState = (await call(bravo, "/api/me/character", { method: "PUT", body: { expectedRevision: bravoState.revision, activeLook: "v2", v2: bravoLook, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
   assert.equal(bravoState.activeLook, "v2");
-  check(2, "custom look saved through the hosted UI (classic kept alongside); a second student saved one through the BFF");
+  check(2, "Leo's denim look chosen and saved in the hosted V1 UI (classic kept alongside, Arena Pass hidden, no procedural option); a second student saved a headscarf look with two colour patches through the BFF");
 
   // ---------------------------------------------------------------- 3. ranking + links
   section("3. Verified fictional ranking and identity links approved by the AAL2 admin");
@@ -157,7 +219,7 @@ try {
   await publish(week5);
   await approve(week5, [`4,1,${fixtures.alpha.username}`, `4,2,${fixtures.bravo.username}`, `5,7,${fixtures.charlie.username}`]);
   let l4 = await board(4);
-  assert.deepEqual([l4.rows[0].v2?.hair, l4.rows[1].v2?.top], ["afro", "abaya"]);
+  assert.deepEqual([l4.rows[0].v2?.character, l4.rows[0].v2?.top, l4.rows[1].v2?.character, l4.rows[1].v2?.topColor, l4.rows[1].v2?.headwearColor], ["leo", "denim", "habiba2", LOOKS.bravo.topColor, LOOKS.bravo.headwearColor]);
   assert.equal((await board(5)).rows[6].avatar, "amara", "a classic student still shows their classic look");
   check(3, "Week 5 published; 3 verified links; the board shows both custom looks and the classic one");
 
@@ -187,17 +249,18 @@ try {
   check(5, "celebration shown once; owned = Champion, Elite, Essentials, Podium");
 
   // ---------------------------------------------------------------- 6. equip + save (UI)
-  section("6. Student equips earned cosmetics and saves (Chromium UI)");
-  await student.click("#v2-celebrate-open");
-  for (const name of ["Champion cape", "Champion's laurel", "Champion hall", "Champion gold kicks", "Podium medal"]) {
-    await student.getByRole("button", { name: `EQUIP ${name}` }).click();
-  }
+  section("6. Student wears the earned Champion look and saves (Chromium UI)");
+  await student.keyboard.press("Escape");
+  await student.click("#v2-cat-looks");
+  const championButton = lookButton(student, LOOKS.alphaChampion);
+  assert.doesNotMatch(await championButton.getAttribute("aria-label"), /locked/u, "the Champion look is unlocked once earned");
+  await championButton.click();
   await student.click("#v2-save");
   await student.waitForFunction(() => /Saved/.test(document.getElementById("v2-toast").textContent), null, { timeout: 15000 });
   await student.screenshot({ path: path.join(shots, "06-student-equipped-chromium.png") });
   alphaState = await me(alpha);
-  assert.deepEqual([alphaState.v2.back, alphaState.v2.headwear, alphaState.v2.backdrop, alphaState.v2.shoes, alphaState.v2.neck], ["cape", "laurel", "hall", "gold", "medal"]);
-  check(6, "cape, laurel, champion hall, gold kicks and medal saved");
+  assert.deepEqual([alphaState.v2.character, alphaState.v2.back, alphaState.v2.neck], ["leo", "cape", "medal"]);
+  check(6, "the earned Champion look (coat and cape, Podium medal) saved through the UI");
 
   // ---------------------------------------------------------------- 7. signed-out browsers
   section("7. Separate signed-out browsers see the complete look (WebKit and Chromium, desktop and mobile)");
@@ -215,7 +278,7 @@ try {
     await ready(page);
     await page.waitForSelector(".champion-v2 svg");
     const podium = await page.locator(".champion-v2 svg").first().innerHTML();
-    assert.match(podium, /-cape"/, `${name}: cape on the podium`);
+    assert.ok(podium.includes(CHAMPION_ART), `${name}: the earned Champion look is on the podium`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${name}: no horizontal overflow`);
     await page.screenshot({ path: path.join(shots, `07-visitor-${name}.png`) });
     visitorPages[name] = page;
@@ -225,18 +288,18 @@ try {
   // ---------------------------------------------------------------- 8. later change propagates
   section("8. A later change appears with no new staff approval");
   const linksBefore = (await call(admin, `/api/staff/leaderboards/links?publicationId=${week5}`)).payload.links;
-  alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: { ...alphaState.v2, hair: "locs", hairColor: "h07" }, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
+  alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: LOOKS.later, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
   await visitorPages["webkit-desktop"].reload();
   await ready(visitorPages["webkit-desktop"]);
-  assert.equal((await board(4)).rows[0].v2.hair, "locs");
+  assert.equal((await board(4)).rows[0].v2.hair, LOOKS.later.hair);
   assert.deepEqual((await call(admin, `/api/staff/leaderboards/links?publicationId=${week5}`)).payload.links, linksBefore);
   await visitorPages["webkit-desktop"].screenshot({ path: path.join(shots, "08-visitor-after-change-webkit.png") });
-  check(8, "hair change public on the next load; links untouched");
+  check(8, "a change to another approved look is public on the next load; links untouched");
 
   // ---------------------------------------------------------------- 9. unearned refused (API + DB)
   section("9. Unearned cosmetics are refused at the API and the database");
   let charlieState = await me(charlie);
-  charlieState = (await call(charlie, "/api/me/character", { method: "PUT", body: { expectedRevision: charlieState.revision, activeLook: "v2", v2: { ...alphaState.v2, back: "none", headwear: "none", shoes: "elite", backdrop: "spotlight", neck: "none" }, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
+  charlieState = (await call(charlie, "/api/me/character", { method: "PUT", body: { expectedRevision: charlieState.revision, activeLook: "v2", v2: LOOKS.charlieElite, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
   assert.equal(charlieState.saved, true, "Elite items (earned) can be saved");
   const bffAttempt = await call(charlie, "/api/me/character", { method: "PUT", body: { expectedRevision: charlieState.revision, activeLook: "v2", v2: { ...charlieState.v2, back: "cape" }, showOnLeaderboard: true, showOnCampusWins: false } });
   assert.deepEqual([bffAttempt.status, bffAttempt.payload.error], [403, "item_not_owned"]);
@@ -260,7 +323,7 @@ try {
   assert.equal(l4.rows[0].personalized, false);
   assert.equal(alphaState.publication, "display_off");
   alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: null, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
-  assert.equal((await board(4)).rows[0].v2.hair, "locs");
+  assert.equal((await board(4)).rows[0].v2.hair, LOOKS.later.hair);
   check(10, "opt-out → default/neutral on the next load (state display_off); opting back in restores it, no approval needed");
 
   // ---------------------------------------------------------------- 11. Campus Wins
@@ -274,9 +337,9 @@ try {
   assert.deepEqual(Object.keys(post).sort(), ["author", "counts", "created", "id", "type"], "leaderboard consent alone: neutral");
   alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: null, showOnLeaderboard: true, showOnCampusWins: true } })).payload;
   post = (await feed()).find((item) => item.id === winId);
-  assert.equal(post.v2.hair, "locs");
-  alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: { ...alphaState.v2, hair: "braids" }, showOnLeaderboard: true, showOnCampusWins: true } })).payload;
-  assert.equal((await feed()).find((item) => item.id === winId).v2.hair, "braids");
+  assert.equal(post.v2.hair, LOOKS.later.hair);
+  alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: LOOKS.later2, showOnLeaderboard: true, showOnCampusWins: true } })).payload;
+  assert.equal((await feed()).find((item) => item.id === winId).v2.hair, LOOKS.later2.hair);
   const winsPage = await (await webkitBrowser.newContext(devices["iPhone 13"])).newPage();
   await winsPage.goto(SITE);
   await ready(winsPage);
@@ -299,6 +362,8 @@ try {
 
   // ---------------------------------------------------------------- 13. correction
   section("13. An academic correction reconciles rewards safely");
+  alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: LOOKS.champion, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
+  assert.equal(alphaState.v2.back, "cape", "the student wears the Champion look again before the correction");
   const corrected = await upload("Week 5");
   await publish(corrected);
   await approve(corrected, [`4,1,${fixtures.bravo.username}`, `4,2,${fixtures.alpha.username}`, `5,7,${fixtures.charlie.username}`]);
@@ -308,7 +373,7 @@ try {
   const reconciled = (await processRewards(corrected, "reconcile", 2)).payload.result;
   assert.deepEqual([reconciled.granted, reconciled.revoked, reconciled.equippedFallbacks], [1, 1, 1]);
   l4 = await board(4);
-  assert.deepEqual([l4.rows[1].v2.back, l4.rows[1].v2.headwear, l4.rows[1].v2.neck], ["none", "none", "medal"], "only Champion items fell back; the Podium medal stays");
+  assert.deepEqual([l4.rows[1].v2.character, l4.rows[1].v2.back, l4.rows[1].v2.neck], ["leo", "none", "medal"], "only the Champion cape fell back; the Podium medal stays");
   const [{ reason }] = await sql(`select e.revoke_reason as reason from app_private.cosmetic_entitlements e join app_private.reward_periods p on p.id = e.period_id
     where p.period_key = '2026-27:week-5' and e.collection_key = 'champion' and e.account_id = ${lit(fixtures.alpha.account_id)}`);
   assert.equal(reason, "result_corrected");
@@ -331,8 +396,8 @@ try {
   section("15. Re-enabling V2 restores the saved custom configuration");
   await feature("character_studio_v2", true);
   l4 = await board(4);
-  assert.equal(l4.rows[0].v2.top, "abaya");
-  assert.equal(l4.rows[1].v2.hair, "braids");
+  assert.deepEqual([l4.rows[0].v2.character, l4.rows[0].v2.headwearColor], ["habiba2", LOOKS.bravo.headwearColor]);
+  assert.deepEqual([l4.rows[1].v2.character, l4.rows[1].v2.neck], ["leo", "medal"]);
   await offPage.reload();
   await ready(offPage);
   await offPage.waitForSelector(".champion-v2 svg");
@@ -356,8 +421,10 @@ try {
   const stuck = await phone.locator(".v2-preview").boundingBox();
   assert.ok(stuck && stuck.y >= -1 && stuck.y < 120, "preview stays in view while scrolling the options");
   await phone.screenshot({ path: path.join(shots, "16-student-studio-webkit-iphone.png") });
-  check("mobile", "WebKit iPhone studio: preview sticky while scrolling, no page errors");
-  assert.deepEqual(pageErrors, []);
+  assert.equal(await phone.locator("#v2-tab-pass").isHidden(), true, "Arena Pass hidden on the phone");
+  check("mobile", "WebKit iPhone studio: preview sticky while scrolling; Arena Pass hidden");
+  assert.deepEqual(pageErrors, [], "no page errors and no failed artwork requests");
+  check("assets", "no page errors and no 4xx on /assets/ in the student session");
 } finally {
   // ---------------------------------------------------------------- cleanup
   section("Cleanup");
@@ -396,6 +463,6 @@ try {
   }
   for (const browser of browsers) await browser.close().catch(() => {});
   const failed = results.filter((item) => !item.ok);
-  console.log(`\n${failed.length ? "FAIL" : results.length >= 16 ? "PASS" : "INCOMPLETE"}: ${results.filter((item) => item.ok).length} checks passed`);
-  if (results.length < 16) process.exitCode = 1;
+  console.log(`\n${failed.length ? "FAIL" : results.length >= EXPECTED_CHECKS ? "PASS" : "INCOMPLETE"}: ${results.filter((item) => item.ok).length} of ${EXPECTED_CHECKS} checks passed`);
+  if (results.length < EXPECTED_CHECKS) process.exitCode = 1;
 }

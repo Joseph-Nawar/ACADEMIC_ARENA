@@ -2,6 +2,17 @@
 
 Keep short. Newest first.
 
+## 2026-12-07 — V1 release preparation (administrative; studio still frozen)
+
+- **Art backup:** `~/AcademicArena-Backups/art-intake-2026-12-07/` (2.1 GB): 4 local `art-intake` copies, supplier ZIPs,
+  intake records, a checkpoint git bundle; every file SHA-256 verified after extraction. Still to copy off this disk.
+- **Owner visual acceptance** recorded (`artwork-provenance.md` §7). It is not a licence approval: R1–R6 are open.
+  Comic origin cannot be established; a safe treatment is proposed (§9, not implemented).
+- **Reward policy** presented for approval: `docs/operations/reward-policy-v1.md` (`cosmetic_rewards` stays off).
+- **Integration:** one PR, reviewed in two parts; parallel worktrees from `origin/main` (`integration-strategy-v1.md`).
+- **Staging script** updated for V1, with a local `--plan` mode and a unit test; not run against hosted.
+- Nothing pushed, merged, deployed or migrated. Arena Pass frozen, procedural art hidden.
+
 ## 2026-12-07 — Character Studio V1 accepted and FROZEN (local tag `checkpoint/character-studio-v1`)
 
 - **Owner decision:** the current studio is Character Studio V1. No further cosmetic, architectural or interface changes
