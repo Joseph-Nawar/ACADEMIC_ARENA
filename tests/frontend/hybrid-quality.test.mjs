@@ -17,6 +17,22 @@ test("every derived look is within colour, hole, spill, halo and fragment limits
   }
 });
 
+test("the quality report accounts for every look as passed, failed or skipped, and each of the four supplied reward deliveries is independently measured", () => {
+  const { summary, rows, skipped } = report;
+  assert.equal(summary.failed, 0, "no look failed");
+  assert.equal(summary.passed, rows.filter((row) => row.status === "passed").length);
+  assert.equal(rows.length, summary.passed + summary.failed, "every measured row has a status");
+  assert.equal(skipped.length, summary.skipped);
+  for (const entry of skipped) assert.ok(entry.reason && entry.id, "a skipped look names its reason");
+  for (const id of ["leo/podium-medal", "mira/podium-medal", "jude/podium-medal", "tariq/elite-varsity"]) {
+    const row = rows.find((r) => `${r.character}/${r.look}` === id);
+    assert.ok(row, `${id} is measured`);
+    assert.equal(row.source, "delivery", `${id} is checked directly against its delivered source`);
+    assert.equal(row.status, "passed", id);
+    assert.ok(!skipped.some((entry) => entry.id === id), `${id} is not skipped`);
+  }
+});
+
 test("colour patches only exist inside their own material mask: nothing outside it changes, composition matches the direct recolour, masks never overlap", async () => {
   const colours = JSON.parse(readFileSync(new URL("../../scripts/hybrid/colours.json", import.meta.url), "utf8"));
   let patches = 0; const limits = { topColor: [0.03, 0.65], headwearColor: [0.02, 0.35], hairColor: [0.015, 0.25] };

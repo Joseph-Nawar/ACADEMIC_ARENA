@@ -86,14 +86,40 @@ function build(mode) {
 
 await mkdir(join(root, "test-results"), { recursive: true });
 const launched = await engines[engineName].launch({ headless: true });
-// Every context accepts the loopback self-signed certificate on WebKit runs.
-const browser = useHttps ? {
-  newContext: (options = {}) => launched.newContext({ ...options, ignoreHTTPSErrors: true }),
-  newPage: (options = {}) => launched.newPage({ ...options, ignoreHTTPSErrors: true }),
-  close: () => launched.close(),
-  browserType: () => launched.browserType(),
-  version: () => launched.version(),
-} : launched;
+// Every context accepts the loopback self-signed certificate on WebKit runs. Every page is also tracked so that a failing run
+// leaves its real state behind (console, page errors with stacks, hit-test and layout of the target, screenshot): see dumpFailure().
+const tracked = []; const trackedLogs = [];
+const track = (page) => {
+  tracked.push(page);
+  page.on("pageerror", (error) => trackedLogs.push(`pageerror ${error.message} | ${String(error.stack).split("\n").slice(0, 6).join(" ; ")}`));
+  page.on("console", (message) => { if (["error", "warning"].includes(message.type())) trackedLogs.push(`${message.type()} ${message.text().slice(0, 300)}`); });
+  page.on("requestfailed", (request) => trackedLogs.push(`requestfailed ${request.url()} ${request.failure()?.errorText}`));
+  return page;
+};
+const withTracking = (target, extra = {}) => ({
+  newContext: async (options = {}) => { const context = await target.newContext({ ...options, ...extra }); const open = context.newPage.bind(context); context.newPage = async (...args) => track(await open(...args)); return context; },
+  newPage: async (options = {}) => track(await target.newPage({ ...options, ...extra })),
+  close: () => target.close(),
+  browserType: () => target.browserType(),
+  version: () => target.version(),
+});
+const browser = withTracking(launched, useHttps ? { ignoreHTTPSErrors: true } : {});
+async function dumpFailure(error) {
+  const lines = [`FAILURE: ${String(error.message).split("\n")[0]}`, ...trackedLogs.slice(-40).map((entry) => `  log: ${entry}`)];
+  for (const [index, page] of tracked.entries()) {
+    try {
+      const state = await page.evaluate(() => {
+        const at = (x, y) => { const el = document.elementFromPoint(x, y); return el && `${el.tagName}#${el.id}.${el.className}`; };
+        return { url: location.href, inner: [innerWidth, innerHeight], doc: [document.documentElement.scrollWidth, document.documentElement.scrollHeight],
+          scroll: [scrollX, scrollY], visibility: document.visibilityState, dataset: { ...document.documentElement.dataset }, centre: at(innerWidth / 2, innerHeight / 2),
+          openDialogs: [...document.querySelectorAll("dialog[open],[aria-modal=true]")].map((d) => d.id) };
+      });
+      lines.push(`  page ${index}: ${JSON.stringify(state)}`);
+      await page.screenshot({ path: join(root, "test-results", `failure-${engineName}-page${index}.png`) });
+    } catch (inspectError) { lines.push(`  page ${index}: could not inspect (${String(inspectError.message).split("\n")[0]})`); }
+  }
+  console.error(lines.join("\n"));
+}
 let server;
 try {
   server = await startPages();
@@ -117,6 +143,9 @@ try {
   await runCharacterServerTests(browser, server.baseUrl, root);
   await runStaffDeskRaceTests(browser, server.baseUrl);
   console.log(`PASS (${engineName}): Wrangler Pages demo, production-unavailable, filters, avatar, Campus Wins, authentication states, headers, and desktop/mobile checks.`);
+} catch (error) {
+  await dumpFailure(error);
+  throw error;
 } finally {
   await stopPages(server);
   await browser.close();

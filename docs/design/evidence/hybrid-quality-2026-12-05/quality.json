@@ -1,10 +1,116 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-07",
+ "summary": {
+  "passed": 165,
+  "failed": 0,
+  "skipped": 23
+ },
+ "skipped": [
+  {
+   "id": "ines/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "leo/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "mira/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "mariam/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "jude/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "tariq/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "amani/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "amara/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "ari/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "dina/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "habiba2/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "hassan/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "kofi/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "malek/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "nour2/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "rami/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "rana/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "salwa/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "sara/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "tobi/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "youssef/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  },
+  {
+   "id": "zahra/native",
+   "reason": "no registration ledger entry (native-derived)"
+  },
+  {
+   "id": "zein/native",
+   "reason": "native look: shipped native art, covered by the hybrid-quality native checks"
+  }
+ ],
+ "limits": {
+  "rmse": 4,
+  "holes": 50,
+  "spill": 50,
+  "edgeError": 6
+ },
  "note": "shipped 920 px look vs lossless reference from the original 1254 px PNG (same registration). rmse in 0-255 over the stage colour; holes = reference-opaque pixels that became transparent; spill = reference-transparent pixels that became opaque; islands = detached opaque fragments >= 6 px.",
  "rows": [
   {
    "character": "ines",
    "look": "hair-braids",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.37,
    "holes": 0,
@@ -12,11 +118,13 @@
    "edgeError": 2.25,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "hair-bun",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.25,
    "holes": 0,
@@ -24,11 +132,13 @@
    "edgeError": 1.96,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "hair-wavylong",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.17,
    "holes": 0,
@@ -36,11 +146,13 @@
    "edgeError": 1.67,
    "islandsRef": 3,
    "islandsShipped": 3,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "top-blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.15,
    "holes": 0,
@@ -48,11 +160,13 @@
    "edgeError": 2.09,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "top-cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.71,
    "holes": 0,
@@ -60,11 +174,13 @@
    "edgeError": 2.18,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "top-sage",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.45,
    "holes": 0,
@@ -72,11 +188,13 @@
    "edgeError": 2.1,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.56,
    "holes": 0,
@@ -84,11 +202,13 @@
    "edgeError": 2.33,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.65,
    "holes": 0,
@@ -96,11 +216,13 @@
    "edgeError": 2.3,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ines",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.86,
    "holes": 0,
@@ -108,11 +230,13 @@
    "edgeError": 2.43,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "leo",
    "look": "denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.58,
    "holes": 0,
@@ -120,11 +244,13 @@
    "edgeError": 2.14,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "leo",
    "look": "sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.42,
    "holes": 0,
@@ -132,11 +258,13 @@
    "edgeError": 2.36,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "leo",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.18,
    "holes": 0,
@@ -144,11 +272,13 @@
    "edgeError": 2.07,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "leo",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.3,
    "holes": 0,
@@ -156,11 +286,13 @@
    "edgeError": 2.47,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "leo",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.68,
    "holes": 0,
@@ -168,11 +300,27 @@
    "edgeError": 2.5,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
+  },
+  {
+   "character": "leo",
+   "look": "podium-medal",
+   "source": "delivery",
+   "px": 920,
+   "rmse": 2.23,
+   "holes": 0,
+   "spill": 0,
+   "edgeError": 2.18,
+   "islandsRef": 0,
+   "islandsShipped": 0,
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mira",
    "look": "braids",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.16,
    "holes": 0,
@@ -180,11 +328,13 @@
    "edgeError": 2.22,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mira",
    "look": "puff",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.37,
    "holes": 0,
@@ -192,11 +342,13 @@
    "edgeError": 1.82,
    "islandsRef": 2,
    "islandsShipped": 2,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mira",
    "look": "waves",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.46,
    "holes": 0,
@@ -204,11 +356,13 @@
    "edgeError": 1.96,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mira",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.51,
    "holes": 0,
@@ -216,11 +370,13 @@
    "edgeError": 1.28,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mira",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.86,
    "holes": 0,
@@ -228,11 +384,27 @@
    "edgeError": 1.85,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
+  },
+  {
+   "character": "mira",
+   "look": "podium-medal",
+   "source": "delivery",
+   "px": 920,
+   "rmse": 2.59,
+   "holes": 0,
+   "spill": 0,
+   "edgeError": 1.89,
+   "islandsRef": 0,
+   "islandsShipped": 0,
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.81,
    "holes": 0,
@@ -240,11 +412,13 @@
    "edgeError": 1.96,
    "islandsRef": 2,
    "islandsShipped": 2,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.23,
    "holes": 0,
@@ -252,11 +426,13 @@
    "edgeError": 2.26,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.92,
    "holes": 0,
@@ -264,11 +440,13 @@
    "edgeError": 2.02,
    "islandsRef": 3,
    "islandsShipped": 3,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "hair-bob",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.9,
    "holes": 0,
@@ -276,11 +454,13 @@
    "edgeError": 1.88,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "hair-bun",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.89,
    "holes": 0,
@@ -288,11 +468,13 @@
    "edgeError": 2.19,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "hair-wavylong",
+   "source": "ledger",
    "px": 920,
    "rmse": 2,
    "holes": 0,
@@ -300,11 +482,13 @@
    "edgeError": 2.07,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.08,
    "holes": 0,
@@ -312,11 +496,13 @@
    "edgeError": 2.25,
    "islandsRef": 4,
    "islandsShipped": 4,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.27,
    "holes": 0,
@@ -324,11 +510,13 @@
    "edgeError": 2.43,
    "islandsRef": 6,
    "islandsShipped": 6,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "mariam",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.64,
    "holes": 0,
@@ -336,11 +524,13 @@
    "edgeError": 2.53,
    "islandsRef": 7,
    "islandsShipped": 7,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "jude",
    "look": "denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.3,
    "holes": 0,
@@ -348,11 +538,13 @@
    "edgeError": 2.05,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "jude",
    "look": "overshirt",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.21,
    "holes": 0,
@@ -360,11 +552,13 @@
    "edgeError": 2.32,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "jude",
    "look": "sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.3,
    "holes": 0,
@@ -372,11 +566,13 @@
    "edgeError": 1.92,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "jude",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.3,
    "holes": 0,
@@ -384,11 +580,13 @@
    "edgeError": 2.4,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "jude",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.71,
    "holes": 0,
@@ -396,11 +594,27 @@
    "edgeError": 2.12,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
+  },
+  {
+   "character": "jude",
+   "look": "podium-medal",
+   "source": "delivery",
+   "px": 920,
+   "rmse": 2.12,
+   "holes": 0,
+   "spill": 0,
+   "edgeError": 2.46,
+   "islandsRef": 0,
+   "islandsShipped": 0,
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tariq",
    "look": "overshirt",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.73,
    "holes": 0,
@@ -408,11 +622,13 @@
    "edgeError": 2.1,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tariq",
    "look": "denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.47,
    "holes": 0,
@@ -420,11 +636,13 @@
    "edgeError": 2.18,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tariq",
    "look": "sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.03,
    "holes": 0,
@@ -432,11 +650,13 @@
    "edgeError": 2.09,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tariq",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.96,
    "holes": 0,
@@ -444,11 +664,13 @@
    "edgeError": 2.05,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tariq",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.78,
    "holes": 0,
@@ -456,11 +678,27 @@
    "edgeError": 2.47,
    "islandsRef": 3,
    "islandsShipped": 3,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
+  },
+  {
+   "character": "tariq",
+   "look": "elite-varsity",
+   "source": "delivery",
+   "px": 920,
+   "rmse": 2.14,
+   "holes": 0,
+   "spill": 0,
+   "edgeError": 2.2,
+   "islandsRef": 0,
+   "islandsShipped": 0,
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.46,
    "holes": 0,
@@ -468,11 +706,13 @@
    "edgeError": 2.57,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.77,
    "holes": 0,
@@ -480,11 +720,13 @@
    "edgeError": 2.5,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 3.35,
    "holes": 0,
@@ -492,11 +734,13 @@
    "edgeError": 3.54,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.88,
    "holes": 0,
@@ -504,11 +748,13 @@
    "edgeError": 2.87,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "headscarf-draped",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.6,
    "holes": 0,
@@ -516,11 +762,13 @@
    "edgeError": 2.68,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "headscarf-sport",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.56,
    "holes": 0,
@@ -528,11 +776,13 @@
    "edgeError": 2.71,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "headscarf-wrap",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.58,
    "holes": 0,
@@ -540,11 +790,13 @@
    "edgeError": 2.5,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.6,
    "holes": 0,
@@ -552,11 +804,13 @@
    "edgeError": 2.54,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amani",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.85,
    "holes": 0,
@@ -564,11 +818,13 @@
    "edgeError": 3.19,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amara",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.13,
    "holes": 0,
@@ -576,11 +832,13 @@
    "edgeError": 1.88,
    "islandsRef": 6,
    "islandsShipped": 6,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amara",
    "look": "braids-denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.65,
    "holes": 0,
@@ -588,11 +846,13 @@
    "edgeError": 2.32,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amara",
    "look": "bun-cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.58,
    "holes": 0,
@@ -600,11 +860,13 @@
    "edgeError": 2.58,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amara",
    "look": "puff-hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.99,
    "holes": 0,
@@ -612,11 +874,13 @@
    "edgeError": 2.25,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "amara",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.76,
    "holes": 0,
@@ -624,11 +888,13 @@
    "edgeError": 2.39,
    "islandsRef": 5,
    "islandsShipped": 5,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.92,
    "holes": 0,
@@ -636,11 +902,13 @@
    "edgeError": 2.33,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.47,
    "holes": 0,
@@ -648,11 +916,13 @@
    "edgeError": 2.08,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.61,
    "holes": 0,
@@ -660,11 +930,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.17,
    "holes": 0,
@@ -672,11 +944,13 @@
    "edgeError": 2.19,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "hair-afro",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.83,
    "holes": 0,
@@ -684,11 +958,13 @@
    "edgeError": 1.83,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "hair-cornrows",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.76,
    "holes": 0,
@@ -696,11 +972,13 @@
    "edgeError": 2.12,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "hair-fade",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.86,
    "holes": 0,
@@ -708,11 +986,13 @@
    "edgeError": 2,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.86,
    "holes": 0,
@@ -720,11 +1000,13 @@
    "edgeError": 1.95,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "ari",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.93,
    "holes": 0,
@@ -732,11 +1014,13 @@
    "edgeError": 2.01,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.03,
    "holes": 0,
@@ -744,11 +1028,13 @@
    "edgeError": 1.83,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.53,
    "holes": 0,
@@ -756,11 +1042,13 @@
    "edgeError": 2.02,
    "islandsRef": 3,
    "islandsShipped": 3,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 3.12,
    "holes": 0,
@@ -768,11 +1056,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.56,
    "holes": 0,
@@ -780,11 +1070,13 @@
    "edgeError": 1.57,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "hair-bob",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.47,
    "holes": 0,
@@ -792,11 +1084,13 @@
    "edgeError": 1.79,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "hair-bun",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.38,
    "holes": 0,
@@ -804,11 +1098,13 @@
    "edgeError": 0.86,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "hair-wavylong",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.44,
    "holes": 0,
@@ -816,11 +1112,13 @@
    "edgeError": 1.87,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.51,
    "holes": 0,
@@ -828,11 +1126,13 @@
    "edgeError": 1.74,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "dina",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.29,
    "holes": 0,
@@ -840,11 +1140,13 @@
    "edgeError": 1.85,
    "islandsRef": 2,
    "islandsShipped": 2,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.83,
    "holes": 0,
@@ -852,11 +1154,13 @@
    "edgeError": 2.56,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.35,
    "holes": 0,
@@ -864,11 +1168,13 @@
    "edgeError": 2.97,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.6,
    "holes": 0,
@@ -876,11 +1182,13 @@
    "edgeError": 2.91,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.17,
    "holes": 0,
@@ -888,11 +1196,13 @@
    "edgeError": 2.57,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "headscarf-draped",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.97,
    "holes": 0,
@@ -900,11 +1210,13 @@
    "edgeError": 2.66,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "headscarf-sport",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.88,
    "holes": 0,
@@ -912,11 +1224,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.94,
    "holes": 0,
@@ -924,11 +1238,13 @@
    "edgeError": 2.7,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "habiba2",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.89,
    "holes": 0,
@@ -936,11 +1252,13 @@
    "edgeError": 2.42,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.5,
    "holes": 0,
@@ -948,11 +1266,13 @@
    "edgeError": 2.55,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.77,
    "holes": 0,
@@ -960,11 +1280,13 @@
    "edgeError": 2.87,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.24,
    "holes": 0,
@@ -972,11 +1294,13 @@
    "edgeError": 2.37,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "hair-crop",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.9,
    "holes": 0,
@@ -984,11 +1308,13 @@
    "edgeError": 2.11,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "hair-fade",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.76,
    "holes": 0,
@@ -996,11 +1322,13 @@
    "edgeError": 2.05,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.08,
    "holes": 0,
@@ -1008,11 +1336,13 @@
    "edgeError": 2.27,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "hassan",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.84,
    "holes": 0,
@@ -1020,11 +1350,13 @@
    "edgeError": 2.14,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "kofi",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.45,
    "holes": 0,
@@ -1032,11 +1364,13 @@
    "edgeError": 2.23,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "kofi",
    "look": "afro-sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.25,
    "holes": 0,
@@ -1044,11 +1378,13 @@
    "edgeError": 1.99,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "kofi",
    "look": "braids-hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.11,
    "holes": 0,
@@ -1056,11 +1392,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "kofi",
    "look": "fade-denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.43,
    "holes": 0,
@@ -1068,11 +1406,13 @@
    "edgeError": 2.17,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "kofi",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.95,
    "holes": 0,
@@ -1080,11 +1420,13 @@
    "edgeError": 2.8,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.78,
    "holes": 0,
@@ -1092,11 +1434,13 @@
    "edgeError": 2.18,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.44,
    "holes": 0,
@@ -1104,11 +1448,13 @@
    "edgeError": 2.11,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.75,
    "holes": 0,
@@ -1116,11 +1462,13 @@
    "edgeError": 2.48,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.25,
    "holes": 0,
@@ -1128,11 +1476,13 @@
    "edgeError": 2.41,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "hair-crop",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.01,
    "holes": 0,
@@ -1140,11 +1490,13 @@
    "edgeError": 2.4,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "hair-fade",
+   "source": "ledger",
    "px": 920,
    "rmse": 2,
    "holes": 0,
@@ -1152,11 +1504,13 @@
    "edgeError": 2.53,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "hair-sidepart",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.08,
    "holes": 0,
@@ -1164,11 +1518,13 @@
    "edgeError": 2.28,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.13,
    "holes": 0,
@@ -1176,11 +1532,13 @@
    "edgeError": 2.15,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "malek",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.06,
    "holes": 0,
@@ -1188,11 +1546,13 @@
    "edgeError": 2.2,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "nour2",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.53,
    "holes": 0,
@@ -1200,11 +1560,13 @@
    "edgeError": 1.77,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "nour2",
    "look": "braids-cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.22,
    "holes": 0,
@@ -1212,11 +1574,13 @@
    "edgeError": 2.19,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "nour2",
    "look": "bun-sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.12,
    "holes": 0,
@@ -1224,11 +1588,13 @@
    "edgeError": 2.02,
    "islandsRef": 1,
    "islandsShipped": 1,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "nour2",
    "look": "ponytail-hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.97,
    "holes": 0,
@@ -1236,11 +1602,13 @@
    "edgeError": 2.36,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "nour2",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.94,
    "holes": 0,
@@ -1248,11 +1616,13 @@
    "edgeError": 2.09,
    "islandsRef": 3,
    "islandsShipped": 3,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rami",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.36,
    "holes": 0,
@@ -1260,11 +1630,13 @@
    "edgeError": 2.1,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rami",
    "look": "crop-sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.31,
    "holes": 0,
@@ -1272,11 +1644,13 @@
    "edgeError": 2.15,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rami",
    "look": "fade-hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.03,
    "holes": 0,
@@ -1284,11 +1658,13 @@
    "edgeError": 1.99,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rami",
    "look": "locs-denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.59,
    "holes": 0,
@@ -1296,11 +1672,13 @@
    "edgeError": 2.15,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rami",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.7,
    "holes": 0,
@@ -1308,11 +1686,13 @@
    "edgeError": 3,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.06,
    "holes": 0,
@@ -1320,11 +1700,13 @@
    "edgeError": 2.42,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.39,
    "holes": 0,
@@ -1332,11 +1714,13 @@
    "edgeError": 2.35,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.28,
    "holes": 0,
@@ -1344,11 +1728,13 @@
    "edgeError": 2.14,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "headscarf-draped",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.05,
    "holes": 0,
@@ -1356,11 +1742,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "headscarf-sport",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.02,
    "holes": 0,
@@ -1368,11 +1756,13 @@
    "edgeError": 2.36,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "headscarf-wrap",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.98,
    "holes": 0,
@@ -1380,23 +1770,28 @@
    "edgeError": 2.32,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "reward-medal",
+   "source": "ledger",
+   "note": "reference gold neutralised to silver by silver.mjs, as shipped",
    "px": 920,
-   "rmse": 6.63,
+   "rmse": 3.59,
    "holes": 0,
    "spill": 0,
-   "edgeError": 2.34,
+   "edgeError": 2.38,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "rana",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.99,
    "holes": 0,
@@ -1404,11 +1799,13 @@
    "edgeError": 2.14,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.05,
    "holes": 0,
@@ -1416,11 +1813,13 @@
    "edgeError": 2.56,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.38,
    "holes": 0,
@@ -1428,11 +1827,13 @@
    "edgeError": 2.61,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.78,
    "holes": 0,
@@ -1440,11 +1841,13 @@
    "edgeError": 2.79,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.59,
    "holes": 0,
@@ -1452,11 +1855,13 @@
    "edgeError": 2.56,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "headscarf-draped",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.34,
    "holes": 0,
@@ -1464,11 +1869,13 @@
    "edgeError": 2.65,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "headscarf-wrap",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.37,
    "holes": 0,
@@ -1476,11 +1883,13 @@
    "edgeError": 2.51,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.51,
    "holes": 0,
@@ -1488,11 +1897,13 @@
    "edgeError": 2.71,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "salwa",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.14,
    "holes": 0,
@@ -1500,11 +1911,13 @@
    "edgeError": 2.7,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.92,
    "holes": 0,
@@ -1512,11 +1925,13 @@
    "edgeError": 2.26,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.64,
    "holes": 0,
@@ -1524,11 +1939,13 @@
    "edgeError": 2.64,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.23,
    "holes": 0,
@@ -1536,11 +1953,13 @@
    "edgeError": 2.43,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "headscarf-sport",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.14,
    "holes": 0,
@@ -1548,11 +1967,13 @@
    "edgeError": 2.36,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "headscarf-wrap",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.17,
    "holes": 0,
@@ -1560,11 +1981,13 @@
    "edgeError": 2.33,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.2,
    "holes": 0,
@@ -1572,11 +1995,13 @@
    "edgeError": 2.27,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "sara",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.1,
    "holes": 0,
@@ -1584,11 +2009,13 @@
    "edgeError": 2.26,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.09,
    "holes": 0,
@@ -1596,11 +2023,13 @@
    "edgeError": 2.04,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.6,
    "holes": 0,
@@ -1608,11 +2037,13 @@
    "edgeError": 2.02,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.98,
    "holes": 0,
@@ -1620,11 +2051,13 @@
    "edgeError": 2.89,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.52,
    "holes": 0,
@@ -1632,11 +2065,13 @@
    "edgeError": 2.4,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "hair-cornrows",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.23,
    "holes": 0,
@@ -1644,11 +2079,13 @@
    "edgeError": 2.46,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "hair-fade",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.43,
    "holes": 0,
@@ -1656,11 +2093,13 @@
    "edgeError": 2.52,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.26,
    "holes": 0,
@@ -1668,11 +2107,13 @@
    "edgeError": 2.27,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "tobi",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.2,
    "holes": 0,
@@ -1680,11 +2121,13 @@
    "edgeError": 2.08,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "youssef",
    "look": "accessories",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.92,
    "holes": 0,
@@ -1692,11 +2135,13 @@
    "edgeError": 2.27,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "youssef",
    "look": "crop-hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.94,
    "holes": 0,
@@ -1704,11 +2149,13 @@
    "edgeError": 2.19,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "youssef",
    "look": "locs-denim",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.66,
    "holes": 0,
@@ -1716,11 +2163,13 @@
    "edgeError": 2.39,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "youssef",
    "look": "sidepart-sweater",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.07,
    "holes": 0,
@@ -1728,11 +2177,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "youssef",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.71,
    "holes": 0,
@@ -1740,11 +2191,13 @@
    "edgeError": 2.85,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.99,
    "holes": 0,
@@ -1752,11 +2205,13 @@
    "edgeError": 2.47,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.44,
    "holes": 0,
@@ -1764,11 +2219,13 @@
    "edgeError": 2.59,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.59,
    "holes": 0,
@@ -1776,11 +2233,13 @@
    "edgeError": 2.66,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.27,
    "holes": 0,
@@ -1788,11 +2247,13 @@
    "edgeError": 2.36,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "hair-afro",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.21,
    "holes": 0,
@@ -1800,11 +2261,13 @@
    "edgeError": 2.26,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "hair-bun",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.14,
    "holes": 0,
@@ -1812,11 +2275,13 @@
    "edgeError": 2.35,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.13,
    "holes": 0,
@@ -1824,11 +2289,13 @@
    "edgeError": 2.34,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zahra",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 2,
    "holes": 0,
@@ -1836,11 +2303,13 @@
    "edgeError": 2.29,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "blazer",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.76,
    "holes": 0,
@@ -1848,11 +2317,13 @@
    "edgeError": 2.13,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "cardigan",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.19,
    "holes": 0,
@@ -1860,11 +2331,13 @@
    "edgeError": 2.18,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "reward-coat",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.36,
    "holes": 0,
@@ -1872,11 +2345,13 @@
    "edgeError": 2.6,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "reward-varsity",
+   "source": "ledger",
    "px": 920,
    "rmse": 2.1,
    "holes": 0,
@@ -1884,11 +2359,13 @@
    "edgeError": 2,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "hair-crop",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.7,
    "holes": 0,
@@ -1896,11 +2373,13 @@
    "edgeError": 2.13,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "hair-fade",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.66,
    "holes": 0,
@@ -1908,11 +2387,13 @@
    "edgeError": 2.2,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "reward-medal",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.79,
    "holes": 0,
@@ -1920,11 +2401,13 @@
    "edgeError": 2.03,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   },
   {
    "character": "zein",
    "look": "hoodie",
+   "source": "ledger",
    "px": 920,
    "rmse": 1.83,
    "holes": 0,
@@ -1932,7 +2415,8 @@
    "edgeError": 2.12,
    "islandsRef": 0,
    "islandsShipped": 0,
-   "sourcePx": 1254
+   "sourcePx": 1254,
+   "status": "passed"
   }
  ]
 }
