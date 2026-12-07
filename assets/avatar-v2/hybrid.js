@@ -19,7 +19,8 @@
 
   // Catalogue fields a look can depict, with how strongly a mismatch counts
   // when a saved look has no exact picture (nearest look, never silent in the studio).
-  const WEIGHT = { hair: 4, top: 4, back: 3, neck: 2, glasses: 1, earrings: 1, topColor: 1 };
+  // Hairstyle outweighs outfit when a saved or randomised combination has no picture: the nearest look keeps the hairstyle the student chose (an Afro never turns into braids or a crop because an outfit is missing).
+  const WEIGHT = { hair: 5, top: 4, back: 3, neck: 2, glasses: 1, earrings: 1, topColor: 1 };
   const FIELDS = Object.keys(WEIGHT);
   WEIGHT.headwear = 3;
   // A hat/headscarf is a matched field only for characters where some complete picture draws a different one (headscarf styles).
@@ -197,5 +198,9 @@
   }
   const files = () => Object.values(manifest.characters).flatMap((def) => def.looks.flatMap((look) => [look.image, look.thumb, look.portrait, ...Object.values(look.materials || {}).flatMap((m) => Object.values(m.patches).flatMap((v) => [v.image, v.thumb, v.portrait]))].filter(Boolean)).concat(Object.values(def.additive || {}).flatMap((m) => Object.values(m).flatMap((layer) => (typeof layer === "string" ? [layer] : [layer.image, layer.thumb])))));
 
-  root.AcademicArenaHybrid = Object.freeze({ has, resolve, layers, draw, fit, adjust, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
+  // Display name of a catalogue value for THIS character where its illustrations show something the shared name would misdescribe
+  // (the stored identifier never changes). Returns null when the catalogue name is accurate.
+  const label = (character, field, value) => manifest.characters[character]?.labels?.[field]?.[value] ?? null;
+
+  root.AcademicArenaHybrid = Object.freeze({ label, has, resolve, layers, draw, fit, adjust, partner, patch, looks, drawn: drawnField, colours, files, fields: FIELDS, sameFields });
 })(typeof window !== "undefined" ? window : globalThis);

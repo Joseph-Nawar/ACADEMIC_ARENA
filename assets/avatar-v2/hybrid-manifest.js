@@ -10,10 +10,16 @@ globalThis.AcademicArenaHybridManifest = {
     "topColor": "c06",
     "back": "backpack"
    },
+   "labels": {
+    "hair": {
+     "cornrows": "Cornrows into a long braided ponytail",
+     "braids": "Loose box braids"
+    }
+   },
    "looks": [
     {
      "id": "native",
-     "label": "Long braids · Hoodie",
+     "label": "Braided ponytail · Hoodie",
      "set": {},
      "image": "avatar-v2/illustrated/ines/looks/native.webp",
      "thumb": "avatar-v2/illustrated/ines/looks/native.t.webp",
@@ -22,7 +28,7 @@ globalThis.AcademicArenaHybridManifest = {
     },
     {
      "id": "hair-braids",
-     "label": "Box braids · Hoodie",
+     "label": "Loose box braids · Hoodie",
      "set": {
       "hair": "braids"
      },
@@ -55,7 +61,7 @@ globalThis.AcademicArenaHybridManifest = {
     },
     {
      "id": "top-blazer",
-     "label": "Long braids · Blazer",
+     "label": "Braided ponytail · Blazer",
      "set": {
       "top": "blazer",
       "topColor": "c13"
@@ -99,7 +105,7 @@ globalThis.AcademicArenaHybridManifest = {
     },
     {
      "id": "top-cardigan",
-     "label": "Long braids · Cardigan",
+     "label": "Braided ponytail · Cardigan",
      "set": {
       "top": "cardigan"
      },
@@ -110,7 +116,7 @@ globalThis.AcademicArenaHybridManifest = {
     },
     {
      "id": "top-sage",
-     "label": "Long braids · Sage hoodie",
+     "label": "Braided ponytail · Sage hoodie",
      "set": {
       "topColor": "c09"
      },
@@ -1470,6 +1476,11 @@ globalThis.AcademicArenaHybridManifest = {
     "mobility": "crutches",
     "earrings": "hoops",
     "back": "backpack"
+   },
+   "labels": {
+    "hair": {
+     "bald": "Close-cropped hair"
+    }
    },
    "additive": {
     "neck": {}

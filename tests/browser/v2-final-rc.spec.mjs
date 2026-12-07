@@ -118,6 +118,18 @@ export async function runFinalRcTests(browser, baseUrl, root) {
     assert.deepEqual(restored, saved, "colours and look are restored after a reload");
     assert.ok(restored.includes(gPatch) && restored.some((s) => /\.s-c\d+/u.test(s)), "both the outfit and the headscarf colour survive the reload");
 
+    // 2b. Display names describe the pictures (stored identifiers are unchanged): Ari's cropped hair is not offered as "Bald".
+    {
+      const second = await start(browser, baseUrl);
+      await choose(second.page, "ari");
+      await open(second.page, "hair");
+      const names = await second.page.locator("#v2-options button").evaluateAll((n) => n.map((x) => `${x.getAttribute("aria-label") || ""} ${x.textContent}`));
+      assert.ok(names.some((name) => /Close-cropped hair/u.test(name)), `Ari's hair is shown as close-cropped: ${names.join(" | ")}`);
+      assert.ok(!names.some((name) => /\bBald\b/u.test(name)), "Ari's cropped hair is never labelled Bald");
+      assert.deepEqual(second.errors, [], "no page errors on Ari's hair options");
+      await second.context.close();
+    }
+
     // 3. Same appearance on every surface of the shared renderer.
     const surfaces = await page.evaluate(async () => {
       const key = Object.keys(localStorage).find((k) => { try { return JSON.parse(localStorage.getItem(k))?.character === "habiba2"; } catch { return false; } });

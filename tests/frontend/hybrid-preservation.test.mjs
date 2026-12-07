@@ -107,3 +107,33 @@ test("authored Podium/Elite overlays are objects with image and thumb files that
   }
   assert.ok(n >= 18, `${n} overlay files`);
 });
+
+test("display labels describe the pictures: Ari's cropped hair and Ines's two braid styles, with stored identifiers unchanged", () => {
+  assert.equal(M.characters.ari.native.hair, "bald", "identifier kept for saved appearances");
+  assert.equal(H.label("ari", "hair", "bald"), "Close-cropped hair");
+  assert.equal(H.label("ines", "hair", "cornrows"), "Cornrows into a long braided ponytail");
+  assert.equal(H.label("ines", "hair", "braids"), "Loose box braids");
+  assert.equal(H.label("omar", "hair", "bald"), null, "other characters keep the catalogue name");
+  const names = M.characters.ines.looks.map((look) => look.label);
+  assert.equal(new Set(names).size, names.length, "no two Ines looks share a label");
+  assert.ok(!names.some((name) => /^Long braids/.test(name)), "the ponytail look is no longer called Long braids");
+});
+
+test("a saved or randomised combination that has no picture keeps the chosen hairstyle (Afro never becomes braids or a crop)", () => {
+  let cases = 0; const bad = [];
+  for (const [ch, def] of Object.entries(M.characters)) for (const look of def.looks) {
+    if (look.reward) continue;
+    const start = base(ch, H.patch(ch, look.id));
+    if (!fieldsFor(def).includes("hair")) continue;
+    for (const top of C.fields.top.values) {
+      const r = H.resolve({ ...start, top });
+      if (!r) continue;
+      cases += 1;
+      const drawn = { ...def.native, ...r.look.set, ...(H.patch(ch, r.look.id) || {}) }.hair;
+      if (drawn !== start.hair) bad.push(`${ch}/${look.id} hair ${start.hair} + top ${top} -> ${r.look.id} draws ${drawn}`);
+    }
+  }
+  assert.ok(cases > 500, `${cases} cases`);
+  assert.deepEqual(bad, []);
+});
+function fieldsFor(def) { return Object.keys({ ...def.native, ...Object.assign({}, ...def.looks.map((l) => l.set)) }); }

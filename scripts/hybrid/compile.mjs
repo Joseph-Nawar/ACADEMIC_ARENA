@@ -93,7 +93,7 @@ for (const [key, def] of Object.entries(spec.characters)) {
   }
   // Authored overlays (medal, pin) ship in two profiles (920 px and 320 px thumb); the resolver draws the one its surface needs.
   const additive = def.additive ? { neck: Object.fromEntries(Object.entries(def.additive.neck || {}).map(([value, file]) => { const thumb = file.replace(/\.webp$/u, ".t.webp"); if (!existsSync(path.join(root, "assets", file)) || !existsSync(path.join(root, "assets", thumb))) throw new Error(`missing overlay ${file}`); return [value, { image: file, thumb }]; })) } : null;
-  out.characters[key] = { native: def.native, ...(additive ? { additive } : {}), looks };
+  out.characters[key] = { native: def.native, ...(def.labels ? { labels: def.labels } : {}), ...(additive ? { additive } : {}), looks };
 }
 // Post-derivation corrections of specific pictures (idempotent): Podium medals are silver.
 await import("./silver-fix.mjs");

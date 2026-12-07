@@ -3,6 +3,7 @@
  "sourceRoot": "/Users/nawar/Downloads/ACADEMIC_ARENA/.worktrees/roster-intake/art-intake/roster-171/registered",
  "characters": {
   "ines": {
+   "labels": { "hair": { "cornrows": "Cornrows into a long braided ponytail", "braids": "Loose box braids" } },
    "native": {
     "hair": "cornrows",
     "top": "hoodie",
@@ -12,13 +13,13 @@
    "looks": [
     {
      "id": "native",
-     "label": "Long braids \u00b7 Hoodie",
+     "label": "Braided ponytail \u00b7 Hoodie",
      "set": {},
      "image": "native"
     },
     {
      "id": "hair-braids",
-     "label": "Box braids \u00b7 Hoodie",
+     "label": "Loose box braids \u00b7 Hoodie",
      "set": {
       "hair": "braids"
      },
@@ -42,7 +43,7 @@
     },
     {
      "id": "top-blazer",
-     "label": "Long braids \u00b7 Blazer",
+     "label": "Braided ponytail \u00b7 Blazer",
      "set": {
       "top": "blazer"
      },
@@ -50,7 +51,7 @@
     },
     {
      "id": "top-cardigan",
-     "label": "Long braids \u00b7 Cardigan",
+     "label": "Braided ponytail \u00b7 Cardigan",
      "set": {
       "top": "cardigan"
      },
@@ -58,7 +59,7 @@
     },
     {
      "id": "top-sage",
-     "label": "Long braids \u00b7 Sage hoodie",
+     "label": "Braided ponytail \u00b7 Sage hoodie",
      "set": {
       "topColor": "c09"
      },
@@ -713,6 +714,7 @@
    ]
   },
   "ari": {
+   "labels": { "hair": { "bald": "Close-cropped hair" } },
    "native": {
     "hair": "bald",
     "hairColor": "h01",

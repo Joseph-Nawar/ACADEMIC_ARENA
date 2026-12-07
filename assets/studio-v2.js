@@ -154,7 +154,7 @@
     const O = C.options;
     const P = C.palettes;
     const tables = { face: O.faceShapes, build: O.builds, eyes: O.eyeShapes, brows: O.brows, nose: O.noses, mouth: O.mouths, facialHair: O.facialHair, blush: O.blush, liner: O.liner };
-    if (field === "hair") return O.hairstyles[value].label;
+    if (field === "hair") return (illustratedMode() && window.AcademicArenaHybrid?.label(draft.character, "hair", value)) || O.hairstyles[value].label;
     if (tables[field]) return tables[field][value];
     if (field === "skin") return `Skin tone ${Number(value.slice(1))} of 12`;
     if (field === "hairColor") return P.hairColors[value][0];
