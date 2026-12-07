@@ -2,6 +2,18 @@
 
 Keep short. Newest first.
 
+## 2026-12-07 — Character Studio V1 accepted and FROZEN (local tag `checkpoint/character-studio-v1`)
+
+- **Owner decision:** the current studio is Character Studio V1. No further cosmetic, architectural or interface changes
+  until the owner reopens it.
+- **Checkpoint:** `docs/operations/character-studio-v1-checkpoint.md` (inventory, tests, provenance, migrations,
+  compatibility, rollback). Re-run at the checkpoint: `npm test` 182/182, `check:security` pass.
+- **V2 backlog and lessons:** `docs/design/character-studio-v2-backlog.md` (deferred, not V1 requirements).
+- **Staging readiness (not executed):** `docs/operations/character-studio-v1-staging.md`. Prerequisites P1–P9 are open:
+  artwork and provenance approval, reward policy, read-only migration-ledger check, `art-intake/` backup, branch
+  strategy, updating the staging acceptance script.
+- **Demo:** `http://127.0.0.1:8789/`. Arena Pass frozen, procedural art hidden. Nothing pushed, merged, deployed or migrated.
+
 ## 2026-12-07 — Medal / masking / selection-integrity correction (branch `art/hybrid-pilot`, local)
 
 - **Report:** `docs/design/medal-quality-correction-2026-12-07.md`; evidence `docs/design/evidence/medal-audit-2026-12-06/`.
