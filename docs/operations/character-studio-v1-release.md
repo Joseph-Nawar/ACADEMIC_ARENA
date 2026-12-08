@@ -8,9 +8,9 @@ explicit approval at the time it is run.
 
 | Item | Value |
 |---|---|
-| PR | __PR__ |
+| PR | `release/character-studio-v1` → `main` (open, **not merged**) |
 | Release branch | `release/character-studio-v1` |
-| Deployed and tested commit | __COMMIT__ (tree __TREE__) |
+| Deployed and tested commit | `ca25abd` (tree `dcbe35c143da799a2ec0235a3266bd4fba270543`). Later branch commits change acceptance tooling and documents only |
 | Checkpoint tag (unchanged) | `checkpoint/character-studio-v1` → `c526f1e` |
 | Base | `origin/main` `04bd5b7` (Release A), contained, 0 behind |
 | Migrations | `202611270001_release_b_character_v2_and_rewards.sql` (sha256 `88b5ba1c…023189d`), then `202611280001_character_library_3d.sql` (sha256 `3231aa5a…9628a69`) |
@@ -19,7 +19,38 @@ explicit approval at the time it is run.
 
 ## 2. Staging result (2026-12-08)
 
-__STAGING__
+Staging deployment `2cccde1c-8274-47c5-88ab-552765ae8290` (commit `ca25abd`;
+previous `4d01ab14…`). Migrations `202611270001` and `202611280001` applied after an
+encrypted backup (18 migrations). Switches `character_studio_v2` and `cosmetic_rewards`
+are **off** after testing.
+
+**Acceptance (`b3-staging-acceptance.mjs`, 22 checks): not a complete pass.** The
+21:05 UTC run (script `b1b555d`, all against `ca25abd`) passed 20 of 22: checks
+0 (×2) and 1–16, `mobile` and `assets`. It stopped at check 17 on a network connect
+timeout to pages.dev, and its cleanup then failed on a Management API timeout.
+Cleanup was completed separately with the same statements: 4 fixtures suspended
+and banned, 0 MFA factors, 0 sessions, 0 live publications, 0 public wins.
+
+| Check | Status | Evidence |
+|---|---|---|
+| 17 (every look, patch and classic file served as an image) | **Passed**, targeted rerun | 1,122 look and patch files plus 48 classic files: HTTP 200 image, 0 bad. The Comic file is not an image |
+| 18 (data minimisation, staff routes) | **Partly verified** | Signed out: staff routes and `/api/me/character` return 401. The public boards, feed and features have no forbidden fields, but the boards were withdrawn when scanned. **Unverified on hosted:** a student gets 403 on staff routes (covered by the local live test), and the field scan on populated boards |
+
+Smallest remaining verification: one student sign-in on staging (it does not use
+the staff limiter). Check `/api/staff/rewards` and the links route return 403,
+then suspend the fixture again. Fixing the network failure did not change the
+runtime or any security control.
+
+**Failure classes seen across runs (none is an application defect):**
+- test-script defects: timing, podium DOM order, manifest path prefix,
+  backpack assumption;
+- fixture contamination from earlier runs: earlier looks, entitlements,
+  same-year replacement, the 7-day Campus Wins limit;
+- the staff limiter working as designed (429);
+- network timeouts.
+
+**Known application limitation:** after a global provider logout, the student's
+existing BFF session returns 503 instead of 401 until they sign in again.
 
 ## 3. Production state before release (read-only, 2026-12-08)
 

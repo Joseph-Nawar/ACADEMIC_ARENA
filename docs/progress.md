@@ -2,6 +2,15 @@
 
 Keep short. Newest first.
 
+## 2026-12-08 — Release B + Character Studio V1: staging done, production gate
+
+- **Owner-approved correction:** Comic Original retired. Stored `ink` is kept and drawn as 3D; Comic files are never shipped.
+- **Staging:** deployment `2cccde1c` (`ca25abd`), both migrations applied after a backup, switches off afterwards. Acceptance
+  20/22 in one run, check 17 passed on a targeted rerun, check 18 partly verified (`character-studio-v1-release.md` §2).
+- **Production untouched.** Rollout and rollback: `character-studio-v1-release.md` §4–§6. The PR is open and not merged.
+- **Open:** the JOSEPH drive copy of the backups; the production backup; the university approvals (§6); provenance L1–L8.
+  The repository is public, which is the owner's call.
+
 ## 2026-12-07 — V1 release preparation (administrative; studio still frozen)
 
 - **Art backup:** `~/AcademicArena-Backups/art-intake-2026-12-07/` (2.1 GB): 4 local `art-intake` copies, supplier ZIPs,

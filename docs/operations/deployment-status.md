@@ -1,4 +1,17 @@
-# Deployment status — 18 November 2026 (V1.2 student-account foundation)
+# Deployment status
+
+## 8 December 2026 — Release B + Character Studio V1 on staging only
+
+| Item | Staging | Production |
+|---|---|---|
+| Deployment | `2cccde1c-8274-47c5-88ab-552765ae8290` (commit `ca25abd`); previous `4d01ab14…` (`0a77fd1`) | **Unchanged:** `90bc8e06…` (`04bd5b7`, Release A); rollback target `1ed7a480…` |
+| Migrations | 18, latest `202611280001` (both new migrations applied 2026-12-08 after an encrypted backup) | 16, latest `202611230001`; **the two new migrations are not applied** |
+| `character_studio_v2`, `cosmetic_rewards` | off (turned on only during the acceptance run, then off again) | do not exist yet |
+| Acceptance | 20/22 in one run on `ca25abd`; check 17 passed in a targeted rerun; check 18 partly verified (`character-studio-v1-release.md` §2) | not run (owner gate: `character-studio-v1-release.md` §4) |
+
+Older entries follow.
+
+## 18 November 2026 — V1.2 student-account foundation
 
 ## URLs
 
