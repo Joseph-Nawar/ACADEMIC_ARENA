@@ -335,8 +335,9 @@ export async function runPublicCharacterBrowserTests(browser, baseUrl, root) {
   const podium = { avatar: "tariq", style: "ink", tone: "coral", badge: "⚡" };
   for (const [label, viewport] of [["desktop", { width: 1280, height: 900 }], ["mobile", { width: 390, height: 844 }]]) {
     const board = await signedOutBoard(browser, baseUrl, root, viewport, label, podium);
-    assert.equal(board.firstSrc, "assets/characters/tariq-ink.png", `${label}: the podium keeps the saved Comic style`);
-    assert.deepEqual([board.firstArt, board.firstTone, board.firstStyle, board.firstSticker], ["personal", "coral", "ink", "⚡"]);
+    // Comic Original is retired: a saved "ink" look keeps its character, backdrop and sticker, drawn with the 3D art.
+    assert.equal(board.firstSrc, "assets/characters/tariq-3d.png", `${label}: the saved Comic look falls back to the same character in 3D`);
+    assert.deepEqual([board.firstArt, board.firstTone, board.firstStyle, board.firstSticker], ["personal", "coral", "cartoon3d", "⚡"]);
     assert.equal(board.firstBackdrop, "rgb(239, 111, 86)", `${label}: the coral backdrop is drawn behind the podium character`);
     assert.match(board.secondSrc, /-3d\.png$/u, "reviewed defaults stay 3D");
     assert.deepEqual([board.secondTone, board.secondSticker], [null, null], "defaults carry no student backdrop or sticker");

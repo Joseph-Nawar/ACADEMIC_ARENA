@@ -66,9 +66,9 @@ export async function runDemoBrowserTests(browser, baseUrl, root) {
   await page.locator('button[data-style="cartoon3d"]').click();
   assert.match(await page.locator("#studio-art").getAttribute("src"), /amara-3d\.png$/);
   await page.waitForFunction(() => document.getElementById("studio-art").naturalWidth > 0);
-  await page.locator('button[data-style="ink"]').click();
-  assert.match(await page.locator("#studio-art").getAttribute("src"), /amara-ink\.png$/);
-  await page.waitForFunction(() => document.getElementById("studio-art").naturalWidth > 0);
+  // Comic Original is retired (2026-12-08): only 3D Cartoon is offered.
+  assert.deepEqual(await page.locator("#style-options .style-option").evaluateAll((buttons) => buttons.map((b) => b.dataset.style)), ["cartoon3d"]);
+  assert.equal(await page.locator('button[data-style="ink"]').count(), 0, "Comic Original is not offered");
   await page.locator('button[data-tone="coral"]').click();
   await page.locator('button[data-badge="★"]').click();
   await page.locator("#save-character").click();
