@@ -31,3 +31,5 @@ data/*
 .hybrid-audit/
 # Supplied reward artwork (scripts/hybrid/requests.json); sources stay out of the repository
 art-intake/deliveries/
+# A worktree may symlink node_modules to the main checkout; never commit it
+/node_modules
