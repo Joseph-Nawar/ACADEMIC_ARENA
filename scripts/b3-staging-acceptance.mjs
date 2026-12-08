@@ -136,8 +136,17 @@ try {
   }
   await sql(`update app_private.accounts set status = 'active', force_password_change = false, credential_update_pending = false
     where id in (${rows.map((row) => lit(row.account_id)).join(",")})`);
-  // Fictional fixtures only (checked above): return any custom look an earlier run saved to the
-  // Classic baseline. Classic looks and leaderboard consent are not touched.
+  // Fictional fixtures only (checked above). An earlier run's grants would make this run's correction
+  // (step 13) find the student still owning the Champion collection, so they are revoked the sanctioned
+  // way, as granted in error by a test run, with an append-only audit event for each.
+  const studentIds = rows.filter((row) => row.username !== FIXTURES.admin).map((row) => lit(row.account_id)).join(",");
+  await sql(`with revoked as (
+      update app_private.cosmetic_entitlements set revoked_at = now(), revoke_reason = 'granted_in_error'
+      where account_id in (${studentIds}) and revoked_at is null returning account_id, period_id, collection_key)
+    insert into app_private.reward_events (target_account_id, period_id, collection_key, event_kind, reason_code)
+    select account_id, period_id, collection_key, 'revoked', 'staging_acceptance_reset' from revoked`);
+  // Return any custom look an earlier run saved to the Classic baseline. Classic looks and leaderboard
+  // consent are not touched.
   await sql(`update public.student_avatar_configs set active_look = 'classic', v2_config = null, v2_updated_at = null,
     show_on_campus_wins = false where account_id in (${rows.filter((row) => row.username !== FIXTURES.admin).map((row) => lit(row.account_id)).join(",")})`);
   [originalSwitches] = await sql("select student_sign_in, avatar_personalization, welcome_dialog, character_studio_v2, cosmetic_rewards from app_private.student_feature_controls");
