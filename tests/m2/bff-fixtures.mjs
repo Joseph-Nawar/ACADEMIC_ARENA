@@ -51,6 +51,29 @@ export async function json(response) {
   return text ? JSON.parse(text) : null;
 }
 
+// Deletes a fictional Auth user after a test. CI's local Auth has dropped the
+// connection mid-DELETE (no response), so a dropped connection is retried; a
+// 404 is accepted only on a retry, where it means the first attempt deleted
+// the user. Any other status still fails the test.
+async function deleteTestIdentity(userId, message) {
+  const url = new URL(`/auth/v1/admin/users/${encodeURIComponent(userId)}`, local.supabaseUrl);
+  for (let attempt = 1; ; attempt += 1) {
+    let deleted;
+    try {
+      deleted = await fetchForTest("Local fictional identity cleanup", url, {
+        method: "DELETE",
+        headers: { apikey: local.serviceRoleKey, Authorization: `Bearer ${local.serviceRoleKey}` },
+      });
+    } catch (error) {
+      if (attempt >= 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 1000 * attempt));
+      continue;
+    }
+    assert.ok(deleted.ok || (attempt > 1 && deleted.status === 404), `${message} with HTTP ${deleted.status}`);
+    return;
+  }
+}
+
 function fetchForTest(label, input, init) {
   const request = { ...init, headers: new Headers(init?.headers) };
   request.headers.set("Connection", "close");
@@ -187,16 +210,7 @@ export async function cleanupProvisionedIdentity(context, username) {
   const rows = await json(lookup);
   const identity = Array.isArray(rows) ? rows[0] : rows;
   assert.ok(identity?.provider_user_id, "the fictional provisioned account has a provider user for cleanup");
-  context.after(async () => {
-    const deleted = await fetchForTest("Local fictional identity cleanup", new URL(`/auth/v1/admin/users/${encodeURIComponent(identity.provider_user_id)}`, local.supabaseUrl), {
-      method: "DELETE",
-      headers: {
-        apikey: local.serviceRoleKey,
-        Authorization: `Bearer ${local.serviceRoleKey}`,
-      },
-    });
-    assert.ok(deleted.ok, `local fictional provisioned identity cleanup failed with HTTP ${deleted.status}`);
-  });
+  context.after(() => deleteTestIdentity(identity.provider_user_id, "local fictional provisioned identity cleanup failed"));
   return identity;
 }
 
@@ -214,16 +228,7 @@ export async function createIdentity(context, label = "bff-fixture") {
   });
   assert.ok(adminResponse.ok, `local fictional identity creation failed with HTTP ${adminResponse.status}`);
   const user = await json(adminResponse);
-  context.after(async () => {
-    const deleted = await fetchForTest("Local fictional identity cleanup", new URL(`/auth/v1/admin/users/${encodeURIComponent(user.id)}`, local.supabaseUrl), {
-      method: "DELETE",
-      headers: {
-        apikey: local.serviceRoleKey,
-        Authorization: `Bearer ${local.serviceRoleKey}`,
-      },
-    });
-    assert.ok(deleted.ok, `local fictional identity cleanup failed with HTTP ${deleted.status}`);
-  });
+  context.after(() => deleteTestIdentity(user.id, "local fictional identity cleanup failed"));
 
   const username = `${label}.${crypto.randomUUID().slice(0, 8)}`;
   const accountId = crypto.randomUUID();
