@@ -14,9 +14,9 @@ const listFrom = (source, pattern) => {
 };
 
 const appIds = listFrom(read("assets/app.js"), /const characterIds = \[([^\]]+)\]/u);
-// 3D Cartoon first: characters whose Comic Original art is deferred ship the
-// two 3D files only, and the app shows their 3D art for the Comic family.
-const comicDeferred = new Set(listFrom(read("assets/app.js"), /const comicDeferred = new Set\(\[([^\]]+)\]/u));
+// Comic Original is retired (owner decision 2026-12-08, artwork-provenance.md §9):
+// its files stay in git for a possible later reinstatement, but the app never
+// draws them and the build never ships them (tests/frontend/build.test.mjs).
 const appLabels = [.../const characterLabels = \[([^\]]+)\]/u.exec(read("assets/app.js"))[1].matchAll(/"([^"]+)"/gu)].map((item) => item[1]);
 const browserIds = listFrom(read("assets/data-access.js"), /const CHARACTER_IDS = new Set\(\[([^\]]+)\]/u);
 const serverIds = listFrom(read("functions/lib/validation.js"), /export const CHARACTER_IDS = new Set\(\[([^\]]+)\]/u);
@@ -39,13 +39,8 @@ function jpegInfo(buffer) {
   throw new Error("no JPEG frame header");
 }
 
-// Delivery formats: [suffix, format, check, max KB]. Comic full figures are
-// rendered height-fitted, so existing art varies in size (317x495 to 668x829);
-// new art targets 640x840 (docs/design/avatar-artwork-spec.md).
+// Delivery formats: [suffix, format, check, max KB] (docs/design/avatar-artwork-spec.md).
 const FILES = [
-  ["-ink.png", pngInfo, (info) => info.alpha && info.height >= 480 && info.height <= 900 &&
-    info.width / info.height >= 0.6 && info.width / info.height <= 0.85, 800],
-  ["-face.png", pngInfo, (info) => info.alpha && info.width === 256 && info.height === 256, 150],
   ["-3d.png", pngInfo, (info) => info.alpha && info.width === 418 && info.height === 418, 400],
   ["-3d-face.jpg", jpegInfo, (info) => info.width === 180 && info.height === 180, 40],
 ];
@@ -93,10 +88,9 @@ test("the legacy CSV importer reuses the BFF allowlist instead of its own copy",
   assert.doesNotMatch(source, /"habiba2"/u);
 });
 
-test("every allowlisted character ships all four files in the delivery format", () => {
+test("every allowlisted character ships both 3D files in the delivery format", () => {
   for (const id of appIds) {
     for (const [suffix, parse, valid, maxKb] of FILES) {
-      if (comicDeferred.has(id) && (suffix === "-ink.png" || suffix === "-face.png")) continue;
       const path = new URL(`assets/characters/${id}${suffix}`, root);
       const buffer = readFileSync(path);
       const info = parse(buffer);
@@ -106,9 +100,15 @@ test("every allowlisted character ships all four files in the delivery format", 
   }
 });
 
-test("Comic deferral is explicit: only new characters, and never for the original nine", () => {
-  for (const id of comicDeferred) assert.ok(appIds.includes(id), `${id} is allowlisted`);
-  for (const id of ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"]) assert.ok(!comicDeferred.has(id), `${id} keeps its Comic art`);
+test("Comic retirement: the app draws every family with 3D art, offers only 3D, and keeps ink valid as data", () => {
+  const app = read("assets/app.js");
+  assert.match(app, /const familyFor = \(\) => "cartoon3d";/u, "every stored family is drawn as 3D Cartoon");
+  assert.match(app, /const styles = \{ cartoon3d: "3D CARTOON" \};/u, "only 3D Cartoon is offered for new choices");
+  assert.match(app, /DEFAULT_CHOICES = Object\.freeze\(\{[^}]*style: "cartoon3d"/u, "new students default to 3D Cartoon");
+  assert.doesNotMatch(app + read("index.html"), /-ink\.png|characters\/[a-z0-9]+-face\.png/u, "no Comic file is referenced");
+  // Stored "ink" choices stay valid everywhere they are checked, so no saved look is rejected or rewritten.
+  assert.match(read("assets/data-access.js"), /AVATAR_STYLES = new Set\(\["ink", "cartoon3d"\]\)/u);
+  assert.match(read("functions/lib/validation.js"), /CHARACTER_FAMILIES = new Set\(\["ink", "cartoon3d"\]\)/u);
 });
 
 test("character labels describe a mood, never an identity", () => {

@@ -8,15 +8,17 @@
     "kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"];
   const characterLabels = ["WAVE", "BOLD", "CHILL", "SPARK", "CASUAL", "BRAVE", "SUNNY", "CREATIVE", "CALM",
     "DREAMY", "DRIVEN", "CHEERFUL", "STEADY", "PLAYFUL", "WITTY", "DARING", "WARM", "CURIOUS", "LIVELY", "CLEVER", "COOL", "BRIGHT", "KIND", "GENTLE"];
-  // 3D Cartoon first (owner direction, 2026-11-28): these characters have no
-  // Comic Original art yet, so the Comic family shows their 3D art instead.
-  const comicDeferred = new Set(["kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"]);
-  const familyFor = (base, style) => (style === "cartoon3d" || comicDeferred.has(base) ? "cartoon3d" : "ink");
-  const styles = { ink: "COMIC ORIGINAL", cartoon3d: "3D CARTOON" };
+  // Comic Original retired (owner decision, 2026-12-08): its artwork's
+  // provenance cannot be established, so it is not shipped. A stored "ink"
+  // choice is kept exactly as saved (data, API and constraints still accept
+  // it) and is drawn as the same character's approved 3D Cartoon art. Only 3D
+  // Cartoon is offered for new choices. See docs/design/artwork-provenance.md §9.
+  const familyFor = () => "cartoon3d";
+  const styles = { cartoon3d: "3D CARTOON" };
   const tones = ["mint", "coral", "gold", "paper", "blue", "lilac"];
   const badges = ["✦", "⚡", "♥", "★", ""];
-  const artwork = (base, style = "ink") => `assets/characters/${base}-${familyFor(base, style) === "cartoon3d" ? "3d" : "ink"}.png`;
-  const faceArtwork = (base, style = "ink") => `assets/characters/${base}-${familyFor(base, style) === "cartoon3d" ? "3d-face.jpg" : "face.png"}`;
+  const artwork = (base) => `assets/characters/${base}-3d.png`;
+  const faceArtwork = (base) => `assets/characters/${base}-3d-face.jpg`;
   // Board artwork: a linked, opted-in student's own character in the style,
   // backdrop and sticker they saved; otherwise the 3D character staff approved
   // for that publication row; with neither, a neutral illustration (never a
@@ -70,7 +72,7 @@
   const viewerReactions = new Map();
   let activeTotpSecret = "";
   let selectedCategory = "all";
-  const DEFAULT_CHOICES = Object.freeze({ base: "amara", style: "ink", tone: "mint", badge: "✦" });
+  const DEFAULT_CHOICES = Object.freeze({ base: "amara", style: "cartoon3d", tone: "mint", badge: "✦" });
   let choices = { ...DEFAULT_CHOICES };
   // What the server last confirmed for the signed-in student: the saved look,
   // their public-display choice, and whether the public board shows it.
@@ -196,7 +198,7 @@
       image.alt = row.personalized ? `Character chosen by the rank ${position} student`
         : row.avatar ? `Illustrated character for rank ${position}` : `Neutral illustration for rank ${position}`;
       competitor.dataset.art = artKind(row);
-      competitor.dataset.style = custom ? "v2" : boardStyle(row);
+      competitor.dataset.style = custom ? "v2" : familyFor(row.avatar, boardStyle(row));
       setPersonalTouches(competitor, custom ? { personalized: true, tone: V2_TONES[row.v2.backdrop] || "gold" } : row);
       setPublicName(name, visibleName(row), row.name);
     }
@@ -292,7 +294,7 @@
       button.setAttribute("aria-pressed", String(active));
     });
     document.querySelectorAll(".style-option").forEach((button) => {
-      const active = button.dataset.style === choices.style;
+      const active = button.dataset.style === familyFor(choices.base, choices.style);
       button.classList.toggle("selected", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -310,10 +312,10 @@
 
   function renderStudio() {
     const stage = $("studio-stage");
-    stage.dataset.style = choices.style;
+    stage.dataset.style = familyFor(choices.base, choices.style);
     stage.dataset.tone = choices.tone;
     $("studio-art").src = artwork(choices.base, choices.style);
-    $("studio-art").alt = `Illustrated character in ${styles[choices.style]} style`;
+    $("studio-art").alt = `Illustrated character in ${styles[familyFor(choices.base, choices.style)]} style`;
     $("studio-badge").textContent = choices.badge;
     $("base-options").querySelectorAll("img").forEach((image) => {
       image.src = artwork(image.dataset.character, choices.style);

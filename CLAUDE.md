@@ -8,8 +8,10 @@ Current status and next steps: `docs/progress.md` (read first).
 
 ## Non-negotiables
 
-- Preserve the approved UI: EUE branding, illustrated podium, Comic and 3D
-  Cartoon avatar families, cohort/module filters, Campus Wins.
+- Preserve the approved UI: EUE branding, illustrated podium, 3D Cartoon
+  avatar family, cohort/module filters, Campus Wins. Comic Original is retired
+  (owner decision 2026-12-08: provenance unknown): stored `ink` choices are
+  kept and drawn as 3D; its files are never shipped or offered.
 - Privacy: never expose grades, Academic Scores, attendance, student IDs,
   private username/email mappings, provider tokens, or Supabase keys to the browser.
 - Accounts: staff-issued username/password, no public sign-up, opaque

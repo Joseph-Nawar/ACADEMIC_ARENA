@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtempSync, readFileSync, rmSync, existsSync } from "node:fs";
+import { mkdtempSync, readFileSync, readdirSync, rmSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -45,7 +45,7 @@ test("production_build_excludes_fixtures_and_pilot_backend", () => {
   }
 });
 
-test("pages_bundle_includes_eue_branding_the_illustrated_neutral_fallback_and_both_character_families", () => {
+test("pages_bundle_includes_eue_branding_the_illustrated_neutral_fallback_and_3d_art_but_no_comic_original", () => {
   const result = build("production");
   try {
     const page = readFileSync(join(result.outDir, "index.html"), "utf8");
@@ -61,11 +61,13 @@ test("pages_bundle_includes_eue_branding_the_illustrated_neutral_fallback_and_bo
       "assets/character-suggestions.js",
       "assets/avatar-v2/illustrated/neutral/full.webp",
       "assets/avatar-v2/illustrated/neutral/portrait.webp",
-      "assets/characters/amara-ink.png",
       "assets/characters/amara-3d.png",
-      "assets/characters/amara-face.png",
       "assets/characters/amara-3d-face.jpg",
     ]) assert.equal(existsSync(join(result.outDir, file)), true, file + " must be in the Pages bundle");
+    // Comic Original is retired: its artwork (provenance unknown) is never shipped.
+    const shipped = readdirSync(join(result.outDir, "assets/characters"));
+    assert.deepEqual(shipped.filter((name) => /-(ink|face)\.png$/u.test(name)), [], "no Comic Original file in the bundle");
+    assert.ok(shipped.filter((name) => name.endsWith("-3d.png")).length >= 24, "every character's 3D art is shipped");
     // The retired code-generated figures are never shipped or referenced.
     assert.equal(existsSync(join(result.outDir, "assets/competitors")), false, "no code-generated competitor figures in the bundle");
     assert.doesNotMatch(page, /competitors\//u, "the page references no code-generated figure");
