@@ -78,6 +78,10 @@ mkdirSync(shots, { recursive: true });
 const FIXTURES = { admin: "ra0b0305-qa-admin", alpha: "ra0b0305-alpha", bravo: "ra0b0305-bravo", charlie: "ra0b0305-charlie" };
 const results = [];
 const EXPECTED_CHECKS = 22;
+// Each run publishes its own fictional week, so its reward period is new and the run can be repeated:
+// reward history is append-only, and an earlier run's period cannot be granted again.
+const WEEK = `Week ${100 + (Math.floor(Date.now() / 60000) % 800)}`;
+const PERIOD = `2026-27:${WEEK.toLowerCase().replace(" ", "-")}`;
 const check = (step, text, ok = true) => { results.push({ step, text, ok }); console.log(`  ${ok ? "✓" : "✗"} [${step}] ${text}`); if (!ok) throw new Error(`step ${step} failed: ${text}`); };
 const section = (text) => console.log(`\n▶ ${text}`);
 const lit = (value) => `'${String(value).replaceAll("'", "''")}'`;
@@ -128,6 +132,10 @@ try {
   }
   await sql(`update app_private.accounts set status = 'active', force_password_change = false, credential_update_pending = false
     where id in (${rows.map((row) => lit(row.account_id)).join(",")})`);
+  // Fictional fixtures only (checked above): return any custom look an earlier run saved to the
+  // Classic baseline. Classic looks and leaderboard consent are not touched.
+  await sql(`update public.student_avatar_configs set active_look = 'classic', v2_config = null, v2_updated_at = null,
+    show_on_campus_wins = false where account_id in (${rows.filter((row) => row.username !== FIXTURES.admin).map((row) => lit(row.account_id)).join(",")})`);
   [originalSwitches] = await sql("select student_sign_in, avatar_personalization, welcome_dialog, character_studio_v2, cosmetic_rewards from app_private.student_feature_controls");
   await feature("character_studio_v2", false);
   await feature("cosmetic_rewards", false);
@@ -219,20 +227,20 @@ try {
   const upload = async (label) => (await call(admin, "/api/staff/leaderboards/drafts", { method: "POST", body: { academicYear: "2026-27", releaseLabel: label, csv } })).payload.draft.id;
   const publish = async (id) => assert.equal((await call(admin, "/api/staff/leaderboards/publish", { method: "POST", body: { publicationId: id } })).status, 200);
   const approve = async (id, lines) => assert.equal((await call(admin, "/api/staff/leaderboards/links/approve", { method: "POST", body: { publicationId: id, csv: `level,rank,username\n${lines.join("\n")}\n` } })).status, 200);
-  const week5 = await upload("Week 5");
+  const week5 = await upload(WEEK);
   await publish(week5);
   await approve(week5, [`4,1,${fixtures.alpha.username}`, `4,2,${fixtures.bravo.username}`, `5,7,${fixtures.charlie.username}`]);
   let l4 = await board(4);
   assert.deepEqual([l4.rows[0].v2?.character, l4.rows[0].v2?.top, l4.rows[1].v2?.character, l4.rows[1].v2?.topColor, l4.rows[1].v2?.headwearColor], ["leo", "denim", "habiba2", LOOKS.bravo.topColor, LOOKS.bravo.headwearColor]);
   assert.equal((await board(5)).rows[6].avatar, "amara", "a classic student still shows their classic look");
-  check(3, "Week 5 published; 3 verified links; the board shows both custom looks and the classic one");
+  check(3, `${WEEK} published; 3 verified links; the board shows both custom looks and the classic one`);
 
   // ---------------------------------------------------------------- 4. preview + process
   section("4. Staff previews and processes fictional rewards");
-  const preview = async (id) => (await call(admin, "/api/staff/rewards/preview", { method: "POST", body: { publicationId: id, periodKey: "2026-27:week-5" } })).payload.preview;
-  const processRewards = (id, mode, expectedChanges) => call(admin, "/api/staff/rewards/process", { method: "POST", body: { publicationId: id, periodKey: "2026-27:week-5", periodLabel: "Week 5", mode, expectedChanges } });
+  const preview = async (id) => (await call(admin, "/api/staff/rewards/preview", { method: "POST", body: { publicationId: id, periodKey: PERIOD } })).payload.preview;
+  const processRewards = (id, mode, expectedChanges) => call(admin, "/api/staff/rewards/process", { method: "POST", body: { publicationId: id, periodKey: PERIOD, periodLabel: WEEK, mode, expectedChanges } });
   let p = await preview(week5);
-  assert.deepEqual([p.canonicalKey, p.collections.elite.newGrants, p.collections.podium.newGrants, p.collections.champion.newGrants, p.expectedChanges.grant, p.blockers.length], ["2026-27:week-5", 3, 2, 1, 6, 0]);
+  assert.deepEqual([p.canonicalKey, p.collections.elite.newGrants, p.collections.podium.newGrants, p.collections.champion.newGrants, p.expectedChanges.grant, p.blockers.length], [PERIOD, 3, 2, 1, 6, 0]);
   assert.equal((await processRewards(week5, "grant", 6)).status, 409, "refused while the switch is off");
   await feature("cosmetic_rewards", true);
   const granted = (await processRewards(week5, "grant", 6)).payload.result;
@@ -361,7 +369,7 @@ try {
   assert.equal(p.expectedChanges.grant, 0);
   assert.equal((await processRewards(week5, "grant", 0)).payload.result.granted, 0);
   assert.equal((await processRewards(week5, "grant", 1)).payload.error, "preview_out_of_date");
-  const [{ total }] = await sql(`select count(*)::int as total from app_private.cosmetic_entitlements e join app_private.reward_periods p on p.id = e.period_id where p.period_key = '2026-27:week-5'`);
+  const [{ total }] = await sql(`select count(*)::int as total from app_private.cosmetic_entitlements e join app_private.reward_periods p on p.id = e.period_id where p.period_key = ${lit(PERIOD)}`);
   assert.equal(total, 6);
   check(12, "re-processing grants 0; a mismatched confirmation is refused; 6 entitlements in the period");
 
@@ -369,7 +377,7 @@ try {
   section("13. An academic correction reconciles rewards safely");
   alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: LOOKS.champion, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
   assert.equal(alphaState.v2.back, "cape", "the student wears the Champion look again before the correction");
-  const corrected = await upload("Week 5");
+  const corrected = await upload(WEEK);
   await publish(corrected);
   await approve(corrected, [`4,1,${fixtures.bravo.username}`, `4,2,${fixtures.alpha.username}`, `5,7,${fixtures.charlie.username}`]);
   p = await preview(corrected);
@@ -380,7 +388,7 @@ try {
   l4 = await board(4);
   assert.deepEqual([l4.rows[1].v2.character, l4.rows[1].v2.back, l4.rows[1].v2.neck], ["leo", "none", "medal"], "only the Champion cape fell back; the Podium medal stays");
   const [{ reason }] = await sql(`select e.revoke_reason as reason from app_private.cosmetic_entitlements e join app_private.reward_periods p on p.id = e.period_id
-    where p.period_key = '2026-27:week-5' and e.collection_key = 'champion' and e.account_id = ${lit(fixtures.alpha.account_id)}`);
+    where p.period_key = ${lit(PERIOD)} and e.collection_key = 'champion' and e.account_id = ${lit(fixtures.alpha.account_id)}`);
   assert.equal(reason, "result_corrected");
   check(13, "preview 1 grant + 1 revocation (1 student, 1 worn-item fallback); stale confirmation refused; reconcile granted 1, revoked 1 (audited), Champion items fell back, Podium medal kept");
 
