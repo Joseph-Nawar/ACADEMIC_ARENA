@@ -49,11 +49,17 @@ export function checkRelease({ cwd, expectedTree, expectedCommit, fetch = true, 
 
   const status = git(cwd, ["status", "--porcelain=v1", "--ignored=traditional", "--untracked-files=all"], { raw: true });
   if (!status.ok) problems.push("cannot read the working tree status");
-  else for (const line of status.out.split("\n").filter(Boolean)) {
-    const flag = line.slice(0, 2);
-    const file = line.slice(3);
-    if (flag === "!!" && ALLOWED_IGNORED.some((pattern) => pattern.test(file))) continue;
-    problems.push(`${flag === "!!" ? "ignored file present" : flag === "??" ? "untracked file" : "modified file"}: ${file}`);
+  else {
+    const fileProblems = [];
+    for (const line of status.out.split("\n").filter(Boolean)) {
+      const flag = line.slice(0, 2);
+      const file = line.slice(3);
+      if (flag === "!!" && ALLOWED_IGNORED.some((pattern) => pattern.test(file))) continue;
+      fileProblems.push(`${flag === "!!" ? "ignored file present" : flag === "??" ? "untracked file" : "modified file"}: ${file}`);
+    }
+    // A stray build folder holds thousands of files: name the first few, count the rest.
+    problems.push(...fileProblems.slice(0, 20));
+    if (fileProblems.length > 20) problems.push(`…and ${fileProblems.length - 20} more working-tree files`);
   }
 
   if (requireMain) {
