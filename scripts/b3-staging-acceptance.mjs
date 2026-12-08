@@ -203,6 +203,26 @@ try {
     await page.waitForFunction(() => document.documentElement.dataset.appReady === "true", null, { timeout: 20000 });
     if (await page.locator("#welcome-backdrop").isVisible()) await page.click("#welcome-close");
   };
+  // Before a screenshot: every character image on the page (HTML <img> and
+  // SVG <image>) must actually decode, so the evidence shows the drawn art
+  // rather than a frame captured mid-load. A file that fails is a failure.
+  const artDrawn = async (page, label) => {
+    const broken = await page.evaluate(async () => {
+      const hrefs = new Set();
+      for (const node of document.querySelectorAll("main img, main image")) {
+        const href = node.getAttribute("src") || node.getAttribute("href");
+        if (href && !href.startsWith("data:")) hrefs.add(href);
+      }
+      const results = await Promise.all([...hrefs].map(async (href) => {
+        const image = new Image();
+        image.src = href;
+        try { await image.decode(); return null; } catch { return href; }
+      }));
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      return results.filter(Boolean);
+    });
+    assert.deepEqual(broken, [], `${label}: every character image decodes`);
+  };
   await student.goto(SITE);
   await ready(student);
   await student.click("#account-entry");
@@ -310,6 +330,7 @@ try {
     const podium = await page.locator(".competitor.first .champion-v2 svg").innerHTML();
     assert.ok(podium.includes(CHAMPION_ART), `${name}: the earned Champion look is on the podium`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${name}: no horizontal overflow`);
+    await artDrawn(page, `07-visitor-${name}`);
     await page.screenshot({ path: path.join(shots, `07-visitor-${name}.png`) });
     visitorPages[name] = page;
   }
@@ -323,6 +344,7 @@ try {
   await ready(visitorPages["webkit-desktop"]);
   assert.equal((await board(4)).rows[0].v2.hair, LOOKS.later.hair);
   assert.deepEqual((await call(admin, `/api/staff/leaderboards/links?publicationId=${week5}`)).payload.links, linksBefore);
+  await artDrawn(visitorPages["webkit-desktop"], "08-visitor-after-change-webkit");
   await visitorPages["webkit-desktop"].screenshot({ path: path.join(shots, "08-visitor-after-change-webkit.png") });
   check(8, "a change to another approved look is public on the next load; links untouched");
 
@@ -376,6 +398,7 @@ try {
   await ready(winsPage);
   await winsPage.click("[data-page=wins]");
   await winsPage.waitForSelector(".win-avatar .win-v2 svg");
+  await artDrawn(winsPage, "11-campus-wins-webkit-iphone");
   await winsPage.screenshot({ path: path.join(shots, "11-campus-wins-webkit-iphone.png") });
   alphaState = (await call(alpha, "/api/me/character", { method: "PUT", body: { expectedRevision: alphaState.revision, activeLook: "v2", v2: null, showOnLeaderboard: true, showOnCampusWins: false } })).payload;
   assert.equal((await feed()).find((item) => item.id === winId).v2, undefined);
@@ -422,6 +445,7 @@ try {
   const offPage = visitorPages["chromium-desktop"];
   await offPage.reload();
   await ready(offPage);
+  await artDrawn(offPage, "14-visitor-v2-off-chromium");
   await offPage.screenshot({ path: path.join(shots, "14-visitor-v2-off-chromium.png") });
   check(14, "with V2 off the board shows each student's Classic look; all 3 saved V2 configs unchanged");
   section("15. Re-enabling V2 restores the saved custom configuration");
@@ -432,6 +456,7 @@ try {
   await offPage.reload();
   await ready(offPage);
   await offPage.waitForSelector(".champion-v2 svg");
+  await artDrawn(offPage, "15-visitor-v2-on-chromium");
   await offPage.screenshot({ path: path.join(shots, "15-visitor-v2-on-chromium.png") });
   check(15, "custom looks back exactly as saved");
 
@@ -482,6 +507,7 @@ try {
   assert.deepEqual(comicRequests, [], "no Comic file is requested");
   const comicFile = await fetch(`${SITE}/assets/characters/amara-ink.png`);
   assert.doesNotMatch(comicFile.headers.get("content-type") || "", /^image\//u, "the Comic file is not deployed");
+  await artDrawn(comicPage, "17-comic-fallback-level5");
   await comicPage.screenshot({ path: path.join(shots, "17-comic-fallback-level5.png") });
   check(16, "stored ink served unchanged; rank 7 drawn as Amara 3D; Comic not offered, not requested, not deployed");
 
