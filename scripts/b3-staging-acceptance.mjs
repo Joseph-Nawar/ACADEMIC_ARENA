@@ -78,10 +78,14 @@ mkdirSync(shots, { recursive: true });
 const FIXTURES = { admin: "ra0b0305-qa-admin", alpha: "ra0b0305-alpha", bravo: "ra0b0305-bravo", charlie: "ra0b0305-charlie" };
 const results = [];
 const EXPECTED_CHECKS = 22;
-// Each run publishes its own fictional week, so its reward period is new and the run can be repeated:
-// reward history is append-only, and an earlier run's period cannot be granted again.
-const WEEK = `Week ${100 + (Math.floor(Date.now() / 60000) % 800)}`;
-const PERIOD = `2026-27:${WEEK.toLowerCase().replace(" ", "-")}`;
+// Each run is its own fictional competition (a fictional academic year and week), so the run can be
+// repeated: reward history is append-only, and the server rightly refuses an earlier run's period and
+// flags a same-year publication with the same links as a replacement ("likely_replacement").
+const RUN = Math.floor(Date.now() / 60000);
+const YY = 30 + (RUN % 60);
+const YEAR = `20${YY}-${YY + 1}`;
+const WEEK = `Week ${100 + (RUN % 800)}`;
+const PERIOD = `${YEAR}:${WEEK.toLowerCase().replace(" ", "-")}`;
 const check = (step, text, ok = true) => { results.push({ step, text, ok }); console.log(`  ${ok ? "✓" : "✗"} [${step}] ${text}`); if (!ok) throw new Error(`step ${step} failed: ${text}`); };
 const section = (text) => console.log(`\n▶ ${text}`);
 const lit = (value) => `'${String(value).replaceAll("'", "''")}'`;
@@ -224,7 +228,7 @@ try {
   // ---------------------------------------------------------------- 3. ranking + links
   section("3. Verified fictional ranking and identity links approved by the AAL2 admin");
   const csv = readFileSync(path.join(root, "data/ranking-upload.example.csv"), "utf8");
-  const upload = async (label) => (await call(admin, "/api/staff/leaderboards/drafts", { method: "POST", body: { academicYear: "2026-27", releaseLabel: label, csv } })).payload.draft.id;
+  const upload = async (label) => (await call(admin, "/api/staff/leaderboards/drafts", { method: "POST", body: { academicYear: YEAR, releaseLabel: label, csv } })).payload.draft.id;
   const publish = async (id) => assert.equal((await call(admin, "/api/staff/leaderboards/publish", { method: "POST", body: { publicationId: id } })).status, 200);
   const approve = async (id, lines) => assert.equal((await call(admin, "/api/staff/leaderboards/links/approve", { method: "POST", body: { publicationId: id, csv: `level,rank,username\n${lines.join("\n")}\n` } })).status, 200);
   const week5 = await upload(WEEK);
