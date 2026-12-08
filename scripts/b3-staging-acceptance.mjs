@@ -280,8 +280,9 @@ try {
     const page = await context.newPage();
     await page.goto(SITE);
     await ready(page);
-    await page.waitForSelector(".champion-v2 svg");
-    const podium = await page.locator(".champion-v2 svg").first().innerHTML();
+    // The podium's DOM order is 2nd, 1st, 3rd: read the rank-1 figure explicitly.
+    await page.waitForSelector(".competitor.first .champion-v2 svg");
+    const podium = await page.locator(".competitor.first .champion-v2 svg").innerHTML();
     assert.ok(podium.includes(CHAMPION_ART), `${name}: the earned Champion look is on the podium`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${name}: no horizontal overflow`);
     await page.screenshot({ path: path.join(shots, `07-visitor-${name}.png`) });
