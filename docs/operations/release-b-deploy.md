@@ -66,7 +66,7 @@ Expect:
 | Column | Value |
 |---|---|
 | `new_switches_on` | false |
-| `catalogue` | 339 |
+| `catalogue` | 367 with Character Studio V1's `202611280001` (339 for Release B alone) |
 | `converted` | 0 |
 | `anon_reads_wins` | false |
 | `anon_projection` | true |

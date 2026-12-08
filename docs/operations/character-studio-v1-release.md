@@ -65,7 +65,7 @@ Run on the internal disk, from a fresh clone of the merged `main`
    ```
 
    Then run the read-only check in `release-b-deploy.md` §3. Expect:
-   `new_switches_on` false, `catalogue` __CATALOGUE__, `converted` 0,
+   `new_switches_on` false, `catalogue` 367 (measured on staging; `release-b-deploy.md`'s 339 predates V1's 28 added values), `converted` 0,
    `anon_reads_wins` false, `anon_projection` true.
 4. **Deploy and smoke:**
 
