@@ -145,6 +145,10 @@ try {
       where account_id in (${studentIds}) and revoked_at is null returning account_id, period_id, collection_key)
     insert into app_private.reward_events (target_account_id, period_id, collection_key, event_kind, reason_code)
     select account_id, period_id, collection_key, 'revoked', 'staging_acceptance_reset' from revoked`);
+  // An earlier run's Campus Win (already removed by its cleanup) would trip the one-per-seven-days limit
+  // in step 11: move only those removed test submissions outside the window. The limit is unchanged.
+  await sql(`update app_private.campus_wins_submissions set created_at = created_at - interval '8 days'
+    where owner_account_id in (${studentIds}) and status = 'removed' and created_at > now() - interval '7 days'`);
   // Return any custom look an earlier run saved to the Classic baseline. Classic looks and leaderboard
   // consent are not touched.
   await sql(`update public.student_avatar_configs set active_look = 'classic', v2_config = null, v2_updated_at = null,
