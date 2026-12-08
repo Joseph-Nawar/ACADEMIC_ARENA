@@ -492,7 +492,7 @@ try {
   const classic = bases.flatMap((key) => [`characters/${key}-3d.png`, `characters/${key}-3d-face.jpg`]);
   const missing = [];
   for (let i = 0; i < files.length + classic.length; i += 24) {
-    await Promise.all([...files.map((file) => `avatar-v2/illustrated/${file}`), ...classic].slice(i, i + 24).map(async (file) => {
+    await Promise.all([...files, ...classic].slice(i, i + 24).map(async (file) => {
       const response = await fetch(`${SITE}/assets/${file}`, { method: "HEAD" });
       if (response.status !== 200 || !/^image\//u.test(response.headers.get("content-type") || "")) missing.push(`${response.status} ${file}`);
     }));
