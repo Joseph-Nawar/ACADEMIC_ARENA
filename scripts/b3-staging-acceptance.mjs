@@ -77,7 +77,7 @@ const shots = path.join(root, "test-results", "b3-staging");
 mkdirSync(shots, { recursive: true });
 const FIXTURES = { admin: "ra0b0305-qa-admin", alpha: "ra0b0305-alpha", bravo: "ra0b0305-bravo", charlie: "ra0b0305-charlie" };
 const results = [];
-const EXPECTED_CHECKS = 18;
+const EXPECTED_CHECKS = 22;
 const check = (step, text, ok = true) => { results.push({ step, text, ok }); console.log(`  ${ok ? "✓" : "✗"} [${step}] ${text}`); if (!ok) throw new Error(`step ${step} failed: ${text}`); };
 const section = (text) => console.log(`\n▶ ${text}`);
 const lit = (value) => `'${String(value).replaceAll("'", "''")}'`;
@@ -425,6 +425,50 @@ try {
   check("mobile", "WebKit iPhone studio: preview sticky while scrolling; Arena Pass hidden");
   assert.deepEqual(pageErrors, [], "no page errors and no failed artwork requests");
   check("assets", "no page errors and no 4xx on /assets/ in the student session");
+
+  // ---------------------------------------------------------------- release checks (2026-12-08)
+  section("16. Comic Original retired: a saved Comic look is kept as data and drawn in 3D");
+  const l5 = await board(5);
+  assert.deepEqual([l5.rows[6].avatar, l5.rows[6].style, l5.rows[6].personalized], ["amara", "ink", true], "the stored ink choice is served unchanged");
+  const comicPage = visitorPages["chromium-desktop"];
+  const comicRequests = [];
+  comicPage.on("request", (request) => { if (/characters\/[a-z0-9]+-(ink|face)\.png/u.test(request.url())) comicRequests.push(request.url()); });
+  await comicPage.reload();
+  await ready(comicPage);
+  await comicPage.click('.tab[data-level="5"]');
+  await comicPage.waitForFunction(() => document.querySelectorAll(".rank-row").length >= 4);
+  const rank7 = await comicPage.locator(".rank-row").nth(3).locator(".pic img").getAttribute("src");
+  assert.match(rank7 || "", /characters\/amara-3d-face\.jpg/u, `rank 7 draws Amara in 3D: ${rank7}`);
+  assert.equal(await comicPage.locator('#style-options [data-style="ink"]').count(), 0, "Comic is not offered");
+  assert.deepEqual(comicRequests, [], "no Comic file is requested");
+  const comicFile = await fetch(`${SITE}/assets/characters/amara-ink.png`);
+  assert.doesNotMatch(comicFile.headers.get("content-type") || "", /^image\//u, "the Comic file is not deployed");
+  await comicPage.screenshot({ path: path.join(shots, "17-comic-fallback-level5.png") });
+  check(16, "stored ink served unchanged; rank 7 drawn as Amara 3D; Comic not offered, not requested, not deployed");
+
+  section("17. All 24 characters: every complete look and colour patch is deployed");
+  const files = [...new Set(H.files())];
+  const bases = Object.keys(globalThis.AcademicArenaIllustratedManifest.bases);
+  assert.equal(bases.length, 24);
+  const classic = bases.flatMap((key) => [`characters/${key}-3d.png`, `characters/${key}-3d-face.jpg`]);
+  const missing = [];
+  for (let i = 0; i < files.length + classic.length; i += 24) {
+    await Promise.all([...files.map((file) => `avatar-v2/illustrated/${file}`), ...classic].slice(i, i + 24).map(async (file) => {
+      const response = await fetch(`${SITE}/assets/${file}`, { method: "HEAD" });
+      if (response.status !== 200 || !/^image\//u.test(response.headers.get("content-type") || "")) missing.push(`${response.status} ${file}`);
+    }));
+  }
+  assert.deepEqual(missing, [], "every look file is served as an image");
+  check(17, `24 characters; ${files.length} look and patch files plus ${classic.length} classic 3D files served as images (HTTP 200)`);
+
+  section("18. Public data minimisation and staff authorization");
+  const publicText = JSON.stringify([await board(4), l5, await board(6), await feed(), (await call(null, "/api/public/features")).payload]);
+  assert.doesNotMatch(publicText, /@|ra0b0305|account_?id|user_?id|username|email|grade|score|attendance|student_?id|roster/iu, "public responses carry no identities or academic data");
+  for (const route of ["/api/staff/rewards", `/api/staff/leaderboards/links?publicationId=${week5}`]) {
+    assert.equal((await call(alpha, route)).status, 403, `a student is refused ${route}`);
+    assert.equal((await call(null, route)).status, 401, `signed out is refused ${route}`);
+  }
+  check(18, "public boards, feed and features expose no identity, score or roster fields; staff routes refuse students (403) and visitors (401)");
 } finally {
   // ---------------------------------------------------------------- cleanup
   section("Cleanup");
