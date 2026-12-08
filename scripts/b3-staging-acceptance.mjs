@@ -183,8 +183,12 @@ try {
   await student.click("#account-entry");
   await student.fill("#login-username", fixtures.alpha.username);
   await student.fill("#login-password", fixtures.alpha.password);
+  // The studio shows its controls before the saved state arrives (a save in that window is refused by the
+  // revision check). Wait for the student's saved character, as a person would see it, before interacting.
+  const characterLoaded = student.waitForResponse((r) => r.url().endsWith("/api/me/character") && r.request().method() === "GET" && r.status() === 200, { timeout: 30000 });
   await student.click("#login-form button[type=submit]");
   await student.waitForFunction(() => document.documentElement.dataset.session === "student", null, { timeout: 20000 });
+  await characterLoaded;
   await student.keyboard.press("Escape");
   await student.click("[data-page=avatar]");
   await student.waitForSelector("#look-switch:not([hidden])");
