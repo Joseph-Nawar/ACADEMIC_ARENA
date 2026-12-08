@@ -455,6 +455,12 @@ try {
 
   // ---------------------------------------------------------------- release checks (2026-12-08)
   section("16. Comic Original retired: a saved Comic look is kept as data and drawn in 3D");
+  // Charlie switched to a custom look in step 9; she shows her Classic (Comic) look again the way the
+  // studio's "use classic" does it (her custom look stays saved).
+  const charlieNow = await me(charlie);
+  const backToClassic = await call(charlie, "/api/me/character", { method: "PUT", body: { expectedRevision: charlieNow.revision, activeLook: "classic", v2: null, showOnLeaderboard: true, showOnCampusWins: false } });
+  assert.equal(backToClassic.status, 200);
+  assert.deepEqual([backToClassic.payload.classic.base, backToClassic.payload.classic.style], ["amara", "ink"], "the stored Comic choice is unchanged");
   const l5 = await board(5);
   assert.deepEqual([l5.rows[6].avatar, l5.rows[6].style, l5.rows[6].personalized], ["amara", "ink", true], "the stored ink choice is served unchanged");
   const comicPage = visitorPages["chromium-desktop"];
