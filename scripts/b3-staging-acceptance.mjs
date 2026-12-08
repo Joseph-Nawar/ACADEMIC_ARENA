@@ -329,7 +329,8 @@ try {
   assert.ok([401, 403].includes(table.status));
   const legacyWins = await fetch(`${conn.url}/rest/v1/campus_wins_public?select=post_id,avatar_key`, { headers: { apikey: conn.anonKey, Authorization: `Bearer ${conn.anonKey}` } });
   assert.ok([401, 403].includes(legacyWins.status));
-  assert.equal((await me(charlie)).v2.back, "none");
+  assert.deepEqual((await me(charlie)).v2, charlieState.v2, "the stored look is unchanged by every refused write (V1 looks may carry their own backpack)");
+  assert.notEqual((await me(charlie)).v2.back, "cape");
   await fetch(`${conn.url}/auth/v1/logout?scope=global`, { method: "POST", headers: { apikey: conn.anonKey, Authorization: `Bearer ${providerToken}` } });
   check(9, "BFF 403 item_not_owned; direct Supabase RPC AAC01; direct table write refused; legacy Campus Wins table refused to the anon key; stored look unchanged");
 
