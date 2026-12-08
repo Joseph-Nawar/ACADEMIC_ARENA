@@ -1,7 +1,14 @@
-# Achievement reward policy: current implementation, for owner approval
+# Achievement reward policy (V1)
 
-**Status: NOT APPROVED.** `cosmetic_rewards` is off everywhere and no reward
-has been granted.
+**Status: APPROVED by the owner on 2026-12-08, as implemented below:**
+
+- Champion for 1st, Podium for the Top 3 and Elite for the Top 10;
+- cumulative tier ownership;
+- rewards are permanent, subject to audited corrections.
+
+Approval is not activation. `cosmetic_rewards` stays **off** in production,
+and no production reward has been granted. Turning it on is a separate,
+explicit production step (`character-studio-v1-release.md` §4).
 
 This document describes the policy exactly as implemented. Sources:
 
@@ -10,7 +17,7 @@ This document describes the policy exactly as implemented. Sources:
 - `assets/avatar-v2/catalog.js`;
 - `docs/operations/rewards-runbook.md`.
 
-Approving this document approves the policy. It changes nothing technical.
+This approval changes nothing technical.
 
 ## 1. Qualification
 
