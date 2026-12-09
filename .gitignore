@@ -33,3 +33,4 @@ data/*
 art-intake/deliveries/
 # A worktree may symlink node_modules to the main checkout; never commit it
 /node_modules
+.demo-shots/

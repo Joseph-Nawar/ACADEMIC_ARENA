@@ -21,6 +21,15 @@
     helped: { category: "community" },
   });
   const FIXTURE_PATH = "/fixtures/demo/academic-arena.json";
+  const DEMO_V2_PATH = "/fixtures/demo/campus-wins-v2.json";
+  const DEMO_LATEST_AT = "2026-12-08T09:00:00.000Z";
+  const CAMPUS_WINS_FLAGS = ["notifications", "achievementNotifications", "autoCelebrations", "celebrationPopups", "homeWinsPreview", "engagementMetrics"];
+  const ENGAGEMENT_EVENTS = new Set(["wins_view", "home_preview_view", "home_to_feed", "notification_open"]);
+  const NOTIFICATION_KINDS = new Set(["achievement.earned", "submission.approved", "submission.rejected", "reactions.received"]);
+  const FEEDBACK_CODES = new Set(["not_a_fit", "unclear", "duplicate", "other"]);
+  const INVITATIONS = new Set(["open", "accepted", "declined"]);
+  const RECOGNITION_STATES = new Set(["public", "private", "withdrawn", "awaiting_consent", "earlier"]);
+  const NOTIFICATION_LINK = /^\/\?(win=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|page=wins&mine=1)$/;
   const DEFAULT_API_BASE = "/api";
 
   class ArenaDataError extends Error {
@@ -125,13 +134,28 @@
     };
   }
 
+  // Campus Wins V2: celebrations are system posts with their own template keys.
+  const SYSTEM_TYPES = Object.freeze({ rank_champion: "champion", rank_podium: "podium", rank_elite: "elite" });
+  const TIERS = new Set(["champion", "podium", "elite"]);
+  const PERIOD_LABEL = /^[A-Za-z0-9][A-Za-z0-9 ._:-]{0,47}$/;
+  const SOURCES = new Set(["all", "students", "celebrations"]);
+
+  function isoOrNull(value) {
+    return typeof value === "string" && value.length <= 40 && Number.isFinite(Date.parse(value)) ? value : null;
+  }
+
+  function cursorOrNull(value) {
+    return typeof value === "string" && /^[\x21-\x7e]{1,512}$/.test(value) ? value : null;
+  }
+
   function sanitizeWin(value, includeViewerReaction = false) {
     if (!value || typeof value !== "object") return null;
     const id = text(value.id);
     const author = text(value.author);
     const avatar = CHARACTER_IDS.has(value.avatar) ? value.avatar : null;
     const style = AVATAR_STYLES.has(value.style) ? value.style : null;
-    const type = Object.hasOwn(TEMPLATES, value.type) ? value.type : null;
+    const system = Object.hasOwn(SYSTEM_TYPES, value.type);
+    const type = system || Object.hasOwn(TEMPLATES, value.type) ? value.type : null;
     const created = text(value.created);
     const counts = Array.isArray(value.counts) && value.counts.length === 3
       ? value.counts.map((count) => Number.isSafeInteger(count) && count >= 0 ? count : 0)
@@ -139,12 +163,122 @@
     if (!id || !author || !type || !created) return null;
     // Release B2 (issue #25): the author's consented current look, or none
     // at all (the page draws a neutral figure). Never a default character.
-    const win = { id, author, type, category: TEMPLATES[type].category, created, counts };
+    const win = { id, author, type, category: system ? "academic" : TEMPLATES[type].category, created, counts };
     const v2 = value.v2 ? validV2(value.v2) : null;
     if (v2) win.v2 = v2;
     else if (avatar && style) Object.assign(win, { avatar, style });
+    if (system) {
+      // A celebration must say which tier and period it celebrates; its tier
+      // always agrees with its template key.
+      const period = typeof value.period === "string" && PERIOD_LABEL.test(value.period) ? value.period : "";
+      Object.assign(win, { source: "system", tier: SYSTEM_TYPES[type] });
+      if (period) win.period = period;
+    } else if (value.source === "student") {
+      win.source = "student";
+    }
+    const createdAt = isoOrNull(value.createdAt);
+    if (createdAt && (system || value.source === "student")) win.createdAt = createdAt;
     if (includeViewerReaction) win.myReaction = REACTIONS.has(value.myReaction) ? value.myReaction : null;
     return win;
+  }
+
+  // A look for a digest face: consented V2 or classic, otherwise a neutral figure ({}).
+  function sanitizeFace(value) {
+    if (!value || typeof value !== "object") return {};
+    const v2 = value.v2 ? validV2(value.v2) : null;
+    if (v2) return { v2 };
+    if (CHARACTER_IDS.has(value.avatar) && AVATAR_STYLES.has(value.style)) return { avatar: value.avatar, style: value.style };
+    return {};
+  }
+
+  function sanitizeDigest(value) {
+    if (!value || typeof value !== "object") return null;
+    const period = typeof value.period === "string" && PERIOD_LABEL.test(value.period) ? value.period : "";
+    const count = Number.isSafeInteger(value.count) && value.count >= 1 && value.count <= 100000 ? value.count : 0;
+    if (!period || !count) return null;
+    const champions = Number.isSafeInteger(value.champions) && value.champions >= 0 ? Math.min(value.champions, count) : 0;
+    const faces = Array.isArray(value.faces) ? value.faces.slice(0, 3).map(sanitizeFace) : [];
+    const digest = { kind: "digest", period, count, champions, faces };
+    const createdAt = isoOrNull(value.createdAt);
+    if (createdAt) digest.createdAt = createdAt;
+    return digest;
+  }
+
+  // One feed item of the V2 contract; anything malformed is dropped, never repaired.
+  function sanitizeFeedItem(value) {
+    if (!value || typeof value !== "object") return null;
+    if (value.kind === "digest") return sanitizeDigest(value);
+    if (value.kind === "post") {
+      const post = sanitizeWin(value.post, false);
+      return post ? { kind: "post", post } : null;
+    }
+    return null;
+  }
+
+  function sanitizeFeedPage(payload) {
+    if (!payload || typeof payload !== "object") return null;
+    // The V1 shape ({ posts }) is still understood until every deployment answers with items.
+    const raw = Array.isArray(payload.items) ? payload.items : Array.isArray(payload.posts)
+      ? payload.posts.map((post) => ({ kind: "post", post })) : null;
+    if (!raw) return null;
+    return { items: raw.map(sanitizeFeedItem).filter(Boolean), next: cursorOrNull(payload.next) };
+  }
+
+  function sanitizeCelebration(value) {
+    if (!value || typeof value !== "object" || !UUID.test(String(value.id)) || !TIERS.has(value.tier)) return null;
+    const period = typeof value.period === "string" && PERIOD_LABEL.test(value.period) ? value.period : "";
+    return { id: value.id, tier: value.tier, period };
+  }
+
+  function sanitizeNotification(value) {
+    if (!value || typeof value !== "object" || !UUID.test(String(value.id)) || !NOTIFICATION_KINDS.has(value.kind)) return null;
+    const createdAt = isoOrNull(value.createdAt);
+    if (!createdAt) return null;
+    const available = value.available !== false;
+    const item = {
+      id: value.id,
+      kind: value.kind,
+      count: Number.isSafeInteger(value.count) && value.count >= 1 ? Math.min(value.count, 100000) : 1,
+      createdAt,
+      read: value.read === true,
+      available,
+    };
+    if (TIERS.has(value.tier)) item.tier = value.tier;
+    if (typeof value.period === "string" && PERIOD_LABEL.test(value.period)) item.period = value.period;
+    if (INVITATIONS.has(value.invitation)) item.invitation = value.invitation;
+    if (FEEDBACK_CODES.has(value.feedback)) item.feedback = value.feedback;
+    // An unavailable item never carries a destination; any other link must be one of the two known shapes.
+    if (available && typeof value.link === "string" && NOTIFICATION_LINK.test(value.link)) item.link = value.link;
+    return item;
+  }
+
+  function sanitizeRecognitionItem(value) {
+    if (!value || typeof value !== "object" || !TIERS.has(value.tier) || !RECOGNITION_STATES.has(value.state)) return null;
+    const period = typeof value.period === "string" && PERIOD_LABEL.test(value.period) ? value.period : "";
+    const item = { tier: value.tier, period, state: value.state };
+    if (UUID.test(String(value.postId)) && value.state === "public") item.postId = value.postId;
+    const earnedAt = isoOrNull(value.earnedAt);
+    if (earnedAt) item.earnedAt = earnedAt;
+    return item;
+  }
+
+  function sanitizeRecognition(value) {
+    if (!value || typeof value !== "object" || !Array.isArray(value.items)) throw new ArenaDataError("Recognition is unavailable.", "unavailable");
+    return {
+      autoCelebrate: value.autoCelebrate === true,
+      canRestore: Number.isSafeInteger(value.canRestore) && value.canRestore >= 0 ? value.canRestore : 0,
+      items: value.items.slice(0, 100).map(sanitizeRecognitionItem).filter(Boolean),
+    };
+  }
+
+  function cleanSettings(value) {
+    if (!value || typeof value !== "object") return null;
+    const result = {};
+    for (const key of ["achievements", "moderation", "reactions", "popups"]) {
+      if (typeof value[key] !== "boolean") return null;
+      result[key] = value[key];
+    }
+    return result;
   }
 
   function sanitizeSession(value) {
@@ -318,6 +452,91 @@
         .filter(Boolean);
     }
 
+    let featuresRequest;
+    function featuresPayload() {
+      if (!featuresRequest) featuresRequest = request("GET", "/public/features");
+      return featuresRequest;
+    }
+
+    // ---- Fictional demo of Campus Wins V2 (assets/demo/campus-wins-v2.json, copied only into demo builds) ----
+    let demoV2Promise;
+    function loadDemoV2() {
+      if (mode !== "demo") throw new ArenaDataError("Fictional fixtures are disabled.", "fixture_disabled");
+      if (!demoV2Promise) {
+        demoV2Promise = (async () => {
+          const response = await fetchImpl(DEMO_V2_PATH, { method: "GET", mode: "same-origin", redirect: "error", credentials: "same-origin", headers: { Accept: "application/json" }, cache: "no-store" });
+          if (!response.ok) throw new ArenaDataError("Demo fixture unavailable.", "unavailable");
+          const data = await response.json();
+          if (data?.mode !== "fictional-demo" || !Array.isArray(data.celebrations)) throw new ArenaDataError("Demo fixture unavailable.", "unavailable");
+          return data;
+        })();
+        demoV2Promise.catch(() => { demoV2Promise = undefined; });
+      }
+      return demoV2Promise;
+    }
+
+    function demoDecorate(post, own, source) {
+      const myReaction = REACTIONS.has(own[post.id]) ? own[post.id] : null;
+      const counts = copyCounts(post.counts);
+      if (myReaction) counts[["heart", "clap", "fire"].indexOf(myReaction)] += 1;
+      return sanitizeWin({ ...post, source, counts, myReaction }, true);
+    }
+
+    async function demoPosts() {
+      const [fixture, v2] = await Promise.all([loadFixture(), loadDemoV2()]);
+      const own = storageRead("arena-v1-demo-reactions", {});
+      return {
+        students: fixture.wins.map((post) => demoDecorate(post, own, "student")).filter(Boolean),
+        celebrations: v2.celebrations.map((post) => demoDecorate(post, own, "system")).filter(Boolean),
+        digests: v2.digests.map(sanitizeDigest).filter(Boolean),
+      };
+    }
+
+    async function demoPost(id) {
+      const { students, celebrations } = await demoPosts();
+      return [...celebrations, ...students].find((post) => post.id === id) || null;
+    }
+
+    const DEMO_PAGE = 3;
+    async function demoFeed({ category, source, period, cursor }) {
+      const { students, celebrations, digests } = await demoPosts();
+      const post = (item) => ({ kind: "post", post: item });
+      let items;
+      let next = null;
+      if (source === "celebrations") {
+        const all = celebrations.filter((item) => !period || item.period === period);
+        const offset = cursor && /^o\d{1,4}$/.test(cursor) ? Number(cursor.slice(1)) : 0;
+        items = all.slice(offset, offset + DEMO_PAGE).map(post);
+        if (offset + DEMO_PAGE < all.length) next = "o" + (offset + DEMO_PAGE);
+      } else {
+        const own = students.filter((item) => category === "all" || item.category === category).map(post);
+        // The digest stands in for a period's celebrations in the "All" feed only.
+        items = source === "students" || category !== "all" ? own : [...digests.map((digest) => ({ ...digest })), ...own];
+      }
+      return { state: items.length ? "ok" : "empty", items, next };
+    }
+
+    async function demoHome() {
+      const { students, celebrations, digests } = await demoPosts();
+      const champion = celebrations.find((item) => item.tier === "champion");
+      const items = [champion && { kind: "post", post: champion }, digests[0], students[0] && { kind: "post", post: students[0] }].filter(Boolean).slice(0, 3);
+      return { state: items.length ? "ok" : "empty", items };
+    }
+
+    const demoState = () => ({ read: [], invitations: {}, settings: { achievements: true, moderation: true, reactions: true, popups: true }, auto: false, restored: false, seen: null,
+      ...storageRead("arena-v1-demo-notifications", {}) });
+    const demoSave = (state) => storageWrite("arena-v1-demo-notifications", state);
+    async function demoNotifications() {
+      const v2 = await loadDemoV2();
+      const state = demoState();
+      const now = Date.now();
+      return (Array.isArray(v2.notifications) ? v2.notifications : []).map((item) => {
+        const read = item.read === true || state.read.includes(item.id);
+        const invitation = item.invitation ? (state.invitations[item.id] || item.invitation) : undefined;
+        return sanitizeNotification({ ...item, createdAt: new Date(now - (Number(item.ageMinutes) || 0) * 60000).toISOString(), read, invitation });
+      }).filter(Boolean);
+    }
+
     const publicApi = {
       async getCatalog(filters) {
         const level = String(filters?.level || "");
@@ -368,7 +587,7 @@
         const off = { studentSignIn: false, avatarPersonalization: false, welcomeDialog: false, characterStudioV2: false };
         if (mode === "demo") return { studentSignIn: true, avatarPersonalization: true, welcomeDialog: false, characterStudioV2: true };
         try {
-          const payload = await request("GET", "/public/features");
+          const payload = await featuresPayload();
           return {
             studentSignIn: payload?.studentSignIn === true,
             avatarPersonalization: payload?.avatarPersonalization === true,
@@ -378,6 +597,103 @@
         } catch {
           return off;
         }
+      },
+
+      // Campus Wins V2 switches (effective booleans from the server; any failure means all off).
+      async getCampusWinsFeatures() {
+        const off = Object.fromEntries(CAMPUS_WINS_FLAGS.map((flag) => [flag, false]));
+        // The fictional demo shows every surface except first-party counters (it makes no network calls).
+        if (mode === "demo") return { ...Object.fromEntries(CAMPUS_WINS_FLAGS.map((flag) => [flag, true])), engagementMetrics: false };
+        try {
+          const raw = (await featuresPayload())?.campusWins;
+          if (!raw || typeof raw !== "object") return off;
+          return Object.fromEntries(CAMPUS_WINS_FLAGS.map((flag) => [flag, raw[flag] === true]));
+        } catch {
+          return off;
+        }
+      },
+
+      // The V2 feed: posts and digests, one page at a time (keyset cursor).
+      async getFeed(input = {}) {
+        const category = CATEGORIES.has(input.category) ? input.category : "all";
+        const source = SOURCES.has(input.source) ? input.source : "all";
+        const period = typeof input.period === "string" && PERIOD_LABEL.test(input.period) ? input.period : "";
+        const cursor = input.cursor === undefined || input.cursor === null ? null : cursorOrNull(input.cursor);
+        if (input.cursor !== undefined && input.cursor !== null && !cursor) throw new ArenaDataError("Invalid page.", "invalid_cursor");
+        if (mode === "demo") {
+          try {
+            return await demoFeed({ category, source, period, cursor });
+          } catch {
+            return { state: "unavailable", items: [], next: null };
+          }
+        }
+        const params = new URLSearchParams();
+        if (category !== "all") params.set("category", category);
+        if (source !== "all") params.set("source", source);
+        if (period) params.set("period", period);
+        if (cursor) params.set("cursor", cursor);
+        try {
+          const query = params.toString();
+          const page = sanitizeFeedPage(await request("GET", "/public/campus-wins" + (query ? "?" + query : "")));
+          if (!page) return { state: "unavailable", items: [], next: null };
+          return { state: page.items.length ? "ok" : "empty", items: page.items, next: page.items.length ? page.next : null };
+        } catch {
+          return { state: "unavailable", items: [], next: null };
+        }
+      },
+
+      // One public post by id. "not_found" is identical for every hidden reason.
+      async getWin(id) {
+        if (!UUID.test(String(id))) return { state: "not_found", post: null };
+        if (mode === "demo") {
+          try {
+            const post = await demoPost(String(id));
+            return post ? { state: "ok", post } : { state: "not_found", post: null };
+          } catch {
+            return { state: "unavailable", post: null };
+          }
+        }
+        try {
+          const post = sanitizeWin((await request("GET", "/public/campus-wins/" + encodeURIComponent(id)))?.post);
+          return post ? { state: "ok", post } : { state: "unavailable", post: null };
+        } catch (error) {
+          return error?.code === "not_found" ? { state: "not_found", post: null } : { state: "unavailable", post: null };
+        }
+      },
+
+      async getLatest() {
+        if (mode === "demo") return { latestAt: DEMO_LATEST_AT };
+        try {
+          return { latestAt: isoOrNull((await request("GET", "/public/campus-wins/latest"))?.latestAt) };
+        } catch {
+          return { latestAt: null };
+        }
+      },
+
+      // At most three items for the home strip; empty when the preview is off.
+      async getHome() {
+        if (mode === "demo") {
+          try {
+            return await demoHome();
+          } catch {
+            return { state: "unavailable", items: [] };
+          }
+        }
+        try {
+          const payload = await request("GET", "/public/campus-wins/home");
+          const items = Array.isArray(payload?.items) ? payload.items.slice(0, 3).map(sanitizeFeedItem).filter(Boolean) : [];
+          return { state: items.length ? "ok" : "empty", items };
+        } catch {
+          return { state: "unavailable", items: [] };
+        }
+      },
+
+      // Fire and forget first-party counters: an event name and at most a coarse source. Never throws.
+      trackEngagement(event, source) {
+        if (mode === "demo" || !ENGAGEMENT_EVENTS.has(event)) return;
+        const body = { event };
+        if (source === "student" || source === "system") body.source = source;
+        void request("POST", "/public/engagement", body).catch(() => {});
       },
 
       async getLeaderboard(input) {
@@ -633,6 +949,147 @@
         const payload = await request("PUT", "/public/campus-wins/" + encodeURIComponent(id) + "/reaction", { reaction });
         return { activeReaction: REACTIONS.has(payload.activeReaction) ? payload.activeReaction : null };
       },
+
+      // ---- Campus Wins V2: notifications, celebrations, recognition (students only) ----
+      async getNotificationSummary() {
+        if (mode === "demo") {
+          const notifications = await demoNotifications();
+          const state = demoState();
+          return { enabled: true, unread: notifications.filter((item) => !item.read && item.available).length, latestWinAt: DEMO_LATEST_AT,
+            winsSeenAt: isoOrNull(state.seen), celebration: null, popups: state.settings.popups === true };
+        }
+        const payload = await request("GET", "/me/notifications/summary");
+        return {
+          enabled: payload?.enabled === true,
+          unread: Number.isSafeInteger(payload?.unread) && payload.unread >= 0 ? payload.unread : 0,
+          latestWinAt: isoOrNull(payload?.latestWinAt),
+          winsSeenAt: isoOrNull(payload?.winsSeenAt),
+          celebration: sanitizeCelebration(payload?.celebration),
+          popups: payload?.popups === true,
+        };
+      },
+      async listNotifications(input = {}) {
+        const limit = Number.isSafeInteger(input.limit) ? Math.min(30, Math.max(1, input.limit)) : 10;
+        const cursor = input.cursor ? cursorOrNull(input.cursor) : null;
+        if (input.cursor && !cursor) throw new ArenaDataError("Invalid page.", "invalid_cursor");
+        if (mode === "demo") {
+          const all = await demoNotifications();
+          const offset = cursor && /^o\d{1,4}$/.test(cursor) ? Number(cursor.slice(1)) : 0;
+          return { items: all.slice(offset, offset + limit), next: offset + limit < all.length ? "o" + (offset + limit) : null };
+        }
+        const params = new URLSearchParams({ limit: String(limit) });
+        if (cursor) params.set("cursor", cursor);
+        const payload = await request("GET", "/me/notifications?" + params.toString());
+        if (!Array.isArray(payload?.items)) throw new ArenaDataError("Notifications are unavailable.", "unavailable");
+        return { items: payload.items.map(sanitizeNotification).filter(Boolean), next: cursorOrNull(payload.next) };
+      },
+      async markNotificationsRead(input) {
+        const all = input?.all === true;
+        const ids = Array.isArray(input?.ids) ? input.ids.filter((id) => UUID.test(String(id))).slice(0, 100) : [];
+        if (!all && !ids.length) throw new ArenaDataError("Choose notifications.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          const known = (await demoNotifications()).map((item) => item.id);
+          state.read = [...new Set([...state.read, ...(all ? known : ids)])];
+          demoSave(state);
+          return { unread: (await demoNotifications()).filter((item) => !item.read && item.available).length };
+        }
+        const payload = await request("POST", "/me/notifications/read", all ? { all: true } : { ids });
+        return { unread: Number.isSafeInteger(payload?.unread) && payload.unread >= 0 ? payload.unread : 0 };
+      },
+      async markCelebrated(notificationId) {
+        if (!UUID.test(String(notificationId))) throw new ArenaDataError("Choose a notification.", "invalid_request");
+        if (mode === "demo") return { ok: true };
+        await request("POST", "/me/notifications/" + encodeURIComponent(notificationId) + "/celebrated", {});
+        return { ok: true };
+      },
+      async setWinsSeen(seenAt) {
+        const when = isoOrNull(seenAt);
+        if (!when) throw new ArenaDataError("Invalid time.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          state.seen = when;
+          demoSave(state);
+          return { ok: true };
+        }
+        await request("POST", "/me/wins-seen", { seenAt: when });
+        return { ok: true };
+      },
+      async getNotificationSettings() {
+        if (mode === "demo") return { ...demoState().settings };
+        const settings = cleanSettings(await request("GET", "/me/notification-settings"));
+        if (!settings) throw new ArenaDataError("Settings are unavailable.", "unavailable");
+        return settings;
+      },
+      async setNotificationSettings(input) {
+        const settings = cleanSettings(input);
+        if (!settings) throw new ArenaDataError("Choose valid settings.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          state.settings = settings;
+          demoSave(state);
+          return { ...settings };
+        }
+        const saved = cleanSettings(await request("PUT", "/me/notification-settings", settings));
+        if (!saved) throw new ArenaDataError("Settings are unavailable.", "unavailable");
+        return saved;
+      },
+      async getRecognition() {
+        if (mode === "demo") {
+          const [v2, state] = [await loadDemoV2(), demoState()];
+          const items = (v2.recognition?.items || []).map(sanitizeRecognitionItem).filter(Boolean);
+          return { autoCelebrate: state.auto === true, canRestore: state.restored ? 0 : items.filter((item) => item.state === "earlier").length, items };
+        }
+        return sanitizeRecognition(await request("GET", "/me/recognition"));
+      },
+      async setAutoCelebrate(autoCelebrate) {
+        if (typeof autoCelebrate !== "boolean") throw new ArenaDataError("Choose on or off.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          state.auto = autoCelebrate;
+          demoSave(state);
+          const v2 = await loadDemoV2();
+          return { autoCelebrate, canRestore: state.restored ? 0 : (v2.recognition?.items || []).filter((item) => item.state === "earlier").length };
+        }
+        const payload = await request("PUT", "/me/recognition", { autoCelebrate });
+        return { autoCelebrate: payload?.autoCelebrate === true,
+          canRestore: Number.isSafeInteger(payload?.canRestore) && payload.canRestore >= 0 ? payload.canRestore : 0 };
+      },
+      async restoreRecognition() {
+        if (mode === "demo") {
+          const state = demoState();
+          state.restored = true;
+          demoSave(state);
+          return { restored: 2 };
+        }
+        const payload = await request("POST", "/me/recognition/restore", {});
+        return { restored: Number.isSafeInteger(payload?.restored) && payload.restored >= 0 ? payload.restored : 0 };
+      },
+      async acceptCelebration(notificationId) {
+        if (!UUID.test(String(notificationId))) throw new ArenaDataError("Choose a notification.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          state.invitations[notificationId] = "accepted";
+          state.auto = true;
+          if (!state.read.includes(notificationId)) state.read.push(notificationId);
+          demoSave(state);
+          return { autoCelebrate: true, posted: true };
+        }
+        const payload = await request("POST", "/me/celebrations/" + encodeURIComponent(notificationId) + "/accept", {});
+        return { autoCelebrate: true, posted: payload?.posted === true };
+      },
+      async declineCelebration(notificationId) {
+        if (!UUID.test(String(notificationId))) throw new ArenaDataError("Choose a notification.", "invalid_request");
+        if (mode === "demo") {
+          const state = demoState();
+          state.invitations[notificationId] = "declined";
+          if (!state.read.includes(notificationId)) state.read.push(notificationId);
+          demoSave(state);
+          return { ok: true };
+        }
+        await request("POST", "/me/celebrations/" + encodeURIComponent(notificationId) + "/decline", {});
+        return { ok: true };
+      },
     };
 
     const staff = {
@@ -747,6 +1204,64 @@
           throw new ArenaDataError("Check the publication, period and label.", "invalid_request");
         }
         return (await request("POST", "/staff/rewards/process", body)).result;
+      },
+      // ---- Recognition operations (admin, verified staff session) ----
+      async recognitionHealth() {
+        if (mode === "demo") throw new ArenaDataError("Recognition is unavailable in the fictional preview.", "unauthorized");
+        const p = await request("GET", "/staff/recognition/health");
+        const int = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+        const word = (v, max) => (typeof v === "string" ? v.slice(0, max) : "");
+        return {
+          flags: { recognitionIntake: p?.flags?.recognitionIntake === true, autoCelebrations: p?.flags?.autoCelebrations === true, notifications: p?.flags?.notifications === true },
+          cutoff: isoOrNull(p?.cutoff), lastSuccessAt: isoOrNull(p?.lastSuccessAt), stale: p?.stale === true,
+          pending: int(p?.pending), retrying: int(p?.retrying), stalled: int(p?.stalled), reconcileSuggested: int(p?.reconcileSuggested),
+          failures: Array.isArray(p?.failures) ? p.failures.slice(0, 50).filter((item) => item && /^[A-Za-z0-9_-]{1,64}$/.test(String(item.ref)))
+            .map((item) => ({ ref: item.ref, period: word(item.period, 48), step: word(item.step, 40), sqlstate: word(item.sqlstate, 8), attempts: int(item.attempts), state: word(item.state, 20) })) : [],
+        };
+      },
+      async recognitionPreview(periodKey) {
+        const key = String(periodKey ?? "").trim().toLowerCase();
+        if (mode === "demo") throw new ArenaDataError("Recognition is unavailable in the fictional preview.", "unauthorized");
+        if (!/^[a-z0-9][a-z0-9._:-]{2,63}$/u.test(key)) throw new ArenaDataError("Use a period key like 2026-27:week-05.", "invalid_request");
+        const p = await request("GET", "/staff/recognition/preview?" + new URLSearchParams({ periodKey: key }).toString());
+        const int = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+        return { period: text(p?.period), label: typeof p?.label === "string" && PERIOD_LABEL.test(p.label) ? p.label : "",
+          entitled: { champion: int(p?.entitled?.champion), podium: int(p?.entitled?.podium), elite: int(p?.entitled?.elite) },
+          historical: p?.historical === true, wouldPublish: int(p?.wouldPublish) };
+      },
+      async recognitionSync() {
+        if (mode === "demo") throw new ArenaDataError("Recognition is unavailable in the fictional preview.", "unauthorized");
+        const r = (await request("POST", "/staff/recognition/sync", {}))?.result || {};
+        const int = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+        return { busy: r.busy === true, examined: int(r.examined), recorded: int(r.recorded), failed: int(r.failed), stalled: int(r.stalled) };
+      },
+      async recognitionRetry(ref) {
+        if (!/^[A-Za-z0-9_-]{1,64}$/.test(String(ref))) throw new ArenaDataError("Choose an item.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Recognition is unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/recognition/retry", { ref });
+        return { ok: true };
+      },
+      async recognitionReconcile(periodKey) {
+        const key = String(periodKey ?? "").trim().toLowerCase();
+        if (!/^[a-z0-9][a-z0-9._:-]{2,63}$/u.test(key)) throw new ArenaDataError("Use a period key like 2026-27:week-05.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Recognition is unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/recognition/reconcile", { periodKey: key });
+        return { ok: true };
+      },
+      async engagement(weeks = 8) {
+        const count = Number.isSafeInteger(weeks) ? Math.min(12, Math.max(1, weeks)) : 8;
+        if (mode === "demo") throw new ArenaDataError("Engagement is unavailable in the fictional preview.", "unauthorized");
+        const p = await request("GET", "/staff/engagement?" + new URLSearchParams({ weeks: String(count) }).toString());
+        // Cells are counts or the string "<5"; nothing else is shown.
+        const cell = (v) => (v === "<5" ? "<5" : Number.isSafeInteger(v) && v >= 0 ? v : "<5");
+        const hours = (v) => (v === null || v === undefined ? null : v === "<5" ? "<5" : typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.round(v * 10) / 10 : null);
+        return Array.isArray(p?.weeks) ? p.weeks.slice(0, 12).filter((w) => typeof w?.week === "string").map((w) => ({
+          week: w.week.slice(0, 20),
+          students: { visitors: cell(w.students?.visitors), reactors: cell(w.students?.reactors), authors: cell(w.students?.authors), repeatAuthors: cell(w.students?.repeatAuthors) },
+          posts: { student: cell(w.posts?.student), system: cell(w.posts?.system) },
+          reacted: cell(w.reacted),
+          medianFirstReactionHours: hours(w.medianFirstReactionHours), moderationMedianHours: hours(w.moderationMedianHours),
+        })) : [];
       },
       async provisionStudent(input) {
         if (!input || typeof input.username !== "string" || typeof input.temporaryPassword !== "string" ||

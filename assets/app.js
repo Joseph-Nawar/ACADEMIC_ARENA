@@ -64,14 +64,12 @@
   const boardState = { level: "4" };
   let boardSequence = 0;
   let lastBoardLoad = 0;
-  let winsSequence = 0;
   let currentPage = "leaderboard";
   let session = { authenticated: false };
   let pendingSubmission = null;
   let previewPosts = [];
   const viewerReactions = new Map();
   let activeTotpSecret = "";
-  let selectedCategory = "all";
   const DEFAULT_CHOICES = Object.freeze({ base: "amara", style: "cartoon3d", tone: "mint", badge: "✦" });
   let choices = { ...DEFAULT_CHOICES };
   // What the server last confirmed for the signed-in student: the saved look,
@@ -89,6 +87,11 @@
   let passwordFormOpen = false;
   let lastUsername = "";
   let features = { studentSignIn: false, avatarPersonalization: false, welcomeDialog: false };
+  // Campus Wins V2 switches (all off until the server says otherwise) and the modules built from them.
+  let campusFlags = { notifications: false, achievementNotifications: false, autoCelebrations: false, celebrationPopups: false, homeWinsPreview: false, engagementMetrics: false };
+  const wins = window.AcademicArenaCampusWinsCore;
+  let winsUi = null;
+  let notifications = null;
   // Later deferred scripts (staff.js) may load after the first session event
   // fired; they read the latest one from here instead of missing it.
   let lastSessionDetail = null;
@@ -106,7 +109,19 @@
       user.role === "student" && user.mustChangePassword !== true;
   }
 
-  function showPage(target) {
+  // Keeps the address bar in step with the wins page (?page=wins, ?win=, ?mine=1, ?source=&period=).
+  // replaceState only: no history entries and no hash or path routes.
+  function syncUrl() {
+    if (!winsUi || !window.history || typeof window.history.replaceState !== "function") return;
+    const search = wins.buildSearch(currentPage === "wins" ? winsUi.route() : { page: "home" });
+    if (window.location.search !== search) {
+      try {
+        window.history.replaceState(null, "", window.location.pathname + search + window.location.hash);
+      } catch { /* an unusual embedding may refuse; the page works without it */ }
+    }
+  }
+
+  function showPage(target, route) {
     if (target === "avatar" && !characterAccess()) {
       // A temporary password must be replaced first; anyone else goes to a public page.
       if (session.authenticated && session.user?.mustChangePassword) openLogin();
@@ -123,11 +138,31 @@
       else button.removeAttribute("aria-current");
     });
     window.scrollTo(0, 0);
-    if (target === "wins") void loadWins();
+    if (target === "wins") {
+      // Opening the page from the navigation shows the feed; a route (link, strip, notification) shows what it names.
+      const next = route || { page: "wins", view: "feed", source: winsUi.state.source, ...(winsUi.state.period ? { period: winsUi.state.period } : {}) };
+      winsUi.setRoute(next);
+      // Refetch on every visit so an open tab never keeps showing withdrawn posts.
+      if (winsUi.state.view !== "mine") void winsUi.loadFeed();
+      winsUi.enter();
+    }
     // Refetch on every visit so an open tab never keeps showing withdrawn or replaced standings.
-    if (target === "leaderboard") void loadLeaderboard();
+    if (target === "leaderboard") {
+      void loadLeaderboard();
+      void winsUi?.loadHome();
+      void winsUi?.refreshLatest();
+    }
     // Links, opt-in and publications change elsewhere: re-ask the server on every visit.
     if (target === "avatar") void refreshPublicationState();
+    if (target !== "wins") winsUi?.updateDot();
+    syncUrl();
+  }
+
+  // The single way to go somewhere named by a route object (strip, digest, notification, link).
+  function navigate(route, { quiet = false } = {}) {
+    if (quiet) return syncUrl();
+    if (!route || route.page !== "wins") return showPage("leaderboard");
+    return showPage("wins", route);
   }
 
   function announce(id, message, state = "info") {
@@ -665,7 +700,14 @@
     $("pending-description").textContent = submissions.length
       ? "Your recent milestones and their review status."
       : "";
-    $("pending-panel").hidden = submissions.length === 0;
+    setPendingPanel(submissions.length > 0);
+  }
+
+  // The "submitted for review" panel belongs to the feed view; the Mine view lists submissions itself.
+  function setPendingPanel(visible) {
+    const panel = $("pending-panel");
+    panel.dataset.has = visible ? "1" : "0";
+    panel.hidden = !visible || winsUi?.state.view === "mine";
   }
 
   // Back to the anonymous header portrait (e.g. after sign-out on a shared device).
@@ -704,6 +746,8 @@
     // (it holds the session's CSRF token), and read switches through a getter.
     lastSessionDetail = { session, api, showPage, epoch, features: () => features, sessionEnded, refreshBoard: () => loadLeaderboard() };
     window.dispatchEvent(new CustomEvent("arena:session", { detail: lastSessionDetail }));
+    winsUi?.syncChrome();
+    notifications?.onSessionChanged();
     if (mode !== "production") return;
     const user = session.user || {};
     const student = session.authenticated && user.role === "student" && !user.mustChangePassword;
@@ -712,7 +756,7 @@
     if (student) void loadSavedCharacter();
     if (!student) {
       renderSubmissions([]);
-      if (currentPage === "wins") void loadWins();
+      if (currentPage === "wins") void winsUi.refresh();
       return;
     }
     try {
@@ -723,7 +767,7 @@
     } catch {
       renderSubmissions([]);
     }
-    if (currentPage === "wins") void loadWins();
+    if (currentPage === "wins") void winsUi.refresh();
   }
 
   function accountStatusText() {
@@ -829,121 +873,43 @@
     return ["role", "mustChangePassword", "mfaRequired", "mfaSetupRequired"].every((key) => a[key] === b[key]);
   }
 
-  function renderWinCard(post) {
-    const template = templates[post.type];
-    if (!template) return null;
-    const card = document.createElement("article");
-    card.className = "win-post";
-    const header = document.createElement("header");
-    const avatar = document.createElement("span");
-    avatar.className = "win-avatar";
-    // The author's consented current look (V2 drawn by the shared renderer, or
-    // their classic face), otherwise a neutral figure: never a default person.
-    if (!setV2Art(avatar, "win-v2", post.v2 ? post : null, "portrait", "")) {
-      const image = document.createElement("img");
-      image.src = post.avatar ? faceArtwork(post.avatar, post.style) : NEUTRAL_THUMB;
-      image.alt = "";
-      avatar.dataset.art = post.avatar ? "personal" : "neutral";
-      avatar.append(image);
-    }
-    const details = document.createElement("div");
-    const author = document.createElement("p");
-    author.className = "win-author";
-    author.textContent = post.author;
-    const subtitle = document.createElement("span");
-    subtitle.className = "win-sub";
-    subtitle.textContent = `${post.created} · ${post.category}`;
-    details.append(author, subtitle);
-    header.append(avatar, details);
-
-    const tile = document.createElement("div");
-    tile.className = "win-sticker";
-    tile.dataset.theme = template.tone;
-    const title = document.createElement("div");
-    title.className = "sticker-text";
-    title.textContent = template.title;
-    const icon = document.createElement("span");
-    icon.className = "sticker-icon";
-    icon.setAttribute("aria-hidden", "true");
-    icon.textContent = template.icon;
-    tile.append(title, icon);
-
-    const reactions = document.createElement("div");
-    reactions.className = "win-reactions";
-    reactionTypes.forEach((reaction, index) => {
-      const currentReaction = viewerReactions.has(post.id) ? viewerReactions.get(post.id) : post.myReaction;
-      const chosen = currentReaction === reaction;
-      const button = document.createElement("button");
-      button.className = `react-btn${chosen ? " chosen" : ""}`;
-      button.type = "button";
-      button.setAttribute("aria-pressed", String(chosen));
-      button.setAttribute("aria-label", `${reactionIcons[index]} reaction to an achievement`);
-      button.textContent = `${reactionIcons[index]} ${post.counts[index]}`;
-      // Until student sign-in is enabled, counts are read-only (no dead-end sign-in prompt).
-      if (!features.studentSignIn) {
-        button.disabled = true;
-        button.title = "Reactions open when student accounts launch.";
-      }
-      button.addEventListener("click", async () => {
-        if (mode === "production" && !session.authenticated) {
-          showLoginRequired("Sign in with your Arena account to react.");
-          return;
-        }
-        try {
-          const result = await api.student.setReaction(post.id, reaction);
-          if (result && Object.hasOwn(result, "activeReaction")) {
-            viewerReactions.set(post.id, result.activeReaction);
-            const previewPost = mode === "demo" ? previewPosts.find((item) => item.id === post.id) : null;
-            if (previewPost) {
-              const previousIndex = reactionTypes.indexOf(previewPost.myReaction);
-              const nextIndex = reactionTypes.indexOf(result.activeReaction);
-              if (previousIndex >= 0) previewPost.counts[previousIndex] = Math.max(0, previewPost.counts[previousIndex] - 1);
-              if (nextIndex >= 0) previewPost.counts[nextIndex] += 1;
-              previewPost.myReaction = result.activeReaction;
-            }
-          }
-          await loadWins();
-        } catch {
-          announce("wins-status", "Your reaction could not be saved. Please sign in and try again.", "unavailable");
-        }
-      });
-      reactions.append(button);
-    });
-    card.append(header, tile, reactions);
-    return card;
+  // The student's own look for their Champion card: only what Campus Wins is allowed to show
+  // (their V2 look, or classic face, when "also show it on my Campus Wins posts" is on); otherwise
+  // nothing, and the card draws the neutral figure.
+  async function ownConsentedLook() {
+    if (mode === "demo") return { avatar: choices.base, style: choices.style };
+    const state = await api.student.getCharacterV2();
+    if (!state.showOnCampusWins) return {};
+    if (state.activeLook === "v2" && state.v2) return { v2: state.v2 };
+    if (state.classic) return { avatar: state.classic.base, style: state.classic.style };
+    return {};
   }
 
-  async function loadWins() {
-    const sequence = ++winsSequence;
-    announce("wins-status", "Loading approved Campus Wins…", "loading");
-    const result = await api.public.getWins(selectedCategory);
-    if (sequence !== winsSequence) return;
-    const feed = $("wins-feed");
-    feed.replaceChildren();
-    if (result.state === "unavailable") {
-      announce("wins-status", "Campus Wins are temporarily unavailable. Please try again later.", "unavailable");
-      return;
-    }
-    const posts = [...previewPosts, ...result.posts];
-    for (const post of posts) {
-      const card = renderWinCard(post);
-      if (card) feed.append(card);
-    }
-    if (!posts.length) {
-      announce("wins-status", "No approved wins are available in this category yet.", "empty");
-      return;
-    }
-    announce("wins-status", "Showing approved Campus Wins.", "ready");
-  }
-
-  function setCategory(category) {
-    selectedCategory = category;
-    document.querySelectorAll(".wins-filter").forEach((button) => {
-      const active = button.dataset.filter === category;
-      button.classList.toggle("current", active);
-      button.setAttribute("aria-pressed", String(active));
+  function createCampusWins() {
+    const shared = {
+      api, mode,
+      getSession: () => session, getFeatures: () => features, getCampusFlags: () => campusFlags,
+      isStudent: characterAccess, currentPage: () => currentPage,
+      viewerReactions, templates, previewPosts: () => previewPosts,
+      showLogin: showLoginRequired, openComposer, navigate, announce,
+      setV2Art, faceArtwork, NEUTRAL_THUMB,
+    };
+    winsUi = window.AcademicArenaCampusWinsUI.create(shared);
+    notifications = window.AcademicArenaNotifications.create({
+      ...shared,
+      activity: { setSummary: (summary) => winsUi.setSummary(summary) },
+      track: (event, source) => winsUi.track(event, source),
+      loadOwnLook: ownConsentedLook,
+      onRecognitionChanged: () => { if (currentPage === "wins" && winsUi.state.view === "mine") void winsUi.refresh(); },
+      onSettingsChanged: () => { void notifications.refresh("load"); },
     });
-    void loadWins();
+    winsUi.attachNotifications({
+      previewCelebration: async (tier) => {
+        const look = tier === "champion" ? await ownConsentedLook().catch(() => ({})) : null;
+        await notifications.showCelebration({ id: "00000000-0000-4000-8000-000000000000", tier, period: "Week 5" }, { look });
+      },
+      onSettingsChanged: () => { void notifications.refresh("load"); },
+    });
   }
 
   function openComposer() {
@@ -966,7 +932,7 @@
       $("composer-backdrop").hidden = true;
       if (mode === "demo") {
         $("pending-description").textContent = `${templates[type].title} · awaiting staff review.`;
-        $("pending-panel").hidden = false;
+        setPendingPanel(true);
       } else {
         renderSubmissions(await api.student.getMySubmissions().catch(() => []));
       }
@@ -1001,8 +967,8 @@
     });
     previewPosts = previewPosts.slice(0, 10);
     pendingSubmission = null;
-    $("pending-panel").hidden = true;
-    setCategory("all");
+    setPendingPanel(false);
+    winsUi.setCategory("all");
   }
 
   async function saveCharacter() {
@@ -1071,7 +1037,7 @@
     });
     $("achievement-form").addEventListener("submit", (event) => void submitAchievement(event));
     $("approve-demo").addEventListener("click", () => void approveDemoSubmission());
-    document.querySelectorAll(".wins-filter").forEach((button) => button.addEventListener("click", () => setCategory(button.dataset.filter)));
+    document.querySelectorAll(".wins-filter[data-filter]").forEach((button) => button.addEventListener("click", () => winsUi.setCategory(button.dataset.filter)));
     $("account-entry").addEventListener("click", openLogin);
     $("close-login").addEventListener("click", closeLogin);
     $("login-backdrop").addEventListener("click", (event) => {
@@ -1248,12 +1214,22 @@
     createPickerOptions();
     renderStudio();
     updateLevelButtons();
+    createCampusWins();
     bindEvents();
+    winsUi.bind();
+    notifications.bind();
     features = await api.public.getFeatures();
+    // Campus Wins V2 switches (the same request as above; all off on any failure).
+    campusFlags = await api.public.getCampusWinsFeatures();
     // Student-only navigation and promotions appear only once the owner enables student sign-in.
     document.documentElement.dataset.students = features.studentSignIn ? "on" : "off";
     $("public-avatar-group").hidden = !features.avatarPersonalization;
-    await Promise.all([loadLeaderboard(), loadWins(), renderSession(), mode === "demo" ? loadSavedCharacter() : null]);
+    // A link may name the wins page (?page=wins, ?win=, ?mine=1, ?source=&period=); anything unknown means home.
+    const initialRoute = wins.parseRoute(window.location.search);
+    if (initialRoute.page === "wins") showPage("wins", initialRoute);
+    else syncUrl();
+    await Promise.all([loadLeaderboard(), initialRoute.page === "wins" ? null : winsUi.loadFeed(), renderSession(),
+      mode === "demo" ? loadSavedCharacter() : null, winsUi.loadHome(), winsUi.refreshLatest()]);
     document.documentElement.dataset.appReady = "true";
     // A temporary password or a pending staff check must be dealt with first.
     if (session.authenticated && (session.user.mustChangePassword || session.user.mfaRequired)) openLogin();
@@ -1261,6 +1237,11 @@
     // Re-check after back/forward cache restores or a long time in the background,
     // so the header never keeps showing a stale signed-in or signed-out state.
     window.addEventListener("pageshow", (event) => { if (event.persisted) void renderSession(); });
+    window.addEventListener("popstate", () => {
+      const route = wins.parseRoute(window.location.search);
+      if (route.page === "wins") showPage("wins", route);
+      else showPage("leaderboard");
+    });
     // A custom-look save changes the shared public-display choice and state.
     window.addEventListener("arena:v2-saved", () => void refreshPublicationState());
     document.addEventListener("visibilitychange", () => {
@@ -1269,6 +1250,7 @@
       // so changed or withdrawn characters and standings do not linger.
       if (document.visibilityState === "visible" && currentPage === "leaderboard" && Date.now() - lastBoardLoad > 60_000) void loadLeaderboard({ quiet: true });
       if (document.visibilityState === "visible" && currentPage === "avatar") void refreshPublicationState();
+      if (document.visibilityState === "visible" && currentPage === "leaderboard") void winsUi.refreshLatest();
     });
   }
 

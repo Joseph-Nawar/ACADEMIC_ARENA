@@ -5,11 +5,13 @@
 
   const $ = (id) => document.getElementById(id);
   const templateTitles = { top3: "Top three", workshop: "Workshop challenge", project: "Project finished", helped: "Helped classmates" };
+  const systemTitles = { rank_champion: "Champion", rank_podium: "Podium finish", rank_elite: "Top ten" };
   const stateLabels = { live: "Live", draft: "Draft", previous: "Previous", withdrawn: "Withdrawn" };
   let api = null;
   let showPage = () => {};
   let canPublish = false;
   let canModerate = false;
+  let isAdmin = false;
   let draftId = "";
   let queue = "pending";
   let bound = false;
@@ -510,7 +512,10 @@
       const { posts } = queue === "pending" ? await api.staff.listPendingCampusWins() : await api.staff.listCampusWinHistory(queue);
       if (!posts.length) list.append(listItem([textNode("span", "Nothing here.")]));
       for (const post of posts) {
-        const actions = decisions[queue].map(([label, decision]) => button(label, async () => {
+        // Celebrations are automatic: moderators may only hide or remove them, never approve, reject or restore.
+        const system = post.source === "system";
+        const allowed = system ? decisions[queue].filter(([, decision]) => decision === "hidden" || decision === "removed") : decisions[queue];
+        const actions = allowed.map(([label, decision]) => button(label, async () => {
           if (decision === "removed" && !window.confirm("Remove this post permanently from Campus Wins?")) return;
           try {
             await api.staff.moderateCampusWin(post.id, decision);
@@ -520,9 +525,13 @@
             failure(error, "Moderation failed.");
           }
         }, decision === "approved"));
+        const chip = textNode("span", system ? "Celebration" : "Student", "source-chip");
+        chip.dataset.source = system ? "system" : "student";
+        const title = system ? `${systemTitles[post.type] || "Celebration"}${post.period ? " · " + post.period : ""}` : templateTitles[post.type];
         list.append(listItem([
+          chip,
           textNode("strong", post.author),
-          textNode("span", templateTitles[post.type]),
+          textNode("span", title),
           textNode("span", post.created),
         ], actions));
       }
@@ -691,6 +700,132 @@
     }
   }
 
+  // ---- Recognition (administrators): sync health, failures, period preview/reconcile, engagement ----
+  const recStatus = (message, state = "info") => {
+    $("rec-health").textContent = message;
+    $("rec-health").dataset.state = state;
+  };
+  const stamp = (iso) => (iso ? new Date(iso).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" }) : "never");
+
+  async function loadRecognitionHealth() {
+    const list = $("rec-failures");
+    try {
+      const health = await api.staff.recognitionHealth();
+      const flagText = (on) => (on ? "on" : "off");
+      const lines = [
+        `Intake ${flagText(health.flags.recognitionIntake)} · celebrations ${flagText(health.flags.autoCelebrations)} · notifications ${flagText(health.flags.notifications)}`,
+        `last success ${stamp(health.lastSuccessAt)}`,
+        `pending ${health.pending} · retrying ${health.retrying} · stalled ${health.stalled}`,
+        `cutoff ${health.cutoff ? stamp(health.cutoff) : "none"}`,
+      ];
+      if (health.reconcileSuggested > 0) lines.push(`${health.reconcileSuggested} period(s) suggest a reconcile`);
+      recStatus((health.stale ? "Warning: the sync looks stale. " : "") + lines.join(" · "), health.stale ? "stale" : "ready");
+      list.replaceChildren();
+      if (!health.failures.length) list.append(listItem([textNode("span", "No failures.")]));
+      for (const item of health.failures) {
+        const retry = button("RETRY", async () => {
+          try {
+            await api.staff.recognitionRetry(item.ref);
+            status("Retry queued.", "ready");
+            await loadRecognitionHealth();
+          } catch (error) {
+            failure(error, "The retry could not be queued.");
+          }
+        });
+        retry.setAttribute("aria-label", `Retry item ${item.ref}`);
+        list.append(listItem([
+          textNode("strong", item.ref),
+          stateTag(item.state === "stalled" ? "removed" : "pending", item.state || "unknown"),
+          textNode("span", `${item.period} · step ${item.step} · code ${item.sqlstate} · ${item.attempts} attempt(s)`),
+        ], [retry]));
+      }
+    } catch (error) {
+      // Background load: report inside the panel only, never over the Staff Desk status line.
+      recStatus(error?.code === "not_found" ? "Recognition is not switched on yet." : "Recognition health is unavailable.", "unavailable");
+      $("rec-failures").replaceChildren();
+    }
+  }
+
+  async function loadEngagement() {
+    const body = $("rec-engagement").querySelector("tbody");
+    body.replaceChildren();
+    try {
+      const weeks = await api.staff.engagement(8);
+      if (!weeks.length) {
+        const row = document.createElement("tr");
+        const cell = textNode("td", "No data yet.");
+        cell.colSpan = 10;
+        row.append(cell);
+        body.append(row);
+      }
+      for (const week of weeks) {
+        const row = document.createElement("tr");
+        const cells = [week.week, week.students.visitors, week.students.reactors, week.students.authors, week.students.repeatAuthors,
+          week.posts.student, week.posts.system, week.reacted, week.medianFirstReactionHours ?? "–", week.moderationMedianHours ?? "–"];
+        for (const [index, value] of cells.entries()) row.append(textNode(index === 0 ? "th" : "td", String(value)));
+        row.firstElementChild.scope = "row";
+        body.append(row);
+      }
+    } catch {
+      const row = document.createElement("tr");
+      const cell = textNode("td", "Engagement counts are unavailable.");
+      cell.colSpan = 10;
+      row.append(cell);
+      body.append(row);
+    }
+  }
+
+  function loadRecognition() {
+    void loadRecognitionHealth();
+    void loadEngagement();
+  }
+
+  async function runRecognitionSync() {
+    try {
+      const result = await api.staff.recognitionSync();
+      status(result.busy ? "A sync is already running. Try again shortly."
+        : `Sync finished: ${result.examined} examined, ${result.recorded} recorded, ${result.failed} failed, ${result.stalled} stalled.`, result.busy ? "info" : "ready");
+      await loadRecognitionHealth();
+    } catch (error) {
+      failure(error, "The sync could not be started.");
+    }
+  }
+
+  async function previewRecognition(event) {
+    event.preventDefault();
+    const list = $("rec-preview-result");
+    list.replaceChildren();
+    try {
+      const preview = await api.staff.recognitionPreview($("rec-preview-period").value);
+      list.append(
+        listItem([textNode("strong", preview.label || preview.period), textNode("span", `Champion ${preview.entitled.champion} · Podium ${preview.entitled.podium} · Top ten ${preview.entitled.elite}`)]),
+        listItem([textNode("span", preview.historical
+          ? "Historical period: celebrations stay private unless students restore them."
+          : `Would publish ${preview.wouldPublish} celebration(s) now.`)]),
+      );
+    } catch (error) {
+      failure(error, "The preview is unavailable. Check the period key (letters, digits, . _ : -).");
+    }
+  }
+
+  async function reconcileRecognition(event) {
+    event.preventDefault();
+    const key = $("rec-reconcile-period").value.trim().toLowerCase();
+    // Typed confirmation: the period key must be entered a second time.
+    if (!key || $("rec-reconcile-confirm").value.trim().toLowerCase() !== key) {
+      status("Type the same period key in the confirmation box to reconcile. Nothing was changed.", "unavailable");
+      return;
+    }
+    try {
+      await api.staff.recognitionReconcile(key);
+      status(`Reconcile requested for ${key}.`, "ready");
+      $("rec-reconcile-confirm").value = "";
+      await loadRecognitionHealth();
+    } catch (error) {
+      failure(error, "The reconcile could not be requested.");
+    }
+  }
+
   function bind() {
     if (bound) return;
     bound = true;
@@ -713,10 +848,15 @@
     $("rewards-period").addEventListener("input", () => { $("rewards-preview").hidden = true; rewardsPreviewFor = ""; });
     $("rewards-grant").addEventListener("click", () => void processRewards("grant"));
     $("rewards-reconcile").addEventListener("click", () => void processRewards("reconcile"));
+    $("rec-sync").addEventListener("click", () => void runRecognitionSync());
+    $("rec-refresh").addEventListener("click", loadRecognition);
+    $("rec-preview-form").addEventListener("submit", previewRecognition);
+    $("rec-reconcile-form").addEventListener("submit", reconcileRecognition);
     document.querySelectorAll("[data-queue]").forEach((element) => element.addEventListener("click", () => setQueue(element.dataset.queue)));
     $("staff-nav").addEventListener("click", () => {
       if (canPublish) void loadHistory();
       if (canModerate) void loadQueue();
+      if (isAdmin) loadRecognition();
     });
   }
 
@@ -728,6 +868,8 @@
     const verifiedStaff = Boolean(user && user.role !== "student" && !user.mfaRequired && !user.mustChangePassword && api.mode === "production");
     canPublish = verifiedStaff && ["publisher", "admin"].includes(user.role);
     canModerate = verifiedStaff && ["moderator", "admin"].includes(user.role);
+    isAdmin = verifiedStaff && user.role === "admin";
+    $("staff-recognition").hidden = !isAdmin;
     $("staff-nav").hidden = !verifiedStaff;
     $("staff-rankings").hidden = !canPublish;
     $("staff-moderation").hidden = !canModerate;
@@ -742,6 +884,7 @@
       return;
     }
     bind();
+    if (isAdmin) loadRecognition();
     status("Signed in with staff verification.", "ready");
   }
   window.addEventListener("arena:session", (event) => onSession(event.detail));
