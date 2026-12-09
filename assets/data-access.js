@@ -173,6 +173,7 @@
       const period = typeof value.period === "string" && PERIOD_LABEL.test(value.period) ? value.period : "";
       Object.assign(win, { source: "system", tier: SYSTEM_TYPES[type] });
       if (period) win.period = period;
+      if (typeof value.periodId === "string" && PERIOD_LABEL.test(value.periodId)) win.periodId = value.periodId;
     } else if (value.source === "student") {
       win.source = "student";
     }
@@ -198,7 +199,9 @@
     if (!period || !count) return null;
     const champions = Number.isSafeInteger(value.champions) && value.champions >= 0 ? Math.min(value.champions, count) : 0;
     const faces = Array.isArray(value.faces) ? value.faces.slice(0, 3).map(sanitizeFace) : [];
-    const digest = { kind: "digest", period, count, champions, faces };
+    // The stable period id drives the "see all" filter (labels can repeat); demo data falls back to the label.
+    const periodId = typeof value.periodId === "string" && PERIOD_LABEL.test(value.periodId) ? value.periodId : period;
+    const digest = { kind: "digest", period, periodId, count, champions, faces };
     const createdAt = isoOrNull(value.createdAt);
     if (createdAt) digest.createdAt = createdAt;
     return digest;
@@ -504,7 +507,7 @@
       let items;
       let next = null;
       if (source === "celebrations") {
-        const all = celebrations.filter((item) => !period || item.period === period);
+        const all = celebrations.filter((item) => !period || item.period === period || item.periodId === period);
         const offset = cursor && /^o\d{1,4}$/.test(cursor) ? Number(cursor.slice(1)) : 0;
         items = all.slice(offset, offset + DEMO_PAGE).map(post);
         if (offset + DEMO_PAGE < all.length) next = "o" + (offset + DEMO_PAGE);
@@ -996,6 +999,13 @@
         }
         const payload = await request("POST", "/me/notifications/read", all ? { all: true } : { ids });
         return { unread: Number.isSafeInteger(payload?.unread) && payload.unread >= 0 ? payload.unread : 0 };
+      },
+      // One session at a time may show a celebration; false means another device or tab holds it (or it is gone).
+      async claimCelebration(notificationId) {
+        if (!UUID.test(String(notificationId))) throw new ArenaDataError("Choose a notification.", "invalid_request");
+        if (mode === "demo") return { claimed: true };
+        const payload = await request("POST", "/me/notifications/" + encodeURIComponent(notificationId) + "/claim", {});
+        return { claimed: payload?.claimed === true };
       },
       async markCelebrated(notificationId) {
         if (!UUID.test(String(notificationId))) throw new ArenaDataError("Choose a notification.", "invalid_request");

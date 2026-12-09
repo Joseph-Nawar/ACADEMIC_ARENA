@@ -472,7 +472,11 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .celebration-figure .tier-art{transform:rotate(-6deg)}
 .win-post[data-tier=champion] .celebration-figure .tier-art{position:absolute;top:-6px;left:50%;transform:translateX(-50%) rotate(11deg);z-index:2}
 .win-post[data-tier=champion] .tier-art svg{width:70px}
-.celebration-portrait{position:relative;display:block;width:96px;height:96px;border:3px solid var(--ink);border-radius:12px;background:#fffdf7;overflow:hidden;transform:rotate(3deg);margin-top:18px}
+.win-post[data-tier=podium] .celebration-figure .tier-art{position:absolute;top:-2px;right:-14px;transform:rotate(9deg);z-index:2}
+.win-post[data-tier=podium] .tier-art svg{width:52px}
+.celebration-sticker{min-height:200px}
+.win-post[data-tier=champion] .celebration-portrait{box-shadow:5px 6px 0 #192528}
+.celebration-portrait{position:relative;display:block;width:128px;height:128px;border:3px solid var(--ink);border-radius:12px;background:#fffdf7;overflow:hidden;transform:rotate(3deg);margin-top:18px}
 .celebration-portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .celebration-v2{position:absolute;inset:0;display:block}.celebration-v2 svg,.digest-v2 svg,.arena-celebrate-v2 svg{display:block;width:100%;height:100%}
 .win-digest{grid-column:1/-1;border:3px solid var(--ink);background:var(--paper);box-shadow:5px 5px 0 var(--ink);min-width:0;overflow:hidden}
@@ -496,7 +500,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .win-post.is-compact .celebration-text{max-width:62%;gap:6px}
 .win-post.is-compact .celebration-attribution{font-size:10px;padding:3px 6px}
 .win-post.is-compact .tier-art svg{width:46px}.win-post.is-compact[data-tier=champion] .tier-art svg{width:48px}
-.win-post.is-compact .celebration-portrait{width:62px;height:62px;margin-top:12px}
+.win-post.is-compact .celebration-portrait{width:76px;height:76px;margin-top:12px}
 .win-post.is-compact .celebration-figure{padding-top:16px}
 .win-post.is-compact .win-chip{font-size:9px;padding:2px 5px}
 .win-post.is-compact .win-reactions{padding:8px 10px;gap:6px}.win-post.is-compact .react-btn{min-width:0;flex:1;padding:6px 6px}
@@ -660,7 +664,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 }
 @media(max-width:560px){
   .celebration-sticker{padding:30px 16px 18px}
-  .celebration-portrait{width:84px;height:84px}
+  .celebration-portrait{width:100px;height:100px}
   .digest-faces{padding-left:10px}.digest-face{width:56px;height:56px;margin-left:-10px}
   .mine-heading{font-size:26px}
 }

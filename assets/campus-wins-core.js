@@ -93,7 +93,7 @@
 
   function itemKey(item) {
     if (!item) return "";
-    if (item.kind === "digest") return item.period ? "digest:" + item.period : "";
+    if (item.kind === "digest") return item.periodId || item.period ? "digest:" + (item.periodId || item.period) : "";
     return item.post && item.post.id ? "post:" + item.post.id : "";
   }
 

@@ -398,13 +398,17 @@
       const celebration = state.pending;
       state.pending = null;
       shownIds.add(celebration.id);
-      state.celebrationShown = true;
       const epoch = state.epoch;
-      // Shown now, so tell the server once (it persists across devices).
-      void api.student.markCelebrated(celebration.id).catch(() => {});
+      // Claim first: only one session (device, tab) may show it. A failed or refused claim shows nothing and
+      // the server lease simply expires, so a closed tab can never swallow a celebration for good.
+      const claim = await api.student.claimCelebration(celebration.id).catch(() => ({ claimed: false }));
+      if (!claim.claimed || epoch !== state.epoch) return;
+      state.celebrationShown = true;
       const look = celebration.tier === "champion" ? await host.loadOwnLook().catch(() => ({})) : null;
       if (epoch !== state.epoch) return;
       await showCelebration(celebration, { look });
+      // Finalised only once it is actually on screen (persists across devices).
+      void api.student.markCelebrated(celebration.id).catch(() => {});
     }
 
     // ------------------------------------------------------------ polling

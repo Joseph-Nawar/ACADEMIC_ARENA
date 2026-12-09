@@ -122,6 +122,12 @@ export async function install(page, s) {
       s.summary.unread = s.notifications.filter((n) => !n.read && n.available !== false).length;
       return json(route, { unread: s.summary.unread });
     }
+    match = path.match(/^\/api\/me\/notifications\/([0-9a-f-]{36})\/claim$/);
+    if (match) {
+      const free = s.summary.celebration?.id === match[1] && !s.claimDenied && !s.claimedIds?.has(match[1]);
+      if (free) (s.claimedIds ||= new Set()).add(match[1]);
+      return json(route, { claimed: free });
+    }
     match = path.match(/^\/api\/me\/notifications\/([0-9a-f-]{36})\/celebrated$/);
     if (match) { if (s.summary.celebration?.id === match[1]) s.summary.celebration = null; return json(route, { ok: true }); }
     if (path === "/api/me/wins-seen") { s.serverSeen = body.seenAt; s.summary.winsSeenAt = body.seenAt; return json(route, { ok: true }); }

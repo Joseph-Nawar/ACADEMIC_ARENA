@@ -195,7 +195,9 @@
       text.append(el("div", "sticker-text", copy.title), el("div", "celebration-attribution", core.attribution(tier, post.period)));
       const figure = el("div", "celebration-figure");
       staticArt(figure, ART[tier]);
-      if (tier === "champion") {
+      // The student's current, consented look (neutral figure when none is shared) is the centre of every
+      // individual Champion and Podium card; the medal sits on its corner.
+      if (tier === "champion" || tier === "podium") {
         const frame = el("span", "celebration-portrait");
         frame.setAttribute("aria-hidden", "true");
         lookInto(frame, "celebration-v2", post);
@@ -233,7 +235,7 @@
       open.type = "button";
       open.addEventListener("click", () => {
         track("home_to_feed", "system", compact);
-        host.navigate({ page: "wins", view: "feed", source: "celebrations", period: digest.period });
+        host.navigate({ page: "wins", view: "feed", source: "celebrations", period: digest.periodId || digest.period });
       });
       foot.append(open);
       card.append(band, foot);

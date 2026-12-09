@@ -49,7 +49,7 @@ test("feed_items_are_posts_and_digests_with_allowlisted_fields_only", async () =
     source: "system", tier: "podium", period: "Week 5", createdAt: "2026-12-05T10:00:00.000Z" } }, "the tier always follows the template key, private fields never survive");
   assert.deepEqual(student.post, { id: "p2", author: "Omar", type: "project", category: "academic", created: "4 Dec 2026", counts: [0, 0, 0], source: "student", createdAt: "2026-12-04T10:00:00.000Z" },
     "the viewer reaction is never taken from a public item");
-  assert.deepEqual(digest, { kind: "digest", period: "Week 5", count: 5, champions: 1, createdAt: "2026-12-05T10:00:00.000Z",
+  assert.deepEqual(digest, { kind: "digest", period: "Week 5", periodId: "Week 5", count: 5, champions: 1, createdAt: "2026-12-05T10:00:00.000Z",
     faces: [{ avatar: "omar", style: "cartoon3d" }, {}, {}] });
 });
 
@@ -184,6 +184,7 @@ test("notification_writes_use_the_contract_routes_and_reject_bad_ids_before_the_
   const student = createArenaDataAccess({ mode: "production", fetchImpl }).student;
   assert.deepEqual(await student.markNotificationsRead({ ids: [NOTE, "bad"] }), { unread: 2 });
   assert.deepEqual(await student.markNotificationsRead({ all: true }), { unread: 2 });
+  await student.claimCelebration(NOTE);
   await student.markCelebrated(NOTE);
   await student.setWinsSeen("2026-12-08T09:00:00.000Z");
   assert.deepEqual(await student.acceptCelebration(NOTE), { autoCelebrate: true, posted: true });
@@ -191,6 +192,7 @@ test("notification_writes_use_the_contract_routes_and_reject_bad_ids_before_the_
   assert.deepEqual(calls.map((call) => [call.method, call.path, call.body]), [
     ["POST", "/api/me/notifications/read", { ids: [NOTE] }],
     ["POST", "/api/me/notifications/read", { all: true }],
+    ["POST", `/api/me/notifications/${NOTE}/claim`, {}],
     ["POST", `/api/me/notifications/${NOTE}/celebrated`, {}],
     ["POST", "/api/me/wins-seen", { seenAt: "2026-12-08T09:00:00.000Z" }],
     ["POST", `/api/me/celebrations/${NOTE}/accept`, {}],
@@ -200,6 +202,7 @@ test("notification_writes_use_the_contract_routes_and_reject_bad_ids_before_the_
   await assert.rejects(() => student.markNotificationsRead({ ids: ["x"] }), { code: "invalid_request" });
   await assert.rejects(() => student.markNotificationsRead({}), { code: "invalid_request" });
   await assert.rejects(() => student.markCelebrated("x"), { code: "invalid_request" });
+  await assert.rejects(() => student.claimCelebration("x"), { code: "invalid_request" });
   await assert.rejects(() => student.acceptCelebration("../x"), { code: "invalid_request" });
   await assert.rejects(() => student.setWinsSeen("yesterday"), { code: "invalid_request" });
   assert.equal(calls.length, before);

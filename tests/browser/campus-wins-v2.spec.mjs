@@ -126,7 +126,7 @@ async function feedAndFilters(browser, baseUrl, root) {
   const champion = page.locator('#wins-feed .win-post[data-tier="champion"]');
   assert.equal(await champion.locator(".celebration-portrait svg").count(), 1, "the consented look is drawn by the shared renderer");
   assert.equal(await champion.locator(".celebration-attribution").textContent(), "CHAMPION · WEEK 5");
-  assert.equal(await podium.locator(".celebration-portrait").count(), 0, "only a Champion gets the large portrait");
+  assert.equal(await podium.locator(".celebration-portrait").count(), 1, "Podium cards feature the consented look too");
   assert.equal(await page.locator("#wins-source").evaluate((node) => getComputedStyle(node).display !== "none"), true);
   await page.locator('#wins-source [data-source="students"]').click();
   await page.waitForFunction(() => document.querySelectorAll('#wins-feed .win-post[data-source="student"]').length === 2);
