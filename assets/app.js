@@ -4,21 +4,54 @@
   const $ = (id) => document.getElementById(id);
   const api = window.AcademicArenaDataAccess.createArenaDataAccess();
   const mode = api.mode;
-  const characterIds = ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein"];
-  const characterLabels = ["WAVE", "BOLD", "CHILL", "SPARK", "CASUAL", "BRAVE", "SUNNY", "CREATIVE", "CALM"];
-  const styles = { ink: "COMIC ORIGINAL", cartoon3d: "3D CARTOON" };
+  const characterIds = ["omar", "mariam", "youssef", "amara", "tariq", "habiba2", "malek", "nour2", "zein",
+    "kofi", "salwa", "dina", "rami", "amani", "jude", "zahra", "hassan", "mira", "tobi", "rana", "leo", "ines", "sara", "ari"];
+  const characterLabels = ["WAVE", "BOLD", "CHILL", "SPARK", "CASUAL", "BRAVE", "SUNNY", "CREATIVE", "CALM",
+    "DREAMY", "DRIVEN", "CHEERFUL", "STEADY", "PLAYFUL", "WITTY", "DARING", "WARM", "CURIOUS", "LIVELY", "CLEVER", "COOL", "BRIGHT", "KIND", "GENTLE"];
+  // Comic Original retired (owner decision, 2026-12-08): its artwork's
+  // provenance cannot be established, so it is not shipped. A stored "ink"
+  // choice is kept exactly as saved (data, API and constraints still accept
+  // it) and is drawn as the same character's approved 3D Cartoon art. Only 3D
+  // Cartoon is offered for new choices. See docs/design/artwork-provenance.md §9.
+  const familyFor = () => "cartoon3d";
+  const styles = { cartoon3d: "3D CARTOON" };
   const tones = ["mint", "coral", "gold", "paper", "blue", "lilac"];
   const badges = ["✦", "⚡", "♥", "★", ""];
-  const artwork = (base, style = "ink") => `assets/characters/${base}-${style === "cartoon3d" ? "3d" : "ink"}.png`;
-  const faceArtwork = (base, style = "ink") => `assets/characters/${base}-${style === "cartoon3d" ? "3d-face.jpg" : "face.png"}`;
+  const artwork = (base) => `assets/characters/${base}-3d.png`;
+  const faceArtwork = (base) => `assets/characters/${base}-3d-face.jpg`;
   // Board artwork: a linked, opted-in student's own character in the style,
   // backdrop and sticker they saved; otherwise the 3D character staff approved
   // for that publication row; with neither, a neutral illustration (never a
   // guess from a name, rank, or record).
   const boardStyle = (row) => (row.personalized ? row.style : "cartoon3d");
-  const boardArtwork = (row) => (row.avatar ? artwork(row.avatar, boardStyle(row)) : `assets/competitors/podium-${row.position}.svg`);
-  const boardThumbnail = (row) => (row.avatar ? faceArtwork(row.avatar, boardStyle(row)) : `assets/competitors/thumb-${"abc"[(row.position - 4) % 3]}.svg`);
+  // Neutral illustrated fallback (the trophy; no person, no identity implied).
+  const NEUTRAL_FULL = "assets/avatar-v2/illustrated/neutral/full.webp";
+  const NEUTRAL_THUMB = "assets/avatar-v2/illustrated/neutral/portrait.webp";
+  const boardArtwork = (row) => (row.avatar ? artwork(row.avatar, boardStyle(row)) : NEUTRAL_FULL);
+  const boardThumbnail = (row) => (row.avatar ? faceArtwork(row.avatar, boardStyle(row)) : NEUTRAL_THUMB);
   const artKind = (row) => (row.personalized ? "personal" : row.avatar ? "default" : "neutral");
+  // Character V2 rows are drawn by the shared renderer (the same one the studio
+  // uses), inline: the strict CSP allows no data: images. The SVG is built only
+  // from catalog constants after the config passed the catalog validator.
+  const V2_TONES = { mint: "mint", coral: "coral", gold: "gold", paper: "paper", sky: "blue", lilac: "lilac" };
+  function setV2Art(host, className, row, context, label) {
+    let art = host.querySelector(`:scope > .${className}`);
+    const renderer = window.AcademicArenaAvatarRenderer;
+    // Only illustrated looks are drawn; a look saved with the retired
+    // code-built figure falls back to the row's approved default or the
+    // neutral trophy (its saved configuration is untouched).
+    if (!row?.v2 || !renderer || !renderer.illustrated?.supports(row.v2)) {
+      art?.remove();
+      return false;
+    }
+    if (!art) {
+      art = document.createElement("span");
+      art.className = className;
+      host.append(art);
+    }
+    art.innerHTML = renderer.render(row.v2, { context, backdrop: context !== "full", sticker: false, title: label, decorative: !label });
+    return true;
+  }
   const templates = Object.freeze({
     top3: { title: "TOP THREE!", icon: "🏆", category: "academic", tone: "gold" },
     workshop: { title: "WORKSHOP WIN!", icon: "🎯", category: "consistency", tone: "mint" },
@@ -39,7 +72,7 @@
   const viewerReactions = new Map();
   let activeTotpSecret = "";
   let selectedCategory = "all";
-  const DEFAULT_CHOICES = Object.freeze({ base: "amara", style: "ink", tone: "mint", badge: "✦" });
+  const DEFAULT_CHOICES = Object.freeze({ base: "amara", style: "cartoon3d", tone: "mint", badge: "✦" });
   let choices = { ...DEFAULT_CHOICES };
   // What the server last confirmed for the signed-in student: the saved look,
   // their public-display choice, and whether the public board shows it.
@@ -56,6 +89,10 @@
   let passwordFormOpen = false;
   let lastUsername = "";
   let features = { studentSignIn: false, avatarPersonalization: false, welcomeDialog: false };
+  // Later deferred scripts (staff.js) may load after the first session event
+  // fired; they read the latest one from here instead of missing it.
+  let lastSessionDetail = null;
+  Object.defineProperty(window, "AcademicArenaSession", { value: Object.freeze({ latest: () => lastSessionDetail }) });
   const WELCOME_KEY = "arena-welcome-dismissed";
   const WELCOME_VERSION = "v1";
   let welcomeReturnFocus = null;
@@ -146,18 +183,23 @@
       if (!row) {
         image.removeAttribute("src");
         image.alt = "";
+        image.hidden = false;
+        setV2Art(image.closest(".competitor"), "champion-v2", null);
         name.replaceChildren("—");
         name.removeAttribute("title");
         setPersonalTouches(image.closest(".competitor"), {});
         continue;
       }
-      image.src = boardArtwork(row);
+      const competitor = image.closest(".competitor");
+      const custom = setV2Art(competitor, "champion-v2", row, "full", `Character chosen by the rank ${position} student`);
+      image.hidden = custom;
+      if (custom) image.removeAttribute("src");
+      else image.src = boardArtwork(row);
       image.alt = row.personalized ? `Character chosen by the rank ${position} student`
         : row.avatar ? `Illustrated character for rank ${position}` : `Neutral illustration for rank ${position}`;
-      const competitor = image.closest(".competitor");
       competitor.dataset.art = artKind(row);
-      competitor.dataset.style = boardStyle(row);
-      setPersonalTouches(competitor, row);
+      competitor.dataset.style = custom ? "v2" : familyFor(row.avatar, boardStyle(row));
+      setPersonalTouches(competitor, custom ? { personalized: true, tone: V2_TONES[row.v2.backdrop] || "gold" } : row);
       setPublicName(name, visibleName(row), row.name);
     }
     for (const rowData of rows.filter((row) => row.position > 3).slice(0, 7)) {
@@ -167,12 +209,16 @@
       position.textContent = String(rowData.position).padStart(2, "0");
       const portrait = document.createElement("span");
       portrait.className = "pic";
-      const image = document.createElement("img");
-      image.src = boardThumbnail(rowData);
-      image.alt = "";
       portrait.dataset.art = artKind(rowData) === "neutral" ? "anonymous" : artKind(rowData);
-      portrait.append(image);
-      setPersonalTouches(portrait, rowData);
+      if (setV2Art(portrait, "pic-v2", rowData, "portrait", "")) {
+        portrait.dataset.style = "v2";
+      } else {
+        const image = document.createElement("img");
+        image.src = boardThumbnail(rowData);
+        image.alt = "";
+        portrait.append(image);
+        setPersonalTouches(portrait, rowData);
+      }
       const name = document.createElement("span");
       name.className = "person";
       setPublicName(name, visibleName(rowData), rowData.name);
@@ -248,7 +294,7 @@
       button.setAttribute("aria-pressed", String(active));
     });
     document.querySelectorAll(".style-option").forEach((button) => {
-      const active = button.dataset.style === choices.style;
+      const active = button.dataset.style === familyFor(choices.base, choices.style);
       button.classList.toggle("selected", active);
       button.setAttribute("aria-pressed", String(active));
     });
@@ -266,10 +312,10 @@
 
   function renderStudio() {
     const stage = $("studio-stage");
-    stage.dataset.style = choices.style;
+    stage.dataset.style = familyFor(choices.base, choices.style);
     stage.dataset.tone = choices.tone;
     $("studio-art").src = artwork(choices.base, choices.style);
-    $("studio-art").alt = `Illustrated character in ${styles[choices.style]} style`;
+    $("studio-art").alt = `Illustrated character in ${styles[familyFor(choices.base, choices.style)]} style`;
     $("studio-badge").textContent = choices.badge;
     $("base-options").querySelectorAll("img").forEach((image) => {
       image.src = artwork(image.dataset.character, choices.style);
@@ -291,6 +337,9 @@
       const image = document.createElement("img");
       image.dataset.character = id;
       image.alt = "";
+      // The studio is hidden until opened: don't download 24 full figures on the board.
+      image.loading = "lazy";
+      image.decoding = "async";
       preview.append(image);
       const label = document.createElement("span");
       label.className = "base-name";
@@ -310,6 +359,7 @@
       button.className = "style-option";
       button.dataset.style = key;
       const image = document.createElement("img");
+      image.loading = "lazy";
       image.src = artwork("amara", key);
       image.alt = "";
       const name = document.createElement("span");
@@ -527,15 +577,15 @@
     const focusable = [...container.querySelectorAll("button, input, select, a[href]")]
       .filter((element) => !element.disabled && element.getClientRects().length > 0);
     if (focusable.length === 0) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
+    // Move focus ourselves: Safari's default Tab order skips buttons and links,
+    // so waiting for the browser to reach the first/last control let focus
+    // escape the dialog there.
+    event.preventDefault();
+    const index = focusable.indexOf(document.activeElement);
+    const next = event.shiftKey
+      ? (index <= 0 ? focusable.length - 1 : index - 1)
+      : (index === -1 || index === focusable.length - 1 ? 0 : index + 1);
+    focusable[next].focus();
   }
 
   function openLogin() {
@@ -620,7 +670,7 @@
 
   // Back to the anonymous header portrait (e.g. after sign-out on a shared device).
   function resetPortrait() {
-    $("nav-portrait").src = "assets/competitors/thumb-a.svg";
+    $("nav-portrait").src = NEUTRAL_THUMB;
     const frame = document.querySelector(".mini-photo");
     frame.dataset.art = "anonymous";
     delete frame.dataset.tone;
@@ -650,7 +700,10 @@
     if (!session.authenticated) resetPortrait();
     renderHeader();
     renderSaveNote();
-    window.dispatchEvent(new CustomEvent("arena:session", { detail: { session, api, showPage } }));
+    // Shared with staff.js and studio-v2.js: they must use this api instance
+    // (it holds the session's CSRF token), and read switches through a getter.
+    lastSessionDetail = { session, api, showPage, epoch, features: () => features, sessionEnded, refreshBoard: () => loadLeaderboard() };
+    window.dispatchEvent(new CustomEvent("arena:session", { detail: lastSessionDetail }));
     if (mode !== "production") return;
     const user = session.user || {};
     const student = session.authenticated && user.role === "student" && !user.mustChangePassword;
@@ -784,10 +837,15 @@
     const header = document.createElement("header");
     const avatar = document.createElement("span");
     avatar.className = "win-avatar";
-    const image = document.createElement("img");
-    image.src = faceArtwork(post.avatar, post.style);
-    image.alt = "";
-    avatar.append(image);
+    // The author's consented current look (V2 drawn by the shared renderer, or
+    // their classic face), otherwise a neutral figure: never a default person.
+    if (!setV2Art(avatar, "win-v2", post.v2 ? post : null, "portrait", "")) {
+      const image = document.createElement("img");
+      image.src = post.avatar ? faceArtwork(post.avatar, post.style) : NEUTRAL_THUMB;
+      image.alt = "";
+      avatar.dataset.art = post.avatar ? "personal" : "neutral";
+      avatar.append(image);
+    }
     const details = document.createElement("div");
     const author = document.createElement("p");
     author.className = "win-author";
@@ -978,6 +1036,8 @@
         publicationState = result.avatar ? result.publication : "unknown";
         $("save-status").textContent = "Character saved to your account.";
         renderPublicationState();
+        // A classic save makes the classic look the one shown (studio-v2 re-reads).
+        window.dispatchEvent(new CustomEvent("arena:classic-saved"));
       }
       if (currentPage === "leaderboard" || publicChoice !== undefined) void loadLeaderboard();
     } catch (error) {
@@ -1201,6 +1261,8 @@
     // Re-check after back/forward cache restores or a long time in the background,
     // so the header never keeps showing a stale signed-in or signed-out state.
     window.addEventListener("pageshow", (event) => { if (event.persisted) void renderSession(); });
+    // A custom-look save changes the shared public-display choice and state.
+    window.addEventListener("arena:v2-saved", () => void refreshPublicationState());
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible" && mode === "production" && Date.now() - lastSessionCheck > 60_000) void renderSession();
       // An open board tab refetches when it is shown again after a minute away,

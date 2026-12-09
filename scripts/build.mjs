@@ -34,21 +34,30 @@ await copyFile(join(root, "public", "_headers"), join(outDir, "_headers"));
 
 const sourceAssets = join(root, "assets");
 const targetAssets = join(outDir, "assets");
-const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "display-names.js", "character-suggestions.js", "staff.js"]);
+const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "display-names.js", "character-suggestions.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
 await mkdir(targetAssets, { recursive: true });
 await cp(sourceAssets, targetAssets, {
   recursive: true,
   filter(source) {
     const relative = source.slice(sourceAssets.length + 1).split(sep).join("/");
+    // Comic Original (characters/<key>-ink.png and <key>-face.png) is retired
+    // and never shipped: its provenance cannot be established (owner decision
+    // 2026-12-08). The app draws a saved Comic choice with the 3D art.
+    if (/^characters\/[a-z0-9]+-(ink|face)\.png$/u.test(relative)) return false;
     return !relative || relative === "characters" || relative.startsWith("characters/") ||
-      relative === "competitors" || relative.startsWith("competitors/") ||
+      // assets/competitors/ (code-generated anonymous figures) is no longer
+      // shipped: the neutral fallback is illustrated (avatar-v2/illustrated/neutral).
+      relative === "avatar-v2" ||
+      relative === "avatar-v2/illustrated" || relative.startsWith("avatar-v2/illustrated/") ||
       packagedRootAssets.has(relative);
   },
 });
 await writeFile(
   join(targetAssets, "runtime-config.js"),
   "window.ARENA_CONFIG = Object.freeze(" +
-    JSON.stringify({ mode, apiBase: "/api" }) +
+    // arenaPass: release switch for the Arena Pass UI (frozen 2026-11-29; see
+    // docs/operations/arena-pass-freeze.md). XP earning stays off server-side.
+    JSON.stringify({ mode, apiBase: "/api", arenaPass: false }) +
     ");\n",
   "utf8",
 );

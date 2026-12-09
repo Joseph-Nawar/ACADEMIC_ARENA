@@ -1,0 +1,2686 @@
+{
+  "package": "art-intake/inbox/Academic_Arena_Artwork_Handoff",
+  "audited": "2026-11-28",
+  "classes": {
+    "production-compatible": "Ready for the app as delivered (or already in production).",
+    "mechanical-preparation": "Usable after automatic preparation only (framing, background removal, resizing, compression, portraits).",
+    "alignment-masking": "Usable after registration to a production base and slot masking (prepared in this change).",
+    "thumbnail-only": "A catalogue icon; not fitted to any character, never rendered as a worn layer.",
+    "variant-only": "A complete character image; usable only as a whole figure, not as an interchangeable layer.",
+    "design-reference": "Reference for style or design direction; never rendered in the app.",
+    "external-correction": "Needs a corrected image from the artwork tool before use."
+  },
+  "totals": {
+    "images": 126,
+    "production-compatible": 9,
+    "mechanical-preparation": 17,
+    "alignment-masking": 4,
+    "thumbnail-only": 72,
+    "variant-only": 0,
+    "design-reference": 12,
+    "external-correction": 12
+  },
+  "items": [
+    {
+      "id": "thumbnail.accessory-master.black-glasses",
+      "path": "accessory-masters/black-glasses.png",
+      "classification": "thumbnail-only",
+      "note": "standalone object, not fitted to any base pose",
+      "manifestStatus": "object-candidate",
+      "measured": {
+        "width": 2172,
+        "height": 724,
+        "bytes": 813453,
+        "transparent": 0.786,
+        "partialAlpha": 0.0514,
+        "opaqueBorder": 0,
+        "lightHalo": 0.2646,
+        "checkerboard": false,
+        "figure": [
+          1731,
+          556
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessory-master.burgundy-beanie",
+      "path": "accessory-masters/burgundy-beanie.png",
+      "classification": "thumbnail-only",
+      "note": "standalone object, not fitted to any base pose",
+      "manifestStatus": "object-candidate",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2004397,
+        "transparent": 0.606,
+        "partialAlpha": 0.0041,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          987,
+          807
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessory-master.elite-cap",
+      "path": "accessory-masters/elite-cap.png",
+      "classification": "thumbnail-only",
+      "note": "standalone object, not fitted to any base pose",
+      "manifestStatus": "object-candidate",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2207818,
+        "transparent": 0.568,
+        "partialAlpha": 0.0051,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1073,
+          885
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessory-master.premium-headphones",
+      "path": "accessory-masters/premium-headphones.png",
+      "classification": "thumbnail-only",
+      "note": "standalone object, not fitted to any base pose",
+      "manifestStatus": "object-candidate",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 1729828,
+        "transparent": 0.693,
+        "partialAlpha": 0.0068,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          978,
+          946
+        ]
+      }
+    },
+    {
+      "id": "scene.campus-plaza",
+      "path": "backgrounds/campus-plaza.png",
+      "classification": "mechanical-preparation",
+      "note": "opaque scene: resized and compressed for the studio backdrop and the reward scene",
+      "manifestStatus": "background-candidate",
+      "measured": {
+        "width": 1672,
+        "height": 941,
+        "bytes": 2092237,
+        "transparent": 0,
+        "partialAlpha": 0,
+        "opaqueBorder": 1,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1672,
+          941
+        ]
+      }
+    },
+    {
+      "id": "scene.observatory-terrace",
+      "path": "backgrounds/observatory-terrace.png",
+      "classification": "mechanical-preparation",
+      "note": "opaque scene: resized and compressed for the studio backdrop and the reward scene",
+      "manifestStatus": "background-candidate",
+      "measured": {
+        "width": 1672,
+        "height": 941,
+        "bytes": 2145279,
+        "transparent": 0,
+        "partialAlpha": 0,
+        "opaqueBorder": 1,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1672,
+          941
+        ]
+      }
+    },
+    {
+      "id": "scene.trophy-courtyard",
+      "path": "backgrounds/trophy-courtyard.png",
+      "classification": "mechanical-preparation",
+      "note": "opaque scene: resized and compressed for the studio backdrop and the reward scene",
+      "manifestStatus": "background-candidate",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2887923,
+        "transparent": 0,
+        "partialAlpha": 0.9051,
+        "opaqueBorder": 1,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.backpack-black-utility",
+      "path": "catalogue-previews/accessories/backpack-black-utility.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 170,
+        "height": 162,
+        "bytes": 44739,
+        "transparent": 0.212,
+        "partialAlpha": 0.0881,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          170,
+          162
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.backpack-burgundy",
+      "path": "catalogue-previews/accessories/backpack-burgundy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 174,
+        "height": 160,
+        "bytes": 46581,
+        "transparent": 0.248,
+        "partialAlpha": 0.0853,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          174,
+          160
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.backpack-cream",
+      "path": "catalogue-previews/accessories/backpack-cream.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 168,
+        "height": 160,
+        "bytes": 45717,
+        "transparent": 0.223,
+        "partialAlpha": 0.0808,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          167,
+          160
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.backpack-elite-navy",
+      "path": "catalogue-previews/accessories/backpack-elite-navy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 161,
+        "height": 162,
+        "bytes": 46036,
+        "transparent": 0.217,
+        "partialAlpha": 0.0681,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          161,
+          161
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.backpack-olive",
+      "path": "catalogue-previews/accessories/backpack-olive.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 170,
+        "height": 160,
+        "bytes": 47113,
+        "transparent": 0.242,
+        "partialAlpha": 0.0881,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          170,
+          160
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.beanie-burgundy",
+      "path": "catalogue-previews/accessories/beanie-burgundy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 191,
+        "height": 120,
+        "bytes": 41638,
+        "transparent": 0.206,
+        "partialAlpha": 0.0645,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          191,
+          120
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.beanie-charcoal",
+      "path": "catalogue-previews/accessories/beanie-charcoal.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 183,
+        "height": 120,
+        "bytes": 37319,
+        "transparent": 0.204,
+        "partialAlpha": 0.0598,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          183,
+          119
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.beanie-cream",
+      "path": "catalogue-previews/accessories/beanie-cream.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 189,
+        "height": 120,
+        "bytes": 40039,
+        "transparent": 0.212,
+        "partialAlpha": 0.0572,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0013,
+        "checkerboard": false,
+        "figure": [
+          189,
+          120
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.beanie-elite-navy",
+      "path": "catalogue-previews/accessories/beanie-elite-navy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 194,
+        "height": 120,
+        "bytes": 44998,
+        "transparent": 0.197,
+        "partialAlpha": 0.0664,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          194,
+          120
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.beanie-olive",
+      "path": "catalogue-previews/accessories/beanie-olive.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 193,
+        "height": 122,
+        "bytes": 42703,
+        "transparent": 0.22,
+        "partialAlpha": 0.0561,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          191,
+          121
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.cap-black-stripe",
+      "path": "catalogue-previews/accessories/cap-black-stripe.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 215,
+        "height": 124,
+        "bytes": 40496,
+        "transparent": 0.342,
+        "partialAlpha": 0.0504,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          215,
+          123
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.cap-burgundy",
+      "path": "catalogue-previews/accessories/cap-burgundy.png",
+      "classification": "external-correction",
+      "note": "carries a letter mark (“U”): the style rules forbid text and logos",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 211,
+        "height": 124,
+        "bytes": 42847,
+        "transparent": 0.341,
+        "partialAlpha": 0.0545,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          211,
+          124
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.cap-cream",
+      "path": "catalogue-previews/accessories/cap-cream.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 207,
+        "height": 124,
+        "bytes": 38732,
+        "transparent": 0.348,
+        "partialAlpha": 0.0529,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0039,
+        "checkerboard": false,
+        "figure": [
+          206,
+          123
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.cap-elite-navy",
+      "path": "catalogue-previews/accessories/cap-elite-navy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 188,
+        "height": 129,
+        "bytes": 47068,
+        "transparent": 0.259,
+        "partialAlpha": 0.0618,
+        "opaqueBorder": 0.021,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          188,
+          128
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.cap-olive",
+      "path": "catalogue-previews/accessories/cap-olive.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 208,
+        "height": 125,
+        "bytes": 42636,
+        "transparent": 0.347,
+        "partialAlpha": 0.0512,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          208,
+          124
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.earrings-gold-diamond",
+      "path": "catalogue-previews/accessories/earrings-gold-diamond.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 103,
+        "height": 74,
+        "bytes": 13948,
+        "transparent": 0.735,
+        "partialAlpha": 0.2493,
+        "opaqueBorder": 0.003,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          103,
+          74
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.earrings-gold-hoops",
+      "path": "catalogue-previews/accessories/earrings-gold-hoops.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 125,
+        "height": 68,
+        "bytes": 16390,
+        "transparent": 0.612,
+        "partialAlpha": 0.3742,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          125,
+          68
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.earrings-pearl",
+      "path": "catalogue-previews/accessories/earrings-pearl.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 100,
+        "height": 69,
+        "bytes": 12348,
+        "transparent": 0.54,
+        "partialAlpha": 0.1941,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          100,
+          69
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.earrings-silver-hoops",
+      "path": "catalogue-previews/accessories/earrings-silver-hoops.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 126,
+        "height": 66,
+        "bytes": 15626,
+        "transparent": 0.628,
+        "partialAlpha": 0.3603,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0114,
+        "checkerboard": false,
+        "figure": [
+          126,
+          66
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.earrings-studs",
+      "path": "catalogue-previews/accessories/earrings-studs.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 111,
+        "height": 43,
+        "bytes": 11837,
+        "transparent": 0.331,
+        "partialAlpha": 0.172,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0021,
+        "checkerboard": false,
+        "figure": [
+          111,
+          43
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.glasses-black",
+      "path": "catalogue-previews/accessories/glasses-black.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 206,
+        "height": 73,
+        "bytes": 28605,
+        "transparent": 0.416,
+        "partialAlpha": 0.4433,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          206,
+          73
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.glasses-clear",
+      "path": "catalogue-previews/accessories/glasses-clear.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 211,
+        "height": 74,
+        "bytes": 30075,
+        "transparent": 0.429,
+        "partialAlpha": 0.5573,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0465,
+        "checkerboard": false,
+        "figure": [
+          211,
+          73
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.glasses-gold-round",
+      "path": "catalogue-previews/accessories/glasses-gold-round.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 203,
+        "height": 75,
+        "bytes": 24799,
+        "transparent": 0.729,
+        "partialAlpha": 0.269,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          202,
+          74
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.glasses-sunglasses",
+      "path": "catalogue-previews/accessories/glasses-sunglasses.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 207,
+        "height": 75,
+        "bytes": 23964,
+        "transparent": 0.266,
+        "partialAlpha": 0.0841,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          207,
+          74
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.glasses-tortoiseshell",
+      "path": "catalogue-previews/accessories/glasses-tortoiseshell.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 206,
+        "height": 75,
+        "bytes": 30924,
+        "transparent": 0.453,
+        "partialAlpha": 0.4814,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          205,
+          73
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.headphones-black",
+      "path": "catalogue-previews/accessories/headphones-black.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 164,
+        "height": 166,
+        "bytes": 44312,
+        "transparent": 0.36,
+        "partialAlpha": 0.0925,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          164,
+          166
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.headphones-cream",
+      "path": "catalogue-previews/accessories/headphones-cream.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 163,
+        "height": 168,
+        "bytes": 47460,
+        "transparent": 0.35,
+        "partialAlpha": 0.0864,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0024,
+        "checkerboard": false,
+        "figure": [
+          163,
+          168
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.headphones-elite-navy",
+      "path": "catalogue-previews/accessories/headphones-elite-navy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 170,
+        "height": 171,
+        "bytes": 52386,
+        "transparent": 0.33,
+        "partialAlpha": 0.0819,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          170,
+          171
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.headphones-lilac",
+      "path": "catalogue-previews/accessories/headphones-lilac.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 164,
+        "height": 168,
+        "bytes": 48197,
+        "transparent": 0.35,
+        "partialAlpha": 0.0766,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          163,
+          168
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.headphones-sage",
+      "path": "catalogue-previews/accessories/headphones-sage.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 166,
+        "height": 169,
+        "bytes": 45846,
+        "transparent": 0.347,
+        "partialAlpha": 0.0869,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          166,
+          169
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.necklace-gold-compass",
+      "path": "catalogue-previews/accessories/necklace-gold-compass.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 135,
+        "height": 100,
+        "bytes": 20438,
+        "transparent": 0.772,
+        "partialAlpha": 0.1135,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          135,
+          99
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.necklace-gold-hex",
+      "path": "catalogue-previews/accessories/necklace-gold-hex.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 134,
+        "height": 101,
+        "bytes": 19513,
+        "transparent": 0.789,
+        "partialAlpha": 0.1015,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          134,
+          99
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.necklace-silver-mountain",
+      "path": "catalogue-previews/accessories/necklace-silver-mountain.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 159,
+        "height": 83,
+        "bytes": 20598,
+        "transparent": 0.782,
+        "partialAlpha": 0.21,
+        "opaqueBorder": 0,
+        "lightHalo": 0.006,
+        "checkerboard": false,
+        "figure": [
+          159,
+          82
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.necklace-silver-rings",
+      "path": "catalogue-previews/accessories/necklace-silver-rings.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 162,
+        "height": 90,
+        "bytes": 21663,
+        "transparent": 0.825,
+        "partialAlpha": 0.1734,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0123,
+        "checkerboard": false,
+        "figure": [
+          162,
+          90
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.necklace-silver-tag",
+      "path": "catalogue-previews/accessories/necklace-silver-tag.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 125,
+        "height": 100,
+        "bytes": 15558,
+        "transparent": 0.85,
+        "partialAlpha": 0.1059,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          125,
+          100
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.watch-gold",
+      "path": "catalogue-previews/accessories/watch-gold.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 95,
+        "height": 127,
+        "bytes": 26589,
+        "transparent": 0.219,
+        "partialAlpha": 0.096,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          95,
+          126
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.watch-leather",
+      "path": "catalogue-previews/accessories/watch-leather.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 100,
+        "height": 129,
+        "bytes": 26245,
+        "transparent": 0.223,
+        "partialAlpha": 0.0951,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          100,
+          129
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.watch-navy",
+      "path": "catalogue-previews/accessories/watch-navy.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 105,
+        "height": 128,
+        "bytes": 28267,
+        "transparent": 0.23,
+        "partialAlpha": 0.093,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          105,
+          128
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.watch-silver",
+      "path": "catalogue-previews/accessories/watch-silver.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 96,
+        "height": 127,
+        "bytes": 27182,
+        "transparent": 0.213,
+        "partialAlpha": 0.0896,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          96,
+          127
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.accessories.watch-smart",
+      "path": "catalogue-previews/accessories/watch-smart.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 111,
+        "height": 127,
+        "bytes": 24820,
+        "transparent": 0.22,
+        "partialAlpha": 0.1056,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          110,
+          127
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.blazer",
+      "path": "catalogue-previews/garments/blazer.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 269,
+        "height": 328,
+        "bytes": 105444,
+        "transparent": 0.152,
+        "partialAlpha": 0.0327,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          269,
+          328
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.bomber",
+      "path": "catalogue-previews/garments/bomber.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 274,
+        "height": 329,
+        "bytes": 107054,
+        "transparent": 0.194,
+        "partialAlpha": 0.0307,
+        "opaqueBorder": 0.203,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          274,
+          329
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.cardigan",
+      "path": "catalogue-previews/garments/cardigan.png",
+      "classification": "external-correction",
+      "note": "a fragment of the neighbouring sheet item remains on the left edge",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 296,
+        "height": 313,
+        "bytes": 157108,
+        "transparent": 0.192,
+        "partialAlpha": 0.0357,
+        "opaqueBorder": 0.248,
+        "lightHalo": 0.0024,
+        "checkerboard": false,
+        "figure": [
+          296,
+          313
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.denim",
+      "path": "catalogue-previews/garments/denim.png",
+      "classification": "external-correction",
+      "note": "a fragment of the neighbouring sheet item remains on the left edge",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 296,
+        "height": 331,
+        "bytes": 158569,
+        "transparent": 0.238,
+        "partialAlpha": 0.0364,
+        "opaqueBorder": 0.349,
+        "lightHalo": 0.0014,
+        "checkerboard": false,
+        "figure": [
+          296,
+          331
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.graphic-tee-gaming",
+      "path": "catalogue-previews/garments/graphic-tee-gaming.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 284,
+        "height": 324,
+        "bytes": 99603,
+        "transparent": 0.261,
+        "partialAlpha": 0.0282,
+        "opaqueBorder": 0.035,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          284,
+          324
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.graphic-tee-mountain",
+      "path": "catalogue-previews/garments/graphic-tee-mountain.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 280,
+        "height": 320,
+        "bytes": 108140,
+        "transparent": 0.288,
+        "partialAlpha": 0.0285,
+        "opaqueBorder": 0.01,
+        "lightHalo": 0.0063,
+        "checkerboard": false,
+        "figure": [
+          280,
+          319
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.hoodie",
+      "path": "catalogue-previews/garments/hoodie.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 274,
+        "height": 330,
+        "bytes": 134307,
+        "transparent": 0.178,
+        "partialAlpha": 0.0282,
+        "opaqueBorder": 0.17,
+        "lightHalo": 0.0018,
+        "checkerboard": false,
+        "figure": [
+          274,
+          330
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.polo",
+      "path": "catalogue-previews/garments/polo.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 291,
+        "height": 334,
+        "bytes": 99836,
+        "transparent": 0.307,
+        "partialAlpha": 0.0274,
+        "opaqueBorder": 0.013,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          291,
+          334
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.quarter-zip",
+      "path": "catalogue-previews/garments/quarter-zip.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 291,
+        "height": 341,
+        "bytes": 142460,
+        "transparent": 0.208,
+        "partialAlpha": 0.031,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          290,
+          341
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.sweatshirt",
+      "path": "catalogue-previews/garments/sweatshirt.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 296,
+        "height": 329,
+        "bytes": 118906,
+        "transparent": 0.168,
+        "partialAlpha": 0.0288,
+        "opaqueBorder": 0.089,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          296,
+          329
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.track-jacket",
+      "path": "catalogue-previews/garments/track-jacket.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 293,
+        "height": 339,
+        "bytes": 127978,
+        "transparent": 0.196,
+        "partialAlpha": 0.0285,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          293,
+          339
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.garments.varsity",
+      "path": "catalogue-previews/garments/varsity.png",
+      "classification": "external-correction",
+      "note": "carries a letter mark (“U”): the style rules forbid text and logos",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 271,
+        "height": 333,
+        "bytes": 131262,
+        "transparent": 0.171,
+        "partialAlpha": 0.0286,
+        "opaqueBorder": 0.195,
+        "lightHalo": 0.0019,
+        "checkerboard": false,
+        "figure": [
+          269,
+          332
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.buzz-cut",
+      "path": "catalogue-previews/hair/buzz-cut.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 179,
+        "height": 160,
+        "bytes": 32660,
+        "transparent": 0.545,
+        "partialAlpha": 0.0949,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          179,
+          159
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.high-bun",
+      "path": "catalogue-previews/hair/high-bun.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 208,
+        "height": 247,
+        "bytes": 66374,
+        "transparent": 0.561,
+        "partialAlpha": 0.1414,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          208,
+          247
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.high-ponytail",
+      "path": "catalogue-previews/hair/high-ponytail.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 263,
+        "height": 320,
+        "bytes": 105985,
+        "transparent": 0.517,
+        "partialAlpha": 0.0906,
+        "opaqueBorder": 0.03,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          263,
+          320
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.long-waves",
+      "path": "catalogue-previews/hair/long-waves.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 275,
+        "height": 304,
+        "bytes": 124054,
+        "transparent": 0.423,
+        "partialAlpha": 0.117,
+        "opaqueBorder": 0.04,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          275,
+          304
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.loose-bun",
+      "path": "catalogue-previews/hair/loose-bun.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 197,
+        "height": 285,
+        "bytes": 81635,
+        "transparent": 0.523,
+        "partialAlpha": 0.1556,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          197,
+          285
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.messy-curls",
+      "path": "catalogue-previews/hair/messy-curls.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 243,
+        "height": 211,
+        "bytes": 78906,
+        "transparent": 0.464,
+        "partialAlpha": 0.1678,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          243,
+          211
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.middle-part",
+      "path": "catalogue-previews/hair/middle-part.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 242,
+        "height": 217,
+        "bytes": 73949,
+        "transparent": 0.494,
+        "partialAlpha": 0.1257,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          242,
+          217
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.spiky",
+      "path": "catalogue-previews/hair/spiky.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 244,
+        "height": 211,
+        "bytes": 67391,
+        "transparent": 0.519,
+        "partialAlpha": 0.1136,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          244,
+          211
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.straight-long",
+      "path": "catalogue-previews/hair/straight-long.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 238,
+        "height": 308,
+        "bytes": 92932,
+        "transparent": 0.431,
+        "partialAlpha": 0.1065,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          238,
+          308
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.swept",
+      "path": "catalogue-previews/hair/swept.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 218,
+        "height": 207,
+        "bytes": 55362,
+        "transparent": 0.551,
+        "partialAlpha": 0.0997,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          218,
+          207
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.twin-braids",
+      "path": "catalogue-previews/hair/twin-braids.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 193,
+        "height": 311,
+        "bytes": 83471,
+        "transparent": 0.498,
+        "partialAlpha": 0.1086,
+        "opaqueBorder": 0.005,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          193,
+          311
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.hair.wavy-bob",
+      "path": "catalogue-previews/hair/wavy-bob.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 242,
+        "height": 264,
+        "bytes": 89722,
+        "transparent": 0.461,
+        "partialAlpha": 0.1158,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          242,
+          264
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.headscarves.black-gold-wrap",
+      "path": "catalogue-previews/headscarves/black-gold-wrap.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 254,
+        "height": 291,
+        "bytes": 80879,
+        "transparent": 0.501,
+        "partialAlpha": 0.0477,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          254,
+          291
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.headscarves.burgundy-drape",
+      "path": "catalogue-previews/headscarves/burgundy-drape.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 240,
+        "height": 291,
+        "bytes": 74673,
+        "transparent": 0.497,
+        "partialAlpha": 0.0408,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          240,
+          290
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.headscarves.cream-wrap",
+      "path": "catalogue-previews/headscarves/cream-wrap.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 238,
+        "height": 285,
+        "bytes": 83300,
+        "transparent": 0.497,
+        "partialAlpha": 0.0489,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          238,
+          285
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.headscarves.floral-wrap",
+      "path": "catalogue-previews/headscarves/floral-wrap.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 217,
+        "height": 287,
+        "bytes": 89578,
+        "transparent": 0.418,
+        "partialAlpha": 0.0391,
+        "opaqueBorder": 0.186,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          217,
+          287
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.headscarves.navy-wrap",
+      "path": "catalogue-previews/headscarves/navy-wrap.png",
+      "classification": "thumbnail-only",
+      "note": "isolated front-facing shape, more illustrative than the 3D family",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 213,
+        "height": 288,
+        "bytes": 70172,
+        "transparent": 0.451,
+        "partialAlpha": 0.0431,
+        "opaqueBorder": 0.032,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          213,
+          288
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.rewards-and-extra.champion-laurel",
+      "path": "catalogue-previews/rewards-and-extra/champion-laurel.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 258,
+        "height": 139,
+        "bytes": 69376,
+        "transparent": 0.573,
+        "partialAlpha": 0.1666,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          257,
+          138
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.rewards-and-extra.champion-outfit",
+      "path": "catalogue-previews/rewards-and-extra/champion-outfit.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 385,
+        "height": 477,
+        "bytes": 323707,
+        "transparent": 0.277,
+        "partialAlpha": 0.0274,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          385,
+          477
+        ]
+      }
+    },
+    {
+      "id": "thumbnail.rewards-and-extra.overshirt",
+      "path": "catalogue-previews/rewards-and-extra/overshirt.png",
+      "classification": "thumbnail-only",
+      "note": "catalogue icon",
+      "manifestStatus": "extracted-preview",
+      "measured": {
+        "width": 187,
+        "height": 208,
+        "bytes": 64713,
+        "transparent": 0.236,
+        "partialAlpha": 0.0451,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          186,
+          208
+        ]
+      }
+    },
+    {
+      "id": "reference.design.accessory-source",
+      "path": "design-references/accessory-source.png",
+      "classification": "design-reference",
+      "note": "presentation sheet",
+      "manifestStatus": "design-reference",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2074465,
+        "transparent": 0.679,
+        "partialAlpha": 0.0658,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0053,
+        "checkerboard": false,
+        "figure": [
+          1298,
+          1000
+        ]
+      }
+    },
+    {
+      "id": "reference.design.champion-detail",
+      "path": "design-references/champion-detail.png",
+      "classification": "design-reference",
+      "note": "presentation sheet",
+      "manifestStatus": "design-reference",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2607473,
+        "transparent": 0.052,
+        "partialAlpha": 0.1484,
+        "opaqueBorder": 0.526,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1536,
+          1011
+        ]
+      }
+    },
+    {
+      "id": "reference.design.hairstyle-directions",
+      "path": "design-references/hairstyle-directions.png",
+      "classification": "design-reference",
+      "note": "presentation sheet",
+      "manifestStatus": "design-reference",
+      "measured": {
+        "width": 2172,
+        "height": 724,
+        "bytes": 2796818,
+        "transparent": 0,
+        "partialAlpha": 0.0554,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0792,
+        "checkerboard": false,
+        "figure": [
+          2172,
+          724
+        ]
+      }
+    },
+    {
+      "id": "reference.design.reward-collections",
+      "path": "design-references/reward-collections.png",
+      "classification": "design-reference",
+      "note": "presentation sheet",
+      "manifestStatus": "design-reference",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2908840,
+        "transparent": 0,
+        "partialAlpha": 0.2744,
+        "opaqueBorder": 0.94,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "reference.design.wardrobe",
+      "path": "design-references/wardrobe.png",
+      "classification": "design-reference",
+      "note": "presentation sheet",
+      "manifestStatus": "design-reference",
+      "measured": {
+        "width": 1536,
+        "height": 1024,
+        "bytes": 2581952,
+        "transparent": 0,
+        "partialAlpha": 0.3915,
+        "opaqueBorder": 0.362,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1536,
+          1024
+        ]
+      }
+    },
+    {
+      "id": "reference.preview-audit",
+      "path": "extracted-preview-audit.jpg",
+      "classification": "design-reference",
+      "note": "handoff's own audit sheet",
+      "manifestStatus": null,
+      "measured": {
+        "width": 1152,
+        "height": 1062,
+        "bytes": 167543,
+        "transparent": 0,
+        "partialAlpha": 0,
+        "opaqueBorder": 1,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1152,
+          1062
+        ]
+      }
+    },
+    {
+      "id": "frame.champion",
+      "path": "frames/champion.png",
+      "classification": "mechanical-preparation",
+      "note": "resized for the portrait ring",
+      "manifestStatus": "frame-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1421928,
+        "transparent": 0.666,
+        "partialAlpha": 0.0151,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1203,
+          1248
+        ]
+      }
+    },
+    {
+      "id": "frame.elite",
+      "path": "frames/elite.png",
+      "classification": "mechanical-preparation",
+      "note": "checkerboard previously removed by the handoff: residue checked below; resized for the portrait ring",
+      "manifestStatus": "frame-candidate-cleanup-required",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1075105,
+        "transparent": 0.69,
+        "partialAlpha": 0,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          1207,
+          1220
+        ]
+      }
+    },
+    {
+      "id": "frame.podium",
+      "path": "frames/podium.png",
+      "classification": "mechanical-preparation",
+      "note": "resized for the portrait ring",
+      "manifestStatus": "frame-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 999088,
+        "transparent": 0.743,
+        "partialAlpha": 0.0103,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0106,
+        "checkerboard": false,
+        "figure": [
+          1148,
+          1200
+        ]
+      }
+    },
+    {
+      "id": "character.amani.3d.v01",
+      "path": "inbox/amani__3d__v01.png",
+      "classification": "external-correction",
+      "note": "normalised to 418×418 with portrait; cast plan: skin reads medium brown (plan: T6 brown)",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1511081,
+        "transparent": 0.597,
+        "partialAlpha": 0.0103,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          836,
+          1222
+        ]
+      }
+    },
+    {
+      "id": "character.ari.3d.v01",
+      "path": "inbox/ari__3d__v01.png",
+      "classification": "external-correction",
+      "note": "normalised to 418×418 with portrait; cast plan: skin reads light-medium (plan: T7 deep brown); outfit is a plum jacket over a cream hoodie (plan: slate overshirt over a black turtleneck); crutches grey (plan: purple)",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1312,
+        "height": 1199,
+        "bytes": 1170000,
+        "transparent": 0.609,
+        "partialAlpha": 0.0059,
+        "opaqueBorder": 0.111,
+        "lightHalo": 0.0104,
+        "checkerboard": false,
+        "figure": [
+          809,
+          1193
+        ]
+      }
+    },
+    {
+      "id": "character.dina.3d.v01",
+      "path": "inbox/dina__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1758446,
+        "transparent": 0.463,
+        "partialAlpha": 0.0101,
+        "opaqueBorder": 0.192,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          991,
+          1249
+        ]
+      }
+    },
+    {
+      "id": "character.hassan.3d.v01",
+      "path": "inbox/hassan__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "full-body delivery cut to the production upper-body framing; cast plan: full-body delivery: the hip-up crop needed to keep the cane visible leaves a smaller head than the production cast",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1836292,
+        "transparent": 0.656,
+        "partialAlpha": 0.0088,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          650,
+          1516
+        ]
+      }
+    },
+    {
+      "id": "character.ines.3d.v01",
+      "path": "inbox/ines__3d__v01.png",
+      "classification": "external-correction",
+      "note": "full-body delivery cut to the production upper-body framing; cast plan: skin reads medium brown (plan: T6 brown)",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1893067,
+        "transparent": 0.64,
+        "partialAlpha": 0.0098,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0031,
+        "checkerboard": false,
+        "figure": [
+          637,
+          1514
+        ]
+      }
+    },
+    {
+      "id": "character.jude.3d.v01",
+      "path": "inbox/jude__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "full-body delivery cut to the production upper-body framing",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1740181,
+        "transparent": 0.647,
+        "partialAlpha": 0.0085,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          519,
+          1532
+        ]
+      }
+    },
+    {
+      "id": "character.kofi.3d.v01",
+      "path": "inbox/kofi__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1677762,
+        "transparent": 0.53,
+        "partialAlpha": 0.0064,
+        "opaqueBorder": 0.133,
+        "lightHalo": 0.0009,
+        "checkerboard": false,
+        "figure": [
+          876,
+          1247
+        ]
+      }
+    },
+    {
+      "id": "character.leo.3d.v01",
+      "path": "inbox/leo__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "full-body delivery cut to the production upper-body framing",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1726617,
+        "transparent": 0.675,
+        "partialAlpha": 0.0085,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0006,
+        "checkerboard": false,
+        "figure": [
+          527,
+          1524
+        ]
+      }
+    },
+    {
+      "id": "character.mira.3d.v01",
+      "path": "inbox/mira__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "full-body delivery cut to the production upper-body framing",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1827567,
+        "transparent": 0.685,
+        "partialAlpha": 0.0111,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0005,
+        "checkerboard": false,
+        "figure": [
+          526,
+          1529
+        ]
+      }
+    },
+    {
+      "id": "layer.omar-3d.outfit.denim-jacket.v01",
+      "path": "inbox/omar-3d__denim-jacket__v01.png",
+      "classification": "alignment-masking",
+      "note": "registered to omar-3d (residual 9–13) and extracted as a slot layer; see the interchange results",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1585583,
+        "transparent": 0.57,
+        "partialAlpha": 0.0102,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          895,
+          1211
+        ]
+      }
+    },
+    {
+      "id": "edit.omar-3d.elite-varsity-alt2.v01",
+      "path": "inbox/omar-3d__elite-varsity-alt2__v01.png",
+      "classification": "external-correction",
+      "note": "redrawn figure (different face, proportions and framing); does not line up with omar-3d (residual ≈40–45)",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1420935,
+        "transparent": 0.578,
+        "partialAlpha": 0.0069,
+        "opaqueBorder": 0.105,
+        "lightHalo": 0.0001,
+        "checkerboard": false,
+        "figure": [
+          850,
+          1239
+        ]
+      }
+    },
+    {
+      "id": "edit.omar-3d.elite-varsity-alt.v01",
+      "path": "inbox/omar-3d__elite-varsity-alt__v01.png",
+      "classification": "external-correction",
+      "note": "redrawn figure (different face, proportions and framing); does not line up with omar-3d (residual ≈40–45)",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1445579,
+        "transparent": 0.564,
+        "partialAlpha": 0.009,
+        "opaqueBorder": 0.106,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          902,
+          1246
+        ]
+      }
+    },
+    {
+      "id": "edit.omar-3d.elite-varsity.v01",
+      "path": "inbox/omar-3d__elite-varsity__v01.png",
+      "classification": "external-correction",
+      "note": "redrawn figure (different face, proportions and framing); does not line up with omar-3d (residual ≈40–45)",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1448109,
+        "transparent": 0.567,
+        "partialAlpha": 0.0062,
+        "opaqueBorder": 0.13,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          876,
+          1249
+        ]
+      }
+    },
+    {
+      "id": "edit.omar-3d.podium-outfit.v01",
+      "path": "inbox/omar-3d__podium-outfit__v01.png",
+      "classification": "external-correction",
+      "note": "full-body re-pose; does not line up with omar-3d (residual ≈70)",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1791908,
+        "transparent": 0.703,
+        "partialAlpha": 0.0142,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0149,
+        "checkerboard": false,
+        "figure": [
+          537,
+          1494
+        ]
+      }
+    },
+    {
+      "id": "layer.omar-3d.outfit.sage-hoodie.v01",
+      "path": "inbox/omar-3d__sage-hoodie__v01.png",
+      "classification": "alignment-masking",
+      "note": "registered to omar-3d (residual 9–13) and extracted as a slot layer; see the interchange results",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1347380,
+        "transparent": 0.573,
+        "partialAlpha": 0.0097,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          865,
+          1210
+        ]
+      }
+    },
+    {
+      "id": "layer.omar-3d.hair.swept-waves.v01",
+      "path": "inbox/omar-3d__swept-waves__v01.png",
+      "classification": "alignment-masking",
+      "note": "registered to omar-3d (residual 9–13) and extracted as a slot layer; see the interchange results",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1285294,
+        "transparent": 0.563,
+        "partialAlpha": 0.0074,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          909,
+          1214
+        ]
+      }
+    },
+    {
+      "id": "layer.omar-3d.hair.textured-crop.v01",
+      "path": "inbox/omar-3d__textured-crop__v01.png",
+      "classification": "alignment-masking",
+      "note": "registered to omar-3d (residual 9–13) and extracted as a slot layer; see the interchange results",
+      "manifestStatus": "edit-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1255099,
+        "transparent": 0.573,
+        "partialAlpha": 0.0063,
+        "opaqueBorder": 0,
+        "lightHalo": 0,
+        "checkerboard": false,
+        "figure": [
+          916,
+          1199
+        ]
+      }
+    },
+    {
+      "id": "character.rami.3d.v01",
+      "path": "inbox/rami__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1823700,
+        "transparent": 0.46,
+        "partialAlpha": 0.0044,
+        "opaqueBorder": 0.146,
+        "lightHalo": 0.0027,
+        "checkerboard": false,
+        "figure": [
+          1094,
+          1235
+        ]
+      }
+    },
+    {
+      "id": "character.rana.3d.v01",
+      "path": "inbox/rana__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "full-body delivery cut to the production upper-body framing",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1796458,
+        "transparent": 0.627,
+        "partialAlpha": 0.0053,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0007,
+        "checkerboard": false,
+        "figure": [
+          569,
+          1517
+        ]
+      }
+    },
+    {
+      "id": "character.salwa.3d.v01",
+      "path": "inbox/salwa__3d__v01.png",
+      "classification": "external-correction",
+      "note": "normalised to 418×418 with portrait; cast plan: skin reads medium brown (plan: T7 deep brown)",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1391200,
+        "transparent": 0.556,
+        "partialAlpha": 0.0073,
+        "opaqueBorder": 0.123,
+        "lightHalo": 0.0158,
+        "checkerboard": false,
+        "figure": [
+          892,
+          1234
+        ]
+      }
+    },
+    {
+      "id": "character.sara.3d.v01",
+      "path": "inbox/sara__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1674861,
+        "transparent": 0.52,
+        "partialAlpha": 0.0072,
+        "opaqueBorder": 0.171,
+        "lightHalo": 0.0001,
+        "checkerboard": false,
+        "figure": [
+          939,
+          1230
+        ]
+      }
+    },
+    {
+      "id": "character.tobi.3d.v01",
+      "path": "inbox/tobi__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1828272,
+        "transparent": 0.405,
+        "partialAlpha": 0.0088,
+        "opaqueBorder": 0.141,
+        "lightHalo": 0.0001,
+        "checkerboard": false,
+        "figure": [
+          1179,
+          1250
+        ]
+      }
+    },
+    {
+      "id": "character.zahra.3d.v01",
+      "path": "inbox/zahra__3d__v01.png",
+      "classification": "mechanical-preparation",
+      "note": "normalised to 418×418 with portrait",
+      "usableMeanwhile": true,
+      "manifestStatus": "character-candidate",
+      "measured": {
+        "width": 1254,
+        "height": 1254,
+        "bytes": 1519481,
+        "transparent": 0.532,
+        "partialAlpha": 0.0126,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0287,
+        "checkerboard": false,
+        "figure": [
+          1011,
+          1247
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.blazer",
+      "path": "outfit-references/blazer.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1086,
+        "height": 1448,
+        "bytes": 733591,
+        "transparent": 0.775,
+        "partialAlpha": 0.0081,
+        "opaqueBorder": 0,
+        "lightHalo": 0.003,
+        "checkerboard": false,
+        "figure": [
+          434,
+          1419
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.bomber",
+      "path": "outfit-references/bomber.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1086,
+        "height": 1448,
+        "bytes": 761057,
+        "transparent": 0.744,
+        "partialAlpha": 0.0103,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0014,
+        "checkerboard": false,
+        "figure": [
+          482,
+          1408
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.cardigan",
+      "path": "outfit-references/cardigan.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1024,
+        "height": 1536,
+        "bytes": 1679081,
+        "transparent": 0.73,
+        "partialAlpha": 0.0127,
+        "opaqueBorder": 0,
+        "lightHalo": 0.0068,
+        "checkerboard": false,
+        "figure": [
+          492,
+          1510
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.graphic-tee",
+      "path": "outfit-references/graphic-tee.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1199,
+        "height": 1312,
+        "bytes": 1194597,
+        "transparent": 0.62,
+        "partialAlpha": 0.0089,
+        "opaqueBorder": 0.098,
+        "lightHalo": 0.0557,
+        "checkerboard": false,
+        "figure": [
+          735,
+          1297
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.navy-varsity",
+      "path": "outfit-references/navy-varsity.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1199,
+        "height": 1312,
+        "bytes": 1502670,
+        "transparent": 0.532,
+        "partialAlpha": 0.0196,
+        "opaqueBorder": 0.089,
+        "lightHalo": 0.023,
+        "checkerboard": false,
+        "figure": [
+          920,
+          1303
+        ]
+      }
+    },
+    {
+      "id": "reference.outfit.utility-overshirt",
+      "path": "outfit-references/utility-overshirt.png",
+      "classification": "design-reference",
+      "note": "different identity, pose or framing from every base",
+      "manifestStatus": "outfit-reference",
+      "measured": {
+        "width": 1199,
+        "height": 1312,
+        "bytes": 1469928,
+        "transparent": 0.562,
+        "partialAlpha": 0.006,
+        "opaqueBorder": 0.101,
+        "lightHalo": 0.0126,
+        "checkerboard": false,
+        "figure": [
+          820,
+          1305
+        ]
+      }
+    },
+    {
+      "id": "production.amara-3d",
+      "path": "production-reference/amara-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 252538,
+        "transparent": 0.477,
+        "partialAlpha": 0.0158,
+        "opaqueBorder": 0,
+        "lightHalo": 0.1543,
+        "checkerboard": false,
+        "figure": [
+          311,
+          408
+        ]
+      }
+    },
+    {
+      "id": "production.habiba2-3d",
+      "path": "production-reference/habiba2-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 229267,
+        "transparent": 0.557,
+        "partialAlpha": 0.0146,
+        "opaqueBorder": 0,
+        "lightHalo": 0.1855,
+        "checkerboard": false,
+        "figure": [
+          303,
+          409
+        ]
+      }
+    },
+    {
+      "id": "production.malek-3d",
+      "path": "production-reference/malek-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 228505,
+        "transparent": 0.511,
+        "partialAlpha": 0.0118,
+        "opaqueBorder": 0.117,
+        "lightHalo": 0.1558,
+        "checkerboard": false,
+        "figure": [
+          346,
+          409
+        ]
+      }
+    },
+    {
+      "id": "production.mariam-3d",
+      "path": "production-reference/mariam-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 238413,
+        "transparent": 0.553,
+        "partialAlpha": 0.0169,
+        "opaqueBorder": 0,
+        "lightHalo": 0.2458,
+        "checkerboard": false,
+        "figure": [
+          300,
+          404
+        ]
+      }
+    },
+    {
+      "id": "production.nour2-3d",
+      "path": "production-reference/nour2-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 263587,
+        "transparent": 0.514,
+        "partialAlpha": 0.0112,
+        "opaqueBorder": 0.147,
+        "lightHalo": 0.2004,
+        "checkerboard": false,
+        "figure": [
+          292,
+          409
+        ]
+      }
+    },
+    {
+      "id": "production.omar-3d",
+      "path": "production-reference/omar-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 230230,
+        "transparent": 0.547,
+        "partialAlpha": 0.0161,
+        "opaqueBorder": 0,
+        "lightHalo": 0.2388,
+        "checkerboard": false,
+        "figure": [
+          307,
+          409
+        ]
+      }
+    },
+    {
+      "id": "production.tariq-3d",
+      "path": "production-reference/tariq-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 225666,
+        "transparent": 0.522,
+        "partialAlpha": 0.0176,
+        "opaqueBorder": 0,
+        "lightHalo": 0.2148,
+        "checkerboard": false,
+        "figure": [
+          303,
+          410
+        ]
+      }
+    },
+    {
+      "id": "production.youssef-3d",
+      "path": "production-reference/youssef-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 227562,
+        "transparent": 0.491,
+        "partialAlpha": 0.0149,
+        "opaqueBorder": 0,
+        "lightHalo": 0.1985,
+        "checkerboard": false,
+        "figure": [
+          345,
+          405
+        ]
+      }
+    },
+    {
+      "id": "production.zein-3d",
+      "path": "production-reference/zein-3d.png",
+      "classification": "production-compatible",
+      "note": "Byte-identical to assets/characters (checked)",
+      "manifestStatus": "production-reference",
+      "measured": {
+        "width": 418,
+        "height": 418,
+        "bytes": 227289,
+        "transparent": 0.533,
+        "partialAlpha": 0.0162,
+        "opaqueBorder": 0.201,
+        "lightHalo": 0.156,
+        "checkerboard": false,
+        "figure": [
+          358,
+          408
+        ]
+      }
+    }
+  ]
+}

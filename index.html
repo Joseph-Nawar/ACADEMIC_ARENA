@@ -22,7 +22,7 @@
  <div class="workspace">
   <header class="topbar">
    <div class="topbar-kicker"><span class="dot"></span><span class="kicker-long">University of London · Computer Science</span><span class="kicker-short">UoL · Computer Science</span></div>
-   <div class="topbar-actions"><button type="button" id="account-entry" class="account-entry" aria-haspopup="dialog" title="Sign in">SIGN IN</button><span class="demo-stamp" id="mode-stamp" hidden></span><button class="profile-chip" id="profile-link" data-requires-student aria-label="Open character studio"><span class="mini-photo" data-art="anonymous"><img id="nav-portrait" src="assets/competitors/thumb-a.svg" alt=""/></span><span>My Character ↗</span></button></div>
+   <div class="topbar-actions"><button type="button" id="account-entry" class="account-entry" aria-haspopup="dialog" title="Sign in">SIGN IN</button><span class="demo-stamp" id="mode-stamp" hidden></span><button class="profile-chip" id="profile-link" data-requires-student aria-label="Open character studio"><span class="mini-photo" data-art="anonymous"><img id="nav-portrait" src="assets/avatar-v2/illustrated/neutral/portrait.webp" alt=""/></span><span>My Character ↗</span></button></div>
   </header>
   <main class="content">
    <section id="page-leaderboard" class="page" aria-labelledby="leaderboard-title">
@@ -39,9 +39,9 @@
       <div class="burst-shape" aria-hidden="true"></div><div class="small-scribble" aria-hidden="true">✳</div>
       <div class="podium-header" id="podium-heading"><i></i><span id="podium-label">LEVEL 4 / TOP 3</span></div>
       <div class="podium-scene">
-       <div class="competitor second"><img class="champion-art" id="art-2" src="assets/competitors/podium-2.svg" alt=""/><div class="name-tag" id="name-2">—</div><div class="pedestal"><span class="rank-num">2</span><span class="medal-text">RUNNER-UP</span></div></div>
-       <div class="competitor first"><svg class="crown" viewBox="0 0 82 62" aria-hidden="true"><path d="M7 46 5 10l24 22L41 5l17 27L78 10l-4 36H7Z" fill="#f4c856" stroke="#182526" stroke-width="4.5" stroke-linejoin="round"/><path d="M9 53h63" stroke="#182526" stroke-width="7" stroke-linecap="round"/></svg><img class="champion-art" id="art-1" src="assets/competitors/podium-1.svg" alt=""/><div class="name-tag" id="name-1">—</div><div class="pedestal"><span class="rank-num">1</span><span class="medal-text">CHAMPION</span></div></div>
-       <div class="competitor third"><img class="champion-art" id="art-3" src="assets/competitors/podium-3.svg" alt=""/><div class="name-tag" id="name-3">—</div><div class="pedestal"><span class="rank-num">3</span><span class="medal-text">THIRD PLACE</span></div></div>
+       <div class="competitor second"><img class="champion-art" id="art-2" src="assets/avatar-v2/illustrated/neutral/full.webp" alt=""/><div class="name-tag" id="name-2">—</div><div class="pedestal"><span class="rank-num">2</span><span class="medal-text">RUNNER-UP</span></div></div>
+       <div class="competitor first"><svg class="crown" viewBox="0 0 82 62" aria-hidden="true"><path d="M7 46 5 10l24 22L41 5l17 27L78 10l-4 36H7Z" fill="#f4c856" stroke="#182526" stroke-width="4.5" stroke-linejoin="round"/><path d="M9 53h63" stroke="#182526" stroke-width="7" stroke-linecap="round"/></svg><img class="champion-art" id="art-1" src="assets/avatar-v2/illustrated/neutral/full.webp" alt=""/><div class="name-tag" id="name-1">—</div><div class="pedestal"><span class="rank-num">1</span><span class="medal-text">CHAMPION</span></div></div>
+       <div class="competitor third"><img class="champion-art" id="art-3" src="assets/avatar-v2/illustrated/neutral/full.webp" alt=""/><div class="name-tag" id="name-3">—</div><div class="pedestal"><span class="rank-num">3</span><span class="medal-text">THIRD PLACE</span></div></div>
       </div>
      </section>
      <section class="rank-sheet" aria-labelledby="sheet-heading" hidden>
@@ -64,12 +64,47 @@
     <div id="wins-feed" class="wins-feed"></div>
    </section>
    <section id="page-avatar" class="page" hidden aria-labelledby="avatar-title">
-    <div class="studio-heading"><div class="section-prelude"><span class="prelude-swatch"></span>THE EUE CHARACTER STUDIO</div><h1 class="hero-title" id="avatar-title">MAKE IT<br/><span>YOUR OWN.</span></h1><p>Pick a character, an art style, a backdrop and a sticker. Save it to your Arena account, and choose whether it shows on the leaderboard.</p></div>
-    <div class="studio-grid">
-     <div class="studio-stage" id="studio-stage" data-tone="mint"><div class="studio-scribble">YOUR ALTER EGO / PREVIEW</div><span class="studio-badge" id="studio-badge">✦</span><img id="studio-art" class="studio-art" src="assets/characters/amara-ink.png" alt="Selected illustrated character"/><div class="studio-namebar"><strong id="studio-name">YOUR CHARACTER</strong><span>READY FOR THE BOARD</span></div></div>
+    <div class="studio-heading"><div class="section-prelude"><span class="prelude-swatch"></span>THE EUE CHARACTER STUDIO</div><h1 class="hero-title" id="avatar-title">MAKE IT<br/><span>YOUR OWN.</span></h1><p id="avatar-lede">Pick a character, an art style, a backdrop and a sticker. Save it to your Arena account, and choose whether it shows on the leaderboard.</p></div>
+    <div class="look-switch" id="look-switch" hidden><div role="radiogroup" aria-label="Which look you use"><button type="button" role="radio" data-look="v2" aria-checked="true">CUSTOM LOOK</button><button type="button" role="radio" data-look="classic" aria-checked="false">CLASSIC LOOK</button></div><p id="look-switch-note"></p><button type="button" class="v2-chip" id="look-use-classic" hidden>SHOW MY CLASSIC LOOK INSTEAD</button></div>
+    <div id="studio-v2" class="v2" hidden>
+     <div class="v2-sections" id="v2-sections" role="tablist" aria-label="Character studio sections"><button type="button" role="tab" id="v2-tab-create" aria-controls="v2-create" aria-selected="true">CREATE</button><button type="button" role="tab" id="v2-tab-wardrobe" aria-controls="v2-wardrobe" aria-selected="false">WARDROBE <span class="v2-count" id="v2-new-count" aria-label="new items" hidden></span></button><button type="button" role="tab" id="v2-tab-pass" aria-controls="v2-pass" aria-selected="false">ARENA PASS</button></div>
+     <div class="v2-layout">
+      <div class="v2-preview">
+       <div class="v2-stage" id="v2-stage" data-frame="full"><div class="v2-stage-art" id="v2-stage-art"></div>
+        <div class="v2-stage-board" id="v2-stage-board" hidden><div class="v2-board-podium"></div><div class="v2-board-pedestal" aria-hidden="true">1</div><div class="v2-board-row" aria-hidden="true"><b>04</b><span class="v2-board-thumb"></span><span>Your name</span></div><p class="v2-board-caption">How the same character appears on the podium and in the top 10.</p></div>
+       </div>
+       <div class="v2-stage-bar"><div class="v2-frames" role="group" aria-label="Preview framing"><button type="button" data-frame="full" aria-pressed="true">FULL</button><button type="button" data-frame="portrait" aria-pressed="false">PORTRAIT</button><button type="button" data-frame="board" aria-pressed="false">ON THE BOARD</button></div><span class="v2-dirty" id="v2-dirty" hidden>● UNSAVED</span><span class="v2-saved" id="v2-saved" hidden>✓ SAVED</span></div>
+       <div class="v2-toolbar"><button type="button" id="v2-undo" aria-label="Undo" aria-keyshortcuts="Control+Z Meta+Z"><span aria-hidden="true">↶</span><span class="v2-tl"> UNDO</span></button><button type="button" id="v2-redo" aria-label="Redo" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z"><span aria-hidden="true">↷</span><span class="v2-tl"> REDO</span></button><button type="button" id="v2-random" aria-label="Randomize"><span aria-hidden="true">⚄</span><span class="v2-tl"> RANDOMIZE</span></button><button type="button" id="v2-reset" aria-label="Reset to saved look"><span aria-hidden="true">⟲</span><span class="v2-tl"> RESET</span></button><button type="button" class="button-solid" id="v2-save">SAVE LOOK ↗</button></div>
+       <p class="v2-locked-note" id="v2-locked-note" hidden></p>
+       <p class="v2-toast" id="v2-toast" role="status" aria-live="polite"></p>
+      </div>
+      <div class="v2-panel">
+       <section id="v2-create" role="tabpanel" aria-labelledby="v2-tab-create"><div class="v2-cats" id="v2-cats" role="tablist" aria-label="What to customize"></div><div class="v2-options" id="v2-options" role="tabpanel"></div></section>
+       <section id="v2-wardrobe" role="tabpanel" aria-labelledby="v2-tab-wardrobe" hidden>
+        <div class="v2-wardrobe-head"><h2>WARDROBE.</h2><p id="v2-wardrobe-summary"></p></div>
+        <div class="v2-filters" role="group" aria-label="Show"><button type="button" class="v2-chip" data-wfilter="all" aria-pressed="true">ALL</button><button type="button" class="v2-chip" data-wfilter="owned" aria-pressed="false">OWNED</button><button type="button" class="v2-chip" data-wfilter="locked" aria-pressed="false">LOCKED</button><button type="button" class="v2-chip" data-wfilter="equipped" aria-pressed="false">WEARING</button></div>
+        <div class="v2-filters v2-collections" id="v2-collections" role="group" aria-label="Collection"></div>
+        <p class="v2-fineprint">Everything about who you are (skin, hair, features, head coverings, glasses, hearing and mobility aids, everyday clothes) is free. Only special editions are earned. Rewards stay yours if your rank changes later. The current leader's crown on the board is separate and is never a wardrobe item.</p>
+        <div class="v2-wardrobe-grid" id="v2-wardrobe-grid"></div>
+       </section>
+       <section id="v2-pass" role="tabpanel" aria-labelledby="v2-tab-pass" hidden>
+        <div class="v2-pass-banner" id="v2-pass-banner"></div>
+        <div class="v2-pass-head"><h2 id="v2-pass-name"></h2><p id="v2-pass-level"></p><div class="v2-pass-bar" id="v2-pass-bar" role="img" aria-label="Fictional season progress"><i></i></div></div>
+        <ol class="v2-pass-track" id="v2-pass-track" aria-label="Season rewards"></ol>
+        <ul class="v2-pass-rules"><li><b>Free for everyone.</b> No paid tier, no purchases.</li><li><b>Fair to all ranks.</b> XP comes from approved participation, not only from leaderboard position.</li><li><b>Never from clicks.</b> Logging in or saving a character earns nothing.</li><li><b>Yours to keep.</b> Rewards earned in a season stay in your Wardrobe.</li></ul>
+       </section>
+       <div class="v2-public"><label class="optin-row"><input type="checkbox" id="v2-show-public"/><span>Show my character on public leaderboards</span></label><label class="optin-row"><input type="checkbox" id="v2-show-wins"/><span>Also show it on my approved Campus Wins posts</span></label><p class="studio-status-small">Leaderboards: it replaces the default board character only after staff verify which ranking is yours, and only while this is on. Campus Wins is a separate choice; without it your posts show a neutral figure. Reward items you wear (a medal, a laurel) tell others you earned them; wear them only if you want to.</p><div class="publication-state" id="v2-public-state" role="status" aria-live="polite" hidden><strong id="v2-public-state-label"></strong><p id="v2-public-state-text"></p></div></div>
+      </div>
+     </div>
+     <div class="v2-demo-tools" id="v2-demo-tools" hidden></div>
+     <div class="v2-celebrate" id="v2-celebrate" role="dialog" aria-modal="false" aria-labelledby="v2-celebrate-title" aria-describedby="v2-celebrate-text" hidden><div class="v2-confetti" id="v2-confetti" aria-hidden="true"></div><div class="v2-celebrate-card"><div class="v2-celebrate-kicker">✦ VERIFIED ACHIEVEMENT</div><h2 id="v2-celebrate-title">REWARD UNLOCKED!</h2><p id="v2-celebrate-text"></p><div class="v2-celebrate-items" id="v2-celebrate-items" aria-hidden="true"></div><div class="v2-celebrate-actions"><button type="button" class="button-solid" id="v2-celebrate-open">OPEN WARDROBE ↗</button><button type="button" id="v2-celebrate-close">LATER</button></div></div></div>
+     <p class="sr-only" id="v2-announce" role="status" aria-live="assertive"></p>
+    </div>
+    <div class="studio-grid" id="studio-classic">
+     <div class="studio-stage" id="studio-stage" data-tone="mint"><div class="studio-scribble">YOUR ALTER EGO / PREVIEW</div><span class="studio-badge" id="studio-badge">✦</span><img id="studio-art" class="studio-art" src="assets/characters/amara-3d.png" alt="Selected illustrated character"/><div class="studio-namebar"><strong id="studio-name">YOUR CHARACTER</strong><span>READY FOR THE BOARD</span></div></div>
      <div class="studio-controls"><h2>CHARACTER SELECT.</h2><p>Any look, either art style. No uploads or photos.</p>
-      <div class="picker-group"><div class="picker-head"><h3>01 / Choose your character</h3><span>9 different looks</span></div><div class="base-options" id="base-options"></div></div>
-      <div class="picker-group"><div class="picker-head"><h3>02 / Character family</h3><span>2 art styles</span></div><div class="style-options" id="style-options"></div><div class="studio-status-small">Your style is used everywhere your character appears, including the leaderboard.</div></div>
+      <div class="picker-group"><div class="picker-head"><h3>01 / Choose your character</h3><span>24 different looks</span></div><div class="base-options" id="base-options"></div></div>
+      <div class="picker-group"><div class="picker-head"><h3>02 / Character family</h3><span>3D Cartoon</span></div><div class="style-options" id="style-options"></div><div class="studio-status-small">Your style is used everywhere your character appears, including the leaderboard.</div></div>
       <div class="picker-group"><div class="picker-head"><h3>03 / Pick a backdrop</h3><span>tap a color</span></div><div class="swatches"><button class="swatch selected" data-tone="mint" aria-label="Mint backdrop" aria-pressed="true"></button><button class="swatch" data-tone="coral" aria-label="Coral backdrop" aria-pressed="false"></button><button class="swatch" data-tone="gold" aria-label="Gold backdrop" aria-pressed="false"></button><button class="swatch" data-tone="paper" aria-label="Paper backdrop" aria-pressed="false"></button><button class="swatch" data-tone="blue" aria-label="Blue backdrop" aria-pressed="false"></button><button class="swatch" data-tone="lilac" aria-label="Lilac backdrop" aria-pressed="false"></button></div></div>
       <div class="picker-group"><div class="picker-head"><h3>04 / Choose your sticker</h3><span>a little personality</span></div><div class="badge-choices"><button class="badge-choice selected" data-badge="✦" aria-label="Star sticker" aria-pressed="true">✦</button><button class="badge-choice" data-badge="⚡" aria-label="Lightning sticker" aria-pressed="false">⚡</button><button class="badge-choice" data-badge="♥" aria-label="Heart sticker" aria-pressed="false">♥</button><button class="badge-choice" data-badge="★" aria-label="Solid star sticker" aria-pressed="false">★</button><button class="badge-choice" data-badge="" aria-label="No sticker" aria-pressed="false">—</button></div></div>
       <div class="picker-group" id="public-avatar-group" hidden><div class="picker-head"><h3>05 / Public leaderboard</h3><span>your choice</span></div><label class="optin-row"><input type="checkbox" id="show-on-leaderboard"/><span>Show my character on public leaderboards</span></label><div class="studio-status-small">Your character, with your style, backdrop and sticker, replaces the default board character only after staff verify which ranking is yours, and only while this is on. Switch it off any time. Prefer a neutral figure instead of the default character? Ask the Arena staff team.</div></div>
@@ -142,6 +177,25 @@
       <button class="button-solid" type="button" id="approve-links">APPROVE THESE LINKS</button>
      </div>
      <ul id="links-errors" class="staff-errors"></ul>
+    </section>
+    <section class="staff-panel" id="staff-rewards" hidden aria-labelledby="rewards-heading">
+     <h2 class="sheet-title" id="rewards-heading">VERIFIED <em>REWARDS</em></h2>
+     <p class="staff-note">Administrator-only. Rewards come only from a published ranking's verified account links, never from names: Top 10 earns the Elite collection, Top 3 adds Podium, first place adds Champion. A student's character can stay private and they still earn. Use one earning period for a week, including its corrections and rollbacks (for example <code>2026-27:week-05</code>), so nothing is granted twice. The preview shows counts only and grants nothing. Processing is refused until the database owner switches cosmetic rewards on.</p>
+     <form id="rewards-form" class="staff-form">
+      <div class="staff-field"><label for="rewards-publication">Publication</label><select id="rewards-publication" required></select></div>
+      <div class="staff-field"><label for="rewards-period">Earning period</label><input id="rewards-period" required pattern="[a-z0-9][a-z0-9._:\-]{2,63}" maxlength="64" autocomplete="off" spellcheck="false" /></div>
+      <div class="staff-field"><label for="rewards-label">Label students see</label><input id="rewards-label" required maxlength="48" autocomplete="off" /></div>
+      <button class="button-solid" type="submit">PREVIEW REWARDS</button>
+     </form>
+     <div id="rewards-preview" class="staff-preview" hidden>
+      <h3>PREVIEW · NOTHING GRANTED YET</h3>
+      <ul id="rewards-summary"></ul>
+      <ul id="rewards-warnings" class="staff-errors"></ul>
+      <div class="staff-actions"><button class="button-solid" type="button" id="rewards-grant">GRANT REWARDS</button><button class="outline-btn" type="button" id="rewards-reconcile">RECONCILE (CORRECTION)</button></div>
+      <p class="staff-note">Grant adds what is missing and never removes anything. Reconcile is for a corrected publication of the same period: it also revokes this period's rewards the corrected results no longer support (recorded with a reason), and swaps any revoked item a student is wearing for a free one.</p>
+     </div>
+     <h3>EARNING PERIODS</h3>
+     <ul id="rewards-periods"></ul>
     </section>
     <section class="staff-panel" id="staff-accounts" hidden aria-labelledby="names-heading">
      <h2 class="sheet-title" id="names-heading">APPROVED <em>PUBLIC NAMES</em></h2>
@@ -238,10 +292,17 @@
 <div class="dialog-backdrop" id="composer-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="composer-title"><h2 id="composer-title">SHARE YOUR WIN ✦</h2><p>Choose an approved milestone. Submissions stay private until staff review.</p><form id="achievement-form"><label for="achievement-type">Milestone</label><select id="achievement-type" required><option value="top3">Made the top three</option><option value="workshop">Completed a workshop challenge</option><option value="project">Finished a project</option><option value="helped">Helped classmates</option></select><p id="submission-hint">Just pick a milestone, no text or photos needed. Staff review every win before it’s posted.</p><div class="dialog-footer"><button type="button" class="outline-btn" id="close-composer">CANCEL</button><button class="button-solid" type="submit">SUBMIT FOR REVIEW</button></div><div id="composer-status" class="dialog-status" role="status"></div></form></div></div>
 <div class="dialog-backdrop welcome-backdrop" id="welcome-backdrop" hidden><div class="dialog welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-copy"><button type="button" class="welcome-close" id="welcome-close" aria-label="Close welcome message">×</button><div class="section-prelude"><span class="prelude-swatch"></span>WELCOME TO THE ARENA</div><h2 id="welcome-title">YOUR NAME.<br/><span>YOUR CHARACTER.</span></h2><p id="welcome-copy">Academic Arena celebrates your achievements. Students with university-issued Arena accounts can sign in and make their character their own.</p><div class="dialog-footer"><button type="button" class="outline-btn" id="welcome-explore">EXPLORE LEADERBOARDS</button><button type="button" class="button-solid" id="welcome-signin">SIGN IN &amp; PERSONALIZE</button></div></div></div>
 <script src="assets/runtime-config.js" defer></script>
+<script src="assets/avatar-v2/catalog.js" defer></script>
+<script src="assets/avatar-v2/render.js" defer></script>
+<script src="assets/avatar-v2/illustrated-manifest.js" defer></script>
+<script src="assets/avatar-v2/hybrid-manifest.js" defer></script>
+<script src="assets/avatar-v2/hybrid.js" defer></script>
+<script src="assets/avatar-v2/illustrated.js" defer></script>
 <script src="assets/data-access.js" defer></script>
 <script src="assets/display-names.js" defer></script>
 <script src="assets/character-suggestions.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/staff.js" defer></script>
+<script src="assets/studio-v2.js" defer></script>
 </body>
 </html>

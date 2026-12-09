@@ -1,0 +1,242 @@
+{
+ "jude": {
+  "scale": 0.63366,
+  "dx": -109.51,
+  "dy": 9,
+  "residual": 14.5,
+  "coarse": {
+   "s": 31.65922736152167,
+   "x0": 192,
+   "y0": 0,
+   "size": 624
+  },
+  "source": "jude__3d__v01.png",
+  "rmse": 18,
+  "silhouette": 0.0109,
+  "accepted": true
+ },
+ "ines": {
+  "scale": 0.63987,
+  "dx": -119.72,
+  "dy": 8.1,
+  "residual": 8.04,
+  "coarse": {
+   "s": 37.69474735605622,
+   "x0": 192,
+   "y0": 0,
+   "size": 648
+  },
+  "source": "ines__3d__v01.png",
+  "rmse": 15.41,
+  "silhouette": 0.0078,
+  "accepted": true
+ },
+ "amani": {
+  "scale": 0.33782,
+  "dx": -15.82,
+  "dy": -1.11,
+  "residual": 27.98,
+  "coarse": {
+   "s": 28.03270909848884,
+   "x0": 72,
+   "y0": 24,
+   "size": 1176
+  },
+  "source": "amani__3d__v01.png",
+  "rmse": 26.8,
+  "silhouette": 0.0247,
+  "accepted": false
+ },
+ "ari": {
+  "scale": 0.48847,
+  "dx": -82.62,
+  "dy": -85.5,
+  "residual": 54.24,
+  "coarse": {
+   "s": 57.17556186727683,
+   "x0": 120,
+   "y0": 0,
+   "size": 1032
+  },
+  "source": "ari__3d__v01.png",
+  "rmse": 73.17,
+  "silhouette": 0.2856,
+  "accepted": false
+ },
+ "dina": {
+  "scale": 0.3292,
+  "dx": 15.9,
+  "dy": 7.13,
+  "residual": 21.08,
+  "coarse": {
+   "s": 37.39897323373013,
+   "x0": 0,
+   "y0": 0,
+   "size": 1200
+  },
+  "source": "dina__3d__v01.png",
+  "rmse": 15.5,
+  "silhouette": 0.0121,
+  "accepted": true
+ },
+ "hassan": {
+  "scale": 0.41367,
+  "dx": 2.47,
+  "dy": 3.23,
+  "residual": 14.62,
+  "coarse": {
+   "s": 25.618228677156647,
+   "x0": 0,
+   "y0": 0,
+   "size": 984
+  },
+  "source": "hassan__3d__v01.png",
+  "rmse": 22.15,
+  "silhouette": 0.0325,
+  "accepted": true
+ },
+ "kofi": {
+  "scale": 0.32754,
+  "dx": 5.34,
+  "dy": 7.03,
+  "residual": 6.9,
+  "coarse": {
+   "s": 21.70389982635659,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "kofi__3d__v01.png",
+  "rmse": 13.73,
+  "silhouette": 0.0073,
+  "accepted": true
+ },
+ "leo": {
+  "scale": 0.6371,
+  "dx": -102.26,
+  "dy": 7.1,
+  "residual": 3.7,
+  "coarse": {
+   "s": 26.270554106334817,
+   "x0": 168,
+   "y0": 0,
+   "size": 648
+  },
+  "source": "leo__3d__v01.png",
+  "rmse": 14.65,
+  "silhouette": 0.0096,
+  "accepted": true
+ },
+ "mira": {
+  "scale": 0.63512,
+  "dx": -108.72,
+  "dy": 7.1,
+  "residual": 3.92,
+  "coarse": {
+   "s": 35.64540674129161,
+   "x0": 168,
+   "y0": 0,
+   "size": 648
+  },
+  "source": "mira__3d__v01.png",
+  "rmse": 20.29,
+  "silhouette": 0.0139,
+  "accepted": true
+ },
+ "rami": {
+  "scale": 0.33123,
+  "dx": 8.49,
+  "dy": 2.91,
+  "residual": 10.03,
+  "coarse": {
+   "s": 26.110963696151348,
+   "x0": 0,
+   "y0": 0,
+   "size": 1224
+  },
+  "source": "rami__3d__v01.png",
+  "rmse": 18.73,
+  "silhouette": 0.0101,
+  "accepted": true
+ },
+ "rana": {
+  "scale": 0.63911,
+  "dx": -104.09,
+  "dy": 1.13,
+  "residual": 4.6,
+  "coarse": {
+   "s": 10.145098093240827,
+   "x0": 168,
+   "y0": 0,
+   "size": 648
+  },
+  "source": "rana__3d__v01.png",
+  "rmse": 14.95,
+  "silhouette": 0.0083,
+  "accepted": true
+ },
+ "salwa": {
+  "scale": 0.331,
+  "dx": 6.16,
+  "dy": 3.19,
+  "residual": 11.7,
+  "coarse": {
+   "s": 24.574742428616954,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "salwa__3d__v01.png",
+  "rmse": 23.36,
+  "silhouette": 0.008,
+  "accepted": true
+ },
+ "sara": {
+  "scale": 0.33202,
+  "dx": 16.58,
+  "dy": 1.91,
+  "residual": 14.07,
+  "coarse": {
+   "s": 30.134127958820503,
+   "x0": 0,
+   "y0": 48,
+   "size": 1176
+  },
+  "source": "sara__3d__v01.png",
+  "rmse": 4.12,
+  "silhouette": 0.0013,
+  "accepted": true
+ },
+ "tobi": {
+  "scale": 0.32715,
+  "dx": 5.82,
+  "dy": 8.02,
+  "residual": 4.45,
+  "coarse": {
+   "s": 26.831799596649635,
+   "x0": 0,
+   "y0": 0,
+   "size": 1248
+  },
+  "source": "tobi__3d__v01.png",
+  "rmse": 11.19,
+  "silhouette": 0.0065,
+  "accepted": true
+ },
+ "zahra": {
+  "scale": 0.32743,
+  "dx": -0.71,
+  "dy": 7.49,
+  "residual": 11.21,
+  "coarse": {
+   "s": 27.902651587953613,
+   "x0": 24,
+   "y0": 0,
+   "size": 1224
+  },
+  "source": "zahra__3d__v01.png",
+  "rmse": 12.31,
+  "silhouette": 0.0102,
+  "accepted": true
+ }
+}

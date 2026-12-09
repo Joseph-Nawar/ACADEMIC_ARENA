@@ -2,13 +2,17 @@
 // character; the BFF and browser only draw it when every field passes their
 // own allowlists. Keep all three lists identical so the two never disagree.
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import test from "node:test";
 import { CHARACTER_BADGES, CHARACTER_FAMILIES, CHARACTER_IDS, CHARACTER_TONES } from "../../functions/lib/validation.js";
 
-const migration = readFileSync(new URL("../../supabase/migrations/202611190001_v12_student_accounts_and_avatar_links.sql", import.meta.url), "utf8");
+// The newest definition of the save function (a later migration may extend the list).
+const migrationsDir = new URL("../../supabase/migrations/", import.meta.url);
+const saveFunction = readdirSync(migrationsDir).filter((name) => name.endsWith(".sql")).sort()
+  .map((name) => readFileSync(new URL(name, migrationsDir), "utf8"))
+  .map((sql) => /create (?:or replace )?function public\.save_own_avatar_preferences/u.exec(sql) && sql.slice(sql.search(/create (?:or replace )?function public\.save_own_avatar_preferences/u)))
+  .filter(Boolean).pop();
 const browser = readFileSync(new URL("../../assets/data-access.js", import.meta.url), "utf8");
-const saveFunction = migration.slice(migration.indexOf("create function public.save_own_avatar_preferences"));
 const sqlList = (column) => {
   const match = new RegExp(`p_${column} not in \\(([^)]*)\\)`, "u").exec(saveFunction);
   return [...match[1].matchAll(/'([^']*)'/gu)].map((item) => item[1]).sort();

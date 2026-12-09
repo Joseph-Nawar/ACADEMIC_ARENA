@@ -1,4 +1,4 @@
-/* Staff desk: ranking publication and Campus Wins moderation. Authorization is
+/* Staff desk: ranking publication, verified rewards and Campus Wins moderation. Authorization is
    enforced by the server; this file only decides which panels to show. */
 (() => {
   "use strict";
@@ -150,9 +150,13 @@
 
   // ---- Board characters (staff-reviewed defaults, 3D family)
   const CHARACTERS = [["omar", "Wave"], ["mariam", "Bold"], ["youssef", "Chill"], ["amara", "Spark"], ["tariq", "Casual"],
-    ["habiba2", "Brave"], ["malek", "Sunny"], ["nour2", "Creative"], ["zein", "Calm"]];
+    ["habiba2", "Brave"], ["malek", "Sunny"], ["nour2", "Creative"], ["zein", "Calm"],
+    ["kofi", "Dreamy"], ["salwa", "Driven"], ["dina", "Cheerful"], ["rami", "Steady"], ["amani", "Playful"], ["jude", "Witty"],
+    ["zahra", "Daring"], ["hassan", "Warm"], ["mira", "Curious"], ["tobi", "Lively"], ["rana", "Clever"], ["leo", "Cool"],
+    ["ines", "Bright"], ["sara", "Kind"], ["ari", "Gentle"]];
   // Visible traits staff must know before choosing; the face-only preview hides them.
-  const CHARACTER_NOTES = { habiba2: "headscarf", zein: "wheelchair user" };
+  const CHARACTER_NOTES = { habiba2: "headscarf", zein: "wheelchair user", salwa: "headscarf", amani: "head wrap", rana: "headscarf",
+    sara: "headscarf", zahra: "wheelchair user", hassan: "cane", ari: "forearm crutches", ines: "prosthetic hand", rami: "hearing aid" };
   let artworkPublication = "";
   let artworkRows = [];
 
@@ -550,6 +554,143 @@
     }
   }
 
+  // ---------- verified rewards (AAL2 admin) ----------
+  const COLLECTION_LABELS = { elite: "Elite (Top 10)", podium: "Podium (Top 3)", champion: "Champion (1st)" };
+  let rewardsPreviewFor = "";
+  let rewardsPreview = null;
+  // Mirrors app_private.canonical_period_key (the database decides; this only pre-fills).
+  const slug = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9]+/gu, "-").replace(/(^|[^0-9])0+([0-9])/gu, "$1$2").replace(/^-+|-+$/gu, "");
+
+  async function loadRewardPublications() {
+    const select = $("rewards-publication");
+    select.replaceChildren();
+    try {
+      const publications = (await api.staff.publicationHistory()).filter((item) => item.format === "level_only" && item.state !== "draft");
+      for (const item of publications) {
+        const option = document.createElement("option");
+        option.value = item.id;
+        option.textContent = `v${item.version} · ${item.releaseLabel || ""} · ${stateLabels[item.state]}`;
+        option.dataset.period = item.releaseLabel ? `${slug(item.academicYear)}:${slug(item.releaseLabel)}`.slice(0, 64) : "";
+        option.dataset.label = item.releaseLabel || `Version ${item.version}`;
+        select.append(option);
+      }
+      suggestPeriod();
+      await loadRewardPeriods();
+    } catch (error) {
+      failure(error, "Publications are unavailable.");
+    }
+  }
+
+  // A suggestion only: staff confirm the period, which must stay the same for corrections.
+  function suggestPeriod() {
+    const option = $("rewards-publication").selectedOptions[0];
+    if (!option) return;
+    $("rewards-period").value = option.dataset.period;
+    $("rewards-label").value = option.dataset.label;
+    $("rewards-preview").hidden = true;
+    rewardsPreviewFor = "";
+  }
+
+  async function loadRewardPeriods() {
+    const list = $("rewards-periods");
+    list.replaceChildren();
+    try {
+      const periods = await api.staff.rewardPeriods();
+      if (!periods.length) list.append(listItem([textNode("span", "No rewards processed yet.")]));
+      for (const period of periods) {
+        const active = Object.entries(period.active || {}).map(([name, count]) => `${COLLECTION_LABELS[name] || name}: ${count}`).join(" · ") || "no active grants";
+        list.append(listItem([
+          textNode("strong", period.key),
+          textNode("span", `${period.label} · versions ${period.versions.map((version) => "v" + version).join(", ") || "none"} · ${active} · revoked ${period.revoked}`),
+        ]));
+      }
+    } catch (error) {
+      if (error?.code !== "forbidden") failure(error, "Reward history is unavailable.");
+    }
+  }
+
+  async function previewRewards(event) {
+    event.preventDefault();
+    $("rewards-preview").hidden = true;
+    rewardsPreviewFor = "";
+    const publicationId = $("rewards-publication").value;
+    const periodKey = $("rewards-period").value.trim().toLowerCase();
+    try {
+      const preview = await api.staff.previewRewards(publicationId, periodKey);
+      const summary = $("rewards-summary");
+      summary.replaceChildren();
+      summary.append(textNode("li", `Publication v${preview.publication.version} · ${preview.publication.label || ""}${preview.publication.current ? " (live)" : ""} → period ${periodKey}${preview.period.exists ? ` (already used by ${preview.period.versions.map((v) => "v" + v).join(", ") || "no publication"})` : " (new)"}`));
+      summary.append(textNode("li", `${preview.rows} ranked rows · ${preview.linked} verified links · ${preview.eligibleStudents} eligible students`));
+      for (const [name, counts] of Object.entries(preview.collections)) {
+        summary.append(textNode("li", `${COLLECTION_LABELS[name] || name}: ${counts.newGrants} new · ${counts.alreadyGranted} already granted · ${counts.previouslyRevoked} previously revoked · ${counts.wouldRevoke} would be revoked by reconcile`));
+      }
+      summary.append(textNode("li", `Excluded: ${preview.exclusions.unlinked} rows without a verified link · ${preview.exclusions.inactiveAccounts} linked accounts not active`));
+      if (preview.revocation.students) {
+        summary.append(textNode("li", `Reconcile would revoke from ${preview.revocation.students} student(s); ${preview.revocation.equippedFallbacks} of them are wearing an item that would be swapped for a free one.`));
+      }
+      summary.append(textNode("li", `Changes to confirm: GRANT ${preview.expectedChanges.grant} · RECONCILE ${preview.expectedChanges.reconcile}`));
+      const warnings = $("rewards-warnings");
+      warnings.replaceChildren();
+      const BLOCKERS = {
+        not_live: "This is not the live publication. Only the live publication can be processed (preview of history is for reference).",
+        no_release_label: "This publication has no release label, so it has no earning period.",
+        bound_to_other_period: `This publication was already processed for period ${preview.conflicts.snapshotBoundToPeriod}. Use that period.`,
+        new_period_key_not_canonical: `A new earning period must use this publication's key: ${preview.canonicalKey}. To correct an earlier week, choose that week's existing period.`,
+        period_belongs_to_other_source: "That period belongs to another kind of reward.",
+        likely_replacement: `These verified links match period ${preview.conflicts.likelyReplacementOf}. This looks like a replacement of that week: process it under ${preview.conflicts.likelyReplacementOf}.`,
+        no_verified_links: "This publication has no verified account links yet. Approve its links first.",
+      };
+      for (const code of preview.blockers) warnings.append(textNode("li", BLOCKERS[code] || `Blocked: ${code}`));
+      if (preview.conflicts.incompleteLinks) warnings.append(textNode("li", `This version has fewer verified links (${preview.linked}) than an earlier version of this period (${preview.previousLinked}). Reconcile is refused until its links are complete.`));
+      if (preview.exclusions.linkedSuspended) warnings.append(textNode("li", `${preview.exclusions.linkedSuspended} linked student(s) are suspended. They still earn and keep verified rewards; suspension only hides them publicly.`));
+      if (!preview.rewardsSwitchOn) warnings.append(textNode("li", "Cosmetic rewards are switched off. This preview is all that can happen until the database owner switches them on after approval."));
+      const blocked = !preview.rewardsSwitchOn || preview.blockers.length > 0;
+      $("rewards-grant").disabled = blocked || preview.expectedChanges.grant === 0;
+      $("rewards-reconcile").disabled = blocked || preview.conflicts.incompleteLinks || preview.expectedChanges.reconcile === 0;
+      rewardsPreview = preview;
+      rewardsPreviewFor = `${publicationId}|${periodKey}`;
+      $("rewards-preview").hidden = false;
+      status("Reward preview ready. Nothing has been granted.", "ready");
+    } catch (error) {
+      failure(error, "The reward preview is unavailable. Check the period key (letters, digits, . _ : -).");
+    }
+  }
+
+  async function processRewards(mode) {
+    const publicationId = $("rewards-publication").value;
+    const periodKey = $("rewards-period").value.trim().toLowerCase();
+    if (rewardsPreviewFor !== `${publicationId}|${periodKey}`) {
+      status("Preview this publication and period first.", "unavailable");
+      return;
+    }
+    const expectedChanges = rewardsPreview?.expectedChanges?.[mode] ?? -1;
+    const revocations = Object.values(rewardsPreview?.collections || {}).reduce((sum, item) => sum + item.wouldRevoke, 0);
+    if (mode === "reconcile" && revocations > 0) {
+      // Destructive: the person types the exact number of revocations.
+      const typed = window.prompt(`Reconcile period ${periodKey}: revoke ${revocations} reward(s) from ${rewardsPreview.revocation.students} student(s) (reason: result corrected), ` +
+        `swap ${rewardsPreview.revocation.equippedFallbacks} worn item(s) for free ones, and grant ${expectedChanges - revocations}. Type ${revocations} to confirm.`);
+      if (typed === null || typed.trim() !== String(revocations)) { status("Reconcile cancelled. Nothing was changed.", "info"); return; }
+    } else if (!window.confirm(`${mode === "reconcile" ? "Reconcile" : "Grant"} period ${periodKey}: ${expectedChanges} change(s), exactly as previewed. Nothing is ever granted twice.`)) return;
+    try {
+      const result = await api.staff.processRewards({ publicationId, periodKey, periodLabel: $("rewards-label").value.trim(), mode, expectedChanges });
+      status(`Done: ${result.granted} granted, ${result.regranted} restored, ${result.revoked} revoked, ${result.equippedFallbacks} worn item(s) swapped.`, "ready");
+      $("rewards-preview").hidden = true;
+      rewardsPreviewFor = "";
+      await loadRewardPeriods();
+    } catch (error) {
+      const messages = {
+        rewards_not_enabled: "Cosmetic rewards are switched off. Nothing was granted.",
+        period_conflict: "This publication belongs to another earning period. Nothing was granted.",
+        publication_not_live: "Only the live publication can be processed. Nothing was granted.",
+        links_incomplete: "This version's verified links are incomplete. Nothing was changed.",
+        preview_out_of_date: "Something changed since the preview. Preview again; nothing was changed.",
+        period_key_not_canonical: "A new earning period must use the publication's own key. Nothing was granted.",
+      };
+      if (messages[error?.code]) status(messages[error.code], "unavailable");
+      else failure(error, "Processing failed. Nothing was granted.");
+    }
+  }
+
   function bind() {
     if (bound) return;
     bound = true;
@@ -567,6 +708,11 @@
     $("approve-links").addEventListener("click", approveLinks);
     $("links-publication").addEventListener("change", () => void loadCurrentLinks());
     $("download-links").addEventListener("click", downloadCurrentLinks);
+    $("rewards-form").addEventListener("submit", previewRewards);
+    $("rewards-publication").addEventListener("change", suggestPeriod);
+    $("rewards-period").addEventListener("input", () => { $("rewards-preview").hidden = true; rewardsPreviewFor = ""; });
+    $("rewards-grant").addEventListener("click", () => void processRewards("grant"));
+    $("rewards-reconcile").addEventListener("click", () => void processRewards("reconcile"));
     document.querySelectorAll("[data-queue]").forEach((element) => element.addEventListener("click", () => setQueue(element.dataset.queue)));
     $("staff-nav").addEventListener("click", () => {
       if (canPublish) void loadHistory();
@@ -574,10 +720,10 @@
     });
   }
 
-  window.addEventListener("arena:session", (event) => {
-    api = event.detail.api;
-    showPage = event.detail.showPage;
-    const session = event.detail.session;
+  function onSession(detail) {
+    api = detail.api;
+    showPage = detail.showPage;
+    const session = detail.session;
     const user = session.authenticated ? session.user : null;
     const verifiedStaff = Boolean(user && user.role !== "student" && !user.mfaRequired && !user.mustChangePassword && api.mode === "production");
     canPublish = verifiedStaff && ["publisher", "admin"].includes(user.role);
@@ -587,14 +733,19 @@
     $("staff-moderation").hidden = !canModerate;
     $("staff-accounts").hidden = !(verifiedStaff && user.role === "admin");
     $("staff-links").hidden = !(verifiedStaff && user.role === "admin");
+    $("staff-rewards").hidden = !(verifiedStaff && user.role === "admin");
     $("staff-artwork").hidden = !canPublish;
     if (canPublish) void loadArtworkPublications();
-    if (verifiedStaff && user.role === "admin") void loadLinkPublications();
+    if (verifiedStaff && user.role === "admin") { void loadLinkPublications(); void loadRewardPublications(); }
     if (!verifiedStaff) {
       if (!$("page-staff").hidden) showPage("leaderboard");
       return;
     }
     bind();
     status("Signed in with staff verification.", "ready");
-  });
+  }
+  window.addEventListener("arena:session", (event) => onSession(event.detail));
+  // The first session may have been announced before this script loaded.
+  const announced = window.AcademicArenaSession?.latest();
+  if (announced) onSession(announced);
 })();

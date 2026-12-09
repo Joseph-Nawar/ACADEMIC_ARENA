@@ -60,13 +60,15 @@ export async function runDemoBrowserTests(browser, baseUrl, root) {
   assert.equal(new Set(Object.values(boards).map((board) => board.podium.join("|"))).size, 3, "each level shows its own rankings");
 
   await page.locator('.nav-link[data-page="avatar"]').click();
+  // Release B: the demo opens the custom (V2) studio; the classic studio is one switch away.
+  await page.locator('[data-look="classic"]').click();
   await page.locator('button[data-base="amara"]').click();
   await page.locator('button[data-style="cartoon3d"]').click();
   assert.match(await page.locator("#studio-art").getAttribute("src"), /amara-3d\.png$/);
   await page.waitForFunction(() => document.getElementById("studio-art").naturalWidth > 0);
-  await page.locator('button[data-style="ink"]').click();
-  assert.match(await page.locator("#studio-art").getAttribute("src"), /amara-ink\.png$/);
-  await page.waitForFunction(() => document.getElementById("studio-art").naturalWidth > 0);
+  // Comic Original is retired (2026-12-08): only 3D Cartoon is offered.
+  assert.deepEqual(await page.locator("#style-options .style-option").evaluateAll((buttons) => buttons.map((b) => b.dataset.style)), ["cartoon3d"]);
+  assert.equal(await page.locator('button[data-style="ink"]').count(), 0, "Comic Original is not offered");
   await page.locator('button[data-tone="coral"]').click();
   await page.locator('button[data-badge="★"]').click();
   await page.locator("#save-character").click();
@@ -170,6 +172,11 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
   assert.deepEqual(errors, []);
   await page.close();
 
+  // Playwright's WebKit driver cannot fulfill a 3xx response, so this check
+  // runs on Chromium (the default gate, unchanged) and is reported on WebKit.
+  const engine = browser.browserType?.().name?.() ?? "chromium";
+  if (engine === "webkit") console.log("NOTE (webkit): login-redirect fail-closed check runs in the Chromium suite only (Playwright WebKit cannot fulfill 307).");
+  else {
   const redirectPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   let loginPostBody = null;
   const redirectTargetBodies = [];
@@ -199,6 +206,7 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
   assert.equal(loginPostBody, JSON.stringify({ username: "fictional-student", password: "fictional-only-password" }));
   assert.deepEqual(redirectTargetBodies, [], "login credentials must not reach the redirect target");
   await redirectPage.close();
+  }
 
   const emptyBoardPage = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   let catalogRequests = 0;
@@ -283,8 +291,9 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
     assert.equal(thumbnails.length, 7);
     assert.ok(thumbnails.every((src) => src === "assets/characters/omar-3d-face.jpg"), "approved defaults render as 3D faces");
     assert.equal(await namesPage.locator("#art-1").getAttribute("src"), "assets/characters/omar-3d.png", "the podium always uses the 3D family");
-    assert.ok(await namesPage.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0)
-      .every((image) => image.complete && image.naturalWidth > 0)), "no broken artwork");
+    // Same check, naming any broken image in the failure message.
+    assert.deepEqual(await namesPage.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0)
+      .filter((image) => !(image.complete && image.naturalWidth > 0)).map((image) => image.getAttribute("src"))), [], "no broken artwork");
     await namesPage.close();
   }
 
@@ -342,7 +351,7 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
   assert.equal(await welcomePage.locator("#art-2").getAttribute("alt"), "Illustrated character for rank 2");
   assert.equal(await welcomePage.locator("#art-2").getAttribute("src"), "assets/characters/omar-3d.png", "staff-approved default, always 3D");
   assert.equal(await welcomePage.locator("#art-3").getAttribute("alt"), "Neutral illustration for rank 3");
-  assert.match(await welcomePage.locator("#art-3").getAttribute("src"), /^assets\/competitors\/podium-3\.svg$/u, "no approved character: neutral fallback");
+  assert.match(await welcomePage.locator("#art-3").getAttribute("src"), /^assets\/avatar-v2\/illustrated\/neutral\/full\.webp$/u, "no approved character: neutral illustrated fallback");
   assert.equal(await welcomePage.locator("#art-1").getAttribute("src"), "assets/characters/zein-3d.png", "the student's own character, in 3D");
   assert.equal(await welcomePage.locator(".artwork-note").count(), 0, "no 'illustrative' caption under the podium");
   await welcomePage.evaluate(() => localStorage.clear());

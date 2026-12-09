@@ -1,0 +1,1786 @@
+{
+  "request": 3,
+  "date": "2026-11-29",
+  "fictional": true,
+  "package": "art-intake/reference-package/08-roster-requests",
+  "generations": 115,
+  "phases": {
+    "1": "rewards (Elite pin, Podium medal, Champion cape/laurel) for all 23",
+    "2": "accessories for all 23",
+    "3": "three hair (or headscarf) + outfit edits each"
+  },
+  "requests": [
+    {
+      "phase": 1,
+      "character": "mariam",
+      "edit": "A",
+      "file": "mariam-3d__rewards__v01.png",
+      "mask": "mariam/mariam-3d.rewards.guide.png",
+      "reference": "mariam/mariam-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "mariam",
+      "edit": "B",
+      "file": "mariam-3d__accessories__v01.png",
+      "mask": "mariam/mariam-3d.accessories.guide.png",
+      "reference": "mariam/mariam-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "mariam",
+      "edit": "C",
+      "file": "mariam-3d__hair-wavylong--top-hoodie__v01.png",
+      "mask": "mariam/mariam-3d.look.guide.png",
+      "reference": "mariam/mariam-3d.png",
+      "catalogue": [
+        "hair.wavylong",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to long waves in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "mariam",
+      "edit": "D",
+      "file": "mariam-3d__hair-bun--top-denim__v01.png",
+      "mask": "mariam/mariam-3d.look.guide.png",
+      "reference": "mariam/mariam-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "mariam",
+      "edit": "E",
+      "file": "mariam-3d__hair-braids--top-sweater__v01.png",
+      "mask": "mariam/mariam-3d.look.guide.png",
+      "reference": "mariam/mariam-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "youssef",
+      "edit": "A",
+      "file": "youssef-3d__rewards__v01.png",
+      "mask": "youssef/youssef-3d.rewards.guide.png",
+      "reference": "youssef/youssef-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "youssef",
+      "edit": "B",
+      "file": "youssef-3d__accessories__v01.png",
+      "mask": "youssef/youssef-3d.accessories.guide.png",
+      "reference": "youssef/youssef-3d.png",
+      "catalogue": [
+        "glasses.square",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: replace the current glasses with thick black square frames fitted to this face; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "youssef",
+      "edit": "C",
+      "file": "youssef-3d__hair-crop--top-hoodie__v01.png",
+      "mask": "youssef/youssef-3d.look.guide.png",
+      "reference": "youssef/youssef-3d.png",
+      "catalogue": [
+        "hair.crop",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a textured crop in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "youssef",
+      "edit": "D",
+      "file": "youssef-3d__hair-sidepart--top-sweater__v01.png",
+      "mask": "youssef/youssef-3d.look.guide.png",
+      "reference": "youssef/youssef-3d.png",
+      "catalogue": [
+        "hair.sidepart",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a side part in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "youssef",
+      "edit": "E",
+      "file": "youssef-3d__hair-locs--top-denim__v01.png",
+      "mask": "youssef/youssef-3d.look.guide.png",
+      "reference": "youssef/youssef-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "amara",
+      "edit": "A",
+      "file": "amara-3d__rewards__v01.png",
+      "mask": "amara/amara-3d.rewards.guide.png",
+      "reference": "amara/amara-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "amara",
+      "edit": "B",
+      "file": "amara-3d__accessories__v01.png",
+      "mask": "amara/amara-3d.accessories.guide.png",
+      "reference": "amara/amara-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "amara",
+      "edit": "C",
+      "file": "amara-3d__hair-puff--top-hoodie__v01.png",
+      "mask": "amara/amara-3d.look.guide.png",
+      "reference": "amara/amara-3d.png",
+      "catalogue": [
+        "hair.puff",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a high puff in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "amara",
+      "edit": "D",
+      "file": "amara-3d__hair-braids--top-denim__v01.png",
+      "mask": "amara/amara-3d.look.guide.png",
+      "reference": "amara/amara-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "amara",
+      "edit": "E",
+      "file": "amara-3d__hair-bun--top-cardigan__v01.png",
+      "mask": "amara/amara-3d.look.guide.png",
+      "reference": "amara/amara-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "tariq",
+      "edit": "A",
+      "file": "tariq-3d__rewards__v01.png",
+      "mask": "tariq/tariq-3d.rewards.guide.png",
+      "reference": "tariq/tariq-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "tariq",
+      "edit": "B",
+      "file": "tariq-3d__accessories__v01.png",
+      "mask": "tariq/tariq-3d.accessories.guide.png",
+      "reference": "tariq/tariq-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "tariq",
+      "edit": "C",
+      "file": "tariq-3d__hair-locs--top-denim__v01.png",
+      "mask": "tariq/tariq-3d.look.guide.png",
+      "reference": "tariq/tariq-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "tariq",
+      "edit": "D",
+      "file": "tariq-3d__hair-crop--top-overshirt__v01.png",
+      "mask": "tariq/tariq-3d.look.guide.png",
+      "reference": "tariq/tariq-3d.png",
+      "catalogue": [
+        "hair.crop",
+        "top.overshirt"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a textured crop in the same natural hair colour and texture family and the outfit to a utility overshirt, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "tariq",
+      "edit": "E",
+      "file": "tariq-3d__hair-wavylong--top-sweater__v01.png",
+      "mask": "tariq/tariq-3d.look.guide.png",
+      "reference": "tariq/tariq-3d.png",
+      "catalogue": [
+        "hair.wavylong",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to long waves in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "habiba2",
+      "edit": "A",
+      "file": "habiba2-3d__rewards__v01.png",
+      "mask": "habiba2/habiba2-3d.rewards.guide.png",
+      "reference": "habiba2/habiba2-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit, below the headscarf; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest over the headscarf drape, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "habiba2",
+      "edit": "B",
+      "file": "habiba2-3d__accessories__v01.png",
+      "mask": "habiba2/habiba2-3d.accessories.guide.png",
+      "reference": "habiba2/habiba2-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; black over-ear headphones resting around the neck over the headscarf. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "habiba2",
+      "edit": "C",
+      "file": "habiba2-3d__scarf-sport--top-cardigan__v01.png",
+      "mask": "habiba2/habiba2-3d.look.guide.png",
+      "reference": "habiba2/habiba2-3d.png",
+      "catalogue": [
+        "headwear.sport",
+        "top.cardigan"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a sporty one-piece hijab (full coverage of the hair and neck, as now) and the outfit to a cable-knit cardigan with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "habiba2",
+      "edit": "D",
+      "file": "habiba2-3d__scarf-draped--top-tunic__v01.png",
+      "mask": "habiba2/habiba2-3d.look.guide.png",
+      "reference": "habiba2/habiba2-3d.png",
+      "catalogue": [
+        "headwear.draped",
+        "top.tunic"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a draped shawl-style hijab (full coverage of the hair and neck, as now) and the outfit to a long-sleeved tunic with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "habiba2",
+      "edit": "E",
+      "file": "habiba2-3d__scarf-turban--top-denim__v01.png",
+      "mask": "habiba2/habiba2-3d.look.guide.png",
+      "reference": "habiba2/habiba2-3d.png",
+      "catalogue": [
+        "headwear.turban",
+        "top.denim"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a turban-style head wrap (full coverage of the hair and neck, as now) and the outfit to a denim jacket with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "malek",
+      "edit": "A",
+      "file": "malek-3d__rewards__v01.png",
+      "mask": "malek/malek-3d.rewards.guide.png",
+      "reference": "malek/malek-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "malek",
+      "edit": "B",
+      "file": "malek-3d__accessories__v01.png",
+      "mask": "malek/malek-3d.accessories.guide.png",
+      "reference": "malek/malek-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "malek",
+      "edit": "C",
+      "file": "malek-3d__hair-fade--top-hoodie__v01.png",
+      "mask": "malek/malek-3d.look.guide.png",
+      "reference": "malek/malek-3d.png",
+      "catalogue": [
+        "hair.fade",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a taper fade in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "malek",
+      "edit": "D",
+      "file": "malek-3d__hair-locs--top-sweater__v01.png",
+      "mask": "malek/malek-3d.look.guide.png",
+      "reference": "malek/malek-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "malek",
+      "edit": "E",
+      "file": "malek-3d__hair-sidepart--top-denim__v01.png",
+      "mask": "malek/malek-3d.look.guide.png",
+      "reference": "malek/malek-3d.png",
+      "catalogue": [
+        "hair.sidepart",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a side part in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "nour2",
+      "edit": "A",
+      "file": "nour2-3d__rewards__v01.png",
+      "mask": "nour2/nour2-3d.rewards.guide.png",
+      "reference": "nour2/nour2-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "nour2",
+      "edit": "B",
+      "file": "nour2-3d__accessories__v01.png",
+      "mask": "nour2/nour2-3d.accessories.guide.png",
+      "reference": "nour2/nour2-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.lanyard"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; a navy university lanyard around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "nour2",
+      "edit": "C",
+      "file": "nour2-3d__hair-ponytail--top-hoodie__v01.png",
+      "mask": "nour2/nour2-3d.look.guide.png",
+      "reference": "nour2/nour2-3d.png",
+      "catalogue": [
+        "hair.ponytail",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a ponytail in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "nour2",
+      "edit": "D",
+      "file": "nour2-3d__hair-braids--top-cardigan__v01.png",
+      "mask": "nour2/nour2-3d.look.guide.png",
+      "reference": "nour2/nour2-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "nour2",
+      "edit": "E",
+      "file": "nour2-3d__hair-bun--top-sweater__v01.png",
+      "mask": "nour2/nour2-3d.look.guide.png",
+      "reference": "nour2/nour2-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "zein",
+      "edit": "A",
+      "file": "zein-3d__rewards__v01.png",
+      "mask": "zein/zein-3d.rewards.guide.png",
+      "reference": "zein/zein-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the manual wheelchair exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "zein",
+      "edit": "B",
+      "file": "zein-3d__accessories__v01.png",
+      "mask": "zein/zein-3d.accessories.guide.png",
+      "reference": "zein/zein-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the manual wheelchair exactly. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "zein",
+      "edit": "C",
+      "file": "zein-3d__hair-curltop--top-hoodie__v01.png",
+      "mask": "zein/zein-3d.look.guide.png",
+      "reference": "zein/zein-3d.png",
+      "catalogue": [
+        "hair.curltop",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the manual wheelchair exactly. Change the hairstyle to a curly top with faded sides in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "zein",
+      "edit": "D",
+      "file": "zein-3d__hair-crop--top-denim__v01.png",
+      "mask": "zein/zein-3d.look.guide.png",
+      "reference": "zein/zein-3d.png",
+      "catalogue": [
+        "hair.crop",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the manual wheelchair exactly. Change the hairstyle to a textured crop in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "zein",
+      "edit": "E",
+      "file": "zein-3d__hair-locs--top-overshirt__v01.png",
+      "mask": "zein/zein-3d.look.guide.png",
+      "reference": "zein/zein-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.overshirt"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the manual wheelchair exactly. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a utility overshirt, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "kofi",
+      "edit": "A",
+      "file": "kofi-3d__rewards__v01.png",
+      "mask": "kofi/kofi-3d.rewards.guide.png",
+      "reference": "kofi/kofi-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "kofi",
+      "edit": "B",
+      "file": "kofi-3d__accessories__v01.png",
+      "mask": "kofi/kofi-3d.accessories.guide.png",
+      "reference": "kofi/kofi-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "kofi",
+      "edit": "C",
+      "file": "kofi-3d__hair-braids--top-hoodie__v01.png",
+      "mask": "kofi/kofi-3d.look.guide.png",
+      "reference": "kofi/kofi-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "kofi",
+      "edit": "D",
+      "file": "kofi-3d__hair-fade--top-denim__v01.png",
+      "mask": "kofi/kofi-3d.look.guide.png",
+      "reference": "kofi/kofi-3d.png",
+      "catalogue": [
+        "hair.fade",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a taper fade in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "kofi",
+      "edit": "E",
+      "file": "kofi-3d__hair-afro--top-sweater__v01.png",
+      "mask": "kofi/kofi-3d.look.guide.png",
+      "reference": "kofi/kofi-3d.png",
+      "catalogue": [
+        "hair.afro",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a rounded afro in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "salwa",
+      "edit": "A",
+      "file": "salwa-3d__rewards__v01.png",
+      "mask": "salwa/salwa-3d.rewards.guide.png",
+      "reference": "salwa/salwa-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit, below the headscarf; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest over the headscarf drape, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "salwa",
+      "edit": "B",
+      "file": "salwa-3d__accessories__v01.png",
+      "mask": "salwa/salwa-3d.accessories.guide.png",
+      "reference": "salwa/salwa-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; black over-ear headphones resting around the neck over the headscarf. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "salwa",
+      "edit": "C",
+      "file": "salwa-3d__scarf-wrap--top-hoodie__v01.png",
+      "mask": "salwa/salwa-3d.look.guide.png",
+      "reference": "salwa/salwa-3d.png",
+      "catalogue": [
+        "headwear.wrap",
+        "top.hoodie"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a wrapped hijab (full coverage of the hair and neck, as now) and the outfit to a hoodie with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "salwa",
+      "edit": "D",
+      "file": "salwa-3d__scarf-draped--top-cardigan__v01.png",
+      "mask": "salwa/salwa-3d.look.guide.png",
+      "reference": "salwa/salwa-3d.png",
+      "catalogue": [
+        "headwear.draped",
+        "top.cardigan"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a draped shawl-style hijab (full coverage of the hair and neck, as now) and the outfit to a cable-knit cardigan with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "salwa",
+      "edit": "E",
+      "file": "salwa-3d__scarf-khimar--top-tunic__v01.png",
+      "mask": "salwa/salwa-3d.look.guide.png",
+      "reference": "salwa/salwa-3d.png",
+      "catalogue": [
+        "headwear.khimar",
+        "top.tunic"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a long khimar (full coverage of the hair and neck, as now) and the outfit to a long-sleeved tunic with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "dina",
+      "edit": "A",
+      "file": "dina-3d__rewards__v01.png",
+      "mask": "dina/dina-3d.rewards.guide.png",
+      "reference": "dina/dina-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "dina",
+      "edit": "B",
+      "file": "dina-3d__accessories__v01.png",
+      "mask": "dina/dina-3d.accessories.guide.png",
+      "reference": "dina/dina-3d.png",
+      "catalogue": [
+        "glasses.square",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: replace the current glasses with thick black square frames fitted to this face; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "dina",
+      "edit": "C",
+      "file": "dina-3d__hair-ponytail--top-cardigan__v01.png",
+      "mask": "dina/dina-3d.look.guide.png",
+      "reference": "dina/dina-3d.png",
+      "catalogue": [
+        "hair.ponytail",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a ponytail in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "dina",
+      "edit": "D",
+      "file": "dina-3d__hair-wavybob--top-hoodie__v01.png",
+      "mask": "dina/dina-3d.look.guide.png",
+      "reference": "dina/dina-3d.png",
+      "catalogue": [
+        "hair.wavybob",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a wavy bob in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "dina",
+      "edit": "E",
+      "file": "dina-3d__hair-bun--top-sweater__v01.png",
+      "mask": "dina/dina-3d.look.guide.png",
+      "reference": "dina/dina-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "rami",
+      "edit": "A",
+      "file": "rami-3d__rewards__v01.png",
+      "mask": "rami/rami-3d.rewards.guide.png",
+      "reference": "rami/rami-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the teal behind-the-ear hearing aid exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "rami",
+      "edit": "B",
+      "file": "rami-3d__accessories__v01.png",
+      "mask": "rami/rami-3d.accessories.guide.png",
+      "reference": "rami/rami-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the teal behind-the-ear hearing aid exactly. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "rami",
+      "edit": "C",
+      "file": "rami-3d__hair-fade--top-hoodie__v01.png",
+      "mask": "rami/rami-3d.look.guide.png",
+      "reference": "rami/rami-3d.png",
+      "catalogue": [
+        "hair.fade",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the teal behind-the-ear hearing aid exactly. Change the hairstyle to a taper fade in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "rami",
+      "edit": "D",
+      "file": "rami-3d__hair-crop--top-sweater__v01.png",
+      "mask": "rami/rami-3d.look.guide.png",
+      "reference": "rami/rami-3d.png",
+      "catalogue": [
+        "hair.crop",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the teal behind-the-ear hearing aid exactly. Change the hairstyle to a textured crop in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "rami",
+      "edit": "E",
+      "file": "rami-3d__hair-locs--top-denim__v01.png",
+      "mask": "rami/rami-3d.look.guide.png",
+      "reference": "rami/rami-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the teal behind-the-ear hearing aid exactly. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "amani",
+      "edit": "A",
+      "file": "amani-3d__rewards__v01.png",
+      "mask": "amani/amani-3d.rewards.guide.png",
+      "reference": "amani/amani-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit, below the headscarf; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest over the headscarf drape, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "amani",
+      "edit": "B",
+      "file": "amani-3d__accessories__v01.png",
+      "mask": "amani/amani-3d.accessories.guide.png",
+      "reference": "amani/amani-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; black over-ear headphones resting around the neck over the headscarf. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "amani",
+      "edit": "C",
+      "file": "amani-3d__scarf-wrap--top-cardigan__v01.png",
+      "mask": "amani/amani-3d.look.guide.png",
+      "reference": "amani/amani-3d.png",
+      "catalogue": [
+        "headwear.wrap",
+        "top.cardigan"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a wrapped hijab (full coverage of the hair and neck, as now) and the outfit to a cable-knit cardigan with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "amani",
+      "edit": "D",
+      "file": "amani-3d__scarf-sport--top-hoodie__v01.png",
+      "mask": "amani/amani-3d.look.guide.png",
+      "reference": "amani/amani-3d.png",
+      "catalogue": [
+        "headwear.sport",
+        "top.hoodie"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a sporty one-piece hijab (full coverage of the hair and neck, as now) and the outfit to a hoodie with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "amani",
+      "edit": "E",
+      "file": "amani-3d__scarf-draped--top-tunic__v01.png",
+      "mask": "amani/amani-3d.look.guide.png",
+      "reference": "amani/amani-3d.png",
+      "catalogue": [
+        "headwear.draped",
+        "top.tunic"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a draped shawl-style hijab (full coverage of the hair and neck, as now) and the outfit to a long-sleeved tunic with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "jude",
+      "edit": "A",
+      "file": "jude-3d__rewards__v01.png",
+      "mask": "jude/jude-3d.rewards.guide.png",
+      "reference": "jude/jude-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "jude",
+      "edit": "B",
+      "file": "jude-3d__accessories__v01.png",
+      "mask": "jude/jude-3d.accessories.guide.png",
+      "reference": "jude/jude-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.lanyard"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; a navy university lanyard around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "jude",
+      "edit": "C",
+      "file": "jude-3d__hair-buzz--top-denim__v01.png",
+      "mask": "jude/jude-3d.look.guide.png",
+      "reference": "jude/jude-3d.png",
+      "catalogue": [
+        "hair.buzz",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a buzz cut in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "jude",
+      "edit": "D",
+      "file": "jude-3d__hair-wavybob--top-sweater__v01.png",
+      "mask": "jude/jude-3d.look.guide.png",
+      "reference": "jude/jude-3d.png",
+      "catalogue": [
+        "hair.wavybob",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a wavy bob in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "jude",
+      "edit": "E",
+      "file": "jude-3d__hair-locs--top-overshirt__v01.png",
+      "mask": "jude/jude-3d.look.guide.png",
+      "reference": "jude/jude-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.overshirt"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a utility overshirt, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "zahra",
+      "edit": "A",
+      "file": "zahra-3d__rewards__v01.png",
+      "mask": "zahra/zahra-3d.rewards.guide.png",
+      "reference": "zahra/zahra-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the sporty manual wheelchair exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "zahra",
+      "edit": "B",
+      "file": "zahra-3d__accessories__v01.png",
+      "mask": "zahra/zahra-3d.accessories.guide.png",
+      "reference": "zahra/zahra-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the sporty manual wheelchair exactly. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "zahra",
+      "edit": "C",
+      "file": "zahra-3d__hair-afro--top-hoodie__v01.png",
+      "mask": "zahra/zahra-3d.look.guide.png",
+      "reference": "zahra/zahra-3d.png",
+      "catalogue": [
+        "hair.afro",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the sporty manual wheelchair exactly. Change the hairstyle to a rounded afro in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "zahra",
+      "edit": "D",
+      "file": "zahra-3d__hair-locs--top-denim__v01.png",
+      "mask": "zahra/zahra-3d.look.guide.png",
+      "reference": "zahra/zahra-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the sporty manual wheelchair exactly. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "zahra",
+      "edit": "E",
+      "file": "zahra-3d__hair-ponytail--top-cardigan__v01.png",
+      "mask": "zahra/zahra-3d.look.guide.png",
+      "reference": "zahra/zahra-3d.png",
+      "catalogue": [
+        "hair.ponytail",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the sporty manual wheelchair exactly. Change the hairstyle to a ponytail in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "hassan",
+      "edit": "A",
+      "file": "hassan-3d__rewards__v01.png",
+      "mask": "hassan/hassan-3d.rewards.guide.png",
+      "reference": "hassan/hassan-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the walking cane exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "hassan",
+      "edit": "B",
+      "file": "hassan-3d__accessories__v01.png",
+      "mask": "hassan/hassan-3d.accessories.guide.png",
+      "reference": "hassan/hassan-3d.png",
+      "catalogue": [
+        "glasses.square",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the walking cane exactly. Add: replace the current glasses with thick black square frames fitted to this face; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "hassan",
+      "edit": "C",
+      "file": "hassan-3d__hair-crop--top-sweater__v01.png",
+      "mask": "hassan/hassan-3d.look.guide.png",
+      "reference": "hassan/hassan-3d.png",
+      "catalogue": [
+        "hair.crop",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the walking cane exactly. Change the hairstyle to a textured crop in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "hassan",
+      "edit": "D",
+      "file": "hassan-3d__hair-buzz--top-denim__v01.png",
+      "mask": "hassan/hassan-3d.look.guide.png",
+      "reference": "hassan/hassan-3d.png",
+      "catalogue": [
+        "hair.buzz",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the walking cane exactly. Change the hairstyle to a buzz cut in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "hassan",
+      "edit": "E",
+      "file": "hassan-3d__hair-curltop--top-hoodie__v01.png",
+      "mask": "hassan/hassan-3d.look.guide.png",
+      "reference": "hassan/hassan-3d.png",
+      "catalogue": [
+        "hair.curltop",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the walking cane exactly. Change the hairstyle to a curly top with faded sides in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "mira",
+      "edit": "A",
+      "file": "mira-3d__rewards__v01.png",
+      "mask": "mira/mira-3d.rewards.guide.png",
+      "reference": "mira/mira-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "mira",
+      "edit": "B",
+      "file": "mira-3d__accessories__v01.png",
+      "mask": "mira/mira-3d.accessories.guide.png",
+      "reference": "mira/mira-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.lanyard"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; a navy university lanyard around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "mira",
+      "edit": "C",
+      "file": "mira-3d__hair-braids--top-hoodie__v01.png",
+      "mask": "mira/mira-3d.look.guide.png",
+      "reference": "mira/mira-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "mira",
+      "edit": "D",
+      "file": "mira-3d__hair-puff--top-cardigan__v01.png",
+      "mask": "mira/mira-3d.look.guide.png",
+      "reference": "mira/mira-3d.png",
+      "catalogue": [
+        "hair.puff",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a high puff in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "mira",
+      "edit": "E",
+      "file": "mira-3d__hair-wavylong--top-sweater__v01.png",
+      "mask": "mira/mira-3d.look.guide.png",
+      "reference": "mira/mira-3d.png",
+      "catalogue": [
+        "hair.wavylong",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to long waves in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "tobi",
+      "edit": "A",
+      "file": "tobi-3d__rewards__v01.png",
+      "mask": "tobi/tobi-3d.rewards.guide.png",
+      "reference": "tobi/tobi-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "tobi",
+      "edit": "B",
+      "file": "tobi-3d__accessories__v01.png",
+      "mask": "tobi/tobi-3d.accessories.guide.png",
+      "reference": "tobi/tobi-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "tobi",
+      "edit": "C",
+      "file": "tobi-3d__hair-locs--top-hoodie__v01.png",
+      "mask": "tobi/tobi-3d.look.guide.png",
+      "reference": "tobi/tobi-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "tobi",
+      "edit": "D",
+      "file": "tobi-3d__hair-fade--top-denim__v01.png",
+      "mask": "tobi/tobi-3d.look.guide.png",
+      "reference": "tobi/tobi-3d.png",
+      "catalogue": [
+        "hair.fade",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a taper fade in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "tobi",
+      "edit": "E",
+      "file": "tobi-3d__hair-braids--top-sweater__v01.png",
+      "mask": "tobi/tobi-3d.look.guide.png",
+      "reference": "tobi/tobi-3d.png",
+      "catalogue": [
+        "hair.braids",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to shoulder-length box braids in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "rana",
+      "edit": "A",
+      "file": "rana-3d__rewards__v01.png",
+      "mask": "rana/rana-3d.rewards.guide.png",
+      "reference": "rana/rana-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit, below the headscarf; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest over the headscarf drape, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "rana",
+      "edit": "B",
+      "file": "rana-3d__accessories__v01.png",
+      "mask": "rana/rana-3d.accessories.guide.png",
+      "reference": "rana/rana-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; black over-ear headphones resting around the neck over the headscarf. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "rana",
+      "edit": "C",
+      "file": "rana-3d__scarf-wrap--top-tunic__v01.png",
+      "mask": "rana/rana-3d.look.guide.png",
+      "reference": "rana/rana-3d.png",
+      "catalogue": [
+        "headwear.wrap",
+        "top.tunic"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a wrapped hijab (full coverage of the hair and neck, as now) and the outfit to a long-sleeved tunic with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "rana",
+      "edit": "D",
+      "file": "rana-3d__scarf-sport--top-cardigan__v01.png",
+      "mask": "rana/rana-3d.look.guide.png",
+      "reference": "rana/rana-3d.png",
+      "catalogue": [
+        "headwear.sport",
+        "top.cardigan"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a sporty one-piece hijab (full coverage of the hair and neck, as now) and the outfit to a cable-knit cardigan with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "rana",
+      "edit": "E",
+      "file": "rana-3d__scarf-draped--top-denim__v01.png",
+      "mask": "rana/rana-3d.look.guide.png",
+      "reference": "rana/rana-3d.png",
+      "catalogue": [
+        "headwear.draped",
+        "top.denim"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a draped shawl-style hijab (full coverage of the hair and neck, as now) and the outfit to a denim jacket with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "leo",
+      "edit": "A",
+      "file": "leo-3d__rewards__v01.png",
+      "mask": "leo/leo-3d.rewards.guide.png",
+      "reference": "leo/leo-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "leo",
+      "edit": "B",
+      "file": "leo-3d__accessories__v01.png",
+      "mask": "leo/leo-3d.accessories.guide.png",
+      "reference": "leo/leo-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "leo",
+      "edit": "C",
+      "file": "leo-3d__hair-wavylong--top-hoodie__v01.png",
+      "mask": "leo/leo-3d.look.guide.png",
+      "reference": "leo/leo-3d.png",
+      "catalogue": [
+        "hair.wavylong",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to long waves in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "leo",
+      "edit": "D",
+      "file": "leo-3d__hair-bun--top-denim__v01.png",
+      "mask": "leo/leo-3d.look.guide.png",
+      "reference": "leo/leo-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "leo",
+      "edit": "E",
+      "file": "leo-3d__hair-shag--top-sweater__v01.png",
+      "mask": "leo/leo-3d.look.guide.png",
+      "reference": "leo/leo-3d.png",
+      "catalogue": [
+        "hair.shag",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the hairstyle to a shoulder shag in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "ines",
+      "edit": "A",
+      "file": "ines-3d__rewards__v01.png",
+      "mask": "ines/ines-3d.rewards.guide.png",
+      "reference": "ines/ines-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "headwear.laurel",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the prosthetic right hand exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a gold Champion's laurel wreath resting on the head (two leafy branches meeting at the front), and a crimson Champion cape with gold trim hanging behind the shoulders. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "ines",
+      "edit": "B",
+      "file": "ines-3d__accessories__v01.png",
+      "mask": "ines/ines-3d.accessories.guide.png",
+      "reference": "ines/ines-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the prosthetic right hand exactly. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "ines",
+      "edit": "C",
+      "file": "ines-3d__hair-ponytail--top-denim__v01.png",
+      "mask": "ines/ines-3d.look.guide.png",
+      "reference": "ines/ines-3d.png",
+      "catalogue": [
+        "hair.ponytail",
+        "top.denim"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the prosthetic right hand exactly. Change the hairstyle to a ponytail in the same natural hair colour and texture family and the outfit to a denim jacket, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "ines",
+      "edit": "D",
+      "file": "ines-3d__hair-locs--top-sweater__v01.png",
+      "mask": "ines/ines-3d.look.guide.png",
+      "reference": "ines/ines-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the prosthetic right hand exactly. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "ines",
+      "edit": "E",
+      "file": "ines-3d__hair-bun--top-cardigan__v01.png",
+      "mask": "ines/ines-3d.look.guide.png",
+      "reference": "ines/ines-3d.png",
+      "catalogue": [
+        "hair.bun",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the prosthetic right hand exactly. Change the hairstyle to a top bun in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "sara",
+      "edit": "A",
+      "file": "sara-3d__rewards__v01.png",
+      "mask": "sara/sara-3d.rewards.guide.png",
+      "reference": "sara/sara-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit, below the headscarf; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest over the headscarf drape, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "sara",
+      "edit": "B",
+      "file": "sara-3d__accessories__v01.png",
+      "mask": "sara/sara-3d.accessories.guide.png",
+      "reference": "sara/sara-3d.png",
+      "catalogue": [
+        "glasses.square",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Add: replace the current glasses with thick black square frames fitted to this face; black over-ear headphones resting around the neck over the headscarf. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "sara",
+      "edit": "C",
+      "file": "sara-3d__scarf-wrap--top-hoodie__v01.png",
+      "mask": "sara/sara-3d.look.guide.png",
+      "reference": "sara/sara-3d.png",
+      "catalogue": [
+        "headwear.wrap",
+        "top.hoodie"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a wrapped hijab (full coverage of the hair and neck, as now) and the outfit to a hoodie with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "sara",
+      "edit": "D",
+      "file": "sara-3d__scarf-sport--top-tunic__v01.png",
+      "mask": "sara/sara-3d.look.guide.png",
+      "reference": "sara/sara-3d.png",
+      "catalogue": [
+        "headwear.sport",
+        "top.tunic"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a sporty one-piece hijab (full coverage of the hair and neck, as now) and the outfit to a long-sleeved tunic with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "sara",
+      "edit": "E",
+      "file": "sara-3d__scarf-turban--top-denim__v01.png",
+      "mask": "sara/sara-3d.look.guide.png",
+      "reference": "sara/sara-3d.png",
+      "catalogue": [
+        "headwear.turban",
+        "top.denim"
+      ],
+      "layers": "outfit, then headscarf (over the outfit at the neck), then face",
+      "compatibility": "headscarf colourways (6) and outfit colourways (6) are made offline",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Change the headscarf to a turban-style head wrap (full coverage of the hair and neck, as now) and the outfit to a denim jacket with long sleeves and a modest fit, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 1,
+      "character": "ari",
+      "edit": "A",
+      "file": "ari-3d__rewards__v01.png",
+      "mask": "ari/ari-3d.rewards.guide.png",
+      "reference": "ari/ari-3d.png",
+      "catalogue": [
+        "neck.elitepin",
+        "neck.medal",
+        "back.cape"
+      ],
+      "layers": "back (cape) under the figure; neck items over the outfit; laurel above the hair",
+      "compatibility": "every outfit drawn for this character; pin and medal never overlap; the cape stays behind the arms",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the purple forearm crutches exactly. Add three achievement items: (1) a small round navy-and-gold Elite pin on the upper left chest of the outfit; (2) a silver Podium medal on a navy ribbon hanging at the centre of the chest, clearly apart from the pin; (3) a crimson Champion cape with gold trim hanging behind the shoulders and visible at both sides. Keep everything else identical."
+    },
+    {
+      "phase": 2,
+      "character": "ari",
+      "edit": "B",
+      "file": "ari-3d__accessories__v01.png",
+      "mask": "ari/ari-3d.accessories.guide.png",
+      "reference": "ari/ari-3d.png",
+      "catalogue": [
+        "glasses.round",
+        "earrings.studs",
+        "neck.headphones"
+      ],
+      "layers": "earrings over the face; glasses over the face and hair; headphones over the outfit",
+      "compatibility": "independent of hair and outfit; glasses must fit this face's own head turn",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the purple forearm crutches exactly. Add: thin black round glasses fitted to this face and head turn; small silver stud earrings on both visible ears; black over-ear headphones resting around the neck. Keep everything else identical."
+    },
+    {
+      "phase": 3,
+      "character": "ari",
+      "edit": "C",
+      "file": "ari-3d__hair-fade--top-hoodie__v01.png",
+      "mask": "ari/ari-3d.look.guide.png",
+      "reference": "ari/ari-3d.png",
+      "catalogue": [
+        "hair.fade",
+        "top.hoodie"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the purple forearm crutches exactly. Change the hairstyle to a taper fade in the same natural hair colour and texture family and the outfit to a hoodie, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "ari",
+      "edit": "D",
+      "file": "ari-3d__hair-curltop--top-sweater__v01.png",
+      "mask": "ari/ari-3d.look.guide.png",
+      "reference": "ari/ari-3d.png",
+      "catalogue": [
+        "hair.curltop",
+        "top.sweater"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the purple forearm crutches exactly. Change the hairstyle to a curly top with faded sides in the same natural hair colour and texture family and the outfit to a crew-neck sweater, keeping the same bag straps, accessories and hands. The face area must not change."
+    },
+    {
+      "phase": 3,
+      "character": "ari",
+      "edit": "E",
+      "file": "ari-3d__hair-locs--top-cardigan__v01.png",
+      "mask": "ari/ari-3d.look.guide.png",
+      "reference": "ari/ari-3d.png",
+      "catalogue": [
+        "hair.locs",
+        "top.cardigan"
+      ],
+      "layers": "outfit, hair, face; hair falling over the shoulders is drawn over the outfit",
+      "compatibility": "hair colours (8) and outfit colourways (6) are made offline; brimmed hats only if the style is not big",
+      "prompt": "Keep the exact same illustration: same character, face, expression, skin tone, pose, hands, framing, lighting, 3D cartoon rendering style and transparent background. Change only the selected (magenta) area. Do not change identity, body shape or age. Preserve the purple forearm crutches exactly. Change the hairstyle to shoulder-length locs in the same natural hair colour and texture family and the outfit to a cable-knit cardigan, keeping the same bag straps, accessories and hands. The face area must not change."
+    }
+  ]
+}

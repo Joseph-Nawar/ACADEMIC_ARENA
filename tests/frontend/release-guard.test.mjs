@@ -32,6 +32,18 @@ test("the reviewed tree on a clean main with green CI passes", () => {
   } finally { r.done(); }
 });
 
+test("many stray files are still refused, named briefly with a count", () => {
+  const r = repo();
+  try {
+    mkdirSync(join(r.dir, "stray"));
+    for (let i = 0; i < 250; i += 1) writeFileSync(join(r.dir, "stray", `f${i}.webp`), "x");
+    const problems = checkRelease(base(r));
+    assert.equal(problems.length, 21, "20 named files plus one count line");
+    assert.match(problems.join("\n"), /untracked file: stray\/f/u);
+    assert.match(problems.at(-1), /…and 230 more working-tree files/u);
+  } finally { r.done(); }
+});
+
 test("a different tree, a different commit or a malformed id is refused", () => {
   const r = repo();
   try {

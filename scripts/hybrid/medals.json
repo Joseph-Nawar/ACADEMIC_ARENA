@@ -1,0 +1,14 @@
+{
+  "_doc": "Authored placement of the shared vector Podium medal and Elite pin on each character's complete pictures (920 px look frame). ribbon = the two visible ends of the neck ribbon, pendant = medal centre, r = medal radius; occlude = regions in FRONT of the medal (a held prop, headphones) where the medal is erased; sample restricts the erase to pixels of that colour.",
+  "characters": {
+    "youssef": { "medal": { "ribbon": [[430, 338], [503, 336]], "pendant": [466, 470], "r": 34 }, "pin": { "at": [560, 478], "r": 13 } },
+    "amara":   { "medal": { "ribbon": [[528, 412], [592, 410]], "pendant": [592, 540], "r": 34 }, "pin": { "at": [622, 498], "r": 13 } },
+    "tariq":   { "medal": { "ribbon": [[505, 392], [570, 390]], "pendant": [530, 452], "r": 30 } },
+    "nour2":   { "medal": { "ribbon": [[480, 440], [548, 442]], "pendant": [520, 540], "r": 32, "occlude": [ { "poly": [[377, 323], [504, 323], [504, 431], [385, 431]] }, { "poly": [[511, 331], [619, 331], [619, 438], [515, 438]] } ] }, "pin": { "at": [628, 505], "r": 13 } },
+    "kofi":    { "medal": { "ribbon": [[452, 368], [546, 368]], "pendant": [498, 410], "r": 26, "occlude": [ { "poly": [[430, 426], [655, 426], [655, 560], [430, 560]], "sample": [520, 500], "tol": 34 } ] }, "pin": { "at": [618, 395], "r": 12 } },
+    "rami":    { "medal": { "ribbon": [[482, 374], [572, 374]], "pendant": [532, 468], "r": 30 }, "pin": { "at": [374, 372], "r": 12 } },
+    "leo":     { "pin": { "at": [634, 468], "r": 12 } },
+    "jude":    { "pin": { "at": [473, 496], "r": 12 } },
+    "mira":    { "pin": { "at": [652, 540], "r": 12 } }
+  }
+}

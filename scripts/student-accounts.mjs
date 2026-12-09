@@ -26,7 +26,9 @@ import { parseArgs } from "node:util";
 import { planProvisioning, temporaryPassword, USERNAME_PATTERN, validateRoster } from "./lib/student-roster.mjs";
 
 export const PRODUCTION_REF = "jhukafyrdredfkzyzggw";
-const FEATURES = ["student_sign_in", "student_provisioning", "avatar_personalization", "welcome_dialog"];
+const FEATURES = ["student_sign_in", "student_provisioning", "avatar_personalization", "welcome_dialog",
+  // Release B (present once migration 202611270001 is applied).
+  "character_studio_v2", "cosmetic_rewards"];
 const CODE_PATTERN = /^[a-z0-9][a-z0-9_.-]{0,63}$/u;
 
 function die(message, code = 2) {
@@ -144,8 +146,11 @@ export async function connect(target) {
   const keys = await fetchJson(`https://api.supabase.com/v1/projects/${target}/api-keys?reveal=true`, { headers }, "Management API keys");
   const service = keys.find((key) => key.name === "service_role" && key.api_key) || keys.find((key) => key.type === "secret" && key.api_key);
   if (!service) die("no service key available for this project");
+  // The public anon key too (memory only): acceptance tests use it to attempt
+  // direct REST access the way an attacker with the public key could.
+  const anon = keys.find((key) => key.name === "anon" && key.api_key) || keys.find((key) => key.type === "publishable" && key.api_key);
   return {
-    target, production: target === PRODUCTION_REF, url: `https://${target}.supabase.co`, serviceKey: service.api_key,
+    target, production: target === PRODUCTION_REF, url: `https://${target}.supabase.co`, serviceKey: service.api_key, anonKey: anon?.api_key,
     async sql(query) {
       return fetchJson(`https://api.supabase.com/v1/projects/${target}/database/query`, {
         method: "POST", headers, body: JSON.stringify({ query }),
@@ -220,8 +225,9 @@ function guardTarget(values) {
 }
 
 async function features(connection) {
-  const [row] = await connection.sql("select student_sign_in, student_provisioning, avatar_personalization, welcome_dialog from app_private.student_feature_controls");
-  return row;
+  // Every known switch the database has (older databases lack the Release B ones).
+  const [row] = await connection.sql("select * from app_private.student_feature_controls");
+  return Object.fromEntries(FEATURES.filter((name) => Object.hasOwn(row, name)).map((name) => [name, row[name]]));
 }
 
 async function hostedState(connection, rows) {
@@ -355,7 +361,7 @@ function deliver(values) {
 async function featureCommand(values) {
   const connection = await connect(values.target);
   if (values.set) {
-    const match = /^([a-z_]+)=(on|off)$/u.exec(values.set);
+    const match = /^([a-z0-9_]+)=(on|off)$/u.exec(values.set);
     if (!match || !FEATURES.includes(match[1])) die(`--set must be one of ${FEATURES.join(", ")} =on|off`);
     if (connection.production && match[2] === "on" && !values["confirm-production"]) {
       die("enabling a production feature needs --confirm-production (after written university approval and staging sign-off)");

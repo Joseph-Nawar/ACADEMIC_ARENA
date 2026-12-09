@@ -1,0 +1,2738 @@
+{
+ "jude": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "hoodie mask is blotchy and reaches the copper hair"
+   }
+  },
+  "denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "overshirt": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "sweater": {
+   "materials": {},
+   "restricted": {
+    "topColor": "mask reaches the copper hair"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {}
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "podium-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "habiba2": {
+  "native": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.16,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    },
+    "headwearColor": {
+     "base": "c06",
+     "share": 0.076,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/native.s-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/native.s-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/native.s-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.383,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    },
+    "headwearColor": {
+     "base": "c06",
+     "share": 0.126,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/blazer.s-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "cardigan": {
+   "materials": {
+    "headwearColor": {
+     "base": "c06",
+     "share": 0.103,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/cardigan.s-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "headscarf-draped": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.18,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    },
+    "headwearColor": {
+     "base": "c06",
+     "share": 0.113,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-draped.s-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "headscarf-sport": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.197,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/headscarf-sport.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "headwearColor": "the neck wrap would keep its old colour (two-tone)"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {
+    "headwearColor": {
+     "base": "c06",
+     "share": 0.093,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.webp",
+       "thumb": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/habiba2/looks/hoodie.s-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  }
+ },
+ "ines": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "hood rim keeps the old colour next to skin-toned face"
+   }
+  },
+  "hair-braids": {
+   "materials": {},
+   "restricted": {
+    "topColor": "same hood and face"
+   }
+  },
+  "hair-bun": {
+   "materials": {},
+   "restricted": {
+    "topColor": "same hood and face"
+   }
+  },
+  "hair-wavylong": {
+   "materials": {},
+   "restricted": {
+    "topColor": "same hood and face"
+   }
+  },
+  "top-blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.29,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/ines/looks/top-blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "top-cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "top-sage": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "leo": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "sweater": {
+   "materials": {},
+   "restricted": {
+    "topColor": "mask reaches the hair strands at the nape"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "podium-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "mira": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "braids": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "puff": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "waves": {
+   "materials": {
+    "topColor": {
+     "base": "c06",
+     "share": 0.432,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/mira/looks/waves.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/mira/looks/waves.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mira/looks/waves.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mira/looks/waves.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/mira/looks/waves.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/mira/looks/waves.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/mira/looks/waves.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "mariam": {
+  "native": {
+   "materials": {
+    "topColor": {
+     "base": "c05",
+     "share": 0.398,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/mariam/looks/native.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/mariam/looks/native.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/mariam/looks/native.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mariam/looks/native.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mariam/looks/native.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/native.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/native.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.354,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "hair-bob": {
+   "materials": {
+    "topColor": {
+     "base": "c05",
+     "share": 0.415,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bob.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "hair-bun": {
+   "materials": {
+    "topColor": {
+     "base": "c05",
+     "share": 0.429,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-bun.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "hair-wavylong": {
+   "materials": {
+    "topColor": {
+     "base": "c05",
+     "share": 0.403,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/mariam/looks/hair-wavylong.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "tariq": {
+  "native": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.477,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/tariq/looks/native.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/tariq/looks/native.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/tariq/looks/native.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/tariq/looks/native.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/tariq/looks/native.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/tariq/looks/native.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/tariq/looks/native.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "overshirt": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "sweater": {
+   "materials": {},
+   "restricted": {
+    "topColor": "mask 65.4% of the figure is outside 3-65%",
+    "hairColor": "no material core found"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {}
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "amani": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "headwearColor": "patterned wrap: no stable core"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.276,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    },
+    "headwearColor": {
+     "base": "c08",
+     "share": 0.031,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/amani/looks/blazer.s-c06.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/blazer.s-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/blazer.s-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "scarf mask leaks onto the cardigan"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "headscarf-draped": {
+   "materials": {
+    "headwearColor": {
+     "base": "c08",
+     "share": 0.022,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-draped.s-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "headscarf-sport": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "headwearColor": "mask 1.0% of the figure is outside 2-35%"
+   }
+  },
+  "headscarf-wrap": {
+   "materials": {
+    "headwearColor": {
+     "base": "c08",
+     "share": 0.02,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/headscarf-wrap.s-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {
+    "headwearColor": {
+     "base": "c08",
+     "share": 0.023,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.webp",
+       "thumb": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/amani/looks/hoodie.s-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  }
+ },
+ "amara": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "braids-denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "bun-cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "puff-hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "ari": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.381,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/ari/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/ari/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/ari/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/ari/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/ari/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/ari/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/ari/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-afro": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "hair-cornrows": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "hair-fade": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  }
+ },
+ "dina": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "dress is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.385,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/dina/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/dina/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/dina/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/dina/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/dina/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/dina/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/dina/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-bob": {
+   "materials": {},
+   "restricted": {
+    "topColor": "dress is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "hair-bun": {
+   "materials": {},
+   "restricted": {
+    "topColor": "dress is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "hair-wavylong": {
+   "materials": {},
+   "restricted": {
+    "topColor": "dress is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  }
+ },
+ "hassan": {
+  "native": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.354,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/hassan/looks/native.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/hassan/looks/native.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/hassan/looks/native.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/hassan/looks/native.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/hassan/looks/native.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/native.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/native.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-crop": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.349,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-crop.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "hair-fade": {
+   "materials": {
+    "topColor": {
+     "base": "c01",
+     "share": 0.345,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/hassan/looks/hair-fade.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  }
+ },
+ "kofi": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "afro-sweater": {
+   "materials": {
+    "topColor": {
+     "base": "c06",
+     "share": 0.481,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/kofi/looks/afro-sweater.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "braids-hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "fade-denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "malek": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.457,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/malek/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/malek/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/malek/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/malek/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/malek/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/malek/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/malek/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-crop": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "hair-fade": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "hair-sidepart": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  }
+ },
+ "nour2": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "braids-cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "bun-sweater": {
+   "materials": {},
+   "restricted": {
+    "topColor": "mask 1.7% of the figure is outside 3-65%",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "ponytail-hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "rami": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "crop-sweater": {
+   "materials": {
+    "topColor": {
+     "base": "c06",
+     "share": 0.552,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/rami/looks/crop-sweater.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "fade-hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  },
+  "locs-denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "rana": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.274,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/rana/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/rana/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/rana/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/rana/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/rana/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/rana/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/rana/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "headwearColor": "no material core found"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "headscarf-draped": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "headscarf-sport": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "headscarf-wrap": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "headwearColor": "no material core found"
+   }
+  }
+ },
+ "salwa": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "headwearColor": "mask 1.6% of the figure is outside 2-35%"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.333,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/salwa/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "headwearColor": "mask 1.9% of the figure is outside 2-35%"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "scarf mask leaks onto cardigan cuffs"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "headscarf-draped": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "headscarf-wrap": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "headwearColor": "mask 1.9% of the figure is outside 2-35%"
+   }
+  }
+ },
+ "sara": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.304,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/sara/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/sara/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/sara/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/sara/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/sara/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/sara/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/sara/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "headwearColor": "no material core found"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "headscarf-sport": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "headscarf-wrap": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "headwearColor": "no material core found"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "headwearColor": "no material core found"
+   }
+  }
+ },
+ "tobi": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.365,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/tobi/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-cornrows": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "hair-fade": {
+   "materials": {},
+   "restricted": {
+    "topColor": "track is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  }
+ },
+ "youssef": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "accessories": {
+   "materials": {},
+   "restricted": {
+    "topColor": "overshirt is not a flat soft garment"
+   }
+  },
+  "crop-hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour"
+   }
+  },
+  "locs-denim": {
+   "materials": {},
+   "restricted": {
+    "topColor": "denim is not a flat soft garment"
+   }
+  },
+  "sidepart-sweater": {
+   "materials": {
+    "topColor": {
+     "base": "c06",
+     "share": 0.64,
+     "skinCut": 0,
+     "targets": {
+      "c13": {
+       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.webp",
+       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.t.webp",
+       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c13.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c10": {
+       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/youssef/looks/sidepart-sweater.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {}
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  }
+ },
+ "zahra": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "puffer is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "blazer": {
+   "materials": {},
+   "restricted": {
+    "topColor": "navy trousers share the blazer hue",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-afro": {
+   "materials": {},
+   "restricted": {
+    "topColor": "puffer is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "hair-bun": {
+   "materials": {},
+   "restricted": {
+    "topColor": "puffer is not a flat soft garment",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "mask 0.0% of the figure is outside 1.5-25%"
+   }
+  }
+ },
+ "zein": {
+  "native": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "blazer": {
+   "materials": {
+    "topColor": {
+     "base": "c13",
+     "share": 0.257,
+     "skinCut": 0,
+     "targets": {
+      "c10": {
+       "image": "avatar-v2/illustrated/zein/looks/blazer.g-c10.webp",
+       "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c10.t.webp",
+       "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c10.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c06": {
+       "image": "avatar-v2/illustrated/zein/looks/blazer.g-c06.webp",
+       "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c06.t.webp",
+       "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c06.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c15": {
+       "image": "avatar-v2/illustrated/zein/looks/blazer.g-c15.webp",
+       "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c15.t.webp",
+       "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c15.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c11": {
+       "image": "avatar-v2/illustrated/zein/looks/blazer.g-c11.webp",
+       "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c11.t.webp",
+       "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c11.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      },
+      "c08": {
+       "image": "avatar-v2/illustrated/zein/looks/blazer.g-c08.webp",
+       "thumb": "avatar-v2/illustrated/zein/looks/blazer.g-c08.t.webp",
+       "portrait": "avatar-v2/illustrated/zein/looks/blazer.g-c08.p.webp",
+       "outsideChanged": 0,
+       "compositeError": 1
+      }
+     }
+    }
+   },
+   "restricted": {
+    "hairColor": "no material core found"
+   }
+  },
+  "cardigan": {
+   "materials": {},
+   "restricted": {
+    "topColor": "cardigan is not a flat soft garment",
+    "hairColor": "no material core found"
+   }
+  },
+  "reward-coat": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "reward-varsity": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hair-crop": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "hair-fade": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  },
+  "reward-medal": {
+   "materials": {},
+   "restricted": {
+    "all": "reward look keeps its own colours"
+   }
+  },
+  "hoodie": {
+   "materials": {},
+   "restricted": {
+    "topColor": "low-chroma or unknown base colour",
+    "hairColor": "no material core found"
+   }
+  }
+ }
+}

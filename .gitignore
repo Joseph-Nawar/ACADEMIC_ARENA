@@ -23,3 +23,13 @@ data/*
 !data/sample-approved-ranks.example.csv
 !data/ranking-upload.template.csv
 !data/ranking-upload.example.csv
+
+# Artwork intake workspace (reference copies, unreviewed generated art)
+/art-intake/
+.test-build-illustrated/
+.hybrid-native/
+.hybrid-audit/
+# Supplied reward artwork (scripts/hybrid/requests.json); sources stay out of the repository
+art-intake/deliveries/
+# A worktree may symlink node_modules to the main checkout; never commit it
+/node_modules

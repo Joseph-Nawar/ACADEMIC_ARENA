@@ -2,6 +2,359 @@
 
 Keep short. Newest first.
 
+## 2026-12-08 — Release B + Character Studio V1: staging done, production gate
+
+- **Owner-approved correction:** Comic Original retired. Stored `ink` is kept and drawn as 3D; Comic files are never shipped.
+- **Staging:** deployment `2cccde1c` (`ca25abd`), both migrations applied after a backup, switches off afterwards. Acceptance
+  20/22 in one run, check 17 passed on a targeted rerun, check 18 partly verified (`character-studio-v1-release.md` §2).
+- **Production untouched.** Rollout and rollback: `character-studio-v1-release.md` §4–§6. The PR is open and not merged.
+- **Open:** the JOSEPH drive copy of the backups; the production backup; the university approvals (§6); provenance L1–L8.
+  The repository is public, which is the owner's call.
+
+## 2026-12-07 — V1 release preparation (administrative; studio still frozen)
+
+- **Art backup:** `~/AcademicArena-Backups/art-intake-2026-12-07/` (2.1 GB): 4 local `art-intake` copies, supplier ZIPs,
+  intake records, a checkpoint git bundle; every file SHA-256 verified after extraction. Still to copy off this disk.
+- **Owner visual acceptance** recorded (`artwork-provenance.md` §7). It is not a licence approval: R1–R6 are open.
+  Comic origin cannot be established; a safe treatment is proposed (§9, not implemented).
+- **Reward policy** presented for approval: `docs/operations/reward-policy-v1.md` (`cosmetic_rewards` stays off).
+- **Integration:** one PR, reviewed in two parts; parallel worktrees from `origin/main` (`integration-strategy-v1.md`).
+- **Staging script** updated for V1, with a local `--plan` mode and a unit test; not run against hosted.
+- Nothing pushed, merged, deployed or migrated. Arena Pass frozen, procedural art hidden.
+
+## 2026-12-07 — Character Studio V1 accepted and FROZEN (local tag `checkpoint/character-studio-v1`)
+
+- **Owner decision:** the current studio is Character Studio V1. No further cosmetic, architectural or interface changes
+  until the owner reopens it.
+- **Checkpoint:** `docs/operations/character-studio-v1-checkpoint.md` (inventory, tests, provenance, migrations,
+  compatibility, rollback). Re-run at the checkpoint: `npm test` 182/182, `check:security` pass.
+- **V2 backlog and lessons:** `docs/design/character-studio-v2-backlog.md` (deferred, not V1 requirements).
+- **Staging readiness (not executed):** `docs/operations/character-studio-v1-staging.md`. Prerequisites P1–P9 are open:
+  artwork and provenance approval, reward policy, read-only migration-ledger check, `art-intake/` backup, branch
+  strategy, updating the staging acceptance script.
+- **Demo:** `http://127.0.0.1:8789/`. Arena Pass frozen, procedural art hidden. Nothing pushed, merged, deployed or migrated.
+
+## 2026-12-07 — Medal / masking / selection-integrity correction (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/medal-quality-correction-2026-12-07.md`; evidence `docs/design/evidence/medal-audit-2026-12-06/`.
+- **Done:** authored sharp Podium medal and Elite pin overlays (9 characters, occluders), Rana medal silver, resolver fixes
+  (no silent outfit swap via cape, no phantom colours), five leaky colour patch sets withdrawn, regression tests.
+- **Open:** WebKit browser run flaky (also on previous commit); delivery looks lack ledger verification; baked ribbon colours differ.
+- **Demo:** `http://127.0.0.1:8789/`. Awaiting owner review. Nothing pushed, merged, deployed or migrated.
+
+## 2026-12-05 — Hybrid roster migration, colours, coverage (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/hybrid-roster-2026-12-05.md` (coverage matrix, restricted colours, payload, artwork request);
+  evidence `docs/design/evidence/hybrid-roster-2026-12-05/`.
+- **Done:** 23 hybrid characters (184 complete looks); garment (30 looks) and headscarf (11 looks) colours as transparent
+  material patches over the complete look, independently selectable; 13 hi-res natives; Colours tab; four artwork requests
+  (`docs/design/artwork-requests-2026-12-05.md`) with mechanical ingest.
+- **Reward artwork ingested (2026-12-06):** Leo/Jude/Mira Podium medal and Tariq Elite varsity looks are live; every character now
+  has a wearable Podium, Elite and Champion appearance (Omar modular). Studio offers only prepared colours.
+- **Open:** hair colour (masks unclean, left original); 8 characters have no local original for a hi-res native.
+  Needs `npx playwright install` after a Playwright upgrade (browser cache was pruned).
+- **Demo:** `http://127.0.0.1:8789/`. Nothing pushed, merged, deployed or migrated.
+
+## 2026-12-05 — Source-quality investigation and hybrid extension (branch `art/hybrid-pilot`, local)
+
+- **Report:** `docs/design/hybrid-quality-2026-12-05.md`; evidence in
+  `docs/design/evidence/hybrid-quality-2026-12-05/` (A/B/C/D sheets, zooms,
+  additive reviews, quality.json). Earlier pilot: `docs/design/hybrid-pilot-2026-12-05.md`.
+- **Root causes:** soft figures = 418 px intake resolution shown at 916 device px
+  (not a masking problem); dotted edges, holes, detached blocks = modular
+  colour-threshold masks (not a resolution problem). Complete originals are clean.
+- **Done:** looks derived once from the 1254 px originals (920 px studio, 320 px
+  thumb, 320 px portrait crop, WebP); quality gate (0 holes/spill/fragments);
+  Mariam, Jude, Tariq added (6 hybrid characters); medal removed where it
+  overlaps a held prop (Leo, Jude, Mira), pin removed for Tariq.
+- **Open:** native looks still 418 px (need original 1254 px native files);
+  no recolour; semantics for owner decision (linked hair/outfit, Champion bundle).
+- **Demo:** hybrid `http://127.0.0.1:8789/`, RC `:8788`. Nothing pushed, merged, deployed or migrated.
+
+## 2026-12-04 — Compositing rework: local release candidate (branch `art/roster-intake`, local)
+
+- **Report:** `docs/design/compositing-rework-2026-12-04.md` (root cause,
+  architecture, acceptance matrix, held cosmetics, remaining defects, sizes).
+- **Done:** all 23 non-Omar characters use complete-replacement outfits, native
+  head layers, cut-out accessories and one donor medal; every outfit colourway
+  regenerated; Omar's files unchanged; strict visual checks cover 252
+  hairstyle x outfit pairings and fail if they do not run.
+- **Evidence:** `docs/design/evidence/compositing-2026-12-04/` (24 sheets,
+  pairings, before/after of the Mariam and Mira/Nour2 failures).
+- **Held:** listed with reasons in the report and `roster-accepted.mjs`.
+- **Demo:** `http://127.0.0.1:8788/`. Nothing pushed, merged, deployed or
+  migrated; Arena Pass frozen.
+- **Next:** owner review of the demo; decide on held items (optional artwork).
+
+## 2026-12-04 — Roster final pass for owner testing (branch `art/roster-intake`, local)
+
+- **Report:** `docs/design/roster-final-2026-12-04.md` (coverage per
+  character, remaining gaps A/B/C, test instructions, performance).
+- **Done:** copper hair combos held for Tobi, Kofi braids and Zahra bun; Elite
+  pin reused for Mira and Leo (all 24 characters now have all three reward
+  tiers wearable); worn neck items, bags and capes can be taken off; Arena
+  Pass scenes and badges hidden from the pickers; new roster studio browser
+  test over all 24 characters.
+- **Demo:** `http://127.0.0.1:8788/`; rewards via the fictional demo tools.
+- **Arena Pass:** still frozen. Nothing pushed, merged, deployed or migrated.
+- **Next:** owner testing of the demo, then decide on glasses, hair-only
+  edits and extra outfits (all optional, class B/C).
+
+## 2026-12-03 — Roster intake of 171 candidates, first pass (branch `art/roster-intake`, local)
+
+- **Checkpoint:** `docs/design/roster-intake-progress.md`. Item ledger:
+  `docs/design/roster-intake-ledger.json`.
+- **Registration:** all 171 sources registered at the unchanged ≤ 15 gate;
+  74 pass. Failures are real redraws of faces, hair or bodies.
+- **Shipped:** 16 reward overlays for 7 characters (Dina, Habiba, Zahra and
+  Zein have all three tiers; Rana, Amani and Sara are partial).
+- **Not yet integrated:** passing styles and outfits need per-character slot
+  tuning (chin seam and halo, from the Zahra pilot). The combined reward
+  split was tried and parked.
+- **Gates:** unit, Chromium and WebKit, security, pgTAP 558/558 and live
+  50/50 all pass.
+- **Arena Pass:** still frozen. No code-built art on any surface.
+
+## 2026-11-29 — Arena Pass frozen; illustrated-only surfaces; roster colourways; artwork request 3 (branch `art/illustrated-intake`, local)
+
+- **Arena Pass frozen:**
+  - build switch `ARENA_CONFIG.arenaPass` = false: no tab, panel, keyboard
+    route or Seasonal items;
+  - implementation, catalogue and database kept; XP stays off;
+  - re-enable: `docs/operations/arena-pass-freeze.md`.
+- **No code-built figure anywhere:**
+  - looks saved with the retired figure render as the approved default or a
+    neutral illustrated trophy, cropped from the trophy-courtyard scene with
+    no person;
+  - saved settings are untouched; the studio offers only the illustrated
+    roster;
+  - the code-generated competitor SVGs are no longer shipped;
+  - browser tests scan the boards, Campus Wins, studio and wardrobe on
+    desktop and mobile.
+- **Roster colourways** (`roster-colours.mjs`, seeded material recolours,
+  inspected at 1× and 2×):
+  - outfits ×6 colours: Mariam, Tariq, Zein, Kofi, Salwa, Mira, Tobi, Leo;
+  - headscarves ×6: Salwa, Amani, Rana, Sara;
+  - Habiba keeps 3 approved colours;
+  - 15 attempts rejected, with reasons.
+- **Coverage vs targets:** `docs/design/roster-coverage-2026-11-29.md`. Only
+  Omar meets every target.
+- **Artwork request 3:** `docs/design/artwork-request-3.md`, with the
+  manifest and per-character masks, prompts and file names. 115 edits in 3
+  phases. Phase 1 (23) gives every character wearable Elite, Podium and
+  Champion rewards.
+- **Next:** owner review; produce request 3 phase 1; Release B staging gate.
+
+## 2026-11-29 — Character Studio V2: owner visual review corrections (branch `art/illustrated-intake`, local)
+
+- **Owner review:** the mechanics were approved; the visual quality was not. A
+  rendering-quality pass followed, with no new art, catalogue, migration or
+  reward-model change. Record: `docs/design/visual-review-2026-11-29.md`;
+  evidence: `docs/design/evidence/rc2-2026-11-29/`.
+- **Fixed:**
+  - Hats are solid and cut the hairstyle (SVG mask from a prepared file).
+  - Cornrows are no longer offered with brimmed hats.
+  - Garment recolours are material-based (OKLab, garment region).
+  - Hair colours never touch the brows or jaw.
+  - Layer seams and laurel wisps removed.
+  - Thumbnails use neutral references.
+  - The stage is square for illustrated art (no uncovered band).
+  - The unlock message separates earned from wearable.
+- **Creation:** new looks start illustrated; the code-built figure stays only
+  for students who saved one (editable, never migrated).
+- **Provenance:** `docs/design/artwork-provenance.md` (C2PA evidence,
+  processing history, OpenAI Terms of Use reference; licence and approvals
+  left to the owner).
+- **Next:** owner second acceptance review of the local demo; then the
+  Release B staging gate.
+
+## 2026-11-29 — Character Studio V2 release candidate: artwork request 2 (branch `art/illustrated-intake`, local)
+
+- **Artwork:** 33 of 35 candidates accepted (residual limit 15 unchanged).
+  - Rejected: blazer (19.7) and overshirt (21.8).
+  - 24 descriptive filenames were mapped by inspection.
+  - Record: `docs/design/batch-3-intake.md`; evidence in
+    `docs/design/evidence/rc-2026-11-29/`.
+- **Omar (template A):**
+  - 11 hairstyles × 8 colours (long styles have a front layer).
+  - 9 tops with colourways; Elite and Podium jackets fixed.
+  - Champion coat via the cape.
+  - Cap, beanie, Elite cap; laurel on every style.
+  - 5 glasses, studs, headphones, Podium medal.
+  - All 110 hair × outfit combinations inspected. The default look is
+    pixel-identical.
+- **Roster (bounded):**
+  - Laurel on 11 more characters, Elite cap on 8 (eye-anchored transfer,
+    inspected).
+  - Glasses transfer rejected.
+  - No headwear for headscarf characters (one slot).
+  - Cast corrections: Salwa, Amani, Ines, Ari v02 (Ari's identity: owner
+    to confirm).
+- **Studio:**
+  - Headwear, Glasses and Extras categories.
+  - Head-only thumbnails; rarity frames.
+  - Hats that don't fit the hairstyle are shown disabled with the reason.
+  - Matrix: `illustrated-catalogue-status.md`.
+- **No migration added:** catalogue keys, collections and ownership are
+  unchanged. Runbook: `docs/operations/release-character-studio-rc.md`.
+- **Tests:**
+  - unit 161/161 (11 new);
+  - browser Chromium + WebKit PASS (new wardrobe spec);
+  - `check:security` PASS;
+  - pgTAP 558/558;
+  - live M2+M3 50/50 (49 integration + lifecycle gate).
+- **Next:** owner review of the art, the Ari identity and licences. Then the
+  Release B staging gate, plus the RC acceptance steps in the runbook.
+
+## 2026-11-28 — Illustrated Character Studio V2: first artwork cycle integrated (branch `art/illustrated-intake`, local)
+
+- **Handoff audited:** 126 images, classified in
+  `docs/design/artwork-inventory-2026-11-28.json`.
+  - 12 need correction: the Elite/Podium Omar edits don't line up, 4
+    characters are off the cast plan, and 4 icons have letters or fragments.
+- **Omar interchangeability:** 3 hairstyles × 3 outfits compose cleanly from
+  disjoint slot layers (residual 9–13). The redrawn Elite/Podium edits are
+  rejected (residual 40–70).
+- **Integrated, reusing V2:**
+  - 24 3D characters; Comic is deferred for the 15 new ones.
+  - The optional V2 field `character` and three new tops.
+  - `illustrated.js` wraps the shared renderer, so the studio, podium, top
+    ten and Campus Wins all draw illustrated looks.
+  - Character-first studio.
+  - Omar: 3 hairstyles × 8 hair colours, 3 outfits with colourways.
+  - Habiba2 and Zein colourways; 3 painted scenes; 3 earned frames.
+  - Ownership and reward rules are unchanged.
+- **Migrations:**
+  - The unmerged Release B migration's generated catalogue block is
+    regenerated.
+  - New append-only `202611280001_character_library_3d.sql` (24 keys).
+  - Nothing is applied to any hosted database.
+- **Performance:** demo board load 8.1 MB → 1.1 MB; the classic picker is
+  now lazy.
+- **Local regression:** unit 150/150, browser smoke PASS on Chromium and
+  WebKit, `check:security` PASS, pgTAP 558/558, live M2+M3 50/50.
+- **Status and next steps:**
+  - Full report: `docs/design/illustrated-catalogue-status.md`.
+  - Next artwork: `docs/design/artwork-request-2.md` (reward garments,
+    laurel and cast corrections are the blockers).
+  - Release B hosted gates are still paused.
+
+## 2026-11-28 — Illustrated V2: artwork intake for externally generated art (branch `art/illustrated-intake`)
+
+- **Owner decisions:**
+  - The production-art proof of concept (`art/production-asset-poc`, `a5ef79c`) is approved.
+  - Both art families are kept.
+  - The procedural directions (`art/character-v2-next`) are reference only.
+  - New art comes from the owner using ChatGPT; Claude integrates it.
+- **Specifications:**
+  - `docs/design/artwork-integration-spec.md`: delivery rules for new characters and for edits.
+  - `docs/design/character-cast-expansion.md`: audit of the 9 and 15 new concepts, for 24 in total.
+  - `docs/design/art-reference/`: style guides and prompt templates.
+- **Tools** (`scripts/art-intake/`, offline, Chromium canvas, no new packages):
+  - `check` and `character`: validate, remove a flat backdrop, normalise, cut portraits, register a candidate.
+  - `edit`: register an edit to the original, extract the layer, inspection page.
+  - `preview`: the real demo build with the candidates.
+  - `verify` and `promotion-draft`.
+  - All were self-tested on simulated deliveries made from production art.
+- **Workspace:** `art-intake/` (git-ignored): reference package, inbox, candidates, edits, preview.
+  - Rebuild the package with `node scripts/art-intake/reference-package.mjs`.
+- **Status:**
+  - No new art has been integrated yet.
+  - Production allowlists, migrations and reward semantics are unchanged.
+  - The outstanding B3 gates (hosted staging, review, PR) are still paused.
+
+## 2026-11-27 — Release B2: persistence, verified rewards, shared public rendering (branch `release-b/character-studio-v2`)
+
+Status: built and tested locally with fictional data only. Not merged, not
+deployed. There is no production or staging migration and no real grant.
+
+- **Database** (migration `202611270001`, additive; switches
+  `character_studio_v2` and `cosmetic_rewards` both default to off):
+  - V2 config next to the classic look (`active_look`, `revision`). No row is
+    converted, and existing public-display choices are kept.
+  - Ownership is enforced in the save RPC **and** a table trigger. The
+    catalogue allowlist is generated from `catalog.js` and contract-tested.
+  - Period-keyed, idempotent entitlements; append-only `reward_events`; staff
+    preview / grant / reconcile; audited revocation with a fallback for worn
+    items.
+  - Public projections `public_level_leaderboard_v4` (the complete V2 look)
+    and `public_campus_wins_v2` (issue #25: separate consent, latest look,
+    suspended and hidden excluded, a neutral figure otherwise).
+  - Fixed: the M2 owner trigger would have moved a row to the caller's account
+    on a staff-side update.
+- **BFF:**
+  - `/api/me/character`: revision-checked saves; refuses tampered bodies,
+    unowned items (`403 item_not_owned`) and stale saves
+    (`409 character_changed`).
+  - `/api/staff/rewards` (+ `/preview`, `/process`), AAL2 admin.
+  - The public board and Campus Wins re-validate every look with the shared
+    catalogue.
+- **Frontend:**
+  - The studio has a server store, session-epoch and request-sequence guards,
+    and a separate Campus Wins consent.
+  - It shows a server status line, a celebration once per real grant, written
+    unlock tags, and the header portrait drawn by the shared renderer.
+  - Staff Desk has a Verified rewards panel. Arena Pass shows NOT ACTIVE in
+    production.
+- **Art:** 12 more free items (open abaya, thobe, sweater vest, track jacket,
+  pleated trousers, leggings, knee shorts, slip-ons, sandals, tie, lanyard,
+  messenger bag), plus an Elite headband and a Podium silver cap, both visible
+  on 56 px thumbnails.
+- **Tests** (all fictional):
+  - pgTAP: 515 checks, 87 new in `v18`.
+  - Live BFF: `v18`; `m3-campus-wins` now expects the neutral figure without
+    consent.
+  - Unit: 126. Browser suite on **Chromium and WebKit**
+    (`npm run test:browser:webkit`), including the Staff Desk late-load
+    regression.
+  - `scripts/b2-local-demo.mjs`: two-browser demonstration against the local
+    stack (screenshots in `test-results/b2-demo/`).
+- **Found by WebKit and fixed:** the dialog focus trap let focus escape under
+  Safari's default Tab order.
+- **WebKit-only harness notes:**
+  - WebKit applies the CSP's `upgrade-insecure-requests` to `127.0.0.1`, so
+    WebKit runs serve Wrangler over local HTTPS.
+  - Playwright cannot fulfill a 307 response in WebKit, so the login-redirect
+    check stays Chromium-only.
+- **Intermittent `process_cleanup` test (corrects the B1 note):**
+  - It is not a sandbox flake. On macOS it failed 1 of 6 parallel `npm test`
+    runs and 0 of 12 isolated runs.
+  - The error is `kill EPERM`, thrown by `scripts/process-cleanup.mjs`
+    (`process.kill(-pgid)`) from the test's final `stopProcessTree`. macOS can
+    return EPERM instead of ESRCH while the group's last process is exiting.
+  - Assertions are unchanged. A fix would treat EPERM as "still exiting" and
+    poll again.
+- **Owner steps:** `docs/operations/rewards-runbook.md`, including the Week 5
+  preview. (Corrected in B3: production Week 5 already has 30 verified links,
+  and Release A verified 9 personalized public characters.)
+- **Next (B3):** Arena Pass foundation behind a switch; coordinated hosted
+  staging gate; release procedure.
+
+## 2026-11-27 — Release B1: Character Studio V2 art engine and studio (branch `release-b/character-studio-v2`)
+
+- **Built (fictional demo only; production behaviour unchanged):**
+  - an original modular SVG character engine (`assets/avatar-v2/`): 12 skin tones, 6 faces, 4 builds, 22 hairstyles, 16 hair colours, 8 eye shapes, 10 eye colours, 8 brows, 6 noses, 10 expressions, 10 facial-hair styles, 4 headscarf styles plus a head wrap and hats, makeup and facial details, glasses, hearing aids, a cochlear processor, cane, crutches, a wheelchair (seated pose), clothing, backdrops and stickers;
+  - one renderer for full body, portrait, face, torso and legs; the same config draws the studio, the podium and the rank thumbnails;
+  - My Character → Create / Wardrobe / Arena Pass, with:
+    - undo and redo;
+    - randomize (owned and compatible items only) and reset;
+    - unsaved-change state;
+    - try-on of locked items, which cannot be saved;
+    - a reward celebration that respects reduced motion;
+    - a Classic/Custom switch, so the classic look is kept;
+  - collections: Essentials (free, every identity and access option), Elite, Podium, Champion, plus Scholar and Seasonal, which stay inactive;
+  - reward rules `collectionsForPosition`: Top 10 → Elite; Top 3 → adds Podium; first → adds Champion;
+  - reference doc: `docs/design/character-v2.md` (coordinates, layers, compatibility rules, provenance); contact sheet: `docs/design/avatar-v2-sheet.html`.
+- **Production:** `studio-v2.js` exits outside the demo, so production shows the classic studio. Public rows render V2 only when the server sends a valid `v2` config, and none does yet.
+- **Fixed in passing:** `staff.js` could miss the first `arena:session` event if it loaded late (seen as an intermittent missing Staff Desk once more scripts loaded). It now reads the latest session on load.
+- **Tests:**
+  - `tests/frontend/avatar-v2.test.mjs`: catalogue targets, free identity items, the validator contract, ownership, compatibility, reward rules, every option rendering CSP-safe SVG, a fuzz test, hostile input and provenance;
+  - `tests/browser/v2-character-studio.spec.mjs`: desktop and mobile, keyboard, reduced motion, the board, and production hiding V2;
+  - `npm test` 120/120 (`process_cleanup` intermittently fails with EPERM; see B2 for the accurate cause); `npm run test:browser` passed twice; `check:security` passed.
+- **Next:**
+  - B2: additive migration with V2 config, catalogue, entitlements and append-only reward events; server-side validation and equip checks; an extended public projection; a Campus Wins consent projection (#25); the `character_studio_v2` switch.
+  - B3: Arena Pass tables behind a switch, the hosted staging gate, the release procedure.
+
 ## 2026-11-23 — Release A: public character sync (branch `release-a/public-character-sync`)
 
 - **Cause (production, read-only):** 0 verified account links have ever been approved (no `leaderboard.links_approved` audit event). 27 characters are saved and 21 opted in, `avatar_personalization` is on, and 30 of 30 rows have reviewed defaults. The board therefore shows 0 personalized rows. Save, opt-in, projection, API and caching all work.
