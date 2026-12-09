@@ -418,7 +418,8 @@ begin
   update app_private.recognition_status
   set last_run_at = pg_catalog.clock_timestamp(), last_success_at = pg_catalog.clock_timestamp(),
       last_result = pg_catalog.jsonb_build_object('examined', c_examined, 'recorded', c_recorded, 'effects', c_effects,
-                                                  'failed', c_failed, 'stalled', c_stalled);
+                                                  'failed', c_failed, 'stalled', c_stalled)
+  where singleton;
   return pg_catalog.jsonb_build_object('enabled', true, 'busy', false, 'examined', c_examined, 'recorded', c_recorded,
                                        'effects', c_effects, 'failed', c_failed, 'stalled', c_stalled);
 end
@@ -444,7 +445,7 @@ begin
   if p_at < pg_catalog.now() - interval '1 hour' or (current_cutoff is not null and p_at < current_cutoff) then
     raise exception using errcode = '22023', message = 'the cutoff can only move forward';
   end if;
-  update app_private.recognition_config set celebration_cutoff = p_at, updated_at = pg_catalog.clock_timestamp();
+  update app_private.recognition_config set celebration_cutoff = p_at, updated_at = pg_catalog.clock_timestamp() where singleton;
   insert into app_private.audit_events (actor_account_id, action_key, reason_code)
   values (null, 'recognition.cutoff_set', 'operator');
   return p_at;

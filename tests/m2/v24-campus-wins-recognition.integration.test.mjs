@@ -27,10 +27,14 @@ test("Campus Wins V2: automatic recognition, notifications and moderation", asyn
   const publish = (publicationId) => call(admin, "/api/staff/leaderboards/publish", { method: "POST", body: { publicationId } });
   const links = (publicationId, rows) => call(admin, "/api/staff/leaderboards/links/approve", { method: "POST", body: { publicationId, csv: csvOf(rows) } });
   const process = async (publicationId, mode) => {
-    const preview = (await json(await call(admin, "/api/staff/rewards/preview", { method: "POST", body: { publicationId, periodKey: "2026-27:v24-week" } }))).preview;
+    const preview = (await json(await call(admin, "/api/staff/rewards/preview", { method: "POST", body: { publicationId, periodKey: "2026-27:week-24" } }))).preview;
     return call(admin, "/api/staff/rewards/process", { method: "POST",
-      body: { publicationId, periodKey: "2026-27:v24-week", periodLabel: "Week 24", mode, expectedChanges: preview.expectedChanges[mode] } });
+      body: { publicationId, periodKey: "2026-27:week-24", periodLabel: "Week 24", mode, expectedChanges: preview.expectedChanges[mode] } });
   };
+
+  for (const [session, name] of [[alpha, "Alpha Fictional"], [bravo, "Bravo Fictional"]]) {
+    assert.equal((await call(admin, "/api/staff/accounts/public-name", { method: "POST", body: { username: session.identity.username, publicName: name } })).status, 200);
+  }
 
   // Every V2 flag is off by default: the public state says so and nothing is recorded.
   const flagsOff = (await json(await api("/api/public/features"))).campusWins;
