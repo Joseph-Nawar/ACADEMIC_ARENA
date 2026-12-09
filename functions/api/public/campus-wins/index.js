@@ -10,9 +10,12 @@ const PAGE = 24;
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   const category = url.searchParams.get("category") || "all";
-  const source = url.searchParams.get("source") || "all";
+  // Public names are students / celebrations; the database speaks student / system. Both spellings are accepted.
+  const SOURCE_NAMES = { all: "all", students: "student", student: "student", celebrations: "system", system: "system" };
+  const rawSource = url.searchParams.get("source") || "all";
+  const source = Object.hasOwn(SOURCE_NAMES, rawSource) ? SOURCE_NAMES[rawSource] : null;
   const period = url.searchParams.get("period");
-  if (!["all", "academic", "consistency", "community"].includes(category) || !["all", "student", "system"].includes(source) ||
+  if (!["all", "academic", "consistency", "community"].includes(category) || !source ||
       (period !== null && !validPeriodId(period))) {
     return jsonResponse({ error: "invalid_filter" }, 400);
   }

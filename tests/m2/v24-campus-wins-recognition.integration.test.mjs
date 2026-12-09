@@ -72,6 +72,9 @@ test("Campus Wins V2: automatic recognition, notifications and moderation", asyn
   assert.deepEqual(await json(accepted), { autoCelebrate: true, posted: true });
   const celebrations = (await feed("?source=system")).items;
   assert.equal(celebrations.length, 1);
+  assert.deepEqual((await feed("?source=celebrations")).items.map((item) => item.post.id), celebrations.map((item) => item.post.id), "the names the browser sends work against the real BFF");
+  assert.equal((await feed("?source=students")).items.every((item) => item.post.source === "student"), true);
+  assert.equal((await api("/api/public/campus-wins?source=constructor")).status, 400, "unknown sources are refused");
   const win = celebrations[0].post;
   assert.deepEqual([win.source, win.tier, win.period, win.avatar, win.v2], ["system", "champion", "Week 24", undefined, undefined], "no character is shared yet");
   // Character consent is separate: sharing the Campus Wins look changes the card, withdrawing it restores the neutral figure.
