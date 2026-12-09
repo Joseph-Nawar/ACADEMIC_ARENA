@@ -22,7 +22,8 @@ export function v2Look(changes = {}) {
     neck: "none", neckColor: "c05", back: "none", backColor: "c05", backdrop: "mint", sticker: "spark", ...changes };
 }
 
-const iso = (minutesAgo) => new Date(Date.now() - minutesAgo * 60000).toISOString();
+const HARNESS_NOW = Date.now(); // fixed: two calls for the same minute must give the same instant
+const iso = (minutesAgo) => new Date(HARNESS_NOW - minutesAgo * 60000).toISOString();
 
 export function post(kind, over = {}) {
   const base = {

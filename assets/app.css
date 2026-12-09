@@ -574,7 +574,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .notif-badge[hidden]{display:none}
 .notif-panel{position:absolute;top:calc(100% + 12px);right:0;width:min(410px,calc(100vw - 32px));max-height:min(600px,calc(100dvh - 110px));overflow:auto;background:var(--cream);border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);z-index:35;text-align:left}
 .notif-head{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:2px solid var(--ink);position:sticky;top:0;background:var(--cream);z-index:1}
-.notif-head h2{flex:1;margin:0;font-family:var(--display);font-style:italic;font-size:28px;line-height:1}
+.notif-head h2{flex:1;min-width:0;margin:0;font-family:var(--display);font-style:italic;font-size:28px;line-height:1}
 .notif-head h2:focus{outline:none}
 .notif-small{padding:8px 10px;font-size:11px;min-height:38px}
 .notif-close{flex:0 0 44px;min-width:44px;width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);font-size:26px;line-height:1;padding:0}
@@ -654,7 +654,8 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
   .around-nav{display:grid;place-items:center}
   .around-head{align-items:flex-start}
   .notif-panel{position:fixed;inset:0;top:0;width:auto;max-height:none;height:100dvh;border:0;box-shadow:none;z-index:50}
-  .notif-head{padding:12px 12px 10px}
+  .notif-head{padding:12px 12px 10px;gap:8px}
+  .notif-head h2{font-size:24px}
   .notif-item{padding:16px 14px}
   .react-btn{min-height:44px}
   .arena-celebrate,.arena-celebrate[data-tier=champion]{right:12px;left:12px;bottom:12px;width:auto}
