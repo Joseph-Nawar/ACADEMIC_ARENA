@@ -2,6 +2,15 @@
 
 Keep short. Newest first.
 
+## 2026-12-09 (later) — Campus Wins V2 Phase 1 verified; hosted staging accepted (draft PR #29, not merged)
+
+- Local: populated upgrade drill, encrypted backup/restore drill (restore now carries the recognition cutoff/config), axe accessibility pass,
+  real multi-session R6 concurrency test, visual package. Hosted **staging only**: backup, migrations `202612090001`–`202612100005`,
+  exact PR head on a branch preview, 15-check acceptance passed, everything cleaned up, all flags off. Record:
+  `docs/operations/campus-wins-v2-staging-acceptance.md`.
+- Found/fixed a Release B defect: draft creation failed once the oldest published snapshot had a reward link (`202612100005`).
+- Production untouched; G2–G5 still apply. Staging backup: owner machine, `~/Downloads/campus-wins-v2-staging-backup/` (passphrase file beside it; move both offsite).
+
 ## 2026-12-09 — Campus Wins V2 Phase 1 complete locally (branch `feature/campus-wins-v2-activation`, draft PR to follow)
 
 - PR #28 merged (`3383d4f`). Phase 1A-2…1D implemented behind flags that all default **off**: recognition core, consent/visibility,

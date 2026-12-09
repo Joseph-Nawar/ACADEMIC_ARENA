@@ -1,12 +1,37 @@
 # Campus Wins V2 Phase 1 — hosted staging acceptance procedure
 
-**Status: procedure only.** Nothing here has been run. Applying a hosted migration, switching a hosted flag or deploying needs the
-owner's explicit, separate authorization (gates G2–G5 in `docs/campus-wins-v2/08-migration-activation-rollback.md` stay mandatory).
-Staging means the staging Supabase project and the staging Pages deployment only. **No real student record, e-mail or grade is used at any
-step**; every account below is a fictional fixture created for the test and deleted at the end.
+**Status: executed once on 2026-12-09 against staging only** (record below). Applying a hosted migration, switching a hosted flag or deploying
+needs the owner's explicit authorization (gates G2–G5 in `docs/campus-wins-v2/08-migration-activation-rollback.md` stay mandatory); the
+2026-12-09 run was authorized for synthetic staging acceptance only. **No real student record, e-mail or grade is used at any step**; every
+account is a fictional `.test` fixture reactivated for the run and suspended + banned again at the end.
 
-Prerequisites: the owner has approved this procedure and named the staging project and Pages deployment; `main` contains the merged PR;
-the person running it holds the owner CLI credentials. Cost stays $0 (no new service).
+**Exact-head deployment without merging.** The PR head is deployed to a *branch preview* of the staging Pages project, so the staging
+production-environment deployment (the one other staging work uses) is untouched:
+
+```bash
+AA_PAGES_ENV=preview scripts/configure-pages-secrets.sh academic-arena-staging <staging-ref>   # once; preview env of STAGING only
+npm run build:production && npx wrangler pages deploy dist --project-name academic-arena-staging \
+  --branch pr<N>-<sha7> --commit-hash <full sha> --commit-dirty=false
+AA_STAGING_SITE=https://pr<N>-<sha7>.academic-arena-staging.pages.dev node scripts/v2-staging-acceptance.mjs
+```
+
+`scripts/v2-staging-acceptance.mjs` automates §3–§12 below (it refuses a non-staging ref, any non-`.test` student, a database with a flag
+already on or a live publication; it never enables `engagement_metrics`, injects no failure, and restores everything in a `finally`).
+The login limiter is per client IP (15 attempts / ~15 min): repeated runs clear the fictional buckets with
+`delete from app_private.login_rate_limit_buckets` on staging.
+
+### Record, 2026-12-09
+
+| Item | Result |
+|---|---|
+| Target | staging `cynfnxlbmthjxgivllkg` (eu-central-1), Pages project `academic-arena-staging`; production `jhukafyrdredfkzyzggw` never used |
+| Baseline | 18 migrations (through `202611280001`) identical to the repo; 31 accounts: 30 `.test` fictional + the owner's admin (no real student); all 11 flags off; 0 live publications |
+| Backup | encrypted export taken first, restored into a local stack with identical counts, then the five migrations rehearsed on that copy (flags stay off, no achievements/notifications) |
+| Migrations applied | `202612090001`…`202612100004`, then `202612100005` (see below) |
+| Deployment | preview `pr29-f29dce9`, commit `f29dce9` (static + Functions identical to the PR head, which differs only in migrations, tests, scripts and docs) |
+| Result | 15 checks passed in one uninterrupted run (flags off compatibility; activation order; reward cycle; invitations; one-time pop-up across 6 tabs; consent, withdrawal, restoration; reactions and isolation; correction and revocation; moderation; manual post; flag rollback; existing features; health; scheduled pg_cron run; desktop + mobile) |
+| Defect found and fixed | `create_level_leaderboard_draft` pruned published snapshots beyond the newest 20 but `reward_period_snapshots` restricts deleting a snapshot used by a reward period, so every new draft failed (503) once the oldest published snapshot had a reward link. Pre-existing (Release B); would hit production at the 21st weekly publication. Fixed by `202612100005` (referenced snapshots are never pruned). |
+| After the run | all flags off (same as before), student switches as before, 6 fixtures suspended + banned with MFA factors deleted and sessions revoked, 0 live publications, 0 public posts, 0 notices; 29 fictional achievements remain (append-only history); the forward-only cutoff stays set |
 
 ## 0. Verify the target is staging (stop if any check fails)
 

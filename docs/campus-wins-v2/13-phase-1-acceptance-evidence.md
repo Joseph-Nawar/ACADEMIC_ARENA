@@ -45,3 +45,22 @@ The script first proves the unmutated suites are clean, so "killed" always means
 - Engagement does not measure sessions, time on page or notification delivery; weekly uniqueness is exact within a week and unlinkable across weeks by design.
 - A digest/individual grouping decision uses the recorded count of the period; if revocations shrink a large period below the threshold between pages
   it can still show as a (smaller) digest until the next sync corrects the record.
+
+## Additional evidence (2026-12-09)
+
+- **R6, real concurrency:** `tests/m2/v24-…` third test uses separate long-running `psql` sessions: a reward transaction that starts before the
+  cutoff but commits after it stays historical (active achievement, 0 celebrations, 0 notices); one that starts after it and commits late
+  yields exactly one celebration/post/notice even with concurrent syncs; moving the cutoff while a sync runs never publishes or republishes
+  earlier periods.
+- **Populated upgrade:** `scripts/verify-phase1-upgrade.mjs` seeds fictional data on the Phase 1A-1 baseline (accounts with real GoTrue
+  hashes, Character Studio configs + consent, reward periods/entitlements incl. a revocation, publications, posts in every status,
+  reactions), applies the four Phase 1 migrations, and proves every baseline row identical, password sign-in still works, all flags off,
+  new tables empty, public feed hashes unchanged, and that switching everything on without a cutoff produces no celebration or notice.
+- **Backup/restore:** `scripts/verify-backup-restore-drill.mjs` (encrypted export → fresh migrations → guard → restore → byte comparison of 30
+  tables). It found that the restore lost the cutoff / first-enabled time / timezone, which would have made every restored period
+  "historical" when flags were re-enabled; the export now carries them (`restore_recognition_config`, owner-only, refuses a target with a
+  flag on or a config in use). Flags always stay off after a restore; a sync afterwards creates nothing new and republishes nothing.
+- **Accessibility:** axe-core 4.14.1 (WCAG 2.0–2.2 A/AA + best practice) over feed, home preview, bell, inbox, Mine, pop-up, staff health at
+  1280 and 375 px, plus keyboard, focus return, names, live regions, reduced motion and touch targets (`tests/browser/campus-wins-a11y.spec.mjs`).
+  Fixed: low-contrast coral display text and muted text, a skipped heading level, ambiguous link/button names, an unlabelled scrollable table.
+- **Hosted staging:** see `docs/operations/campus-wins-v2-staging-acceptance.md` (record, 2026-12-09).
