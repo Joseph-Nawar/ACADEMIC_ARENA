@@ -2,7 +2,7 @@
 -- limits and feeds. Fictional records only. Nothing here may change student behaviour.
 begin;
 set local search_path = public, extensions;
-select plan(48);
+select plan(61);
 
 create function pg_temp.as_user(p_uid text) returns void language sql as $$
   select set_config('request.jwt.claim.sub', p_uid, true);
@@ -180,6 +180,61 @@ select is((select count(*)::int from pg_constraint where conrelid = 'app_private
 select ok(not exists (select 1 from pg_constraint where conname = 'campus_wins_submissions_check')
   and exists (select 1 from pg_constraint where conname = 'campus_wins_public_template_key_check' and pg_get_constraintdef(oid) like '%rank_podium%'),
   'the old combined approval check is gone and the public template check is widened');
+
+
+-- 42-52. Legacy moderation and reaction RPCs cannot see or change non-student posts
+-- (adversarial), and behave exactly as before for student posts.
+insert into app_private.account_role_grants (account_id, role_name) values ('20000000-0000-4000-8000-0000000000b4', 'moderator');
+create function pg_temp.as_aal2(p_uid text) returns void language sql as $$
+  select set_config('request.jwt.claim.sub', p_uid, true);
+  select set_config('request.jwt.claims', pg_catalog.json_build_object('sub', p_uid, 'role', 'authenticated', 'aal', 'aal2')::text, true);
+$$;
+-- A pending system post, an approved system post (with its public row from above) and a pending student post.
+create temp table pending_system as
+  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
+  values ('20000000-0000-4000-8000-0000000000b1', 'rank_champion', 'pending', 'system') returning id) select * from ins;
+create temp table reactable_system as
+  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name)
+  values ('20000000-0000-4000-8000-0000000000b1', 'rank_elite', 'approved', 'system', now(), 'Fictional V20 1') returning id) select * from ins;
+insert into public.campus_wins_public (post_id, template_key, public_author_name, published_at)
+  select id, 'rank_elite', 'Fictional V20 1', now() from reactable_system;
+create temp table pending_student as
+  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status)
+  values ('20000000-0000-4000-8000-0000000000b3', 'workshop', 'pending') returning id) select * from ins;
+grant select on pending_system, pending_student, approved_system, approved_student, reactable_system to authenticated;
+select pg_temp.as_aal2('10000000-0000-4000-8000-0000000000b4');
+set local role authenticated;
+select is((select count(*)::int from public.list_campus_win_moderation('pending') where template_key like 'rank\_%'), 0, 'the moderation queue never lists a system post');
+select is((select count(*)::int from public.list_campus_win_moderation('approved') where template_key like 'rank\_%'), 0, 'the approved list never lists a system post');
+select ok(exists (select 1 from public.list_campus_win_moderation('pending') where id = (select id from pending_student)), 'student posts are still listed');
+select throws_ok($$select public.moderate_campus_win((select id from pending_system), 'approved')$$, 'AAW05', null, 'a pending system post cannot be approved through the legacy RPC');
+select throws_ok($$select public.moderate_campus_win((select id from approved_system), 'hidden')$$, 'AAW05', null, 'an approved system post cannot be hidden through the legacy RPC');
+select is(public.moderate_campus_win((select id from pending_student), 'approved'), 'approved', 'a student post is still approved as before');
+reset role;
+select ok(exists (select 1 from app_private.campus_wins_submissions where id = (select id from approved_system) and status = 'approved')
+  and exists (select 1 from public.campus_wins_public where post_id = (select id from approved_system))
+  and exists (select 1 from app_private.campus_wins_submissions where id = (select id from pending_system) and status = 'pending'),
+  'the refused calls changed nothing');
+select pg_temp.as_user('10000000-0000-4000-8000-0000000000b4');
+set local role authenticated;
+select throws_ok($$select public.set_campus_win_reaction((select id from reactable_system), 'heart')$$, 'AAW05', null, 'a reaction to a system post is refused like a missing post');
+select is(public.set_campus_win_reaction((select id from approved_student), 'heart'), 'heart', 'a reaction to a student post still works');
+reset role;
+insert into app_private.campus_wins_reactions (post_id, owner_account_id, reaction_key)
+  values ((select id from reactable_system), '20000000-0000-4000-8000-0000000000b4', 'fire');   -- a stray row written around the RPC
+select pg_temp.as_user('10000000-0000-4000-8000-0000000000b4');
+set local role authenticated;
+select is((select array_agg(post_id) from public.my_campus_win_reactions()), array[(select id from approved_student)], 'reaction history never includes a system post');
+reset role;
+select ok((select clap_count + heart_count + fire_count from public.campus_wins_public where post_id = (select id from reactable_system)) = 0
+  and not exists (select 1 from app_private.campus_wins_reactions where post_id = (select id from reactable_system) and reaction_key <> 'fire'),
+  'no system-post counter moved');
+select ok(not exists (select 1 from unnest(array['list_campus_win_moderation(text)', 'moderate_campus_win(uuid,text)', 'set_campus_win_reaction(uuid,text)', 'my_campus_win_reactions()']) as f
+  where not has_function_privilege('authenticated', 'public.' || f, 'execute') or has_function_privilege('anon', 'public.' || f, 'execute') or has_function_privilege('service_role', 'public.' || f, 'execute')),
+  'grants on the four legacy RPCs are unchanged');
+select is((select count(*)::int from pg_proc where oid in ('public.list_campus_win_moderation(text)'::regprocedure, 'public.moderate_campus_win(uuid,text)'::regprocedure,
+  'public.set_campus_win_reaction(uuid,text)'::regprocedure, 'public.my_campus_win_reactions()'::regprocedure) and prosecdef and proconfig @> array['search_path=""']), 4,
+  'the four legacy RPCs are security definer with an empty search_path');
 
 select * from finish();
 rollback;

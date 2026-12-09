@@ -32,7 +32,7 @@ npx supabase link --project-ref cynfnxlbmthjxgivllkg   # relink staging afterwar
 - If the login-role step still fails while DNS works, the supported fallback is the database password, scoped to one subshell so it never lingers. Never pass it as an argument:
   `( read -rs SUPABASE_DB_PASSWORD && export SUPABASE_DB_PASSWORD && scripts/db-backup.sh export linked /secure/offsite/academic-arena-$(date +%F).aabk )`
 
-Excluded seeded tables (`role_permissions`, `runtime_controls`, `student_feature_controls`, and since Release B the generated catalogue `cosmetic_collections`, `character_v2_fields`, `character_v2_values`, `rank_reward_rules`) keep the target project's values, which the migrations create. After a restore, every student switch is therefore **off** until you re-enable it deliberately. The Campus Wins feature flags (`app_private.feature_flags`, `feature_flag_dependencies`, migration 202612090001) are excluded the same way, so every flag is **off** after a restore.
+Excluded seeded tables (`role_permissions`, `runtime_controls`, `student_feature_controls`, and since Release B the generated catalogue `cosmetic_collections`, `character_v2_fields`, `character_v2_values`, `rank_reward_rules`) keep the target project's values, which the migrations create. After a restore, every student switch is therefore **off** until you re-enable it deliberately. The Campus Wins feature flags (`app_private.feature_flags`, `feature_flag_dependencies`, migration 202612090001) are excluded the same way. An excluded table **keeps the target's own values; a restore never resets it**. Into a freshly migrated project every flag is therefore off. Into an existing target the flags stay as they are, so `restore` first runs `scripts/restore-guard.sql` and **refuses** (nothing changed) if any flag is on. Turn flags off deliberately (owner-only `operator_set_feature_flag`) before restoring into such a target; the restore never resets them for you.
 
 Copy the `.aabk` and `.aabk.sha256` to an institution-approved offsite
 location (for example an encrypted university drive). Keep at least 4 weekly
@@ -40,7 +40,7 @@ and 3 monthly copies; delete older ones per the approved retention period.
 
 ## Restore
 
-1. Create a fresh Supabase project (or reset the damaged one only if approved).
+1. Create a fresh Supabase project (or reset the damaged one only if approved). The supported target is **freshly migrated**: every student switch and Campus Wins flag is off.
 2. Apply the schema: `npx supabase link --project-ref <new-ref> && npx supabase db push`.
 3. Keep that project linked and run
    `scripts/db-backup.sh restore linked /secure/offsite/<file>.aabk`
@@ -60,6 +60,8 @@ and 3 monthly copies; delete older ones per the approved retention period.
           (select allow_fictional_account_lifecycle from app_private.runtime_controls) lifecycle_gate,
           (select student_sign_in or student_provisioning or avatar_personalization or welcome_dialog
              from app_private.student_feature_controls) switches_on,
+          -- Campus Wins foundation (after migration 202612090001):
+          (select count(*) from app_private.feature_flags where enabled) campus_wins_flags_on,
           -- Release B (after migration 202611270001):
           (select count(*) from public.student_avatar_configs where v2_config is not null) v2_looks,
           (select count(*) from app_private.cosmetic_entitlements where revoked_at is null) active_entitlements,
@@ -67,7 +69,7 @@ and 3 monthly copies; delete older ones per the approved retention period.
           (select count(*) from app_private.reward_events) reward_events,
           (select count(*) from app_private.character_v2_values) catalogue_values;
    ```
-   Compare with the counts recorded at export time; `lifecycle_gate` and `switches_on` must be `false`.
+   Compare with the counts recorded at export time; `lifecycle_gate` and `switches_on` must be `false` and `campus_wins_flags_on` must be `0`; if not, stop and investigate before pointing anything at the project.
 5. Point the Pages environment at the new project (`SUPABASE_URL` and
    `configure-pages-secrets.sh`), redeploy, and sign in with a staff account.
    Rotating `SESSION_JWE_KEY` here signs everyone out, which is intended.

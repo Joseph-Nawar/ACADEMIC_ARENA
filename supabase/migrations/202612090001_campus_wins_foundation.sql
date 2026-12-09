@@ -1,7 +1,7 @@
 -- Campus Wins V2, slice 1A-1: foundation. No behaviour change.
 --   * independent server-side feature flags (all off) with dependencies;
 --   * Campus Wins submissions become source-aware (student | system | staff | peer);
---   * source-specific constraints, limits and feed filters that keep every
+--   * source-specific constraints, limits, feed filters and legacy-RPC guards that keep every
 --     existing student result identical.
 -- No student-facing change, no new browser-role grant, no trigger on any
 -- reward table. Fictional data only in tests. The runner wraps this file in a
@@ -303,3 +303,231 @@ revoke all on function public.public_campus_wins_v2(text[]) from public;
 grant execute on function public.submit_campus_win(text) to authenticated;
 grant execute on function public.my_campus_wins() to authenticated;
 grant execute on function public.public_campus_wins_v2(text[]) to anon, authenticated;
+
+-- ---------------------------------------------------------------------------
+-- 5. Legacy moderation and reaction RPCs are student-post-only (defensive).
+-- They were written for manually submitted posts. Until their source-aware
+-- replacements ship (1A-3 for moderation and reactions, 1A-4 for the
+-- moderation list), a non-student post is invisible to them and cannot be
+-- changed through them. Student behaviour, errors and grants are identical.
+-- ---------------------------------------------------------------------------
+create or replace function public.list_campus_win_moderation(p_status text)
+returns table (
+  id uuid, template_key text, status text, author_name text, avatar_key text, avatar_family text,
+  created_at timestamptz, moderated_at timestamptz
+)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if not app_private.has_permission('campus_wins.moderate') then
+    raise exception using errcode = '42501', message = 'authorized AAL2 moderator required';
+  end if;
+  if p_status is null or p_status not in ('pending', 'approved', 'hidden', 'rejected', 'removed') then
+    raise exception using errcode = '22023', message = 'invalid moderation status';
+  end if;
+  return query
+  select submission.id, submission.template_key, submission.status,
+    coalesce(submission.public_author_name, account.public_display_name, 'Unapproved name'),
+    coalesce(submission.approved_avatar_key, avatar.character_key, 'omar'),
+    coalesce(submission.approved_avatar_family, avatar.family, 'ink'),
+    submission.created_at, submission.moderated_at
+  from app_private.campus_wins_submissions as submission
+  join app_private.accounts as account on account.id = submission.owner_account_id
+  left join public.student_avatar_configs as avatar on avatar.account_id = submission.owner_account_id
+  where submission.status = p_status and submission.source_kind = 'student'
+  order by case when p_status = 'pending' then submission.created_at end asc,
+    coalesce(submission.moderated_at, submission.created_at) desc
+  limit 100;
+end
+$$;
+
+create or replace function public.moderate_campus_win(p_submission_id uuid, p_decision text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  actor_account_id uuid;
+  current_submission app_private.campus_wins_submissions%rowtype;
+  owner_name text;
+  owner_avatar_key text;
+  owner_avatar_family text;
+begin
+  if not app_private.has_permission('campus_wins.moderate') then
+    raise exception using errcode = '42501', message = 'authorized AAL2 moderator required';
+  end if;
+  actor_account_id := app_private.current_account_id();
+  -- NO KEY UPDATE does not conflict with the KEY SHARE lock a concurrent
+  -- reaction insert takes through its foreign key, so the two cannot deadlock.
+  select submission.* into current_submission
+  from app_private.campus_wins_submissions as submission
+  where submission.id = p_submission_id
+  for no key update;
+  -- A non-student post is reported exactly like a missing one.
+  if not found or current_submission.source_kind <> 'student' then
+    raise exception using errcode = 'AAW05', message = 'submission not found';
+  end if;
+  if not (
+    (current_submission.status = 'pending' and p_decision in ('approved', 'rejected'))
+    or (current_submission.status = 'approved' and p_decision in ('hidden', 'removed'))
+    or (current_submission.status = 'hidden' and p_decision in ('approved', 'removed'))
+  ) then
+    raise exception using errcode = 'AAW04', message = 'invalid moderation transition';
+  end if;
+
+  if p_decision = 'approved' then
+    select account.public_display_name, coalesce(avatar.character_key, 'omar'), coalesce(avatar.family, 'ink')
+    into owner_name, owner_avatar_key, owner_avatar_family
+    from app_private.accounts as account
+    left join public.student_avatar_configs as avatar on avatar.account_id = account.id
+    where account.id = current_submission.owner_account_id and account.status = 'active';
+    if owner_name is null then
+      raise exception using errcode = 'AAW03', message = 'owner has no approved public name';
+    end if;
+    update app_private.campus_wins_submissions as submission
+    set status = 'approved',
+        public_author_name = coalesce(submission.public_author_name, owner_name),
+        approved_avatar_key = coalesce(submission.approved_avatar_key, owner_avatar_key),
+        approved_avatar_family = coalesce(submission.approved_avatar_family, owner_avatar_family),
+        moderated_by = actor_account_id,
+        moderated_at = pg_catalog.clock_timestamp()
+    where submission.id = p_submission_id
+    returning submission.* into current_submission;
+    insert into public.campus_wins_public (
+      post_id, template_key, public_author_name, avatar_key, avatar_family, published_at,
+      heart_count, clap_count, fire_count
+    )
+    select current_submission.id, current_submission.template_key, current_submission.public_author_name,
+      current_submission.approved_avatar_key, current_submission.approved_avatar_family,
+      pg_catalog.clock_timestamp(),
+      pg_catalog.count(*) filter (where reaction.reaction_key = 'heart'),
+      pg_catalog.count(*) filter (where reaction.reaction_key = 'clap'),
+      pg_catalog.count(*) filter (where reaction.reaction_key = 'fire')
+    from app_private.campus_wins_reactions as reaction
+    where reaction.post_id = current_submission.id;
+  else
+    update app_private.campus_wins_submissions as submission
+    set status = p_decision,
+        moderated_by = actor_account_id,
+        moderated_at = pg_catalog.clock_timestamp()
+    where submission.id = p_submission_id;
+    delete from public.campus_wins_public as public_post where public_post.post_id = p_submission_id;
+    if p_decision = 'removed' then
+      delete from app_private.campus_wins_reactions as reaction where reaction.post_id = p_submission_id;
+    end if;
+  end if;
+
+  insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
+  values (actor_account_id, current_submission.owner_account_id, 'campus_wins.' || p_decision, current_submission.template_key);
+  return p_decision;
+end
+$$;
+
+create or replace function public.set_campus_win_reaction(p_post_id uuid, p_reaction text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  actor_account_id uuid;
+  previous_reaction text;
+  active_reaction text;
+begin
+  if not app_private.has_permission('campus_wins.react') then
+    raise exception using errcode = '42501', message = 'eligible student account required';
+  end if;
+  if p_reaction is null or p_reaction not in ('heart', 'clap', 'fire') then
+    raise exception using errcode = '22023', message = 'invalid reaction';
+  end if;
+  actor_account_id := app_private.current_account_id();
+
+  -- Lock the public post first: all count changes for a post are serialized.
+  perform 1 from public.campus_wins_public as public_post where public_post.post_id = p_post_id for update;
+  if not found then
+    raise exception using errcode = 'AAW05', message = 'post not found';
+  end if;
+  -- Reactions to non-student posts arrive with their own rules (1A-3); until
+  -- then such a post is reported exactly like a missing one.
+  if not exists (
+    select 1 from app_private.campus_wins_submissions as submission
+    where submission.id = p_post_id and submission.source_kind = 'student'
+  ) then
+    raise exception using errcode = 'AAW05', message = 'post not found';
+  end if;
+  if exists (
+    select 1 from app_private.campus_wins_submissions as submission
+    where submission.id = p_post_id and submission.owner_account_id = actor_account_id
+  ) then
+    raise exception using errcode = 'AAW06', message = 'students cannot react to their own post';
+  end if;
+  select reaction.reaction_key into previous_reaction
+  from app_private.campus_wins_reactions as reaction
+  where reaction.post_id = p_post_id and reaction.owner_account_id = actor_account_id
+  for update;
+
+  if previous_reaction = p_reaction then
+    delete from app_private.campus_wins_reactions as reaction
+    where reaction.post_id = p_post_id and reaction.owner_account_id = actor_account_id;
+    active_reaction := null;
+  elsif previous_reaction is not null then
+    update app_private.campus_wins_reactions as reaction
+    set reaction_key = p_reaction, created_at = pg_catalog.clock_timestamp()
+    where reaction.post_id = p_post_id and reaction.owner_account_id = actor_account_id;
+    active_reaction := p_reaction;
+  else
+    insert into app_private.campus_wins_reactions (post_id, owner_account_id, reaction_key)
+    values (p_post_id, actor_account_id, p_reaction);
+    active_reaction := p_reaction;
+  end if;
+
+  update public.campus_wins_public as public_post
+  set heart_count = public_post.heart_count
+        + (case when active_reaction = 'heart' then 1 else 0 end)
+        - (case when previous_reaction = 'heart' then 1 else 0 end),
+      clap_count = public_post.clap_count
+        + (case when active_reaction = 'clap' then 1 else 0 end)
+        - (case when previous_reaction = 'clap' then 1 else 0 end),
+      fire_count = public_post.fire_count
+        + (case when active_reaction = 'fire' then 1 else 0 end)
+        - (case when previous_reaction = 'fire' then 1 else 0 end)
+  where public_post.post_id = p_post_id;
+  return active_reaction;
+end
+$$;
+
+create or replace function public.my_campus_win_reactions()
+returns table (post_id uuid, reaction_key text)
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  actor_account_id uuid;
+begin
+  if not app_private.has_permission('campus_wins.react') then
+    raise exception using errcode = '42501', message = 'eligible student account required';
+  end if;
+  actor_account_id := app_private.current_account_id();
+  return query
+  select reaction.post_id, reaction.reaction_key
+  from app_private.campus_wins_reactions as reaction
+  join public.campus_wins_public as public_post on public_post.post_id = reaction.post_id
+  join app_private.campus_wins_submissions as submission on submission.id = reaction.post_id and submission.source_kind = 'student'
+  where reaction.owner_account_id = actor_account_id
+  order by public_post.published_at desc
+  limit 200;
+end
+$$;
+
+revoke all on function public.list_campus_win_moderation(text) from public, anon, service_role;
+revoke all on function public.moderate_campus_win(uuid, text) from public, anon, service_role;
+revoke all on function public.set_campus_win_reaction(uuid, text) from public, anon, service_role;
+revoke all on function public.my_campus_win_reactions() from public, anon, service_role;
+grant execute on function public.list_campus_win_moderation(text) to authenticated;
+grant execute on function public.moderate_campus_win(uuid, text) to authenticated;
+grant execute on function public.set_campus_win_reaction(uuid, text) to authenticated;
+grant execute on function public.my_campus_win_reactions() to authenticated;

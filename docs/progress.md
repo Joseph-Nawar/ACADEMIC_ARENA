@@ -9,7 +9,9 @@ Keep short. Newest first.
   source-specific constraints; the pending index, the 7-day limit, `my_campus_wins` and `public_campus_wins_v2` count/return
   student posts only. No BFF, frontend, reward or Character Studio change; behaviour is identical (upgrade check on fictional data).
 - Tests: `supabase/tests/v20_campus_wins_foundation.test.sql` (48), `scripts/verify-campus-wins-foundation-upgrade.sh`.
-  Backups exclude the two flag tables (flags are off after a restore).
+  Review fixes: the four legacy moderation/reaction RPCs are student-post-only (adversarial pgTAP, 61 cases in v20); restore refuses
+  a target with any flag on (`scripts/restore-guard.sql`, drill `scripts/verify-restore-flag-guard.sh`). Backups exclude the two flag
+  tables, which keep the target's values (off in a freshly migrated project).
 - Planning docs live on local branch `plan/campus-wins-v2` (`docs/campus-wins-v2/`, spec `11-phase-1a-spec.md`). Next: 1A-2 (recognition core), after review of this slice.
 
 ## 2026-12-08 — Release B + Character Studio V1: staging done, production gate
