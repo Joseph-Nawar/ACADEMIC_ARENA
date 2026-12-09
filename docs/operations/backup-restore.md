@@ -32,7 +32,7 @@ npx supabase link --project-ref cynfnxlbmthjxgivllkg   # relink staging afterwar
 - If the login-role step still fails while DNS works, the supported fallback is the database password, scoped to one subshell so it never lingers. Never pass it as an argument:
   `( read -rs SUPABASE_DB_PASSWORD && export SUPABASE_DB_PASSWORD && scripts/db-backup.sh export linked /secure/offsite/academic-arena-$(date +%F).aabk )`
 
-Excluded seeded tables (`role_permissions`, `runtime_controls`, `student_feature_controls`, and since Release B the generated catalogue `cosmetic_collections`, `character_v2_fields`, `character_v2_values`, `rank_reward_rules`) keep the target project's values, which the migrations create. After a restore, every student switch is therefore **off** until you re-enable it deliberately.
+Excluded seeded tables (`role_permissions`, `runtime_controls`, `student_feature_controls`, and since Release B the generated catalogue `cosmetic_collections`, `character_v2_fields`, `character_v2_values`, `rank_reward_rules`) keep the target project's values, which the migrations create. After a restore, every student switch is therefore **off** until you re-enable it deliberately. The Campus Wins feature flags (`app_private.feature_flags`, `feature_flag_dependencies`, migration 202612090001) are excluded the same way, so every flag is **off** after a restore.
 
 Copy the `.aabk` and `.aabk.sha256` to an institution-approved offsite
 location (for example an encrypted university drive). Keep at least 4 weekly
