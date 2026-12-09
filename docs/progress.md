@@ -7,7 +7,8 @@ Keep short. Newest first.
 - **Owner-approved correction:** Comic Original retired. Stored `ink` is kept and drawn as 3D; Comic files are never shipped.
 - **Staging:** deployment `2cccde1c` (`ca25abd`), both migrations applied after a backup, switches off afterwards. Acceptance
   20/22 in one run, check 17 passed on a targeted rerun, check 18 partly verified (`character-studio-v1-release.md` §2).
-- **Production untouched.** Rollout and rollback: `character-studio-v1-release.md` §4–§6. The PR is open and not merged.
+- **PR #26 merged (`d93eb2d`), CI green. Production untouched and the rollout deferred** (no offsite backup yet). Remaining steps:
+  `character-studio-v1-release.md` §4–§6. Character Studio is frozen: start new work from `origin/main` in a new worktree.
 - **Open:** the JOSEPH drive copy of the backups; the production backup; the university approvals (§6); provenance L1–L8.
   The repository is public, which is the owner's call.
 

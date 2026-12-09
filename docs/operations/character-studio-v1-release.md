@@ -1,6 +1,10 @@
 # Release B + Character Studio V1: staging handover and production gate
 
-**Status:** staging executed 2026-12-08 (see §2). **Production is untouched.**
+**Status (2026-12-09): merged to `main` (PR #26, merge commit `d93eb2d`, CI green). Production
+rollout DEFERRED by the owner until the offsite backup arrangement exists. Production is untouched.**
+The JOSEPH drive was unavailable, and the backup preflight also failed on the network
+(`ECONNRESET` to the Postgres pooler). Next, in order: (1) mount the drive and use a network that
+reaches the pooler; (2) run §4 from step 1. Nothing was migrated, deployed or switched.
 Nothing below §3 has been run. Every production step needs the owner's
 explicit approval at the time it is run.
 
@@ -8,7 +12,7 @@ explicit approval at the time it is run.
 
 | Item | Value |
 |---|---|
-| PR | `release/character-studio-v1` → `main` (open, **not merged**) |
+| PR | [#26](https://github.com/Joseph-Nawar/ACADEMIC_ARENA/pull/26), **merged** as `d93eb2d` (merge commit; tree `2ac1b287…`, identical to the reviewed head `b70ee7b`) |
 | Release branch | `release/character-studio-v1` |
 | Deployed and tested commit | `ca25abd` (tree `dcbe35c143da799a2ec0235a3266bd4fba270543`). Later branch commits change acceptance tooling and documents only |
 | Checkpoint tag (unchanged) | `checkpoint/character-studio-v1` → `c526f1e` |
