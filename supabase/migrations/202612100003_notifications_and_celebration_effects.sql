@@ -29,6 +29,7 @@ create table app_private.notifications (
   updated_at timestamptz not null default pg_catalog.clock_timestamp(),
   read_at timestamptz,
   celebrated_at timestamptz,
+  celebration_claimed_at timestamptz,
   withdrawn_at timestamptz,
   expires_at timestamptz not null
 );
@@ -116,7 +117,7 @@ begin
     set event_count = case when p_increment then least(n.event_count + 1, 100000) else n.event_count end,
         updated_at = pg_catalog.clock_timestamp(),
         celebrated_at = case when n.kind = 'achievement.earned' then null else n.celebrated_at end,
-        invitation = coalesce(excluded.invitation, n.invitation),
+        invitation = coalesce(n.invitation, excluded.invitation),
         reason_code = coalesce(excluded.reason_code, n.reason_code)
   returning n.id into new_id;
   -- Bounded per recipient: unread ones are kept longest.
@@ -148,20 +149,20 @@ set search_path = ''
 as $$
 declare
   owner_id uuid;
-  inserted integer;
 begin
-  if not app_private.feature_enabled('notifications') then
+  -- The ledger (one row per post and reactor) also feeds engagement reporting, so it is kept while either is on.
+  if not (app_private.feature_enabled('notifications') or app_private.feature_enabled('engagement_metrics')) then
     return new;
   end if;
   select submission.owner_account_id into owner_id from app_private.campus_wins_submissions as submission where submission.id = new.post_id;
   if owner_id is null or owner_id = new.owner_account_id then
     return new;
   end if;
-  insert into app_private.reaction_notice_ledger (post_id, reactor_account_id) values (new.post_id, new.owner_account_id)
-  on conflict do nothing;
-  get diagnostics inserted = row_count;
-  if inserted = 1 then
+  -- The caller holds the public post's row lock, so "first time this student reacted" cannot race. The notice is
+  -- created BEFORE the ledger row so the ledger time is never earlier than its group's start.
+  if not exists (select 1 from app_private.reaction_notice_ledger as l where l.post_id = new.post_id and l.reactor_account_id = new.owner_account_id) then
     perform app_private.notify(owner_id, 'reactions', 'reactions.received', 'reactions:' || new.post_id::text, new.post_id, null, null, null, true);
+    insert into app_private.reaction_notice_ledger (post_id, reactor_account_id) values (new.post_id, new.owner_account_id) on conflict do nothing;
   end if;
   return new;
 end
@@ -443,13 +444,19 @@ declare
   author_name text;
   wanted boolean;
   post_time timestamptz;
+  shown_tier text;
 begin
-  select a.* into achievement from app_private.achievements as a where a.id = p_achievement_id for update;
+  select a.* into achievement from app_private.achievements as a where a.id = p_achievement_id;
   if not found then
     return;
   end if;
+  -- Lock order everywhere: student account -> achievement -> submission -> public row. Moderation and reactions
+  -- take submission (no key update / key share) before or compatibly with the public row, so none can deadlock.
+  perform app_private.lock_recognition_account(achievement.account_id);
+  select a.* into achievement from app_private.achievements as a where a.id = p_achievement_id for no key update;
   wanted := app_private.recognition_publishable(p_achievement_id);
-  select s.* into post from app_private.campus_wins_submissions as s where s.source_achievement_id = p_achievement_id for update;
+  shown_tier := app_private.authoritative_tier(achievement.account_id, achievement.period_id);
+  select s.* into post from app_private.campus_wins_submissions as s where s.source_achievement_id = p_achievement_id for no key update;
   if wanted then
     if post.id is not null and post.status in ('hidden', 'removed') then
       return;   -- a staff decision is final
@@ -458,17 +465,17 @@ begin
     if post.id is null then
       insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, public_author_name,
         moderated_at, source_achievement_id, achievement_tier, period_label)
-      select achievement.account_id, 'rank_' || achievement.effective_tier, 'approved', 'system', author_name,
-        pg_catalog.clock_timestamp(), achievement.id, achievement.effective_tier, period.label
+      select achievement.account_id, 'rank_' || shown_tier, 'approved', 'system', author_name,
+        pg_catalog.clock_timestamp(), achievement.id, shown_tier, period.label
       from app_private.reward_periods as period where period.id = achievement.period_id
       returning * into post;
       post_time := post.moderated_at;
     else
       update app_private.campus_wins_submissions as s
-      set status = 'approved', template_key = 'rank_' || achievement.effective_tier, achievement_tier = achievement.effective_tier,
+      set status = 'approved', template_key = 'rank_' || shown_tier, achievement_tier = shown_tier,
           public_author_name = author_name
       where s.id = post.id returning * into post;
-      post_time := post.moderated_at;
+      post_time := coalesce(post.moderated_at, pg_catalog.clock_timestamp());
     end if;
     -- The public row is recreated with the live reaction counts when a post comes back.
     delete from public.campus_wins_public as public_post where public_post.post_id = post.id;
@@ -478,7 +485,7 @@ begin
       pg_catalog.count(*) filter (where reaction.reaction_key = 'clap'),
       pg_catalog.count(*) filter (where reaction.reaction_key = 'fire')
     from app_private.campus_wins_reactions as reaction where reaction.post_id = post.id;
-    update app_private.achievements set published_tier = achievement.effective_tier where id = achievement.id;
+    update app_private.achievements set published_tier = shown_tier where id = achievement.id;
   elsif post.id is not null and post.status = 'approved' then
     -- Quiet withdrawal: no public notice; reactions are kept.
     update app_private.campus_wins_submissions set status = 'withdrawn' where id = post.id;
@@ -536,16 +543,35 @@ $$;
 
 -- ---------------------------------------------------------------------------
 -- Student notification RPCs (own rows only; every one needs the student permission).
+-- Disabled features fail closed: reads return the inert (empty) answer, mutations change nothing.
+-- The one deliberate exception is withdrawing automatic-celebration consent (see 02).
 -- ---------------------------------------------------------------------------
+-- Reaction notices count UNIQUE classmates who first reacted since this notice began and STILL hold a reaction
+-- now, on an active account. Toggling, switching emoji or repeating a request cannot raise it; removal lowers it.
+create function app_private.reaction_notice_count(p_notification_id uuid)
+returns integer language sql stable security definer set search_path = ''
+as $$
+  select pg_catalog.count(*)::integer
+  from app_private.notifications as n
+  join app_private.campus_wins_submissions as submission on submission.id = n.subject_post_id
+  join app_private.reaction_notice_ledger as ledger on ledger.post_id = n.subject_post_id and ledger.first_reacted_at >= n.created_at
+  join app_private.campus_wins_reactions as reaction on reaction.post_id = ledger.post_id and reaction.owner_account_id = ledger.reactor_account_id
+  join app_private.accounts as reactor on reactor.id = ledger.reactor_account_id and reactor.status = 'active'
+  where n.id = p_notification_id and ledger.reactor_account_id <> submission.owner_account_id
+$$;
+
 create function app_private.notification_available(p_notification_id uuid)
 returns boolean language sql stable security definer set search_path = ''
 as $$
   select n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp()
+    and app_private.is_active_student(n.recipient_account_id)
     and case n.kind
-      when 'reactions.received' then app_private.recognition_visible(n.subject_post_id)
+      when 'reactions.received' then app_private.recognition_visible(n.subject_post_id) and app_private.reaction_notice_count(n.id) > 0
       when 'submission.approved' then app_private.recognition_visible(n.subject_post_id)
       when 'submission.rejected' then true
-      when 'achievement.earned' then exists (select 1 from app_private.achievements as a where a.id = n.subject_achievement_id and a.state = 'active')
+      when 'achievement.earned' then exists (
+        select 1 from app_private.achievements as a
+        where a.id = n.subject_achievement_id and app_private.authoritative_tier(a.account_id, a.period_id) is not null)
       else false end
   from app_private.notifications as n where n.id = p_notification_id
 $$;
@@ -572,18 +598,20 @@ begin
   end if;
   me := app_private.current_account_id();
   return query
-  select page.id, page.kind, page.category, page.event_count, page.updated_at, page.read_at is not null, page.is_available,
-         case when page.is_available and page.kind = 'achievement.earned' then achievement.effective_tier end,
+  select page.id, page.kind, page.category,
+         case when page.kind = 'reactions.received' then greatest(app_private.reaction_notice_count(page.id), case when page.is_available then 1 else 0 end) else page.event_count end,
+         page.updated_at, page.read_at is not null, page.is_available,
+         case when page.is_available and page.kind = 'achievement.earned' then app_private.authoritative_tier(achievement.account_id, achievement.period_id) end,
          case when page.kind = 'achievement.earned' then period.label end,
          case when page.is_available and page.kind in ('reactions.received', 'submission.approved') then page.subject_post_id end,
-         page.invitation, page.reason_code
+         case when page.is_available then page.invitation end, page.reason_code
   from (
     select n.*, app_private.notification_available(n.id) as is_available
     from app_private.notifications as n
     where n.recipient_account_id = me and n.expires_at > pg_catalog.clock_timestamp()
       and (p_before is null or (n.updated_at, n.id) < (p_before, coalesce(p_before_id, 'ffffffff-ffff-ffff-ffff-ffffffffffff'::uuid)))
     order by n.updated_at desc, n.id desc
-    limit least(greatest(coalesce(p_limit, 30), 1), 30)
+    limit least(greatest(coalesce(p_limit, 30), 1), 31)
   ) as page
   left join app_private.achievements as achievement on achievement.id = page.subject_achievement_id
   left join app_private.reward_periods as period on period.id = achievement.period_id
@@ -591,6 +619,8 @@ begin
 end
 $$;
 
+-- A celebration is "pending" for the pop-up only while the evidence still supports Podium or better, it has
+-- not been shown, and no other session currently holds the (short) claim on it.
 create function public.my_notification_summary()
 returns table (enabled boolean, unread integer, latest_win_at timestamptz, wins_seen_at timestamptz,
                celebration_id uuid, celebration_tier text, celebration_period text, popups boolean)
@@ -619,18 +649,20 @@ begin
     (select pg_catalog.count(*)::integer from app_private.notifications as n
      where n.recipient_account_id = me and n.read_at is null and n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp()
        and app_private.notification_available(n.id)),
-    (select pg_catalog.max(v.published_at) from app_private.visible_campus_wins as v),
+    app_private.latest_visible_win_at(),
     (select c.wins_seen_at from app_private.feed_cursors as c where c.account_id = me),
     pick.id, pick.tier, pick.label, popups_on
   from (select 1) as one
   left join lateral (
-    select n.id, achievement.effective_tier as tier, period.label
+    select n.id, authority.tier, period.label
     from app_private.notifications as n
-    join app_private.achievements as achievement on achievement.id = n.subject_achievement_id and achievement.state = 'active'
+    join app_private.achievements as achievement on achievement.id = n.subject_achievement_id
     join app_private.reward_periods as period on period.id = achievement.period_id
+    cross join lateral (select app_private.authoritative_tier(achievement.account_id, achievement.period_id) as tier) as authority
     where popups_on and n.recipient_account_id = me and n.kind = 'achievement.earned' and n.celebrated_at is null
+      and (n.celebration_claimed_at is null or n.celebration_claimed_at < pg_catalog.clock_timestamp() - interval '2 minutes')
       and n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp()
-      and app_private.recognition_tier_weight(achievement.effective_tier) >= 2
+      and app_private.recognition_tier_weight(authority.tier) >= 2
     order by n.updated_at, n.id limit 1) as pick on true;
 end
 $$;
@@ -650,12 +682,43 @@ begin
   if coalesce(p_all, false) is false and (p_ids is null or pg_catalog.cardinality(p_ids) = 0 or pg_catalog.cardinality(p_ids) > 100) then
     raise exception using errcode = '22023', message = 'between 1 and 100 notifications, or all';
   end if;
+  if not app_private.feature_enabled('notifications') then
+    return 0;
+  end if;
   me := app_private.current_account_id();
   update app_private.notifications as n set read_at = pg_catalog.clock_timestamp()
   where n.recipient_account_id = me and n.read_at is null and (coalesce(p_all, false) or n.id = any (p_ids));
   return (select pg_catalog.count(*)::integer from app_private.notifications as n
           where n.recipient_account_id = me and n.read_at is null and n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp()
             and app_private.notification_available(n.id));
+end
+$$;
+
+-- Claim a celebration for presentation. Exactly one session wins a 2-minute lease; the winner shows it and then
+-- calls mark_celebration_shown. A session that dies before showing it releases the celebration when the lease ends.
+create function public.claim_celebration(p_notification_id uuid)
+returns boolean
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  changed integer;
+begin
+  if not app_private.has_permission('campus_wins.react') then
+    raise exception using errcode = '42501', message = 'eligible student account required';
+  end if;
+  if not (app_private.feature_enabled('notifications') and app_private.feature_enabled('celebration_popups')) then
+    return false;
+  end if;
+  update app_private.notifications as n set celebration_claimed_at = pg_catalog.clock_timestamp()
+  where n.id = p_notification_id and n.recipient_account_id = app_private.current_account_id()
+    and n.kind = 'achievement.earned' and n.celebrated_at is null and n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp()
+    and (n.celebration_claimed_at is null or n.celebration_claimed_at < pg_catalog.clock_timestamp() - interval '2 minutes')
+    and app_private.notification_available(n.id)
+    and coalesce((select s.celebration_popups from app_private.student_notification_settings as s where s.account_id = n.recipient_account_id), true);
+  get diagnostics changed = row_count;
+  return changed = 1;
 end
 $$;
 
@@ -670,6 +733,9 @@ declare
 begin
   if not app_private.has_permission('campus_wins.react') then
     raise exception using errcode = '42501', message = 'eligible student account required';
+  end if;
+  if not app_private.feature_enabled('notifications') then
+    return false;
   end if;
   update app_private.notifications as n set celebrated_at = pg_catalog.clock_timestamp()
   where n.id = p_notification_id and n.recipient_account_id = app_private.current_account_id() and n.celebrated_at is null;
@@ -692,6 +758,9 @@ begin
   end if;
   if p_seen_at is null then
     raise exception using errcode = '22023', message = 'a time is required';
+  end if;
+  if not app_private.feature_enabled('notifications') then
+    return false;
   end if;
   me := app_private.current_account_id();
   -- Monotonic and never in the future.
@@ -716,6 +785,10 @@ begin
     raise exception using errcode = '42501', message = 'eligible student account required';
   end if;
   me := app_private.current_account_id();
+  if not app_private.feature_enabled('notifications') then
+    return query select true, true, true, true;
+    return;
+  end if;
   return query select coalesce(s.notify_achievements, true), coalesce(s.notify_moderation, true), coalesce(s.notify_reactions, true),
                       coalesce(s.celebration_popups, true)
                from (select 1) as one left join app_private.student_notification_settings as s on s.account_id = me;
@@ -737,6 +810,9 @@ begin
   if p_achievements is null or p_moderation is null or p_reactions is null or p_popups is null then
     raise exception using errcode = '22023', message = 'all four settings are required';
   end if;
+  if not app_private.feature_enabled('notifications') then
+    return false;
+  end if;
   me := app_private.current_account_id();
   insert into app_private.student_notification_settings (account_id, notify_achievements, notify_moderation, notify_reactions, celebration_popups, updated_at)
   values (me, p_achievements, p_moderation, p_reactions, p_popups, pg_catalog.clock_timestamp())
@@ -746,7 +822,8 @@ begin
 end
 $$;
 
--- Invitation: "Celebrate on Campus Wins" / "Keep private" (equal weight; no pressure, no repeat for the same achievement).
+-- Invitation: "Celebrate on Campus Wins" / "Keep private". Idempotent for the same decision, refused (identically
+-- to "not found") when expired, withdrawn, foreign, declined or when the evidence no longer supports a celebration.
 create function public.accept_celebration_invitation(p_notification_id uuid)
 returns boolean
 language plpgsql
@@ -756,34 +833,54 @@ as $$
 declare
   me uuid;
   notice app_private.notifications%rowtype;
+  achievement app_private.achievements%rowtype;
+  config app_private.recognition_config%rowtype;
+  tier text;
+  ts timestamptz;
   was_on boolean;
 begin
   if not app_private.has_permission('campus_wins.react') then
     raise exception using errcode = '42501', message = 'eligible student account required';
   end if;
-  if not app_private.feature_enabled('auto_celebrations') then
+  if not (app_private.feature_enabled('auto_celebrations') and app_private.feature_enabled('notifications')) then
     raise exception using errcode = 'AAW05', message = 'not found';
   end if;
   me := app_private.current_account_id();
-  select n.* into notice from app_private.notifications as n
-  where n.id = p_notification_id and n.recipient_account_id = me for update;
-  if not found or notice.kind <> 'achievement.earned' or notice.invitation is distinct from 'open' or notice.withdrawn_at is not null
-    or not exists (select 1 from app_private.achievements as a where a.id = notice.subject_achievement_id and a.state = 'active') then
+  perform app_private.lock_recognition_account(me);
+  select n.* into notice from app_private.notifications as n where n.id = p_notification_id and n.recipient_account_id = me for update;
+  if not found or notice.kind <> 'achievement.earned' or notice.withdrawn_at is not null or notice.expires_at <= pg_catalog.clock_timestamp()
+    or notice.invitation is null or notice.invitation = 'declined' then
     raise exception using errcode = 'AAW05', message = 'not found';
   end if;
-  select s.auto_celebrate into was_on from app_private.student_recognition_settings as s where s.account_id = me for update;
-  if coalesce(was_on, false) is false then
-    insert into app_private.student_recognition_settings (account_id, auto_celebrate, consented_at, updated_at)
-    values (me, true, pg_catalog.clock_timestamp(), pg_catalog.clock_timestamp())
-    on conflict (account_id) do update set auto_celebrate = true, consented_at = pg_catalog.clock_timestamp(), updated_at = pg_catalog.clock_timestamp();
-    insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
-    values (me, me, 'recognition.consent_on', 'invitation');
+  select a.* into achievement from app_private.achievements as a where a.id = notice.subject_achievement_id and a.account_id = me;
+  select c.* into config from app_private.recognition_config as c;
+  tier := case when found then app_private.authoritative_tier(achievement.account_id, achievement.period_id) end;
+  if tier is null
+    or app_private.recognition_tier_weight(tier) < app_private.recognition_tier_weight(config.auto_min_tier)
+    or not app_private.recognition_period_is_new(achievement.period_id)
+    or not app_private.is_active_student(me)
+    or not exists (select 1 from app_private.accounts as account where account.id = me and account.public_display_name is not null) then
+    raise exception using errcode = 'AAW05', message = 'not found';
   end if;
-  insert into app_private.celebration_allowances (account_id, achievement_id, reason)
-  values (me, notice.subject_achievement_id, 'invitation') on conflict do nothing;
-  update app_private.notifications set invitation = 'accepted', read_at = coalesce(read_at, pg_catalog.clock_timestamp()) where id = notice.id;
-  insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
-  values (me, me, 'recognition.invitation_accepted', 'student');
+  if notice.invitation = 'open' then
+    ts := pg_catalog.clock_timestamp();
+    select s.auto_celebrate into was_on from app_private.student_recognition_settings as s where s.account_id = me for update;
+    if coalesce(was_on, false) is false then
+      insert into app_private.student_recognition_settings (account_id, auto_celebrate, consented_at, updated_at)
+      values (me, true, ts, ts)
+      on conflict (account_id) do update set auto_celebrate = true, consented_at = ts, updated_at = ts;
+      insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
+      values (me, me, 'recognition.consent_on', 'invitation');
+    end if;
+    insert into app_private.celebration_allowances (account_id, achievement_id, reason, created_at)
+    values (me, notice.subject_achievement_id, 'invitation', pg_catalog.clock_timestamp())
+    on conflict (account_id, achievement_id) do update set reason = 'invitation', created_at = excluded.created_at;
+    update app_private.notifications set invitation = 'accepted', read_at = coalesce(read_at, pg_catalog.clock_timestamp()) where id = notice.id;
+    insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
+    values (me, me, 'recognition.invitation_accepted', 'student');
+  end if;
+  -- 'accepted' already: no new write, same answer (idempotent). The notice is current but consent may have been
+  -- withdrawn since: an accepted invitation alone never re-publishes (it needs a live consent period allowance).
   if app_private.recognition_publish_lag(notice.subject_achievement_id) then
     perform app_private.recognition_publish_apply(notice.subject_achievement_id);
   end if;
@@ -798,19 +895,27 @@ security definer
 set search_path = ''
 as $$
 declare
-  changed integer;
+  me uuid;
+  current_invitation text;
 begin
   if not app_private.has_permission('campus_wins.react') then
     raise exception using errcode = '42501', message = 'eligible student account required';
   end if;
-  update app_private.notifications as n set invitation = 'declined', read_at = coalesce(n.read_at, pg_catalog.clock_timestamp())
-  where n.id = p_notification_id and n.recipient_account_id = app_private.current_account_id() and n.invitation = 'open';
-  get diagnostics changed = row_count;
-  if changed = 0 then
+  if not (app_private.feature_enabled('auto_celebrations') and app_private.feature_enabled('notifications')) then
     raise exception using errcode = 'AAW05', message = 'not found';
   end if;
-  insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
-  values (app_private.current_account_id(), app_private.current_account_id(), 'recognition.invitation_declined', 'student');
+  me := app_private.current_account_id();
+  select n.invitation into current_invitation from app_private.notifications as n
+  where n.id = p_notification_id and n.recipient_account_id = me and n.kind = 'achievement.earned'
+    and n.withdrawn_at is null and n.expires_at > pg_catalog.clock_timestamp() for update;
+  if not found or current_invitation is null or current_invitation = 'accepted' then
+    raise exception using errcode = 'AAW05', message = 'not found';
+  end if;
+  if current_invitation = 'open' then
+    update app_private.notifications set invitation = 'declined', read_at = coalesce(read_at, pg_catalog.clock_timestamp()) where id = p_notification_id;
+    insert into app_private.audit_events (actor_account_id, target_account_id, action_key, reason_code)
+    values (me, me, 'recognition.invitation_declined', 'student');
+  end if;
   return true;
 end
 $$;
@@ -823,16 +928,16 @@ select cron.schedule('academic-arena-notification-retention', '23 3 * * *',
 -- Grants.
 -- ---------------------------------------------------------------------------
 revoke all on function app_private.notify(uuid, text, text, text, uuid, uuid, text, text, boolean), app_private.withdraw_post_notifications(uuid),
-  app_private.campus_wins_reaction_notice(), app_private.notification_available(uuid) from public, anon, authenticated, service_role;
+  app_private.campus_wins_reaction_notice(), app_private.notification_available(uuid), app_private.reaction_notice_count(uuid) from public, anon, authenticated, service_role;
 revoke all on function public.set_campus_win_reaction(uuid, text), public.my_campus_win_reactions(),
   public.moderate_campus_win(uuid, text, text), public.moderate_campus_win(uuid, text), public.list_campus_win_moderation(text),
   public.my_notifications(timestamptz, uuid, integer), public.my_notification_summary(), public.mark_notifications_read(uuid[], boolean),
-  public.mark_celebration_shown(uuid), public.set_wins_seen(timestamptz), public.my_notification_settings(),
+  public.mark_celebration_shown(uuid), public.claim_celebration(uuid), public.set_wins_seen(timestamptz), public.my_notification_settings(),
   public.save_my_notification_settings(boolean, boolean, boolean, boolean), public.accept_celebration_invitation(uuid),
   public.decline_celebration_invitation(uuid) from public, anon, service_role;
 grant execute on function public.set_campus_win_reaction(uuid, text), public.my_campus_win_reactions(),
   public.moderate_campus_win(uuid, text, text), public.moderate_campus_win(uuid, text), public.list_campus_win_moderation(text),
   public.my_notifications(timestamptz, uuid, integer), public.my_notification_summary(), public.mark_notifications_read(uuid[], boolean),
-  public.mark_celebration_shown(uuid), public.set_wins_seen(timestamptz), public.my_notification_settings(),
+  public.mark_celebration_shown(uuid), public.claim_celebration(uuid), public.set_wins_seen(timestamptz), public.my_notification_settings(),
   public.save_my_notification_settings(boolean, boolean, boolean, boolean), public.accept_celebration_invitation(uuid),
   public.decline_celebration_invitation(uuid) to authenticated;

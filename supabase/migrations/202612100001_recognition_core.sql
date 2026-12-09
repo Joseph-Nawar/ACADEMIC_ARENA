@@ -20,11 +20,15 @@ create table app_private.recognition_config (
   singleton boolean primary key default true check (singleton),
   auto_min_tier text not null default 'podium' check (auto_min_tier in ('elite', 'podium', 'champion')),
   celebration_cutoff timestamptz,
+  -- When automatic celebrations were FIRST switched on (kept across later off/on rollbacks); set by the sync.
+  celebrations_enabled_since timestamptz,
   show_level boolean not null default false,
   feed_digest_threshold smallint not null default 2 check (feed_digest_threshold between 1 and 30),
   max_consecutive_system smallint not null default 1 check (max_consecutive_system between 1 and 10),
   notification_retention_days smallint not null default 90 check (notification_retention_days between 7 and 365),
   notifications_per_recipient smallint not null default 200 check (notifications_per_recipient between 20 and 1000),
+  -- Week boundaries (Monday) and daily buckets for engagement reporting follow the institution, not the server.
+  institution_timezone text not null default 'Africa/Cairo' check (institution_timezone ~ '^[A-Za-z_]+(/[A-Za-z0-9_+-]+){0,2}$'),
   updated_at timestamptz not null default pg_catalog.now()
 );
 insert into app_private.recognition_config (singleton) values (true);
@@ -205,6 +209,30 @@ as $$
   join app_private.reward_periods as period on period.id = resolved.period_id
 $$;
 
+-- The authoritative tier of ONE (student, period) right now, resolved from committed entitlements and the
+-- latest processed publication evidence (the same statement the sync diffs). Null = revoked, unverifiable or
+-- missing evidence. Every read surface uses this instead of the recorded achievement row, so a stale record
+-- can never be shown (R4). It is per-period: another live earning period never invalidates a historical one.
+create function app_private.authoritative_tier(p_account_id uuid, p_period_id uuid)
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select desired.effective_tier
+  from app_private.recognition_desired(p_account_id) as desired
+  where desired.period_id = p_period_id and desired.state = 'active'
+$$;
+
+-- Serializes the consent, invitation, restore, sync and publication paths of one student (taken first, always).
+create function app_private.lock_recognition_account(p_account_id uuid)
+returns void
+language sql
+security definer
+set search_path = ''
+as $$ select pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended('arena.recognition.account:' || p_account_id::text, 0)) $$;
+
 create function app_private.recognition_tier_weight(p_tier text)
 returns integer language sql immutable set search_path = ''
 as $$ select case p_tier when 'elite' then 1 when 'podium' then 2 when 'champion' then 3 else 0 end $$;
@@ -311,6 +339,10 @@ begin
   end;
   perform pg_catalog.set_config('lock_timeout', previous_timeout, true);
 
+  update app_private.recognition_config as config
+  set celebrations_enabled_since = (select flag.enabled_at from app_private.feature_flags as flag where flag.flag_key = 'auto_celebrations')
+  where config.singleton and config.celebrations_enabled_since is null and app_private.feature_enabled('auto_celebrations');
+
   -- Step A+B: record the difference between desired and recorded state.
   for unit in
     select difference.account_id, difference.period_id, difference.hash
@@ -338,6 +370,7 @@ begin
     c_examined := c_examined + 1;
     begin
       -- Re-read this student's state in ONE statement (one snapshot), then compare-and-set.
+      perform app_private.lock_recognition_account(unit.account_id);
       select desired.* into wanted from app_private.recognition_desired(unit.account_id) as desired
       where desired.period_id = unit.period_id;
       unit_hash := pg_catalog.md5(pg_catalog.concat_ws('|', wanted.entitled_tier, wanted.reference_version, wanted.reference_tier,
@@ -402,6 +435,7 @@ begin
     limit batch
   loop
     begin
+      perform app_private.lock_recognition_account(unit.account_id);
       perform app_private.apply_recognition_effects(unit.id);
       c_effects := c_effects + 1;
       delete from app_private.recognition_work as work
@@ -451,6 +485,24 @@ begin
   return p_at;
 end
 $$;
+
+-- Owner only, audited: the institution's timezone (engagement weeks start on Monday in it).
+create function app_private.operator_set_institution_timezone(p_zone text)
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if p_zone is null or not exists (select 1 from pg_catalog.pg_timezone_names as zone where zone.name = p_zone) then
+    raise exception using errcode = '22023', message = 'unknown timezone';
+  end if;
+  update app_private.recognition_config set institution_timezone = p_zone, updated_at = pg_catalog.clock_timestamp() where singleton;
+  insert into app_private.audit_events (actor_account_id, action_key, reason_code) values (null, 'recognition.timezone_set', 'operator');
+  return p_zone;
+end
+$$;
+revoke all on function app_private.operator_set_institution_timezone(text) from public, anon, authenticated, service_role;
 
 create function public.run_recognition_sync()
 returns jsonb
@@ -560,7 +612,7 @@ begin
 end
 $$;
 
-revoke all on function app_private.recognition_desired(uuid), app_private.recognition_tier_weight(text),
+revoke all on function app_private.recognition_desired(uuid), app_private.recognition_tier_weight(text), app_private.authoritative_tier(uuid, uuid), app_private.lock_recognition_account(uuid),
   app_private.recognition_effect_lag(uuid), app_private.recognition_effect_hash(uuid), app_private.apply_recognition_effects(uuid),
   app_private.recognition_publish_lag(uuid), app_private.recognition_publish_apply(uuid),
   app_private.recognition_notify_lag(uuid), app_private.recognition_notify_apply(uuid),
