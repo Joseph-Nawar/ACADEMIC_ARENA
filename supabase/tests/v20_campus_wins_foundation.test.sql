@@ -24,6 +24,14 @@ insert into app_private.account_role_grants (account_id, role_name)
 select ('20000000-0000-4000-8000-0000000000b' || n)::uuid, 'student' from generate_series(1, 4) as n;
 update app_private.student_feature_controls set student_sign_in = true;
 
+-- Fixture achievements (1A-2 makes a system post point at its achievement): n -> owner b4,b2,b2,b4,b1,b1.
+insert into app_private.reward_periods (id, period_key, source_kind, label)
+select ('41000000-0000-4000-8000-00000000000' || n)::uuid, '2026-27:fx-' || n, 'academic_rank', 'Week ' || n from generate_series(1, 6) as n;
+insert into app_private.achievements (id, account_id, period_id, kind, entitled_tier, effective_tier, state, first_earned_at)
+select ('42000000-0000-4000-8000-00000000000' || n)::uuid, ('20000000-0000-4000-8000-0000000000b' || owner)::uuid,
+       ('41000000-0000-4000-8000-00000000000' || n)::uuid, 'academic_rank', 'podium', 'podium', 'active', now()
+from (values (1, 4), (2, 2), (3, 2), (4, 4), (5, 1), (6, 1)) as f(n, owner);
+
 -- 1-4. Flag tables are closed to every browser/service role.
 select ok((select relrowsecurity and relforcerowsecurity from pg_class where oid = 'app_private.feature_flags'::regclass),
   'feature_flags has RLS enabled and forced');
@@ -88,8 +96,8 @@ select throws_ok($$insert into app_private.campus_wins_submissions (owner_accoun
 -- 21. Source-specific template pairing.
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status)
   values ('20000000-0000-4000-8000-0000000000b4', 'rank_podium', 'rejected')$$, '23514', null, 'a student post cannot use a system template');
-select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
-  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'system')$$, '23514', null, 'a system post cannot use a student template');
+select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'system', '42000000-0000-4000-8000-000000000001', 'podium', 'Week 1')$$, '23514', null, 'a system post cannot use a student template');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
   values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'staff')$$, '23514', null, 'staff posts have no template yet (student template)');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
@@ -113,14 +121,14 @@ select is((select array_agg(pg_temp.try_approved(m, n, l) order by m, n, l) from
   'student approval accepts exactly the combinations the old check accepted (all 8)');
 
 -- 26-27. System rows: no look; withdrawn only for non-student posts.
-select lives_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name)
-  values ('20000000-0000-4000-8000-0000000000b2', 'rank_podium', 'approved', 'system', now(), 'Fictional V20 2')$$, 'a system post is approved without a look');
-select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name, approved_avatar_key, approved_avatar_family)
-  values ('20000000-0000-4000-8000-0000000000b2', 'rank_champion', 'approved', 'system', now(), 'Fictional V20 2', 'amara', 'cartoon3d')$$, '23514', null, 'a system post cannot carry a look');
+select lives_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b2', 'rank_podium', 'approved', 'system', now(), 'Fictional V20 2', '42000000-0000-4000-8000-000000000002', 'podium', 'Week 2')$$, 'a system post is approved without a look');
+select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name, approved_avatar_key, approved_avatar_family, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b2', 'rank_champion', 'approved', 'system', now(), 'Fictional V20 2', 'amara', 'cartoon3d', '42000000-0000-4000-8000-000000000003', 'podium', 'Week 3')$$, '23514', null, 'a system post cannot carry a look');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status) values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'withdrawn')$$,
   '23514', null, 'a student post cannot be withdrawn');
-select lives_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
-  values ('20000000-0000-4000-8000-0000000000b4', 'rank_elite', 'withdrawn', 'system')$$, 'a system post can be withdrawn');
+select lives_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b4', 'rank_elite', 'withdrawn', 'system', '42000000-0000-4000-8000-000000000004', 'elite', 'Week 4')$$, 'a system post can be withdrawn');
 
 -- 28-31. Limits count student posts only (system row for b2 exists and is approved, created now).
 select pg_temp.as_user('10000000-0000-4000-8000-0000000000b2');
@@ -191,11 +199,11 @@ create function pg_temp.as_aal2(p_uid text) returns void language sql as $$
 $$;
 -- A pending system post, an approved system post (with its public row from above) and a pending student post.
 create temp table pending_system as
-  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
-  values ('20000000-0000-4000-8000-0000000000b1', 'rank_champion', 'pending', 'system') returning id) select * from ins;
+  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b1', 'rank_champion', 'pending', 'system', '42000000-0000-4000-8000-000000000005', 'champion', 'Week 5') returning id) select * from ins;
 create temp table reactable_system as
-  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name)
-  values ('20000000-0000-4000-8000-0000000000b1', 'rank_elite', 'approved', 'system', now(), 'Fictional V20 1') returning id) select * from ins;
+  with ins as (insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, moderated_at, public_author_name, source_achievement_id, achievement_tier, period_label)
+  values ('20000000-0000-4000-8000-0000000000b1', 'rank_elite', 'approved', 'system', now(), 'Fictional V20 1', '42000000-0000-4000-8000-000000000006', 'elite', 'Week 6') returning id) select * from ins;
 insert into public.campus_wins_public (post_id, template_key, public_author_name, published_at)
   select id, 'rank_elite', 'Fictional V20 1', now() from reactable_system;
 create temp table pending_student as
