@@ -7,7 +7,8 @@ import { call, staffSession, studentSession } from "./m3-helpers.mjs";
 // consent, so the post carries no character fields at all (neutral figure),
 // instead of the look snapshotted at approval. Consented looks are covered in
 // v18-character-v2-rewards.
-const PUBLIC_POST_KEYS = ["author", "counts", "created", "id", "type"];
+// V2 adds two non-sensitive fields: the source ("student" | "system") and an ISO time.
+const PUBLIC_POST_KEYS = ["author", "counts", "created", "createdAt", "id", "source", "type"];
 
 async function feed() {
   const response = await api("/api/public/campus-wins?category=all");

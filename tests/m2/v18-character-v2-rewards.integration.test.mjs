@@ -168,7 +168,7 @@ test("release B2: V2 characters, server-owned rewards and public sync", async (c
   const { id } = await json(await call(alpha, "/api/me/achievements", { method: "POST", body: { type: "workshop" } }));
   assert.equal((await call(admin, `/api/staff/campus-wins/${id}/moderation`, { method: "POST", body: { decision: "approved" } })).status, 200);
   let post = (await feed()).find((item) => item.id === id);
-  assert.deepEqual(Object.keys(post).sort(), ["author", "counts", "created", "id", "type"], "leaderboard consent alone: neutral figure");
+  assert.deepEqual(Object.keys(post).sort(), ["author", "counts", "created", "createdAt", "id", "source", "type"], "leaderboard consent alone: neutral figure");
   state = await me(alpha);
   state = await json(await saveV2(alpha, { ...base, expectedRevision: state.revision, v2: { ...first, hair: "braids" }, showOnCampusWins: true }));
   post = (await feed()).find((item) => item.id === id);

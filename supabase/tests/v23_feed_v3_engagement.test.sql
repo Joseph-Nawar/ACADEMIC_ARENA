@@ -75,7 +75,7 @@ select pg_temp.as_user('10000000-0000-4000-8000-0000000000e4'); set local role a
 select public.record_engagement('wins_view', 'all');
 reset role;
 select is((select pg_catalog.count(*)::int from app_private.engagement_visitors), 1, 'a student view is counted once per day');
-select ok(not exists (select 1 from app_private.engagement_visitors where actor_hash like '%e4%' or actor_hash = '20000000-0000-4000-8000-0000000000e4'), 'the stored hash carries no account id');
+select ok(not exists (select 1 from app_private.engagement_visitors where actor_hash !~ '^[0-9a-f]{32}$' or actor_hash = pg_catalog.md5('20000000-0000-4000-8000-0000000000e4')), 'the stored value is a salted 32-hex hash, not the account id or its plain hash');
 select ok(not exists (select 1 from unnest(array['anon', 'authenticated', 'service_role']) as r, unnest(array['engagement_days', 'engagement_visitors']) as t,
   unnest(array['select', 'insert']) as p where has_table_privilege(r, 'app_private.' || t, p)), 'engagement tables are closed to browser roles');
 
