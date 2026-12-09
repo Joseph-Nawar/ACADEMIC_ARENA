@@ -213,10 +213,10 @@ grant select on pending_system, pending_student, approved_system, approved_stude
 select pg_temp.as_aal2('10000000-0000-4000-8000-0000000000b4');
 set local role authenticated;
 select is((select count(*)::int from public.list_campus_win_moderation('pending') where template_key like 'rank\_%'), 0, 'the moderation queue never lists a system post');
-select is((select count(*)::int from public.list_campus_win_moderation('approved') where template_key like 'rank\_%'), 0, 'the approved list never lists a system post');
+select is((select count(*)::int from public.list_campus_win_moderation('approved') where template_key like 'rank\_%' and source_kind <> 'system'), 0, 'the approved list marks every celebration with its source (1A-3: moderators may hide them)');
 select ok(exists (select 1 from public.list_campus_win_moderation('pending') where id = (select id from pending_student)), 'student posts are still listed');
-select throws_ok($$select public.moderate_campus_win((select id from pending_system), 'approved')$$, 'AAW05', null, 'a pending system post cannot be approved through the legacy RPC');
-select throws_ok($$select public.moderate_campus_win((select id from approved_system), 'hidden')$$, 'AAW05', null, 'an approved system post cannot be hidden through the legacy RPC');
+select throws_ok($$select public.moderate_campus_win((select id from pending_system), 'approved')$$, 'AAW04', null, 'a moderator can never approve a system post');
+select throws_ok($$select public.moderate_campus_win((select id from approved_system), 'approved')$$, 'AAW04', null, 'a moderator cannot re-approve a system post');
 select is(public.moderate_campus_win((select id from pending_student), 'approved'), 'approved', 'a student post is still approved as before');
 reset role;
 select ok(exists (select 1 from app_private.campus_wins_submissions where id = (select id from approved_system) and status = 'approved')

@@ -209,14 +209,36 @@ create function app_private.recognition_tier_weight(p_tier text)
 returns integer language sql immutable set search_path = ''
 as $$ select case p_tier when 'elite' then 1 when 'podium' then 2 when 'champion' then 3 else 0 end $$;
 
--- Hooks replaced by the notification (1A-3) and publication (1A-4) slices.
-create function app_private.recognition_effect_lag(p_achievement_id uuid)
+-- Effect hooks. Each later slice replaces only its own pair (publication, notification).
+create function app_private.recognition_publish_lag(p_achievement_id uuid)
 returns boolean language sql stable security definer set search_path = '' as $$ select false $$;
+create function app_private.recognition_publish_apply(p_achievement_id uuid)
+returns void language sql security definer set search_path = '' as $$ select $$;
+create function app_private.recognition_notify_lag(p_achievement_id uuid)
+returns boolean language sql stable security definer set search_path = '' as $$ select false $$;
+create function app_private.recognition_notify_apply(p_achievement_id uuid)
+returns void language sql security definer set search_path = '' as $$ select $$;
+create function app_private.recognition_effect_lag(p_achievement_id uuid)
+returns boolean language sql stable security definer set search_path = ''
+as $$ select app_private.recognition_publish_lag(p_achievement_id) or app_private.recognition_notify_lag(p_achievement_id) $$;
 create function app_private.recognition_effect_hash(p_achievement_id uuid)
 returns text language sql stable security definer set search_path = ''
-as $$ select pg_catalog.md5(achievement.revision::text) from app_private.achievements as achievement where achievement.id = p_achievement_id $$;
+as $$ select pg_catalog.md5(achievement.revision::text || ':' || app_private.recognition_publish_lag(achievement.id)::text
+                            || ':' || app_private.recognition_notify_lag(achievement.id)::text)
+      from app_private.achievements as achievement where achievement.id = p_achievement_id $$;
+-- Publish first, then notify, so a notification never describes a post that does not exist yet.
 create function app_private.apply_recognition_effects(p_achievement_id uuid)
-returns void language sql security definer set search_path = '' as $$ select $$;
+returns void language plpgsql security definer set search_path = ''
+as $$
+begin
+  if app_private.recognition_publish_lag(p_achievement_id) then
+    perform app_private.recognition_publish_apply(p_achievement_id);
+  end if;
+  if app_private.recognition_notify_lag(p_achievement_id) then
+    perform app_private.recognition_notify_apply(p_achievement_id);
+  end if;
+end
+$$;
 
 create function app_private.recognition_backoff(p_attempts integer)
 returns interval language sql immutable set search_path = ''
@@ -539,6 +561,8 @@ $$;
 
 revoke all on function app_private.recognition_desired(uuid), app_private.recognition_tier_weight(text),
   app_private.recognition_effect_lag(uuid), app_private.recognition_effect_hash(uuid), app_private.apply_recognition_effects(uuid),
+  app_private.recognition_publish_lag(uuid), app_private.recognition_publish_apply(uuid),
+  app_private.recognition_notify_lag(uuid), app_private.recognition_notify_apply(uuid),
   app_private.recognition_backoff(integer), app_private.recognition_record_failure(uuid, uuid, text, text, text),
   app_private.sync_recognition(integer), app_private.operator_set_celebration_cutoff(timestamptz)
   from public, anon, authenticated, service_role;
