@@ -114,7 +114,8 @@ test("Campus Wins V2: automatic recognition, notifications and moderation", asyn
   // ---- engagement metrics stay off until approved: the call always succeeds and records nothing
   const event = await call(alpha, "/api/public/engagement", { method: "POST", body: { event: "wins_view" } });
   assert.equal(event.status, 204);
-  assert.equal(JSON.parse(sql("select count(*)::int as n from app_private.engagement_visitors")).rows?.[0]?.n ?? 0, 0);
+  // The statement fails (non-zero exit) if anything was recorded, whatever format the CLI prints.
+  sql("do $$ begin if exists (select 1 from app_private.engagement_visitors) then raise exception 'engagement recorded while off'; end if; end $$");
 
   for (const flag of ["celebration_popups", "auto_celebrations", "achievement_notifications", "notifications", "recognition_intake"]) feature(flag, "off");
   feature("cosmetic_rewards", "off");

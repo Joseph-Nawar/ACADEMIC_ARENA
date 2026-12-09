@@ -573,7 +573,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .notif-head h2{flex:1;margin:0;font-family:var(--display);font-style:italic;font-size:28px;line-height:1}
 .notif-head h2:focus{outline:none}
 .notif-small{padding:8px 10px;font-size:11px;min-height:38px}
-.notif-close{width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);font-size:26px;line-height:1;padding:0}
+.notif-close{flex:0 0 44px;min-width:44px;width:44px;height:44px;border:2px solid var(--ink);background:var(--paper);font-size:26px;line-height:1;padding:0}
 .notif-demo{margin:10px 16px 0;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border:1px dashed var(--ink);padding:4px 8px}
 .notif-status{margin:0;padding:8px 16px 0;min-height:1em;font-size:12px;font-weight:800;color:#33504a}
 .notif-list{list-style:none;margin:0;padding:0}
