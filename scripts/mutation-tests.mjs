@@ -30,9 +30,10 @@ const MUTATIONS = [
 ];
 
 function dbUrl() {
-  const out = execFileSync("npx", ["--no-install", "supabase", "status", "--env"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
-  const url = JSON.parse(out.slice(out.indexOf("{"))).DB_URL;
-  if (typeof url !== "string" || !url.startsWith("postgresql://127.0.0.1") && !url.includes("@127.0.0.1:")) throw new Error("local database is not running (npm run supabase:start)");
+  const out = execFileSync("npx", ["--no-install", "supabase", "status", "--env", "--output-format", "text"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  const found = out.split("\n").map((line) => line.match(/^DB_URL=(["']?)(.*)\1$/u)).find(Boolean);
+  const url = found?.[2];
+  if (typeof url !== "string" || !url.includes("@127.0.0.1:")) throw new Error("local database is not running (npm run supabase:start)");
   return url;
 }
 function definition(source, spec) {
