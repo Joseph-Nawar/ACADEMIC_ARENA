@@ -3,7 +3,7 @@
 // classmate, a results correction updates it quietly, moderators can hide but never approve it, and
 // the reward transaction itself never depends on the recognition sync. Fictional accounts only.
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { api, json } from "./bff-fixtures.mjs";
@@ -212,6 +212,91 @@ test("Campus Wins V2: concurrent consent, invitations, sync and reactions stay c
   const grouped = (await json(await call(one, "/api/me/notifications"))).items.filter((item) => item.kind === "reactions.received");
   assert.equal(grouped.length, 1);
   assert.equal(grouped[0].count, 2);
+
+  for (const flag of ["celebration_popups", "auto_celebrations", "achievement_notifications", "notifications", "recognition_intake"]) feature(flag, "off");
+  feature("cosmetic_rewards", "off");
+});
+
+// R6 under real concurrency: separate database sessions (one long-running psql transaction each), not sequential statements.
+// The period's created_at is the reward transaction's START (default now()); the cutoff compares against it. So a reward
+// transaction that began before the cutoff and commits after it is historical (nothing is announced), one that began after
+// the cutoff is celebrated exactly once however late it commits, and a cutoff moved while a sync runs can never leave a
+// celebration visible for an earlier period.
+test("Campus Wins V2: the historical cutoff holds for late commits and concurrent cutoff changes", async () => {
+  const url = process.env.AA_SUPABASE_DB_URL;
+  assert.match(url || "", /@127\.0\.0\.1:/u, "a local database");
+  const session = (statements) => new Promise((resolve, reject) => {
+    const child = spawn("psql", [url, "-v", "ON_ERROR_STOP=1", "-q", "-At"], { stdio: ["pipe", "pipe", "pipe"] });
+    let out = "", err = "";
+    child.stdout.on("data", (chunk) => { out += chunk; });
+    child.stderr.on("data", (chunk) => { err += chunk; });
+    child.on("close", (code) => (code === 0 ? resolve(out.trim()) : reject(new Error(err))));
+    child.stdin.end(statements);
+  });
+  const one = async (query) => (await session(query)).split("\n").pop();
+  const U = (n) => `7a000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+  const accounts = [1, 2, 3];
+  await session(`
+    ${accounts.map((n) => `
+    insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, raw_app_meta_data, raw_user_meta_data, created_at, updated_at, is_sso_user, is_anonymous)
+      values ('${U(100 + n)}', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'v24r6-${n}@example.test', '', now(), '{}', '{}', now(), now(), false, false);
+    insert into app_private.accounts (id, provider_user_id, status, force_password_change, public_display_name) values ('${U(200 + n)}', '${U(100 + n)}', 'active', false, 'R6 Fictional ${n}');
+    insert into app_private.account_role_grants (account_id, role_name) values ('${U(200 + n)}', 'student');
+    insert into app_private.student_recognition_settings (account_id, auto_celebrate, consented_at) values ('${U(200 + n)}', true, now() - interval '1 hour');`).join("")}`);
+  for (const flag of ["recognition_intake", "notifications", "achievement_notifications", "auto_celebrations", "celebration_popups"]) feature(flag, "on");
+  feature("cosmetic_rewards", "on");
+  const rewardSql = (n, sleepSeconds) => `
+    begin;
+    insert into app_private.reward_periods (id, period_key, source_kind, label) values ('${U(300 + n)}', '2026-27:r6-${n}', 'academic_rank', 'R6 week ${n}');
+    insert into public.published_leaderboard_snapshots (id, version_number, academic_year, release_label, board_format, published_at, first_published_at, is_current, board_count, row_count)
+      values ('${U(400 + n)}', ${97000 + n}, '2026-27', 'R6 ${n}', 'level_only', now(), now(), false, 1, 1);
+    insert into public.published_level_rows (snapshot_id, level, position, public_name) values ('${U(400 + n)}', 4, 1, 'R6 ${n}');
+    insert into app_private.published_level_row_links (snapshot_id, level, position, account_id) values ('${U(400 + n)}', 4, 1, '${U(200 + n)}');
+    insert into app_private.reward_period_snapshots (snapshot_id, period_id) values ('${U(400 + n)}', '${U(300 + n)}');
+    insert into app_private.cosmetic_entitlements (account_id, collection_key, period_id, evidence_level, evidence_position, evidence_version, granted_at)
+      values ('${U(200 + n)}', 'champion', '${U(300 + n)}', 4, 1, ${97000 + n}, now());
+    insert into app_private.reward_events (period_id, event_kind, reason_code) values ('${U(300 + n)}', 'processed', 'v${97000 + n}-grant-g1-r1');
+    select pg_sleep(${sleepSeconds});
+    commit;`;
+  const publicCelebrations = (n) => one(`select count(*) from app_private.visible_campus_wins v where v.period_id = '${U(300 + n)}'`);
+  const notices = (n) => one(`select count(*) from app_private.notifications where recipient_account_id = '${U(200 + n)}'`);
+  const sync = () => one("select app_private.sync_recognition(200)::text");
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // A: the reward transaction STARTS before the cutoff and COMMITS after it.
+  await one("select app_private.operator_set_celebration_cutoff(now() - interval '20 minutes')"); // first a real, earlier cutoff
+  const late = session(rewardSql(1, 6));
+  await sleep(1500);                                              // A is open and uncommitted
+  await one("select app_private.operator_set_celebration_cutoff(now())");   // the cutoff moves forward and commits while A is open
+  assert.match(await sync(), /"recorded": 0/u, "a sync cannot see the uncommitted reward");
+  await late;                                                     // A commits after the cutoff
+  await sync();
+  assert.equal(await one(`select count(*) from app_private.achievements where period_id = '${U(301)}' and state = 'active'`), "1", "the late-committed reward is a real, active achievement");
+  assert.equal(await publicCelebrations(1), "0", "a reward transaction that began before the cutoff stays historical although it committed after it");
+  assert.equal(await notices(1), "0", "and announces nothing");
+
+  // B: starts after the cutoff, commits late relative to two syncs.
+  const lateB = session(rewardSql(2, 5));
+  await sleep(1500);
+  await Promise.all([sync(), sync()]);                            // two syncs while B is open: nothing to do, no error
+  await lateB;
+  await Promise.all([sync(), sync(), sync()]);                    // three concurrent syncs after the late commit
+  assert.equal(await publicCelebrations(2), "1", "a reward that began after the cutoff is celebrated exactly once, however late it commits");
+  assert.equal(await one(`select count(*) from public.campus_wins_public p join app_private.campus_wins_submissions s on s.id = p.post_id join app_private.achievements a on a.id = s.source_achievement_id where a.period_id = '${U(302)}'`), "1", "one public post");
+  assert.equal(await notices(2), "1", "one notification");
+
+  // C: the cutoff moves forward while a sync is busy with a newly committed reward; the end state never shows an earlier period.
+  await session(rewardSql(3, 0));                                 // committed after the current cutoff
+  const mover = session("begin; select app_private.operator_set_celebration_cutoff(now() + interval '1 second'); select pg_sleep(3); commit;");
+  await sleep(800);
+  const racing = sync();                                          // runs while the cutoff change is uncommitted
+  await Promise.all([mover, racing]);
+  await sleep(1500);                                              // the new cutoff has passed: period 3 (and 2) are now before it
+  await sync();
+  assert.equal(await publicCelebrations(3), "0", "a celebration for a period created before the moved cutoff is not visible");
+  assert.equal(await publicCelebrations(2), "0", "…and neither is an earlier celebration, after the cutoff moved past it (withdrawn, never republished)");
+  await sync();
+  assert.equal(await publicCelebrations(3), "0", "a repeated sync does not republish");
 
   for (const flag of ["celebration_popups", "auto_celebrations", "achievement_notifications", "notifications", "recognition_intake"]) feature(flag, "off");
   feature("cosmetic_rewards", "off");
