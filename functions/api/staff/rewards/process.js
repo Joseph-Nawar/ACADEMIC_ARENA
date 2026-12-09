@@ -26,7 +26,8 @@ export async function onRequestPost({ request, env }) {
   let recognition = "deferred";
   try {
     const sync = await userAuthClient(env, auth.session.providerAccessToken).rpc("run_recognition_sync");
-    if (!sync.error && sync.data && sync.data.busy !== true) recognition = "synced";
+    if (!sync.error && sync.data && sync.data.enabled === false) recognition = "off";
+    else if (!sync.error && sync.data && sync.data.busy !== true && sync.data.failed === 0 && sync.data.stalled === 0) recognition = "synced";
   } catch { /* deferred */ }
   const n = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : 0);
   return jsonResponse({

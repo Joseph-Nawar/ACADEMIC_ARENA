@@ -6,9 +6,10 @@ import { requireStudent, requireStaff, rpcFailure } from "./route-auth.js";
 import { CHARACTER_BADGES, CHARACTER_FAMILIES, CHARACTER_IDS, CHARACTER_TONES } from "./validation.js";
 
 export const TIERS = new Set(["champion", "podium", "elite"]);
-const PERIOD_PATTERN = /^[A-Za-z0-9 .,:()\/&-]{1,40}$/u;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 
-export function validPeriodLabel(value) { return typeof value === "string" && PERIOD_PATTERN.test(value); }
+// Earning periods are identified by their stable id, never by the display label (two periods may share a label).
+export function validPeriodId(value) { return typeof value === "string" && UUID.test(value); }
 
 // Opaque keyset cursor: base64url of {t: ISO, i: uuid}. Anything malformed is rejected, never trusted.
 export function encodeCursor(time, id) {
@@ -23,6 +24,30 @@ export function decodeCursor(value) {
     const time = new Date(parsed.t);
     if (Number.isNaN(time.getTime()) || !/^[0-9a-f-]{36}$/u.test(String(parsed.i))) return null;
     return { time: time.toISOString(), id: parsed.i };
+  } catch { return null; }
+}
+
+// Two-lane feed cursor: the last student item and the last celebration unit already delivered.
+export function encodeFeedCursor(student, celebration) {
+  const lane = (item) => (item ? { t: new Date(item.time).toISOString(), i: item.id } : null);
+  const raw = JSON.stringify({ s: lane(student), c: lane(celebration) });
+  return btoa(raw).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/u, "");
+}
+export function decodeFeedCursor(value) {
+  const empty = { student: { time: null, id: null }, celebration: { time: null, id: null } };
+  if (value === null || value === undefined || value === "") return empty;
+  if (typeof value !== "string" || value.length > 400 || !/^[A-Za-z0-9_-]+$/u.test(value)) return null;
+  try {
+    const parsed = JSON.parse(atob(value.replaceAll("-", "+").replaceAll("_", "/")));
+    const lane = (entry) => {
+      if (entry === null) return { time: null, id: null };
+      const time = new Date(entry?.t);
+      if (Number.isNaN(time.getTime()) || !UUID.test(String(entry.i))) return undefined;
+      return { time: time.toISOString(), id: entry.i };
+    };
+    const student = lane(parsed.s);
+    const celebration = lane(parsed.c);
+    return student && celebration ? { student, celebration } : null;
   } catch { return null; }
 }
 
@@ -42,11 +67,12 @@ export function mapPost(row) {
   return {
     id: row.post_id,
     author: row.public_author_name,
-    ...(system ? {} : postCharacter(row)),
+    ...postCharacter(row),
     type: row.template_key,
     source: system ? "system" : "student",
     ...(system && TIERS.has(row.tier) ? { tier: row.tier } : {}),
     ...(system && row.period_label ? { period: String(row.period_label).slice(0, 40) } : {}),
+    ...(system && row.period_id ? { periodId: row.period_id } : {}),
     created: displayDate(row.published_at),
     createdAt: new Date(row.published_at).toISOString(),
     counts: [row.heart_count, row.clap_count, row.fire_count],
@@ -56,25 +82,10 @@ export function mapPost(row) {
 export function mapItem(row) {
   if (row.kind === "digest") {
     const faces = Array.isArray(row.digest_faces) ? row.digest_faces.slice(0, 3).map(postCharacter) : [];
-    return { kind: "digest", period: String(row.period_label).slice(0, 40), count: row.digest_count, champions: row.digest_champions,
+    return { kind: "digest", period: String(row.period_label).slice(0, 40), periodId: row.period_id, count: row.digest_count, champions: row.digest_champions,
       faces, createdAt: new Date(row.published_at).toISOString() };
   }
   return { kind: "post", post: mapPost(row) };
-}
-
-// Deterministic balance inside one page: never more than `max` celebrations in a row while other items remain.
-export function interleave(items, max = 1) {
-  const isSystem = (item) => item.kind === "digest" || item.post?.source === "system";
-  const out = [];
-  const held = [];
-  let run = 0;
-  for (const item of items) {
-    if (isSystem(item) && run >= max) { held.push(item); continue; }
-    out.push(item);
-    run = isSystem(item) ? run + 1 : 0;
-    if (!isSystem(item) && held.length) { out.push(held.shift()); run = 1; }
-  }
-  return [...out, ...held];
 }
 
 // A student-session RPC with a typed mapper. Used by all the small /api/me routes.
