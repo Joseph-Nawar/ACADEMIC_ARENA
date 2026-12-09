@@ -527,7 +527,8 @@ async function notificationSheetMobile(browser, baseUrl, root) {
     for (const [name, height] of targets.filter(([n]) => n.split(" ").includes(className))) assert.ok(height >= 44, `${name} is at least 44px tall (${height})`);
   }
   assert.equal(await page.evaluate(NO_OVERFLOW), true);
-  assert.equal(await page.evaluate(() => [...document.querySelectorAll("#notif-panel *")].every((node) => node.getBoundingClientRect().right <= innerWidth + 1)), true, "nothing clipped on the right");
+  const clipped = await page.evaluate(() => [...document.querySelectorAll("#notif-panel *")].filter((node) => node.getBoundingClientRect().right > innerWidth + 1).map((node) => `${node.tagName.toLowerCase()}.${node.className} right=${Math.round(node.getBoundingClientRect().right)} of ${innerWidth}`).slice(0, 6));
+  assert.deepEqual(clipped, [], "nothing clipped on the right");
   await shot(page, root, "notifications-mobile-375");
   await page.keyboard.press("Escape");
   assert.equal(await page.evaluate(() => document.activeElement.id), "notif-entry");
