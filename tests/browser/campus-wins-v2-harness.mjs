@@ -8,7 +8,7 @@ export const ID = {
   student: "5a000000-0000-4000-8000-000000000001",
   student2: "5a000000-0000-4000-8000-000000000002",
   gone: "9f000000-0000-4000-8000-0000000000aa",
-  note: (n) => `d0000000-0000-4000-8000-00000000000${n}`,
+  note: (n) => `d0000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
 };
 
 export const ALL_ON = { notifications: true, achievementNotifications: true, autoCelebrations: true, celebrationPopups: true, homeWinsPreview: true, engagementMetrics: true };
@@ -84,7 +84,11 @@ export async function install(page, s) {
     if (path === "/api/auth/session") return s.session ? json(route, s.session) : json(route, { error: "unauthorized" }, 401);
     if (path === "/api/auth/logout") { s.session = null; return json(route, { signedOut: true }); }
     if (path === "/api/public/leaderboards") return json(route, { rows: [] });
-    if (path === "/api/public/campus-wins" && method === "GET") return json(route, s.feed(url.searchParams));
+    if (path === "/api/public/campus-wins" && method === "GET") {
+      let feed;
+      try { feed = s.feed(url.searchParams); } catch { return json(route, { error: "unavailable" }, 503); }
+      return feed && feed.error ? json(route, feed, 503) : json(route, feed);
+    }
     if (path === "/api/public/campus-wins/latest") return json(route, { latestAt: s.latestAt });
     if (path === "/api/public/campus-wins/home") return json(route, s.home ? s.home() : { items: [item(post("champion")), digest(), item(post("student"))] });
     if (path === "/api/public/engagement") return route.fulfill({ status: 204 });
@@ -96,6 +100,7 @@ export async function install(page, s) {
     }
     match = path.match(/^\/api\/public\/campus-wins\/([0-9a-f-]{36})$/);
     if (match) {
+      if (s.postDown) return json(route, { error: "unavailable" }, 503);
       const found = s.posts[match[1]];
       return found ? json(route, { post: found }) : json(route, { error: "not_found" }, 404);
     }

@@ -682,3 +682,5 @@ university approval plus hosted fictional-staging verification.
   rollback), approved leaderboard API, Campus Wins templates/moderation/reactions.
 - M4: Cloudflare + Supabase hosting, backups/restore, responsive/security QA,
   launch. Fictional-data staging only until approvals.
+
+- Campus Wins V2 student frontend (feature/campus-wins-v2-activation): celebration cards, feed filters, Around Campus strip, notification centre, Mine view and demo data are built behind the `campusWins` flags; with all flags off the page is unchanged. Specs: `tests/browser/campus-wins-v2*.mjs`.
