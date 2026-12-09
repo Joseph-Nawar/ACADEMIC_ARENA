@@ -36,6 +36,8 @@ const RPC_ERRORS = Object.freeze({
   AAW04: [409, "invalid_transition"],
   AAW05: [404, "not_found"],
   AAW06: [409, "own_post"],
+  AAW07: [429, "too_many_reactions"],
+  AAN01: [409, "celebrations_off"],
   AAC01: [403, "item_not_owned"],
   AAC03: [409, "studio_not_enabled"],
   AAC09: [409, "character_changed"],

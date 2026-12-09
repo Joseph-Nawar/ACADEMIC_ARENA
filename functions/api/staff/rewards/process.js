@@ -22,9 +22,16 @@ export async function onRequestPost({ request, env }) {
     p_expected_changes: body.expectedChanges,
   });
   if (error) return rpcFailure(error);
+  // Post-commit, best effort: the reward is already committed; a failure here only defers recognition to the scheduled sync.
+  let recognition = "deferred";
+  try {
+    const sync = await userAuthClient(env, auth.session.providerAccessToken).rpc("run_recognition_sync");
+    if (!sync.error && sync.data && sync.data.busy !== true) recognition = "synced";
+  } catch { /* deferred */ }
   const n = (value) => (Number.isSafeInteger(value) && value >= 0 ? value : 0);
   return jsonResponse({
     result: { period: data?.period, version: n(data?.version), mode: data?.mode,
       granted: n(data?.granted), regranted: n(data?.regranted), revoked: n(data?.revoked), equippedFallbacks: n(data?.equippedFallbacks) },
+    recognition,
   });
 }

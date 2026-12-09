@@ -18,7 +18,7 @@ returns table (
   kind text, post_id uuid, template_key text, tier text, period_label text, public_author_name text, published_at timestamptz,
   heart_count integer, clap_count integer, fire_count integer,
   avatar_key text, avatar_family text, avatar_tone text, avatar_badge text, character_v2 jsonb,
-  source_kind text, digest_count integer, digest_champions integer, digest_faces jsonb)
+  source_kind text, digest_count integer, digest_champions integer, digest_faces jsonb, sort_key uuid)
 language plpgsql
 stable
 security definer
@@ -76,7 +76,8 @@ begin
              from app_private.visible_campus_wins as m
              left join lateral app_private.public_character(m.owner_account_id, 'campus_wins') as face on true
              where m.source_kind = 'system' and m.period_label = paged.period_label
-             order by app_private.recognition_tier_weight(m.tier) desc, m.published_at desc limit 3) as f) end
+             order by app_private.recognition_tier_weight(m.tier) desc, m.published_at desc limit 3) as f) end,
+         paged.key_id
   from paged
   left join lateral app_private.public_character(paged.owner_account_id, 'campus_wins') as chosen on paged.kind = 'post' and paged.source_kind = 'student'
   order by paged.published_at desc, paged.key_id desc;
