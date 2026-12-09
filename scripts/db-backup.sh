@@ -67,6 +67,11 @@ if [[ "$command" == export ]]; then
   fi
   supabase db dump "${flag[@]}" --data-only -s auth,app_private,public "${excludes[@]}" -f "$workdir/data.sql" >/dev/null 2>&1 \
     || { echo "Export failed (details suppressed to avoid printing data)." >&2; exit 1; }
+  # Recognition configuration (cutoff, first-enabled time, timezone) is not in the data dump; carry it as one restore statement.
+  config_sql=$(supabase db query "${flag[@]}" "select app_private.recognition_config_restore_statement() as statement" 2>/dev/null \
+    | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d.slice(d.indexOf("{")));const r=(j.rows||j.result||[])[0];if(!r||!/^select app_private\.restore_recognition_config\(/.test(r.statement))process.exit(1);console.log(r.statement)})') \
+    || { echo "Export failed: could not read the recognition configuration." >&2; exit 1; }
+  printf '\n%s\n' "$config_sql" >> "$workdir/data.sql"
   crypt encrypt "$workdir/data.sql" "$file"
   (cd "$file_dir" && shasum -a 256 "$(basename "$file")" > "$(basename "$file").sha256")
   echo "Encrypted export written: $file (+ .sha256 for transfer integrity). Copy both offsite."

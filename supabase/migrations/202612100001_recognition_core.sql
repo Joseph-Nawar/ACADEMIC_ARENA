@@ -536,6 +536,50 @@ end
 $$;
 revoke all on function app_private.operator_set_institution_timezone(text) from public, anon, authenticated, service_role;
 
+-- Backup/restore support. Exports do not carry recognition_config (a migration seeds it), so a restore would otherwise leave the
+-- cutoff, the first-enabled time and the timezone at their defaults; re-enabling celebrations afterwards would then treat every
+-- restored period as historical and withdraw celebrations that were already public. The export appends this statement, which puts the
+-- three values back. Owner-only (never granted), refused unless every feature flag is off and the target is still at its defaults.
+create function app_private.recognition_config_restore_statement()
+returns text
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select pg_catalog.format('select app_private.restore_recognition_config(%L::timestamptz, %L::timestamptz, %L);',
+    config.celebration_cutoff, config.celebrations_enabled_since, config.institution_timezone)
+  from app_private.recognition_config as config where config.singleton
+$$;
+revoke all on function app_private.recognition_config_restore_statement() from public, anon, authenticated, service_role;
+
+create function app_private.restore_recognition_config(p_cutoff timestamptz, p_since timestamptz, p_zone text)
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if exists (select 1 from app_private.feature_flags as flag where flag.enabled) then
+    raise exception using errcode = '55000', message = 'restore the recognition configuration only while every feature flag is off';
+  end if;
+  if exists (select 1 from app_private.recognition_config as config where config.singleton and (config.celebration_cutoff is not null or config.celebrations_enabled_since is not null)) then
+    raise exception using errcode = '55000', message = 'the recognition configuration of this database is already in use';
+  end if;
+  if p_zone is null or not exists (select 1 from pg_catalog.pg_timezone_names as zone where zone.name = p_zone) then
+    raise exception using errcode = '22023', message = 'unknown timezone';
+  end if;
+  if p_cutoff > pg_catalog.now() or p_since > pg_catalog.now() then
+    raise exception using errcode = '22023', message = 'a restored time cannot be in the future';
+  end if;
+  update app_private.recognition_config
+  set celebration_cutoff = p_cutoff, celebrations_enabled_since = p_since, institution_timezone = p_zone, updated_at = pg_catalog.clock_timestamp()
+  where singleton;
+  insert into app_private.audit_events (actor_account_id, action_key, reason_code) values (null, 'recognition.config_restored', 'operator');
+end
+$$;
+revoke all on function app_private.restore_recognition_config(timestamptz, timestamptz, text) from public, anon, authenticated, service_role;
+
 create function public.run_recognition_sync()
 returns jsonb
 language plpgsql
