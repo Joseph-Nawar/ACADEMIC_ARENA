@@ -757,7 +757,7 @@ async function mineView(browser, baseUrl, root) {
   assert.equal(await page.evaluate(() => localStorage.getItem("arena-celebration-motion")), "off");
   // A failed save puts the switch back and says so, gently.
   await page.route("**/api/me/recognition", (route) => (route.request().method() === "PUT" ? route.fulfill({ status: 500, contentType: "application/json", body: '{"error":"unavailable"}' }) : route.fallback()));
-  await page.locator("#mine-auto").uncheck();
+  await page.locator("#mine-auto").click(); // click, not uncheck(): the switch is meant to bounce back, which uncheck() reports as an error
   await page.waitForFunction(() => /couldn't be saved/.test(document.querySelector(".mine-status").textContent));
   assert.equal(await page.locator("#mine-auto").isChecked(), true);
   // View a public celebration; the toggle returns to the feed.

@@ -291,7 +291,8 @@ export async function runProductionBrowserTests(browser, baseUrl, root) {
     assert.equal(thumbnails.length, 7);
     assert.ok(thumbnails.every((src) => src === "assets/characters/omar-3d-face.jpg"), "approved defaults render as 3D faces");
     assert.equal(await namesPage.locator("#art-1").getAttribute("src"), "assets/characters/omar-3d.png", "the podium always uses the 3D family");
-    // Same check, naming any broken image in the failure message.
+    // Same check, naming any broken image in the failure message. Let in-flight images settle first (WebKit on a loaded runner reports them as incomplete).
+    await namesPage.waitForFunction(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0).every((image) => image.complete), null, { timeout: 15000 }).catch(() => {});
     assert.deepEqual(await namesPage.evaluate(() => [...document.images].filter((image) => image.getBoundingClientRect().width > 0)
       .filter((image) => !(image.complete && image.naturalWidth > 0)).map((image) => image.getAttribute("src"))), [], "no broken artwork");
     await namesPage.close();
