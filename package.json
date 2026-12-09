@@ -19,7 +19,8 @@
     "test:browser:webkit": "npm run build:demo && AA_BROWSER=webkit node scripts/run-browser-smoke.mjs",
     "check:security": "npm run build:production && python3 scripts/check_secrets.py --root . && python3 scripts/check_secrets.py --root dist --public",
     "test:security": "python3 -m unittest discover -s tests -p test_check_secrets.py",
-    "test:visual": "node scripts/run-visual-checks.mjs"
+    "test:visual": "node scripts/run-visual-checks.mjs",
+    "test:mutation": "node scripts/mutation-tests.mjs"
   },
   "devDependencies": {
     "otpauth": "9.4.1",

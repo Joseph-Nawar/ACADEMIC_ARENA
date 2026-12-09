@@ -131,7 +131,7 @@ create index reward_events_processed_period_idx
 -- Authority: the committed entitlement. Evidence: the link position in the publication of the
 -- period's latest processed event. Recognition never exceeds either.
 -- ---------------------------------------------------------------------------
-create function app_private.recognition_desired(p_account_id uuid default null)
+create function app_private.recognition_desired(p_account_id uuid default null, p_period_id uuid default null)
 returns table (
   account_id uuid, period_id uuid, kind text, entitled_tier text, reference_version bigint, reference_tier text,
   effective_tier text, state text, reconcile_suggested boolean, earned_at timestamptz
@@ -152,10 +152,12 @@ as $$
     from app_private.cosmetic_entitlements as entitlement
     where entitlement.collection_key in ('elite', 'podium', 'champion')
       and (p_account_id is null or entitlement.account_id = p_account_id)
+      and (p_period_id is null or entitlement.period_id = p_period_id)
     union
     select achievement.account_id, achievement.period_id
     from app_private.achievements as achievement
-    where p_account_id is null or achievement.account_id = p_account_id
+    where (p_account_id is null or achievement.account_id = p_account_id)
+      and (p_period_id is null or achievement.period_id = p_period_id)
   ),
   entitled as (
     select entitlement.account_id, entitlement.period_id,
@@ -163,6 +165,7 @@ as $$
     from app_private.cosmetic_entitlements as entitlement
     join tiers as tier on tier.tier = entitlement.collection_key
     where entitlement.revoked_at is null and (p_account_id is null or entitlement.account_id = p_account_id)
+      and (p_period_id is null or entitlement.period_id = p_period_id)
     group by entitlement.account_id, entitlement.period_id
   ),
   latest as (
@@ -220,9 +223,38 @@ stable
 security definer
 set search_path = ''
 as $$
-  select desired.effective_tier
-  from app_private.recognition_desired(p_account_id) as desired
-  where desired.period_id = p_period_id and desired.state = 'active'
+  -- Point lookups only (entitlement key, the period's latest processed event, one snapshot, one link). The
+  -- generic recognition_desired() statement computes the same answer for whole sets; a pgTAP test pins them together.
+  with tiers as (
+    select rule.collection_key as tier, rule.max_position,
+           (pg_catalog.row_number() over (order by rule.max_position desc))::integer as weight
+    from app_private.rank_reward_rules as rule
+    where rule.collection_key in ('elite', 'podium', 'champion')
+  ),
+  entitled as (
+    select pg_catalog.max(tier.weight) as weight
+    from app_private.cosmetic_entitlements as entitlement
+    join tiers as tier on tier.tier = entitlement.collection_key
+    where entitlement.account_id = p_account_id and entitlement.period_id = p_period_id and entitlement.revoked_at is null
+  ),
+  latest as (
+    select (pg_catalog.substring(event.reason_code, '^v([0-9]{1,12})-'))::bigint as version
+    from app_private.reward_events as event
+    where event.period_id = p_period_id and event.event_kind = 'processed'
+    order by event.id desc limit 1
+  ),
+  reference as (
+    select (select tier.weight from tiers as tier where tier.max_position >= link.position order by tier.max_position limit 1) as weight
+    from latest
+    join app_private.reward_period_snapshots as binding on binding.period_id = p_period_id and latest.version is not null
+    join public.published_leaderboard_snapshots as snapshot on snapshot.id = binding.snapshot_id and snapshot.version_number = latest.version
+    join app_private.published_level_row_links as link on link.snapshot_id = snapshot.id and link.account_id = p_account_id
+    order by link.position limit 1
+  )
+  select tier.tier
+  from tiers as tier, entitled, reference
+  where entitled.weight is not null and reference.weight is not null
+    and tier.weight = least(entitled.weight, reference.weight)
 $$;
 
 -- Serializes the consent, invitation, restore, sync and publication paths of one student (taken first, always).
@@ -612,7 +644,7 @@ begin
 end
 $$;
 
-revoke all on function app_private.recognition_desired(uuid), app_private.recognition_tier_weight(text), app_private.authoritative_tier(uuid, uuid), app_private.lock_recognition_account(uuid),
+revoke all on function app_private.recognition_desired(uuid, uuid), app_private.recognition_tier_weight(text), app_private.authoritative_tier(uuid, uuid), app_private.lock_recognition_account(uuid),
   app_private.recognition_effect_lag(uuid), app_private.recognition_effect_hash(uuid), app_private.apply_recognition_effects(uuid),
   app_private.recognition_publish_lag(uuid), app_private.recognition_publish_apply(uuid),
   app_private.recognition_notify_lag(uuid), app_private.recognition_notify_apply(uuid),

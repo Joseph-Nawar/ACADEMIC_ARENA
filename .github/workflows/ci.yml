@@ -84,3 +84,55 @@ jobs:
 
       - name: Run retained FastAPI baseline tests
         run: python tests/smoke_api.py
+
+  mutation:
+    name: Consent and visibility mutation tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install pinned dependencies
+        run: npm ci
+
+      - name: Start the local database and apply all migrations
+        run: |
+          npm run supabase:start
+          npm run supabase:reset
+        env:
+          AA_SUPABASE_RUNTIME: native
+
+      - name: Every mutation of a consent, visibility or authorization rule must fail a test
+        run: npm run test:mutation
+        env:
+          AA_SUPABASE_RUNTIME: native
+
+  webkit:
+    name: Safari engine (WebKit) desktop and mobile smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install pinned dependencies
+        run: npm ci
+
+      - name: Install WebKit and its system libraries
+        run: npx playwright install --with-deps webkit
+
+      - name: Run the browser suite on WebKit (headless)
+        run: AA_BROWSER=webkit npm run test:browser

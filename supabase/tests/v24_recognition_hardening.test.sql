@@ -2,7 +2,7 @@
 -- notification and one-time-celebration semantics. Fictional records only.
 begin;
 set local search_path = public, extensions;
-select plan(63);
+select plan(66);
 
 create function pg_temp.as_user(p_n int) returns void language sql as $$
   select set_config('request.jwt.claim.sub', ('10000000-0000-4000-8000-0000000000' || lpad(to_hex(p_n), 2, '0')), true);
@@ -107,6 +107,12 @@ select is(pg_temp.vis(2), 2, 'B7: a later achievement after re-consent is celebr
 -- Another LIVE period does not invalidate the earlier historical one.
 select is((select count(*)::int from app_private.visible_campus_wins where owner_account_id = pg_temp.aid(2) and period_label = 'Week 21'), 1, 'B8: the older period stays valid while a newer period is live');
 
+-- The read contract enforces the consent epoch by itself, even if a recorded post still says 'approved'.
+update app_private.student_recognition_settings set consented_at = clock_timestamp() where account_id = pg_temp.aid(2);
+select is(pg_temp.vis(2), 0, 'B9: a post recorded as approved is hidden when its achievement predates the current consent period');
+update app_private.student_recognition_settings set consented_at = now() - interval '1 hour' where account_id = pg_temp.aid(2);
+select is(pg_temp.vis(2), 2, 'B10: and visible again once the epoch is restored (nothing was lost by the check)');
+
 -- ============ READ-TIME AUTHORITY (R4): between a committed change and the next sync ============
 -- s3 (podium): the entitlement is revoked; no sync yet.
 update app_private.cosmetic_entitlements set revoked_at = now(), revoke_reason = 'granted_in_error' where account_id = pg_temp.aid(3);
@@ -141,6 +147,13 @@ update app_private.accounts set status = 'active' where id = pg_temp.aid(5);
 select app_private.sync_recognition(200);
 select is((select status from app_private.campus_wins_submissions where owner_account_id = pg_temp.aid(3) and source_kind = 'system'), 'withdrawn', 'R4-11: the sync later withdraws the revoked post');
 select is((select achievement_tier from app_private.campus_wins_submissions where owner_account_id = pg_temp.aid(4) and source_kind = 'system'), 'podium', 'R4-12: and updates the downgraded post in place');
+
+-- The point-lookup authority and the whole-set desired state never disagree, for any (student, period).
+select is((select count(*)::int from (
+  select d.account_id, d.period_id, d.state, d.effective_tier from app_private.recognition_desired(null) as d
+  where d.effective_tier is distinct from app_private.authoritative_tier(d.account_id, d.period_id)
+    and not (d.state <> 'active' and app_private.authoritative_tier(d.account_id, d.period_id) is null)) as mismatch), 0,
+  'R4-13: authoritative_tier agrees with the full desired-state computation for every pair');
 
 -- ============ Reactions, notices, invitations, flags ============
 create temp table win as select post_id from app_private.visible_campus_wins where owner_account_id = pg_temp.aid(4) and source_kind = 'system';

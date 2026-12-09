@@ -56,7 +56,7 @@ update app_private.student_feature_controls set student_sign_in = true, cosmetic
 -- 1-2. Everything private; the staff surfaces are authenticated-only and the sync is owner-only.
 select ok(not exists (select 1 from unnest(array['anon', 'authenticated', 'service_role']) as r, unnest(array['recognition_config', 'achievements', 'achievement_history', 'recognition_work', 'recognition_status']) as t,
     unnest(array['select', 'insert', 'update', 'delete']) as p where has_table_privilege(r, 'app_private.' || t, p)), 'recognition tables are closed to every browser and service role');
-select ok(not exists (select 1 from unnest(array['anon', 'authenticated', 'service_role']) as r, unnest(array['app_private.sync_recognition(integer)', 'app_private.recognition_desired(uuid)',
+select ok(not exists (select 1 from unnest(array['anon', 'authenticated', 'service_role']) as r, unnest(array['app_private.sync_recognition(integer)', 'app_private.recognition_desired(uuid,uuid)',
     'app_private.operator_set_celebration_cutoff(timestamptz)', 'app_private.recognition_record_failure(uuid,uuid,text,text,text)']) as f where has_function_privilege(r, f, 'execute'))
   and has_function_privilege('authenticated', 'public.run_recognition_sync()', 'execute') and not has_function_privilege('anon', 'public.run_recognition_sync()', 'execute')
   and not has_function_privilege('service_role', 'public.recognition_health()', 'execute'), 'the sync and its helpers are owner-only; staff RPCs are authenticated-only');

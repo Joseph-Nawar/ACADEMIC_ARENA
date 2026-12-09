@@ -17,94 +17,148 @@ $$;
 -- runs out lets the other continue. A "celebration unit" is one celebration, or ONE digest per earning period
 -- (stable period id, never the display label) when that period has more celebrations than the threshold.
 -- No reaction counts are used for ordering.
+--
+-- Cost model: candidates come from cheap recorded state in index order and each candidate is validated against the
+-- authoritative read contract (app_private.visible_campus_wins) one at a time, stopping as soon as the page is full.
+-- Nothing scans or validates the whole history, so cost is bounded by the page size, not by the number of celebrations.
 -- ---------------------------------------------------------------------------
+create type app_private.feed_unit as (
+  kind text, lane text, post_id uuid, template_key text, tier text, period_label text, period_id uuid, public_author_name text,
+  published_at timestamptz, heart_count integer, clap_count integer, fire_count integer,
+  avatar_key text, avatar_family text, avatar_tone text, avatar_badge text, character_v2 jsonb,
+  source_kind text, digest_count integer, digest_champions integer, digest_faces jsonb, sort_key uuid);
+
+-- A visible post as a feed unit, wearing the owner's CONSENTED character (neutral when none).
+create function app_private.feed_post_unit(p_lane text, p_post_id uuid)
+returns app_private.feed_unit
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select row('post', p_lane, v.post_id, v.template_key, v.tier, v.period_label, v.period_id, v.public_author_name, v.published_at,
+             v.heart_count, v.clap_count, v.fire_count, chosen.avatar_key, chosen.avatar_family, chosen.avatar_tone, chosen.avatar_badge,
+             chosen.character_v2, v.source_kind, null::integer, null::integer, null::jsonb, v.post_id)::app_private.feed_unit
+  from app_private.visible_campus_wins as v
+  left join lateral app_private.public_character(v.owner_account_id, 'campus_wins') as chosen on true
+  where v.post_id = p_post_id
+$$;
+
+-- Newest-first candidate celebrations from recorded state only (no authority check yet).
+create function app_private.recorded_system_wins(p_period_id uuid default null)
+returns table (post_id uuid, published_at timestamptz, period_id uuid)
+language sql
+stable
+security definer
+set search_path = ''
+as $$
+  select post.post_id, post.published_at, achievement.period_id
+  from public.campus_wins_public as post
+  join app_private.campus_wins_submissions as submission
+    on submission.id = post.post_id and submission.status = 'approved' and submission.source_kind = 'system'
+  join app_private.achievements as achievement on achievement.id = submission.source_achievement_id
+  where p_period_id is null or achievement.period_id = p_period_id
+$$;
+
 create function public.public_campus_wins_v3(
   p_templates text[], p_source text, p_period_id uuid,
   p_student_before timestamptz default null, p_student_before_id uuid default null,
   p_celebration_before timestamptz default null, p_celebration_before_id uuid default null,
   p_limit integer default 24)
-returns table (
-  kind text, lane text, post_id uuid, template_key text, tier text, period_label text, period_id uuid, public_author_name text,
-  published_at timestamptz, heart_count integer, clap_count integer, fire_count integer,
-  avatar_key text, avatar_family text, avatar_tone text, avatar_badge text, character_v2 jsonb,
-  source_kind text, digest_count integer, digest_champions integer, digest_faces jsonb, sort_key uuid)
+returns setof app_private.feed_unit
 language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-#variable_conflict use_column
 declare
   threshold integer;
   max_rows integer := least(greatest(coalesce(p_limit, 24), 1), 48);
   no_id constant uuid := 'ffffffff-ffff-ffff-ffff-ffffffffffff';
+  students app_private.feed_unit[] := '{}';
+  celebrations app_private.feed_unit[] := '{}';
+  merged app_private.feed_unit[] := '{}';
+  candidate record;
+  unit app_private.feed_unit;
+  valid_count integer;
+  champion_count integer;
+  grouped boolean;
+  si integer := 1;
+  ci integer := 1;
+  take_celebration boolean;
 begin
   if p_source is null or p_source not in ('all', 'student', 'system') then
     raise exception using errcode = '22023', message = 'invalid source';
   end if;
   select c.feed_digest_threshold into threshold from app_private.recognition_config as c;
-  return query
-  with eligible as (
-    select v.* from app_private.visible_campus_wins as v
-    where (p_source = 'all' or v.source_kind = p_source)
-      and (v.source_kind = 'system' or p_templates is null or v.template_key = any (p_templates))
-      and (p_period_id is null or (v.source_kind = 'system' and v.period_id = p_period_id))
-  ),
-  students as (
-    select e.*, pg_catalog.row_number() over (order by e.published_at desc, e.post_id desc) as k
-    from (select * from eligible where source_kind = 'student'
-          and (p_student_before is null or (published_at, post_id) < (p_student_before, coalesce(p_student_before_id, no_id)))
-          order by published_at desc, post_id desc limit max_rows + 1) as e
-  ),
-  period_sizes as (
-    select e.period_id, pg_catalog.count(*)::integer as n, pg_catalog.max(e.published_at) as latest,
-           pg_catalog.min(e.period_label) as label, (pg_catalog.count(*) filter (where e.tier = 'champion'))::integer as champions
-    from eligible as e where e.source_kind = 'system' group by e.period_id
-  ),
-  units as (
-    select 'post'::text as kind, e.post_id as unit_id, e.published_at as unit_time, e.post_id, e.owner_account_id
-    from eligible as e
-    where e.source_kind = 'system'
-      and (p_source = 'system' or p_period_id is not null or (select s.n from period_sizes as s where s.period_id = e.period_id) <= threshold)
-    union all
-    select 'digest', s.period_id, s.latest, null::uuid, null::uuid
-    from period_sizes as s
-    where p_source = 'all' and p_period_id is null and s.n > threshold
-  ),
-  celebrations as (
-    select u.*, pg_catalog.row_number() over (order by u.unit_time desc, u.unit_id desc) as j
-    from (select * from units
-          where p_celebration_before is null or (unit_time, unit_id) < (p_celebration_before, coalesce(p_celebration_before_id, no_id))
-          order by unit_time desc, unit_id desc limit max_rows + 1) as u
-  ),
-  merged as (
-    select 'student'::text as lane, s.k, ((s.k - 1) / 2) * 3 + ((s.k - 1) % 2) as pos, 'post'::text as kind, s.post_id as unit_id from students as s
-    union all
-    select 'celebration', c.j, (c.j - 1) * 3 + 2, c.kind, c.unit_id from celebrations as c
-  ),
-  picked as (
-    select m.* from merged as m order by m.pos, m.lane limit max_rows + 1
-  )
-  select picked.kind, picked.lane,
-         case when picked.kind = 'post' then picked.unit_id end,
-         post.template_key, post.tier, coalesce(post.period_label, digest.label), coalesce(post.period_id, digest.period_id), post.public_author_name,
-         coalesce(post.published_at, digest.latest), coalesce(post.heart_count, 0), coalesce(post.clap_count, 0), coalesce(post.fire_count, 0),
-         chosen.avatar_key, chosen.avatar_family, chosen.avatar_tone, chosen.avatar_badge, chosen.character_v2,
-         case when picked.kind = 'digest' then 'system' else post.source_kind end,
-         digest.n, digest.champions,
-         case when picked.kind = 'digest' then (
-           select coalesce(pg_catalog.jsonb_agg(pg_catalog.to_jsonb(f)), '[]'::jsonb) from (
-             select face.avatar_key, face.avatar_family, face.avatar_tone, face.avatar_badge, face.character_v2
-             from eligible as m
-             left join lateral app_private.public_character(m.owner_account_id, 'campus_wins') as face on true
-             where m.source_kind = 'system' and m.period_id = picked.unit_id
-             order by app_private.recognition_tier_weight(m.tier) desc, m.published_at desc, m.post_id limit 3) as f) end,
-         picked.unit_id
-  from picked
-  left join eligible as post on picked.kind = 'post' and post.post_id = picked.unit_id
-  left join period_sizes as digest on picked.kind = 'digest' and digest.period_id = picked.unit_id
-  left join lateral app_private.public_character(post.owner_account_id, 'campus_wins') as chosen on picked.kind = 'post'
-  order by picked.pos, picked.lane;
+  grouped := p_source = 'all' and p_period_id is null;
+
+  if p_source in ('all', 'student') and p_period_id is null then
+    for candidate in
+      select v.post_id from app_private.visible_campus_wins as v
+      where v.source_kind = 'student'
+        and (p_templates is null or v.template_key = any (p_templates))
+        and (p_student_before is null or (v.published_at, v.post_id) < (p_student_before, coalesce(p_student_before_id, no_id)))
+      order by v.published_at desc, v.post_id desc
+      limit max_rows + 1
+    loop
+      students := students || app_private.feed_post_unit('student', candidate.post_id);
+    end loop;
+  end if;
+
+  if p_source in ('all', 'system') then
+    for candidate in
+      with recorded as (select * from app_private.recorded_system_wins(p_period_id)),
+      per as (select r.period_id, pg_catalog.count(*) as n, pg_catalog.max(r.published_at) as latest from recorded as r group by r.period_id),
+      units as (
+        select 'digest'::text as kind, per.period_id as unit_id, per.latest as unit_time
+        from per where grouped and per.n > threshold
+        union all
+        select 'post', r.post_id, r.published_at
+        from recorded as r join per on per.period_id = r.period_id
+        where not (grouped and per.n > threshold))
+      select u.kind, u.unit_id, u.unit_time from units as u
+      where p_celebration_before is null or (u.unit_time, u.unit_id) < (p_celebration_before, coalesce(p_celebration_before_id, no_id))
+      order by u.unit_time desc, u.unit_id desc
+    loop
+      exit when pg_catalog.cardinality(celebrations) >= max_rows + 1;
+      if candidate.kind = 'post' then
+        unit := app_private.feed_post_unit('celebration', candidate.unit_id);
+        continue when unit.post_id is null;
+        celebrations := celebrations || unit;
+      else
+        -- One validation pass per member: the count, the champion count and the (up to three) faces share it.
+        with valid as materialized (
+          select v.post_id, v.owner_account_id, v.tier, v.period_label, v.published_at
+          from app_private.visible_campus_wins as v where v.source_kind = 'system' and v.period_id = candidate.unit_id)
+        select pg_catalog.count(*)::integer, (pg_catalog.count(*) filter (where valid.tier = 'champion'))::integer, pg_catalog.min(valid.period_label),
+               (select coalesce(pg_catalog.jsonb_agg(pg_catalog.to_jsonb(f)), '[]'::jsonb) from (
+                  select face.avatar_key, face.avatar_family, face.avatar_tone, face.avatar_badge, face.character_v2
+                  from (select m.* from valid as m order by app_private.recognition_tier_weight(m.tier) desc, m.published_at desc, m.post_id limit 3) as top
+                  left join lateral app_private.public_character(top.owner_account_id, 'campus_wins') as face on true) as f)
+          into valid_count, champion_count, unit.period_label, unit.digest_faces
+        from valid;
+        continue when valid_count = 0;
+        unit.kind := 'digest'; unit.lane := 'celebration'; unit.period_id := candidate.unit_id; unit.published_at := candidate.unit_time;
+        unit.source_kind := 'system'; unit.digest_count := valid_count; unit.digest_champions := champion_count; unit.sort_key := candidate.unit_id;
+        unit.post_id := null; unit.template_key := null; unit.tier := null; unit.public_author_name := null;
+        unit.heart_count := null; unit.clap_count := null; unit.fire_count := null;
+        unit.avatar_key := null; unit.avatar_family := null; unit.avatar_tone := null; unit.avatar_badge := null; unit.character_v2 := null;
+        celebrations := celebrations || unit;
+      end if;
+    end loop;
+  end if;
+
+  -- 2 : 1 merge; an exhausted lane lets the other continue.
+  while pg_catalog.cardinality(merged) < max_rows + 1 loop
+    take_celebration := pg_catalog.cardinality(merged) % 3 = 2;
+    if take_celebration and ci > pg_catalog.cardinality(celebrations) then take_celebration := false; end if;
+    if not take_celebration and si > pg_catalog.cardinality(students) then take_celebration := true; end if;
+    if take_celebration and ci > pg_catalog.cardinality(celebrations) then exit; end if;
+    if take_celebration then merged := merged || celebrations[ci]; ci := ci + 1;
+    else merged := merged || students[si]; si := si + 1; end if;
+  end loop;
+  return query select (u).* from pg_catalog.unnest(merged) as u;
 end
 $$;
 
@@ -130,31 +184,50 @@ create function public.public_campus_wins_latest()
 returns timestamptz language sql stable security definer set search_path = ''
 as $$ select app_private.latest_visible_win_at() $$;
 
--- Home preview: three compact slots. Priority is student, celebration, student, then whichever source has more,
--- so one source with too few posts never leaves slots empty. Shown newest first.
+-- Home preview: three compact slots, filled student, celebration, student, then whichever source has more, so a
+-- source with too few posts never leaves slots empty. Shown newest first.
 create function public.public_campus_wins_home()
 returns table (post_id uuid, template_key text, tier text, period_label text, period_id uuid, public_author_name text, published_at timestamptz,
   heart_count integer, clap_count integer, fire_count integer,
   avatar_key text, avatar_family text, avatar_tone text, avatar_badge text, character_v2 jsonb, source_kind text)
-language sql
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $$
-  with recent as (
-    select v.*, pg_catalog.row_number() over (partition by v.source_kind order by v.published_at desc, v.post_id desc) as rn
-    from app_private.visible_campus_wins as v where app_private.feature_enabled('home_wins_preview')),
-  chosen_rows as (
-    select r.* from recent as r
-    where r.rn <= 3
-    order by case r.source_kind when 'student' then r.rn * 2 - 1 else r.rn * 2 end
-    limit 3)
-  select r.post_id, r.template_key, r.tier, r.period_label, r.period_id, r.public_author_name, r.published_at,
-         r.heart_count, r.clap_count, r.fire_count,
-         chosen.avatar_key, chosen.avatar_family, chosen.avatar_tone, chosen.avatar_badge, chosen.character_v2, r.source_kind
-  from chosen_rows as r
-  left join lateral app_private.public_character(r.owner_account_id, 'campus_wins') as chosen on true
-  order by r.published_at desc, r.post_id desc
+declare
+  students app_private.feed_unit[] := '{}';
+  celebrations app_private.feed_unit[] := '{}';
+  picked app_private.feed_unit[] := '{}';
+  candidate record;
+  unit app_private.feed_unit;
+  step integer;
+begin
+  if not app_private.feature_enabled('home_wins_preview') then
+    return;
+  end if;
+  for candidate in select v.post_id from app_private.visible_campus_wins as v where v.source_kind = 'student'
+                   order by v.published_at desc, v.post_id desc limit 3 loop
+    students := students || app_private.feed_post_unit('student', candidate.post_id);
+  end loop;
+  for candidate in select r.post_id from app_private.recorded_system_wins() as r order by r.published_at desc, r.post_id desc loop
+    exit when pg_catalog.cardinality(celebrations) >= 3;
+    unit := app_private.feed_post_unit('celebration', candidate.post_id);
+    continue when unit.post_id is null;
+    celebrations := celebrations || unit;
+  end loop;
+  -- priority: student 1, celebration 1, student 2, celebration 2, student 3, celebration 3
+  for step in 1..6 loop
+    exit when pg_catalog.cardinality(picked) >= 3;
+    if step % 2 = 1 and (step + 1) / 2 <= pg_catalog.cardinality(students) then picked := picked || students[(step + 1) / 2];
+    elsif step % 2 = 0 and step / 2 <= pg_catalog.cardinality(celebrations) then picked := picked || celebrations[step / 2]; end if;
+  end loop;
+  return query
+  select u.post_id, u.template_key, u.tier, u.period_label, u.period_id, u.public_author_name, u.published_at, u.heart_count, u.clap_count, u.fire_count,
+         u.avatar_key, u.avatar_family, u.avatar_tone, u.avatar_badge, u.character_v2, u.source_kind
+  from pg_catalog.unnest(picked) as u
+  order by u.published_at desc, u.post_id desc;
+end
 $$;
 
 create function public.public_feature_state_v3()
@@ -354,7 +427,7 @@ $$;
 select cron.schedule('academic-arena-engagement-retention', '41 3 * * *',
   $$delete from app_private.engagement_weeks where week_start < (app_private.institution_local(pg_catalog.now())::date - 91)$$);
 
-revoke all on function app_private.institution_local(timestamptz) from public, anon, authenticated, service_role;
+revoke all on function app_private.institution_local(timestamptz), app_private.feed_post_unit(text, uuid), app_private.recorded_system_wins(uuid) from public, anon, authenticated, service_role;
 revoke all on function public.public_campus_wins_v3(text[], text, uuid, timestamptz, uuid, timestamptz, uuid, integer), public.public_campus_win(uuid),
   public.public_campus_wins_latest(), public.public_campus_wins_home(), public.public_feature_state_v3(), public.preview_recognition(),
   public.record_engagement(text, text), public.staff_engagement_summary(integer) from public, anon, authenticated, service_role;
