@@ -59,3 +59,10 @@ Backups exclude `recognition_config`/`recognition_status` (migration-seeded) lik
 npm run supabase:start && npm run supabase:reset
 node scripts/campus-wins-v2-demo.mjs /abs/path/outside/repo/demo-credentials.json   # http://127.0.0.1:8789
 ```
+
+## Measured performance (local, fictional load; Supabase Free-class workload)
+
+10,007 entitlements over 334 periods, rolled-back transaction: the full diff `recognition_desired(null)` runs in **48 ms**
+(budget 200 ms). One sync pass of 200 changed accounts (record + publish/notify effects) takes 2–3 s; an initial import of a
+very large backlog therefore drains over several 5-minute passes (200 per pass) and is a one-time cost. Steady state with no
+changes is the 48 ms diff only. Reads go through one view with indexed joins; feed pages are keyset-paginated (24 items).
