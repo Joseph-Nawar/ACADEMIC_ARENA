@@ -601,7 +601,7 @@
         if (item.state === "public" && item.postId) {
           const open = el("button", "outline-btn mine-open", "VIEW POST");
           open.type = "button";
-          open.setAttribute("aria-label", `View my ${copy.descriptor}${item.period ? " in " + item.period : ""}`);
+          open.setAttribute("aria-label", `View post: my ${copy.descriptor}${item.period ? " in " + item.period : ""}`);
           open.addEventListener("click", () => host.navigate({ page: "wins", view: "post", win: item.postId, source: "all" }));
           row.append(open);
         }

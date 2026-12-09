@@ -3,6 +3,7 @@
 // Fictional data only. Set AA_SHOTS=1 to also write review screenshots to .demo-shots/.
 import assert from "node:assert/strict";
 import { join } from "node:path";
+import { runCampusWinsAccessibilityTests } from "./campus-wins-a11y.spec.mjs";
 import { ALL_OFF, ALL_ON, ID, createServer, digest, install, item, notification, post, ready, requestsTo, v2Look } from "./campus-wins-v2-harness.mjs";
 
 const NO_OVERFLOW = () => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1;
@@ -956,6 +957,7 @@ export async function runCampusWinsV2MockedTests(browser, baseUrl, root) {
   await mineView(browser, baseUrl, root);
   await mobileLayouts(browser, baseUrl, root);
   await staffDesk(browser, baseUrl, root);
+  await runCampusWinsAccessibilityTests(browser, baseUrl);
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

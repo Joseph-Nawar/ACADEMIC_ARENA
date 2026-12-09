@@ -182,7 +182,7 @@
       if (!item.read && copy.invitation !== "open") {
         const read = el("button", "notif-read", "Mark read");
         read.type = "button";
-        read.setAttribute("aria-label", `Mark as read: ${copy.title}`);
+        read.setAttribute("aria-label", `Mark read: ${copy.title}`);
         read.addEventListener("click", () => void markRead([item.id]));
         actions.append(read);
       }
