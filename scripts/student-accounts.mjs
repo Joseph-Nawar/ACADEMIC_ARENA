@@ -29,6 +29,9 @@ export const PRODUCTION_REF = "jhukafyrdredfkzyzggw";
 const FEATURES = ["student_sign_in", "student_provisioning", "avatar_personalization", "welcome_dialog",
   // Release B (present once migration 202611270001 is applied).
   "character_studio_v2", "cosmetic_rewards"];
+// Campus Wins V2 switches live in app_private.feature_flags (dependencies enforced by the database).
+const CAMPUS_WINS_FLAGS = ["recognition_intake", "notifications", "achievement_notifications", "auto_celebrations",
+  "celebration_popups", "home_wins_preview", "engagement_metrics"];
 const CODE_PATTERN = /^[a-z0-9][a-z0-9_.-]{0,63}$/u;
 
 function die(message, code = 2) {
@@ -227,7 +230,13 @@ function guardTarget(values) {
 async function features(connection) {
   // Every known switch the database has (older databases lack the Release B ones).
   const [row] = await connection.sql("select * from app_private.student_feature_controls");
-  return Object.fromEntries(FEATURES.filter((name) => Object.hasOwn(row, name)).map((name) => [name, row[name]]));
+  const result = Object.fromEntries(FEATURES.filter((name) => Object.hasOwn(row, name)).map((name) => [name, row[name]]));
+  try {
+    for (const flag of await connection.sql("select flag_key, app_private.feature_enabled(flag_key) as on_now from app_private.feature_flags order by flag_key")) {
+      if (CAMPUS_WINS_FLAGS.includes(flag.flag_key)) result[flag.flag_key] = flag.on_now;
+    }
+  } catch { /* an older database has no V2 flags */ }
+  return result;
 }
 
 async function hostedState(connection, rows) {
@@ -362,11 +371,12 @@ async function featureCommand(values) {
   const connection = await connect(values.target);
   if (values.set) {
     const match = /^([a-z0-9_]+)=(on|off)$/u.exec(values.set);
-    if (!match || !FEATURES.includes(match[1])) die(`--set must be one of ${FEATURES.join(", ")} =on|off`);
+    if (!match || ![...FEATURES, ...CAMPUS_WINS_FLAGS].includes(match[1])) die(`--set must be one of ${[...FEATURES, ...CAMPUS_WINS_FLAGS].join(", ")} =on|off`);
     if (connection.production && match[2] === "on" && !values["confirm-production"]) {
       die("enabling a production feature needs --confirm-production (after written university approval and staging sign-off)");
     }
-    await connection.sql(`select app_private.operator_set_student_feature(${sqlLiteral(match[1])}, ${match[2] === "on"})`);
+    const setter = CAMPUS_WINS_FLAGS.includes(match[1]) ? "operator_set_feature_flag" : "operator_set_student_feature";
+    await connection.sql(`select app_private.${setter}(${sqlLiteral(match[1])}, ${match[2] === "on"})`);
   }
   console.log(JSON.stringify(await features(connection)));
 }
