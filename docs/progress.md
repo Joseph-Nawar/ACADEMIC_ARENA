@@ -2,6 +2,13 @@
 
 Keep short. Newest first.
 
+## 2026-12-09 — Campus Wins V2 Phase 1 complete locally (branch `feature/campus-wins-v2-activation`, draft PR to follow)
+
+- PR #28 merged (`3383d4f`). Phase 1A-2…1D implemented behind flags that all default **off**: recognition core, consent/visibility,
+  notifications, feed v3, engagement (off), BFF routes (`12-phase-1-api-contract.md`), student UI. Runbook:
+  `docs/operations/campus-wins-v2-recognition.md`. Tests: pgTAP v21–v23, live `tests/m2/v24-*`, `tests/frontend/wins-v3-lib`.
+- Nothing applied to a hosted database or deployed. Production gates G2–G5 still apply.
+
 ## 2026-12-09 — Campus Wins V2 slice 1A-1: foundation (branch `feature/campus-wins-v2-foundation`, local, not pushed)
 
 - Migration `202612090001_campus_wins_foundation.sql` (not applied to any hosted database): 11 server flags + dependencies, all
