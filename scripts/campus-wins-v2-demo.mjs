@@ -1,4 +1,4 @@
-// Local-only synthetic demo of Campus Wins V2 using the REAL implementation: production build, Pages
+// Local-only synthetic demo of Campus Wins V2 and Release 2 (composer, staff recognition, weekly prompts) using the REAL implementation: production build, Pages
 // Functions, local Supabase, fictional accounts, V2 flags switched on in THIS local database only.
 // Never hosted; refuses anything but a loopback stack. Usage:
 //   npm run supabase:start && npm run supabase:reset
@@ -60,7 +60,7 @@ const list = (indexes) => indexes.map((i) => `'${students[i]}'`).join(", ");
 sql(`
 do $demo$ begin
 update app_private.student_feature_controls set student_sign_in = true, cosmetic_rewards = true, avatar_personalization = true;
-perform app_private.operator_set_feature_flag(f, true) from unnest(array['recognition_intake','notifications','achievement_notifications','auto_celebrations','celebration_popups','home_wins_preview']) as f;
+perform app_private.operator_set_feature_flag(f, true) from unnest(array['recognition_intake','notifications','achievement_notifications','auto_celebrations','celebration_popups','home_wins_preview','wins_composer_v2','staff_recognition']) as f;
 perform app_private.operator_set_celebration_cutoff(now() - interval '45 minutes');
 insert into app_private.reward_periods (id, period_key, source_kind, label, created_at) values
   ('51000000-0000-4000-8000-000000000012', '2026-27:week-12', 'academic_rank', 'Week 12', clock_timestamp()),
@@ -116,9 +116,45 @@ values ('${students[4]}', 'workshop', 'approved', now() - interval '20 minutes',
 insert into public.campus_wins_public (post_id, template_key, public_author_name, avatar_key, avatar_family, published_at, heart_count, clap_count, fire_count)
 select id, template_key, public_author_name, approved_avatar_key, approved_avatar_family, moderated_at, 2, 1, 1 from app_private.campus_wins_submissions where owner_account_id in (${list([4, 5])});
 perform app_private.sync_recognition(200);
+
+-- ---- Release 2 (fictional): wins with descriptions across categories, a moderator backlog, rejected feedback,
+-- staff recognitions (one published, one waiting for the student to answer), and a scheduled weekly prompt.
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, created_at, moderated_at, description, prompt_key, public_author_name, approved_avatar_key, approved_avatar_family)
+values
+  ('${students[6]}',  'concept_clicked', 'approved', now() - interval '3 hours', now() - interval '2 hours', 'Recursion finally clicked after I drew the call stack.', 'finally_understood', 'Nour Hassan', 'amara', 'cartoon3d'),
+  ('${students[7]}',  'first_build',     'approved', now() - interval '5 hours', now() - interval '4 hours', 'My first working to-do app, bugs and all.', null, 'Hana Samir', 'omar', 'cartoon3d'),
+  ('${students[8]}',  'cert_earned',     'approved', now() - interval '8 hours', now() - interval '7 hours', null, null, 'Tamer Gaber', 'youssef', 'cartoon3d'),
+  ('${students[9]}',  'study_group',     'approved', now() - interval '1 day',   now() - interval '23 hours', 'We now meet every Thursday to go over past papers.', null, 'Dalia Fouad', 'amara', 'cartoon3d'),
+  ('${students[10]}', 'hackathon',       'approved', now() - interval '2 days',  now() - interval '47 hours', 'First hackathon: 24 hours and a lot of tea.', null, 'Ziad Mansour', 'omar', 'cartoon3d'),
+  ('${students[11]}', 'small_step',      'approved', now() - interval '3 days',  now() - interval '71 hours', 'One hour of study before breakfast, three days running.', null, 'Rana Wahba', 'habiba2', 'cartoon3d');
+insert into public.campus_wins_public (post_id, template_key, public_author_name, avatar_key, avatar_family, published_at, heart_count, clap_count, fire_count)
+select id, template_key, public_author_name, approved_avatar_key, approved_avatar_family, moderated_at, 3, 2, 1 from app_private.campus_wins_submissions
+where owner_account_id in (${list([6, 7, 8, 9, 10, 11])}) and status = 'approved' and source_kind = 'student' and template_key in ('concept_clicked','first_build','cert_earned','study_group','hackathon','small_step');
+-- A queue for the moderator: three waiting (with descriptions) and one earlier decision with feedback to the student.
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, created_at, description)
+values ('${students[0]}', 'portfolio_live', 'pending', now() - interval '50 minutes', 'My portfolio site is finally live and ready for reviews.'),
+       ('${students[1]}', 'explained_concept', 'pending', now() - interval '3 hours', 'Explained pointers to a friend until it made sense to both of us.'),
+       ('${students[2]}', 'volunteered', 'pending', now() - interval '9 hours', null);
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, created_at, moderated_at, description, moderation_reason_code)
+values ('${students[3]}', 'proud_moment', 'rejected', now() - interval '2 days', now() - interval '47 hours', 'Happy to talk about this anywhere.', 'not_a_fit');
+-- Staff recognition: one already accepted (public), one open invitation for the student who signs in as "Salma Hany".
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, created_at, moderated_at, description, public_author_name, moderated_by)
+values ('${students[5]}', 'staff_teamwork', 'approved', 'staff', now() - interval '6 hours', now() - interval '6 hours', 'Thank you for keeping the group project calm and on track.', 'Youssef Tarek', '${accounts[1].accountId}');
+insert into public.campus_wins_public (post_id, template_key, public_author_name, published_at)
+select id, template_key, public_author_name, moderated_at from app_private.campus_wins_submissions where source_kind = 'staff';
+insert into app_private.staff_recognitions (recipient_account_id, created_by, request_key, template_key, context, state, post_id, responded_at, created_at, expires_at)
+select owner_account_id, '${accounts[1].accountId}', gen_random_uuid(), template_key, description, 'accepted', id, moderated_at, created_at - interval '1 hour', created_at + interval '30 days'
+from app_private.campus_wins_submissions where source_kind = 'staff';
 end $demo$`);
+sql(`do $r2$ declare rid uuid; nid uuid; begin
+  insert into app_private.staff_recognitions (recipient_account_id, created_by, request_key, template_key, context, expires_at)
+  values ('${students[4]}', '${accounts[1].accountId}', gen_random_uuid(), 'staff_helping', 'You explained the lab setup to three classmates.', now() + interval '30 days') returning id into rid;
+  nid := app_private.notify('${students[4]}', 'recognition', 'recognition.invited', 'recognition:' || rid::text, null, null, null, 'open');
+  update app_private.notifications set subject_recognition_id = rid where id = nid;
+end $r2$`);
 writeFileSync(output, JSON.stringify(accounts.map(({ role, username, password, publicName }) => ({ role, username, password, publicName })), null, 2), { mode: 0o600 });
 console.log(`Fictional demo credentials written to ${output}`);
+console.log("Release 2 is on: students 7-12 have approved wins with descriptions, 1-3 have waiting wins for the moderator, student 4 (Salma Hany) has an open staff-recognition invitation, student 6 (Youssef Tarek) has an accepted one, and student 3 has a declined win with feedback.");
 console.log("Students 1-3 and 9-12 opted in (public celebrations; 1, 2, 9, 10 also share their character, 3 and 12 keep it private, 11 has none); student 4 earned Elite (private notice only) and student 7 earned a Podium without consent (private notice + invitation); students 5-6 have ordinary wins.");
 
 }

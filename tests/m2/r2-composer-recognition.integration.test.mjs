@@ -14,6 +14,7 @@ const name = (admin, session, publicName) =>
   call(admin, "/api/staff/accounts/public-name", { method: "POST", body: { username: session.identity.username, publicName } });
 
 test("Campus Wins Release 2: composer, limits, moderation, prompts, staff recognition", async (context) => {
+  context.after(() => { for (const flag of ["wins_composer_v2", "staff_recognition", "notifications", "recognition_intake"]) feature(flag, "off"); });
   const admin = await staffSession(context, "r2-admin", "admin");
   const moderator = await staffSession(context, "r2-mod", "moderator");
   const moderatorAal1 = await staffSession(context, "r2-mod1", "moderator", { mfa: false });
@@ -114,7 +115,7 @@ test("Campus Wins Release 2: composer, limits, moderation, prompts, staff recogn
   assert.equal((await call(admin, "/api/staff/prompts/terms")).status, 200);
 
   // ---- staff recognition with student consent
-  feature("staff_recognition", "on");
+  for (const flag of ["recognition_intake", "notifications", "staff_recognition"]) feature(flag, "on");
   assert.equal((await json(await api("/api/public/features"))).campusWins.staffRecognition, true);
   assert.equal((await call(ben, "/api/staff/recognitions/students?q=Ana")).status, 403, "students cannot search");
   assert.equal((await call(moderatorAal1, "/api/staff/recognitions/students?q=Ana")).status, 403);
