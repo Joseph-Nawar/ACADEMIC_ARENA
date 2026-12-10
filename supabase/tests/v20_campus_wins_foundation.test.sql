@@ -93,15 +93,15 @@ select is((select source_kind from first_row), 'student', 'source_kind defaults 
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
   values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'robot')$$, '23514', null, 'an unknown source_kind is refused');
 
--- 21. Source-specific template pairing.
+-- 21. Source-specific template pairing (Release 2: enforced by the template registry's composite foreign key, so the rejection is 23503).
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status)
-  values ('20000000-0000-4000-8000-0000000000b4', 'rank_podium', 'rejected')$$, '23514', null, 'a student post cannot use a system template');
+  values ('20000000-0000-4000-8000-0000000000b4', 'rank_podium', 'rejected')$$, '23503', null, 'a student post cannot use a system template');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, source_achievement_id, achievement_tier, period_label)
-  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'system', '42000000-0000-4000-8000-000000000001', 'podium', 'Week 1')$$, '23514', null, 'a system post cannot use a student template');
+  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'system', '42000000-0000-4000-8000-000000000001', 'podium', 'Week 1')$$, '23503', null, 'a system post cannot use a student template');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
-  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'staff')$$, '23514', null, 'staff posts have no template yet (student template)');
+  values ('20000000-0000-4000-8000-0000000000b4', 'top3', 'rejected', 'staff')$$, '23503', null, 'staff posts have no template yet (student template)');
 select throws_ok($$insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind)
-  values ('20000000-0000-4000-8000-0000000000b4', 'rank_podium', 'rejected', 'peer')$$, '23514', null, 'peer posts have no template yet (system template)');
+  values ('20000000-0000-4000-8000-0000000000b4', 'rank_podium', 'rejected', 'peer')$$, '23503', null, 'peer posts have no template yet (system template)');
 
 -- 25. Truth table: for student posts the split checks accept exactly what the old single check did.
 create function pg_temp.try_approved(p_moderated boolean, p_name boolean, p_look boolean) returns boolean language plpgsql as $$
@@ -182,12 +182,13 @@ select is((select count(*)::int from pg_proc where oid in ('app_private.feature_
 
 -- 40-41. Constraint names.
 select is((select count(*)::int from pg_constraint where conrelid = 'app_private.campus_wins_submissions'::regclass and conname in (
-  'campus_wins_submissions_status_check', 'campus_wins_submissions_template_key_check', 'campus_wins_submissions_source_template_check',
+  'campus_wins_submissions_status_check', 'campus_wins_submissions_template_fkey',
   'campus_wins_submissions_approved_check', 'campus_wins_submissions_student_look_check', 'campus_wins_submissions_derived_no_look_check',
-  'campus_wins_submissions_withdrawn_source_check', 'campus_wins_submissions_source_kind_check')), 8, 'the expected submission constraints exist');
+  'campus_wins_submissions_withdrawn_source_check', 'campus_wins_submissions_source_kind_check')), 7, 'the expected submission constraints exist');
 select ok(not exists (select 1 from pg_constraint where conname = 'campus_wins_submissions_check')
-  and exists (select 1 from pg_constraint where conname = 'campus_wins_public_template_key_check' and pg_get_constraintdef(oid) like '%rank_podium%'),
-  'the old combined approval check is gone and the public template check is widened');
+  and exists (select 1 from pg_constraint where conname = 'campus_wins_public_template_fkey')
+  and not exists (select 1 from pg_constraint where conname in ('campus_wins_submissions_template_key_check', 'campus_wins_submissions_source_template_check', 'campus_wins_public_template_key_check')),
+  'the old combined approval check is gone and templates are governed by the registry');
 
 
 -- 42-52. Legacy moderation and reaction RPCs cannot see or change non-student posts

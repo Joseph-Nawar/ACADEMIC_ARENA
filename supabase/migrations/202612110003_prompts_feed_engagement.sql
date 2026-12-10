@@ -427,6 +427,13 @@ begin
       ri := ri + 1;
     end if;
   end loop;
+  -- a short lane never leaves a gap: top up from whatever is left (students, then celebrations, then recognitions)
+  while pg_catalog.cardinality(picked) < 3 and (si <= pg_catalog.cardinality(students) or ci <= pg_catalog.cardinality(celebrations)
+        or ri <= pg_catalog.cardinality(recognitions)) loop
+    if si <= pg_catalog.cardinality(students) then picked := picked || students[si]; si := si + 1;
+    elsif ci <= pg_catalog.cardinality(celebrations) then picked := picked || celebrations[ci]; ci := ci + 1;
+    else picked := picked || recognitions[ri]; ri := ri + 1; end if;
+  end loop;
   return query
   select u.post_id, u.template_key, u.tier, u.period_label, u.period_id, u.public_author_name, u.published_at, u.heart_count, u.clap_count, u.fire_count,
          u.avatar_key, u.avatar_family, u.avatar_tone, u.avatar_badge, u.character_v2, u.source_kind, u.description, u.prompt_text, u.category_key

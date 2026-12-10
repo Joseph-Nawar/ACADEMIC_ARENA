@@ -114,13 +114,13 @@ as $$
   select p_text is not null
     and pg_catalog.char_length(p_text) between 1 and 140
     and p_text = app_private.normalize_win_text(p_text)
-    and p_text !~ '[\u0001-\u001f\u007f-\u009f­͏؜ᅟᅠ឴឵᠋-᠏​-‏ -‮⁠-⁯ㅤ︀-︎﻿ﾠ￰-￿-\U000e0000-\U000e0fff\U0001d173-\U0001d17a\U000f0000-\U0010ffff]'
+    and p_text !~ '[\u0001-\u001f\u007f-\u009f\u00ad\u034f\u061c\u115f\u1160\u17b4-\u17b5\u180b-\u180f\u200b-\u200f\u2028-\u202e\u2060-\u206f\u3164\ufe00-\ufe0e\ufeff\uffa0\ufff0-\uffff\ue000-\uf8ff\U000e0000-\U000e0fff\U0001d173-\U0001d17a\U000f0000-\U0010ffff]'
     and p_text !~ '[<>"`{}\[\]|\\;=]'
     and p_text !~ '^[=+@-]'
     and p_text !~ '@'
     and p_text !~* '(://|\mwww[. ]|\m(https?|ftp|file|mailto|javascript|data|vbscript)[[:space:]]*:)'
     and p_text !~* '[[:alnum:]-]\.(com|net|org|edu|gov|io|co|me|app|dev|eg|ai|gg|tv|ly|xyz|info|biz|us|uk|de|fr|link|site|online|store|tech|page|live|ws|cc|to|sh|ru|cn|in)\M'
-    and p_text !~ '([0-9٠-٩۰-۹][ -]?){7,}'
+    and p_text !~ '([0-9\u0660-\u0669\u06f0-\u06f9][ -]?){7,}'
 $$;
 
 -- Raises 'AAW10' for an invalid text; returns the normalized text, or null when blank.

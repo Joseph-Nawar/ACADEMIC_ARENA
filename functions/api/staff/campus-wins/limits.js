@@ -19,7 +19,7 @@ export async function onRequestPut({ request, env }) {
   if (auth.response) return auth.response;
   const body = await readJsonBody(request, 128);
   if (!hasExactKeys(body, ["daily", "weekly"]) || !Number.isInteger(body.daily) || !Number.isInteger(body.weekly) ||
-      body.daily < 1 || body.daily > 10 || body.weekly < body.daily || body.weekly > 50) {
+      body.daily < 1 || body.daily > 10 || body.weekly < body.daily || body.weekly > 30) {
     return jsonResponse({ error: "invalid_request" }, 400);
   }
   const { error } = await userAuthClient(env, auth.session.providerAccessToken)
