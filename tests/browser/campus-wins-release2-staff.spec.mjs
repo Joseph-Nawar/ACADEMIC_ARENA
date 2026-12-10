@@ -25,7 +25,8 @@ async function start(browser, baseUrl, { session = STAFF_R2_ADMIN, flags = STAFF
   await page.goto(baseUrl + "/");
   await ready(page);
   await page.locator("#staff-nav").waitFor({ state: "visible" });
-  await page.locator("#staff-nav").click();
+  // Activate through the DOM: WebKit reports the root element as intercepting a pointer click on the scrolled mobile nav.
+  await page.locator("#staff-nav").evaluate((el) => el.click());
   return { page, context, errors, s, state };
 }
 
