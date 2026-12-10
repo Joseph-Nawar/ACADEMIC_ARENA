@@ -705,3 +705,5 @@ university approval plus hosted fictional-staging verification.
   launch. Fictional-data staging only until approvals.
 
 - Campus Wins V2 student frontend (feature/campus-wins-v2-activation): celebration cards, feed filters, Around Campus strip, notification centre, Mine view and demo data are built behind the `campusWins` flags; with all flags off the page is unchanged. Specs: `tests/browser/campus-wins-v2*.mjs`.
+
+- Campus Wins Release 2 (feature/campus-wins-v2-contributions, draft PR, unmerged): migrations 202612110001–3, BFF routes, pgTAP v26–v28 done; student and Staff Desk UI in progress. Operations: `docs/operations/campus-wins-release-2.md`.
