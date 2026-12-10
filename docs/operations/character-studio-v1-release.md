@@ -1,12 +1,12 @@
 # Release B + Character Studio V1: staging handover and production gate
 
-**Status (2026-12-10): DEPLOYED to production, student switches still OFF.** `main` `3383d4f`
+**Status (2026-12-10): DEPLOYED to production and ACTIVATED: `character_studio_v2` is ON** (owner, after university approval of the public use of the AI artwork and of chosen custom characters on boards, subject to verified links and each student's consent). `cosmetic_rewards` and all 11 Campus Wins flags remain OFF. `main` `3383d4f`
 (PR #26 merge `d93eb2d` plus the Campus Wins foundation, PR #28, owner-approved). Pages deployment
 `7d68e6f0-716f-42c8-a1cd-33d8c8bfa01e`; migrations `202611270001`, `202611280001`, `202612090001`
 applied (19 in total); backup `academic-arena-prod-2026-12-10-pre-v1-main3383d4f.aabk` (passphrase in the
 macOS keychain "AcademicArena production backup"); no independent offsite copy yet (the JOSEPH drive).
-`character_studio_v2`, `cosmetic_rewards` and all 11 Campus Wins flags are off. To let students use the
-studio, §4 step 5.1 needs the university approvals in §6 first.
+After activation (read-only check): 33 saved looks unchanged (same hash), 0 custom looks yet, 0 entitlements. Rewards
+(§4 step 5.3) still need their own approval (§6 items 2 and 3).
 Nothing below §3 has been run. Every production step needs the owner's
 explicit approval at the time it is run.
 
