@@ -145,3 +145,10 @@ Consent withdrawal stays available while a feature is off by design.
 
 Flags in the intended state; public features endpoint matches; health not stale; leaderboard/podium/Character Studio smoke passes;
 the staging backup from step 1 is stored; a short written record (date, commit, who, which checks passed) is added to `docs/progress.md`.
+
+## 10. Post-refinement preview smoke (2026-12-10)
+
+The final visual refinement changed only static assets (no migration, BFF or flag change). Exact head `a656a92` was deployed to the staging
+preview branch `pr29-a656a92` (`https://pr29-a656a92.academic-arena-staging.pages.dev`). No migration was reapplied and no hosted flag was
+enabled. Smoke result: home and Campus Wins load at 1280 and 375 wide with no page errors or horizontal overflow; `/api/public/features` shows
+every V2 flag off; public feed returns an empty list; `/api/me/recognition` is 401 when signed out; the new UI asset is served.
