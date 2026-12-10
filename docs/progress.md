@@ -19,8 +19,8 @@ Keep short. Newest first.
 - **Owner-approved correction:** Comic Original retired. Stored `ink` is kept and drawn as 3D; Comic files are never shipped.
 - **Staging:** deployment `2cccde1c` (`ca25abd`), both migrations applied after a backup, switches off afterwards. Acceptance
   20/22 in one run, check 17 passed on a targeted rerun, check 18 partly verified (`character-studio-v1-release.md` §2).
-- **PR #26 merged (`d93eb2d`), CI green. Production untouched and the rollout deferred** (no offsite backup yet). Remaining steps:
-  `character-studio-v1-release.md` §4–§6. Character Studio is frozen: start new work from `origin/main` in a new worktree.
+- **Production deployed 2026-12-10** (`7d68e6f0…`, `main` `3383d4f`, 19 migrations, all new switches and flags off). Backup in `~/.academic-arena-backups/`; no offsite copy yet.
+  Students cannot use the studio until the owner enables `character_studio_v2` after the university approvals (`character-studio-v1-release.md` §4–§6).
 - **Open:** the JOSEPH drive copy of the backups; the production backup; the university approvals (§6); provenance L1–L8.
   The repository is public, which is the owner's call.
 

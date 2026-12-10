@@ -4,8 +4,8 @@
 
 | Item | Staging | Production |
 |---|---|---|
-| Deployment | `2cccde1c-8274-47c5-88ab-552765ae8290` (commit `ca25abd`); previous `4d01ab14…` (`0a77fd1`) | **Unchanged:** `90bc8e06…` (`04bd5b7`, Release A); rollback target `1ed7a480…` |
-| Migrations | 18, latest `202611280001` (both new migrations applied 2026-12-08 after an encrypted backup) | 16, latest `202611230001`; **the two new migrations are not applied. Rollout deferred (2026-12-09).** `main` is `d93eb2d` but nothing was deployed from it |
+| Deployment | `2cccde1c-8274-47c5-88ab-552765ae8290` (commit `ca25abd`); previous `4d01ab14…` (`0a77fd1`) | **Deployed 2026-12-10:** `7d68e6f0-716f-42c8-a1cd-33d8c8bfa01e` (`3383d4f`); rollback target `90bc8e06…` (Release A) |
+| Migrations | 18, latest `202611280001` (both new migrations applied 2026-12-08 after an encrypted backup) | 19, latest `202612090001` (applied 2026-12-10). Switches and Campus Wins flags off |
 | `character_studio_v2`, `cosmetic_rewards` | off (turned on only during the acceptance run, then off again) | do not exist yet |
 | Acceptance | 20/22 in one run on `ca25abd`; check 17 passed in a targeted rerun; check 18 partly verified (`character-studio-v1-release.md` §2) | not run (owner gate: `character-studio-v1-release.md` §4) |
 

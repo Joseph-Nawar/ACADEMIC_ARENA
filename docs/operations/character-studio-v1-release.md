@@ -1,10 +1,12 @@
 # Release B + Character Studio V1: staging handover and production gate
 
-**Status (2026-12-09): merged to `main` (PR #26, merge commit `d93eb2d`, CI green). Production
-rollout DEFERRED by the owner until the offsite backup arrangement exists. Production is untouched.**
-The JOSEPH drive was unavailable, and the backup preflight also failed on the network
-(`ECONNRESET` to the Postgres pooler). Next, in order: (1) mount the drive and use a network that
-reaches the pooler; (2) run §4 from step 1. Nothing was migrated, deployed or switched.
+**Status (2026-12-10): DEPLOYED to production, student switches still OFF.** `main` `3383d4f`
+(PR #26 merge `d93eb2d` plus the Campus Wins foundation, PR #28, owner-approved). Pages deployment
+`7d68e6f0-716f-42c8-a1cd-33d8c8bfa01e`; migrations `202611270001`, `202611280001`, `202612090001`
+applied (19 in total); backup `academic-arena-prod-2026-12-10-pre-v1-main3383d4f.aabk` (passphrase in the
+macOS keychain "AcademicArena production backup"); no independent offsite copy yet (the JOSEPH drive).
+`character_studio_v2`, `cosmetic_rewards` and all 11 Campus Wins flags are off. To let students use the
+studio, §4 step 5.1 needs the university approvals in §6 first.
 Nothing below §3 has been run. Every production step needs the owner's
 explicit approval at the time it is run.
 
