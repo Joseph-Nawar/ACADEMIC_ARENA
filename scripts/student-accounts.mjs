@@ -31,7 +31,7 @@ const FEATURES = ["student_sign_in", "student_provisioning", "avatar_personaliza
   "character_studio_v2", "cosmetic_rewards"];
 // Campus Wins V2 switches live in app_private.feature_flags (dependencies enforced by the database).
 const CAMPUS_WINS_FLAGS = ["recognition_intake", "notifications", "achievement_notifications", "auto_celebrations",
-  "celebration_popups", "home_wins_preview", "engagement_metrics"];
+  "celebration_popups", "home_wins_preview", "engagement_metrics", "wins_composer_v2", "staff_recognition"];
 const CODE_PATTERN = /^[a-z0-9][a-z0-9_.-]{0,63}$/u;
 
 function die(message, code = 2) {

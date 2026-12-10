@@ -1,5 +1,4 @@
 import { displayDate } from "./campus-wins.js";
-import { CATEGORY_OF } from "./win-catalog.js";
 import { publicConfig } from "./character-v2.js";
 import { userAuthClient } from "./provider.js";
 import { jsonResponse } from "./response.js";
@@ -78,7 +77,6 @@ export function mapPost(row) {
     ...postCharacter(row),
     type: row.template_key,
     source: kind,
-    ...(kind === "staff" ? { category: "recognition" } : kind === "student" && CATEGORY_OF[row.template_key] ? { category: CATEGORY_OF[row.template_key] } : {}),
     ...(description ? { description } : {}),
     ...(prompt ? { prompt } : {}),
     ...(system && TIERS.has(row.tier) ? { tier: row.tier } : {}),
