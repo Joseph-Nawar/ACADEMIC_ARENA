@@ -46,7 +46,9 @@ flag=(--"$target")
 # provider and BFF sessions, MFA challenges, one-time tokens, rate-limit
 # buckets, sign-in diagnostic events, and pending credential-sync operations. Tables seeded by migrations are excluded too, so the restore
 # applies cleanly and the lifecycle gate and every V1.2 student switch stay at
-# their defaults (off); re-enable switches deliberately after a restore.
+# their defaults (off); re-enable switches deliberately after a restore. This holds
+# for a freshly migrated target; an existing target keeps its own values, which is why
+# restore refuses a target with any Campus Wins feature flag on (scripts/restore-guard.sql).
 excludes=(
   -x auth.schema_migrations -x auth.refresh_tokens -x auth.sessions -x auth.mfa_amr_claims
   -x auth.mfa_challenges -x auth.one_time_tokens -x auth.flow_state -x auth.audit_log_entries
@@ -55,7 +57,7 @@ excludes=(
   -x app_private.auth_diagnostic_events
   -x app_private.role_permissions -x app_private.runtime_controls -x app_private.student_feature_controls
   -x app_private.cosmetic_collections -x app_private.character_v2_fields -x app_private.character_v2_values
-  -x app_private.rank_reward_rules
+  -x app_private.rank_reward_rules -x app_private.feature_flags -x app_private.feature_flag_dependencies
 )
 
 if [[ "$command" == export ]]; then
@@ -69,6 +71,10 @@ if [[ "$command" == export ]]; then
   (cd "$file_dir" && shasum -a 256 "$(basename "$file")" > "$(basename "$file").sha256")
   echo "Encrypted export written: $file (+ .sha256 for transfer integrity). Copy both offsite."
 else
+  # The flag tables are not part of an export, so a restore keeps the target's
+  # flags. Refuse to bring student data into a target with any feature flag on.
+  supabase db query "${flag[@]}" -f "$repo_root/scripts/restore-guard.sql" >/dev/null 2>&1 \
+    || { echo "Restore blocked: could not confirm that every Campus Wins feature flag is off on the target. Restore only into a freshly migrated project (see docs/operations/backup-restore.md); nothing was changed." >&2; exit 1; }
   (cd "$file_dir" && shasum -a 256 -c "$(basename "$file").sha256" >/dev/null)
   crypt decrypt "$file" "$workdir/data.sql"
   # The CLI runs one statement per call, so wrap the dump in one DO block. This
