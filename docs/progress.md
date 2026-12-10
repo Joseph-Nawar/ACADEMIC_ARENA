@@ -12,7 +12,7 @@ Keep short. Newest first.
   concise empty states with the right action. No migration, BFF, Character Studio, Staff Desk or reward change.
 - Screenshot package: `~/Downloads/campus-wins-v2-review/campus-wins-v2-final-refinement-screenshots.zip` (fictional data).
 - Note: a local `.dev.vars` (staging secrets, git-ignored) makes `check:security` and the production-mode browser test fail locally;
-  move it aside for the gates.
+  keep it outside the working tree (see `docs/operations/campus-wins-v2-staging-acceptance.md` §11).
 
 ## 2026-12-09 (later) — Campus Wins V2 Phase 1 verified; hosted staging accepted (draft PR #29, not merged)
 

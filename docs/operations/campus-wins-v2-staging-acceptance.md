@@ -152,3 +152,14 @@ The final visual refinement changed only static assets (no migration, BFF or fla
 preview branch `pr29-a656a92` (`https://pr29-a656a92.academic-arena-staging.pages.dev`). No migration was reapplied and no hosted flag was
 enabled. Smoke result: home and Campus Wins load at 1280 and 375 wide with no page errors or horizontal overflow; `/api/public/features` shows
 every V2 flag off; public feed returns an empty list; `/api/me/recognition` is 401 when signed out; the new UI asset is served.
+
+## 11. Production isolation and credential hygiene (2026-12-10)
+
+- **Merging does not deploy.** The Cloudflare Pages project `academic-arena` (production) has no Git source (`source: null` in the Pages API,
+  "Git Provider: No" in `wrangler pages project list`); production deployments are manual direct uploads. The repository has no webhooks, and no
+  GitHub Actions workflow runs `wrangler`, a deploy, or `supabase db push`. A merge to `main` therefore triggers no production deploy and no hosted migration.
+- **`.dev.vars`** holds staging secrets for local `wrangler pages dev`. It is git-ignored and never deployed, but while it sits in the repository folder the
+  local production-mode browser test and `check:security` see a configured backend and fail. Keep it outside the working tree
+  (e.g. `~/Downloads/campus-wins-v2-staging-env/`, mode 600) and copy it in only for a local staging run. Hosted secrets are Cloudflare bindings.
+- **Scan result:** none of the five staging secret values, and no JWT-shaped string, appear in the production build output (`dist`, 2119 files),
+  any tracked file, or the branch history. The existing security checks are unchanged.
