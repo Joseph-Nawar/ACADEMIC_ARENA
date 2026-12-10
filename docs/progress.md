@@ -2,6 +2,18 @@
 
 Keep short. Newest first.
 
+## 2026-12-10 — Campus Wins V2 final visual refinement (PR #29, not merged)
+
+- Owner approved the visual direction; one focused pass, no redesign: mobile Campus Wins first card ~380px from the top (was ~680–890)
+  via one-line heading, a single scrolling filter row, a "Reviewed by staff" disclosure and a prominent Share button; Champion/Podium
+  cards with stronger character emphasis; quiet "New on Campus Wins" home shortcut (reuses the server-backed unseen state, no new
+  requests); pop-ups: Champion a little more prestigious, Podium smaller, button label accurate to the real state (never implies a
+  public post that does not exist), pop-up waits while the inbox is open and steps aside (already acknowledged) if it is opened;
+  concise empty states with the right action. No migration, BFF, Character Studio, Staff Desk or reward change.
+- Screenshot package: `~/Downloads/campus-wins-v2-review/campus-wins-v2-final-refinement-screenshots.zip` (fictional data).
+- Note: a local `.dev.vars` (staging secrets, git-ignored) makes `check:security` and the production-mode browser test fail locally;
+  move it aside for the gates.
+
 ## 2026-12-09 (later) — Campus Wins V2 Phase 1 verified; hosted staging accepted (draft PR #29, not merged)
 
 - Local: populated upgrade drill, encrypted backup/restore drill (restore now carries the recognition cutoff/config), axe accessibility pass,

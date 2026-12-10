@@ -283,7 +283,26 @@
     if (f.studioDirty === true) return { action: "defer", reason: "studio-dirty" };
     if (f.dialogOpen === true) return { action: "defer", reason: "dialog-open" };
     if (f.focusInField === true) return { action: "defer", reason: "typing" };
+    if (f.inboxOpen === true) return { action: "defer", reason: "inbox-open" };
     return { action: "show", reason: "ready", major: TIER_COPY[celebration.tier].major };
+  }
+
+  // What the "see it" button of a personal pop-up may honestly say, from the student's actual state: only an
+  // achievement that already has a public post offers to open it; one still waiting for a choice never implies a post.
+  const MINE_ROUTE = Object.freeze({ page: "wins", view: "mine", source: "all" });
+  function celebrationAction(celebration, recognition) {
+    const fallback = { label: "OPEN MY CAMPUS WINS ↗", route: MINE_ROUTE, shared: false, note: "" };
+    if (!celebration || !recognition || !Array.isArray(recognition.items)) return fallback;
+    const period = typeof celebration.period === "string" ? celebration.period : "";
+    const item = recognition.items.find((entry) => entry && entry.tier === celebration.tier && entry.period === period);
+    if (!item) return fallback;
+    if (item.state === "public" && UUID.test(String(item.postId))) {
+      return { label: "SEE MY CELEBRATION ↗", route: { page: "wins", view: "post", win: item.postId, source: "all" }, shared: true, note: "" };
+    }
+    if (item.state === "awaiting_consent") {
+      return { label: "CHOOSE IF IT'S SHARED ↗", route: MINE_ROUTE, shared: false, note: "Private to you until you choose to share it." };
+    }
+    return fallback;
   }
 
   function celebrationCopy(celebration) {
@@ -316,6 +335,6 @@
     POLL_INTERVAL_MS, REFOCUS_AFTER_MS,
     parseRoute, buildSearch, safeLink, validCursor, feedQuery, itemKey, appendItems, tierOf, attribution, postDescriptor,
     reactionLabel, digestCopy, recognitionState, badgeText, bellLabel, rejectionCopy, describeNotification, relativeTime,
-    hasNewActivity, shouldPoll, celebrationDecision, celebrationCopy, cleanSettings,
+    hasNewActivity, shouldPoll, celebrationDecision, celebrationCopy, celebrationAction, cleanSettings,
   });
 });

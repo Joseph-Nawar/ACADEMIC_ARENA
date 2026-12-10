@@ -294,7 +294,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .v2-locked-note[hidden]{display:none}
 .v2-toast{margin:0;min-height:1.2em;font-size:13px;font-weight:800;color:#33504a}
 .v2-panel{min-width:0;display:grid;gap:18px}
-.v2-cats{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin}
+.v2-cats{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:14px;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin}
 .v2-cat{flex:none;scroll-snap-align:start;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:9px 15px;font-weight:900;font-size:13px;min-height:44px;white-space:nowrap}
 .v2-cat[aria-selected=true]{background:var(--ink);color:var(--cream)}
 .v2-cat:hover:not([aria-selected=true]){background:#fff1d5}
@@ -685,3 +685,122 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
   #wins-view,.wins-toolbar #open-composer{justify-self:start}
   .wins-toolbar #open-composer{margin-top:10px}
 }
+
+
+/* ===== Final visual refinement (2026-12-10): mobile density, empty states, home shortcut ===== */
+.wins-filter-scroll{display:contents}
+.wins-guardrail-m{display:none}
+.wins-empty{grid-column:1/-1;border:2px dashed var(--ink);background:var(--paper);padding:22px 20px;display:grid;gap:10px;justify-items:start;max-width:620px}
+.wins-empty[hidden]{display:none}
+.wins-empty h2{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(24px,3vw,32px);line-height:1}
+.wins-empty p{margin:0;font-size:14px;line-height:1.5;font-weight:700;color:#3f4b47;max-width:520px}
+.wins-empty-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.wins-empty-actions .button-solid,.wins-empty-actions .outline-btn{min-height:44px}
+.wins-new{display:flex;width:fit-content;max-width:100%;align-items:center;gap:10px;min-height:44px;margin:0 0 12px;padding:6px 12px 6px 12px;background:var(--gold);color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-weight:950;font-size:11px;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;text-align:left}
+.wins-new[hidden]{display:none}
+.wins-new:hover{background:#f7d771}
+.wins-new-dot{width:10px;height:10px;border-radius:50%;background:var(--coral);border:2px solid var(--ink);box-sizing:border-box;flex:none}
+.wins-new-go{font-size:11px;letter-spacing:1px;border-left:2px solid var(--ink);padding-left:10px}
+@media(max-width:750px){
+  #page-wins .section-prelude{margin-bottom:6px}
+  .wins-page-head{margin-bottom:10px}
+  .wins-page-head .hero-title{font-size:clamp(38px,11.5vw,50px);line-height:.9}
+  .wins-page-head .hero-title br{display:none}
+  .wins-page-head .hero-title span{margin-left:.2em}
+  .wins-page-head .hero-title span:after{height:5px;bottom:-5px}
+  .wins-guardrail{display:none}
+  .wins-guardrail-m{display:block;margin:0 0 12px;border-left:5px solid var(--coral);background:#f7e9db;color:#5f5a4f;font-size:12px;font-weight:700}
+  .wins-guardrail-m summary{min-height:44px;display:flex;align-items:center;padding:0 12px;cursor:pointer;list-style:none;gap:8px}
+  .wins-guardrail-m summary::-webkit-details-marker{display:none}
+  .wins-guardrail-m summary::after{content:"MORE";margin-left:auto;font-size:10px;letter-spacing:1.2px;font-weight:950;color:#2f4a4d;text-decoration:underline}
+  .wins-guardrail-m[open] summary::after{content:"LESS"}
+  .wins-guardrail-m p{margin:0;padding:0 12px 12px;line-height:1.5}
+  .wins-toolbar{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"view share" "scroll scroll";gap:8px 10px;margin:0 0 12px;align-items:stretch}
+  .wins-toolbar:has(#wins-view[hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"share" "scroll"}
+  .wins-filter-scroll{grid-area:scroll;display:flex;flex-wrap:nowrap;align-items:center;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -14px;padding:2px 14px;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent)}
+  .wins-filter-scroll::-webkit-scrollbar{display:none}
+  .wins-filter-scroll .wins-filters{flex-wrap:nowrap;flex:none;gap:4px}
+  .wins-filter-scroll .wins-filter{white-space:nowrap;padding:8px 12px;min-height:44px;scroll-snap-align:start}
+  .wins-filter-scroll #wins-source{margin:0;border-left:2px solid var(--ink);padding-left:10px;margin-left:4px}
+  #wins-view{grid-area:view;justify-self:stretch;margin:0}
+  #wins-view .wins-filter{min-height:44px}
+  .wins-toolbar #open-composer{grid-area:share;justify-self:stretch;margin:0;min-height:48px;font-size:14px;letter-spacing:.8px;box-shadow:3px 3px 0 var(--gold)}
+  .data-status[data-state=ready]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;min-height:0}
+  #wins-status:not([data-state=ready]){margin-bottom:8px}
+  .pending-panel{padding:12px 14px;margin:0 0 14px}
+  .pending-panel h2{font-size:14px}
+  .pending-panel>p:not(.pending-demo-note){display:none}
+  .wins-more{margin:16px 0 4px}
+  .wins-feed{gap:14px}
+}
+#wins-status[data-state=empty]{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0;min-height:0}
+
+/* Champion and Podium cards: the (consented) character is the centre of the banner; the tier art frames it. Same card size, colours and type. */
+.celebration-sticker{min-height:200px;padding:24px 26px 16px 24px;gap:10px}
+.celebration-text{max-width:54%;align-content:center}
+.win-post[data-tier=champion] .celebration-text .sticker-text{font-size:clamp(30px,3.1vw,46px);line-height:.98}
+.win-post[data-tier=podium] .celebration-text .sticker-text{font-size:clamp(25px,2.5vw,36px)}
+.celebration-figure{padding-top:0}
+.celebration-figure::before{content:"";position:absolute;z-index:0;inset:-12% -24%;border-radius:50%;pointer-events:none}
+.win-post[data-tier=champion] .celebration-figure::before{background:repeating-conic-gradient(from 8deg,#fffdf780 0 8deg,transparent 8deg 22deg);-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 71%);mask-image:radial-gradient(circle,#000 38%,transparent 71%)}
+.win-post[data-tier=podium] .celebration-figure::before{inset:-6% -14%;background:repeating-radial-gradient(circle,#fffdf766 0 5px,transparent 5px 14px);-webkit-mask-image:radial-gradient(circle,#000 42%,transparent 70%);mask-image:radial-gradient(circle,#000 42%,transparent 70%)}
+.celebration-portrait{z-index:1;margin-top:14px}
+.win-post[data-tier=champion] .celebration-portrait{width:148px;height:148px;border-width:4px;box-shadow:6px 7px 0 #192528}
+.win-post[data-tier=podium] .celebration-portrait{width:128px;height:128px;box-shadow:4px 5px 0 #192528}
+.win-post[data-tier=champion] .celebration-figure .tier-art{top:-20px;left:50%;transform:translateX(-50%) rotate(-8deg);z-index:3}
+.win-post[data-tier=champion] .tier-art svg{width:78px}
+.win-post[data-tier=podium] .celebration-figure .tier-art{top:-8px;right:-16px;z-index:3}
+.win-post[data-tier=podium] .tier-art svg{width:50px}
+.win-post.is-compact .celebration-sticker{min-height:130px;padding:14px 16px 10px}
+.win-post.is-compact .celebration-portrait{width:84px;height:84px;margin-top:8px;box-shadow:3px 4px 0 #192528}
+.win-post.is-compact[data-tier=champion] .celebration-portrait{width:92px;height:92px}
+.win-post.is-compact[data-tier=champion] .celebration-figure .tier-art{top:-14px}
+.win-post.is-compact .tier-art svg{width:42px}.win-post.is-compact[data-tier=champion] .tier-art svg{width:50px}
+@media(max-width:560px){
+  .celebration-sticker{min-height:176px;padding:26px 14px 12px 16px}
+  .win-post[data-tier=champion] .celebration-portrait{width:120px;height:120px}
+  .win-post[data-tier=podium] .celebration-portrait{width:104px;height:104px}
+  .win-post[data-tier=champion] .tier-art svg{width:62px}.win-post[data-tier=podium] .tier-art svg{width:42px}
+  .celebration-text{max-width:50%}
+  .win-post[data-tier=champion] .celebration-text .sticker-text{font-size:clamp(28px,8.4vw,36px)}
+  .win-post.is-compact .celebration-sticker{min-height:120px}
+}
+
+/* Personal celebration pop-ups: Champion a little more prestigious (framed, crowned character, restrained entrance); Podium smaller and quieter. */
+.arena-celebrate-visual{position:relative}
+.arena-celebrate[data-tier=champion] .arena-celebrate-visual{min-height:134px;padding:20px 14px 8px;align-items:flex-end;overflow:hidden;
+  background:repeating-conic-gradient(from 6deg at 50% 62%,#fff8dc88 0 7deg,transparent 7deg 20deg),var(--gold)}
+.arena-celebrate[data-tier=champion] .arena-celebrate-portrait{width:112px;height:112px;border-width:4px;box-shadow:5px 6px 0 #192528;transform:rotate(2deg)}
+.arena-celebrate[data-tier=champion] .arena-celebrate-art{position:absolute;top:2px;left:50%;z-index:2;transform:translateX(-50%) rotate(-7deg);margin-left:-4px}
+.arena-celebrate[data-tier=champion] .arena-celebrate-art svg{width:56px}
+.arena-celebrate[data-tier=champion] .arena-celebrate-copy h2{font-size:clamp(34px,4.6vw,46px);position:relative;width:fit-content}
+.arena-celebrate[data-tier=champion] .arena-celebrate-copy h2::after{content:"";position:absolute;left:2%;right:2%;bottom:-3px;height:5px;background:var(--coral);transform:rotate(-1.5deg);z-index:-1}
+.arena-celebrate[data-tier=champion] .arena-celebrate-kicker{letter-spacing:2.6px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-card{box-shadow:4px 4px 0 var(--gold);padding:12px 14px;gap:8px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-visual{min-height:60px;padding:8px 12px;margin-right:38px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-art svg{width:44px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-copy h2{font-size:clamp(24px,3.2vw,30px)}
+.arena-celebrate[data-tier=podium] .arena-celebrate-copy p{font-size:13px}
+.arena-celebrate-note{margin:0;font-size:12px;font-weight:800;color:#6a554a;font-style:italic}
+.arena-celebrate[data-motion=on][data-tier=champion] .arena-celebrate-card{animation:arena-rise .55s cubic-bezier(.2,.9,.3,1.08)}
+.arena-celebrate[data-motion=on][data-tier=champion] .arena-celebrate-portrait{animation:arena-portrait .65s .12s cubic-bezier(.2,1.2,.4,1) both}
+.arena-celebrate[data-motion=on][data-tier=champion] .arena-celebrate-art{animation:arena-crown .5s .42s ease-out both}
+.arena-celebrate[data-motion=on][data-tier=podium] .arena-celebrate-card{animation:arena-fade .28s ease-out}
+@keyframes arena-rise{0%{transform:translateY(18px) scale(.97);opacity:0}100%{transform:none;opacity:1}}
+@keyframes arena-portrait{0%{transform:scale(.86) rotate(-5deg);opacity:0}100%{transform:rotate(2deg);opacity:1}}
+@keyframes arena-crown{0%{transform:translateX(-50%) translateY(-10px) rotate(-14deg);opacity:0}100%{transform:translateX(-50%) rotate(-7deg);opacity:1}}
+@keyframes arena-fade{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.arena-celebrate-card,.arena-celebrate-portrait,.arena-celebrate-art{animation:none!important}}
+
+/* Podium pop-up: a small, quiet card (medal beside the words), noticeably lighter than the Champion card. */
+.arena-celebrate[data-tier=podium] .arena-celebrate-card{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;row-gap:8px;padding:12px 14px 12px 12px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-visual{grid-column:1;grid-row:1;width:72px;height:72px;min-height:0;margin:0;padding:6px;align-items:center;justify-content:center}
+.arena-celebrate[data-tier=podium] .arena-celebrate-art svg{width:42px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-copy{grid-column:2;grid-row:1;padding-right:34px}
+.arena-celebrate[data-tier=podium] .arena-celebrate-actions{grid-column:1/-1;grid-row:2}
+.arena-celebrate[data-tier=podium] .arena-celebrate-x{top:2px;right:2px}
+.win-post[data-tier=champion] .celebration-figure .tier-art{top:-26px}
+
+.arena-celebrate[data-tier=champion] .arena-celebrate-visual{padding-top:28px;min-height:140px}
+.arena-celebrate[data-tier=champion] .arena-celebrate-portrait{width:104px;height:104px}
+.arena-celebrate[data-tier=champion] .arena-celebrate-art{top:0}

@@ -283,15 +283,58 @@
       $("wins-more-wrap").hidden = mine || !state.next;
       $("wins-mine").hidden = !mine;
       $("pending-panel").hidden = mine || $("pending-panel").dataset.has !== "1";
-      document.querySelector("#page-wins .wins-guardrail").textContent = sourceChips()
+      const guardText = sourceChips()
         ? "Student wins are reviewed by staff before they appear. Celebrations are automatic and share only what each student has chosen."
         : "Every win is reviewed by staff before it appears.";
+      document.querySelector("#page-wins .wins-guardrail").textContent = guardText;
+      $("wins-guard-more").textContent = guardText;
       if (mine) $("wins-status").textContent = "";
       syncControls();
     }
 
     function emptyCopy() {
       return state.source === "celebrations" ? "No celebrations are on Campus Wins yet." : "No approved wins are available in this category yet.";
+    }
+
+    // A short, encouraging, actionable empty state (no composer of its own: it opens the existing one).
+    function renderEmpty() {
+      const filtered = state.category !== "all" || state.source !== "all";
+      const student = host.isStudent();
+      const canSignIn = host.getFeatures().studentSignIn === true;
+      const celebrations = state.source === "celebrations";
+      const box = el("section", "wins-empty");
+      box.id = "wins-empty";
+      const [title, text] = celebrations
+        ? ["NO CELEBRATIONS YET", "Celebrations appear here when students reach the podium and choose to share it."]
+        : filtered
+          ? ["NOTHING HERE YET", "No approved wins in this view yet. Try all wins, or share something of your own."]
+          : ["BE THE FIRST ON CAMPUS WINS", "Share a project, a milestone or something you're proud of. Staff review every win before it appears."];
+      box.append(el("h2", "", title), el("p", "", text));
+      const actions = el("div", "wins-empty-actions");
+      if (filtered) {
+        const all = el("button", "outline-btn", "SEE ALL WINS");
+        all.type = "button";
+        all.id = "wins-empty-all";
+        all.addEventListener("click", () => { state.category = "all"; setSource("all"); });
+        actions.append(all);
+      }
+      if (student) {
+        const share = el("button", "button-solid", "+ SHARE A WIN");
+        share.type = "button";
+        share.id = "wins-empty-share";
+        share.addEventListener("click", () => host.openComposer());
+        actions.append(share);
+      } else if (canSignIn) {
+        const sign = el("button", "button-solid", "SIGN IN TO SHARE");
+        sign.type = "button";
+        sign.id = "wins-empty-sign";
+        sign.addEventListener("click", () => host.showLogin("Sign in with your Arena account to share a win."));
+        actions.append(sign);
+      } else {
+        box.append(el("p", "wins-empty-note", "Sharing opens when student accounts launch."));
+      }
+      if (actions.children.length) box.append(actions);
+      $("wins-feed").append(box);
     }
 
     function paintFeed() {
@@ -340,6 +383,7 @@
       const count = paintFeed();
       if (!count) {
         host.announce("wins-status", emptyCopy(), "empty");
+        renderEmpty();
         return;
       }
       host.announce("wins-status", append ? "More Campus Wins loaded." : "Showing approved Campus Wins.", "ready");
@@ -456,13 +500,17 @@
     }
 
     function updateDot() {
+      const shortcut = $("wins-new");
       if (flags().homeWinsPreview !== true) {
         activity.dotNodes.forEach((node) => { node.hidden = true; });
+        if (shortcut) shortcut.hidden = true;
         return;
       }
       ensureDots();
       const fresh = core.hasNewActivity(activity.latest, seenAt()) && host.currentPage() !== "wins";
       activity.dotNodes.forEach((node) => { node.hidden = !fresh; });
+      // The same server-backed "unseen" state, as a quiet shortcut high on the home page; gone once the feed has been seen.
+      if (shortcut) shortcut.hidden = !fresh;
     }
 
     async function refreshLatest() {
@@ -836,6 +884,10 @@
         host.navigate({ page: "wins", view: "feed", source: "all" });
       });
       $("around-share").addEventListener("click", () => host.openComposer());
+      $("wins-new").addEventListener("click", () => {
+        track("home_to_feed");
+        host.navigate({ page: "wins", view: "feed", source: "all" });
+      });
       $("around-prev").addEventListener("click", () => slide(-1));
       $("around-next").addEventListener("click", () => slide(1));
       $("around-list").addEventListener("scroll", updateRailButtons, { passive: true });

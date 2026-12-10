@@ -235,6 +235,8 @@
     function openPanel() {
       if (state.open) return;
       state.open = true;
+      // A celebration already on screen has been acknowledged (and its notice is listed below): step aside, never overlap.
+      hideCelebration();
       $("notif-panel").hidden = false;
       $("notif-entry").setAttribute("aria-expanded", "true");
       $("notif-demo").textContent = mode === "demo" ? "Fictional demo notifications. Nothing here is real." : "";
@@ -301,7 +303,8 @@
     }
 
     // The one celebration mechanism. Never moves focus by itself; never plays sound.
-    async function showCelebration(celebration, { look = null } = {}) {
+    async function showCelebration(celebration, { look = null, recognition = null } = {}) {
+      const action = core.celebrationAction(celebration, recognition);
       const copy = core.celebrationCopy(celebration);
       let card = $("arena-celebrate");
       if (!card) {
@@ -347,12 +350,13 @@
       const body = el("p", "", copy.text);
       body.id = "arena-celebrate-text";
       text.append(el("div", "arena-celebrate-kicker", `✦ ${copy.kicker}`), title, body);
+      if (action.note) text.append(el("p", "arena-celebrate-note", action.note));
       const actions = el("div", "arena-celebrate-actions");
-      const see = el("button", "button-solid", "SEE MY CELEBRATION ↗");
+      const see = el("button", "button-solid", action.label);
       see.type = "button";
       see.addEventListener("click", () => {
         hideCelebration();
-        host.navigate({ page: "wins", view: "mine", source: "all" });
+        host.navigate(action.route);
       });
       const later = el("button", "outline-btn", "CLOSE");
       later.type = "button";
@@ -387,7 +391,7 @@
         celebration: state.pending, enabled: enabled() && flags().celebrationPopups === true,
         popups: summary?.popups === true, shownIds, celebrationShownThisSession: state.celebrationShown,
         studioDirty: isStudioDirty(), dialogOpen: isDialogOpen(), focusInField: isFocusInField(),
-        visible: document.visibilityState === "visible",
+        visible: document.visibilityState === "visible", inboxOpen: state.open,
       });
       if (decision.action === "defer") {
         if (!state.deferTimer) state.deferTimer = setInterval(() => void evaluateCelebration(), 2500);
@@ -405,8 +409,18 @@
       if (!claim.claimed || epoch !== state.epoch) return;
       state.celebrationShown = true;
       const look = celebration.tier === "champion" ? await host.loadOwnLook().catch(() => ({})) : null;
+      // One small read, once per celebration, so the button describes the student's real state.
+      const recognition = flags().autoCelebrations === true || flags().achievementNotifications === true
+        ? await api.student.getRecognition().catch(() => null) : null;
       if (epoch !== state.epoch) return;
-      await showCelebration(celebration, { look });
+      if (state.open) {
+        // The inbox was opened while this was being prepared: never show over it. The notice itself is in the inbox;
+        // nothing is marked as celebrated, so the server offers it again once its short claim lapses.
+        state.celebrationShown = false;
+        shownIds.delete(celebration.id);
+        return;
+      }
+      await showCelebration(celebration, { look, recognition });
       // Finalised only once it is actually on screen (persists across devices).
       void api.student.markCelebrated(celebration.id).catch(() => {});
     }

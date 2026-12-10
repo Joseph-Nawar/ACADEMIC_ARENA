@@ -536,6 +536,145 @@ async function notificationSheetMobile(browser, baseUrl, root) {
   await context.close();
 }
 
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Final visual refinement: honest pop-up button, inbox/pop-up coordination, empty states, home shortcut, mobile density.
+async function refinement(browser, baseUrl, root) {
+  const champion = { id: ID.note(11), tier: "champion", period: "Week 5" };
+  const withCelebration = (celebration, over = {}) => {
+    const s = createServer({ character: ownCharacter(), ...over });
+    s.summary.celebration = celebration;
+    return s;
+  };
+
+  // An achievement still waiting for the student's choice never implies a public post.
+  const waiting = withCelebration(champion);
+  waiting.recognition = { autoCelebrate: false, canRestore: 0, items: [{ tier: "champion", period: "Week 5", state: "awaiting_consent" }] };
+  const w = await open(browser, waiting, { baseUrl });
+  await w.page.locator("#arena-celebrate").waitFor({ state: "visible" });
+  assert.deepEqual(await w.page.locator("#arena-celebrate button").evaluateAll((nodes) => nodes.map((node) => node.textContent)), ["×", "CHOOSE IF IT'S SHARED ↗", "CLOSE"]);
+  assert.match(await w.page.locator("#arena-celebrate .arena-celebrate-note").textContent(), /Private to you until you choose/);
+  assert.equal(requestsTo(waiting, "/api/me/recognition").length, 1, "one small read, once, to describe the real state");
+  await w.page.locator("#arena-celebrate .button-solid").click();
+  assert.equal(await w.page.evaluate(() => location.search), "?page=wins&mine=1", "it opens the place where the choice is made");
+  await w.context.close();
+
+  // A pop-up never appears over an open inbox; it waits, and appears once the inbox is closed.
+  const held = createServer({ character: ownCharacter() });
+  const h = await open(browser, held, { baseUrl, clock: true });
+  await h.page.locator("#notif-entry").waitFor({ state: "visible" });
+  await h.page.locator("#notif-entry").click();
+  assert.equal(await h.page.locator("#notif-panel").isVisible(), true);
+  held.summary.celebration = champion; // an achievement arrives while the inbox is open
+  await h.page.clock.fastForward(125_000);
+  await h.page.clock.fastForward(8_000);
+  assert.equal(await h.page.locator("#arena-celebrate").isVisible(), false, "not over an open inbox");
+  assert.equal(requestsTo(held, `/api/me/notifications/${champion.id}/celebrated`, "POST").length, 0, "nothing is marked as shown while it waits");
+  await h.page.keyboard.press("Escape");
+  await h.page.clock.fastForward(5_000);
+  await h.page.locator("#arena-celebrate").waitFor({ state: "visible" });
+  assert.equal(requestsTo(held, `/api/me/notifications/${champion.id}/celebrated`, "POST").length, 1);
+  await h.context.close();
+
+  // Opening the inbox during a celebration: it steps aside, was already acknowledged once, and the notice is in the inbox.
+  const during = withCelebration(champion);
+  const d = await open(browser, during, { baseUrl });
+  await d.page.locator("#arena-celebrate").waitFor({ state: "visible" });
+  await d.page.locator("#notif-entry").click();
+  assert.equal(await d.page.locator("#arena-celebrate").isVisible(), false, "the celebration steps aside");
+  assert.equal(await d.page.locator("#notif-panel").isVisible(), true);
+  assert.equal(await d.page.evaluate(() => document.activeElement.id), "notif-title", "focus goes to the inbox");
+  assert.equal(requestsTo(during, `/api/me/notifications/${champion.id}/celebrated`, "POST").length, 1, "acknowledged exactly once, not lost");
+  await d.page.waitForTimeout(3200);
+  assert.equal(await d.page.locator("#arena-celebrate").isVisible(), false, "it does not come back over the inbox");
+  await d.context.close();
+
+  // Empty states: encouraging and actionable.
+  const quiet = createServer({ feed: () => ({ items: [], next: null }) });
+  const e = await open(browser, quiet, { baseUrl, path: "/?page=wins" });
+  await e.page.locator("#wins-empty").waitFor();
+  assert.match(await e.page.locator("#wins-empty h2").textContent(), /BE THE FIRST/);
+  assert.equal(await e.page.locator("#wins-empty-share").isVisible(), true, "an eligible student can share");
+  assert.equal(await e.page.locator("#wins-empty-all").count(), 0, "nothing to reset in the unfiltered view");
+  await e.page.locator("#wins-empty-share").click();
+  assert.equal(await e.page.locator("#composer-backdrop").isVisible(), true, "it opens the existing composer");
+  await e.page.keyboard.press("Escape");
+  await e.page.locator('.wins-filter[data-filter="academic"]').click();
+  await e.page.waitForFunction(() => document.querySelector("#wins-empty h2")?.textContent === "NOTHING HERE YET");
+  await e.page.locator("#wins-empty-all").click();
+  await e.page.waitForFunction(() => document.querySelector('.wins-filter[data-filter="all"]').getAttribute("aria-pressed") === "true");
+  await e.page.locator('#wins-source [data-source="celebrations"]').click();
+  await e.page.waitForFunction(() => document.querySelector("#wins-empty h2")?.textContent === "NO CELEBRATIONS YET");
+  await e.context.close();
+
+  const out = createServer({ session: null, feed: () => ({ items: [], next: null }) });
+  const o = await open(browser, out, { baseUrl, path: "/?page=wins" });
+  await o.page.locator("#wins-empty").waitFor();
+  assert.equal(await o.page.locator("#wins-empty-sign").isVisible(), true, "signed out: invited to sign in");
+  assert.equal(await o.page.locator("#wins-empty-share").count(), 0);
+  await o.context.close();
+
+  const closed = createServer({ session: null, features: { studentSignIn: false, avatarPersonalization: false, welcomeDialog: false, characterStudioV2: false, campusWins: ALL_OFF }, feed: () => ({ items: [], next: null }) });
+  const c = await open(browser, closed, { baseUrl, path: "/?page=wins" });
+  await c.page.locator("#wins-empty").waitFor();
+  assert.equal(await c.page.locator("#wins-empty button").count(), 0, "sign-in disabled: no dead-end button");
+  assert.match(await c.page.locator("#wins-empty").textContent(), /Sharing opens when student accounts launch/);
+  await c.context.close();
+
+  // Home shortcut: only for genuinely unseen content, only with the preview switched on, passive once seen, no extra requests.
+  const fresh = createServer({ session: null });
+  const f = await open(browser, fresh, { baseUrl });
+  await f.page.waitForFunction(() => document.querySelectorAll("#around-list .around-item").length === 3);
+  assert.equal(await f.page.locator("#wins-new").isVisible(), true, "new wins: a quiet shortcut high on the home page");
+  const top = await f.page.locator("#wins-new").evaluate((node) => Math.round(node.getBoundingClientRect().top));
+  const around = await f.page.locator("#around-campus").evaluate((node) => Math.round(node.getBoundingClientRect().top + scrollY));
+  assert.ok(top < 260 && top < around, `the shortcut sits above the fold (${top}px) and above Around Campus (${around}px)`);
+  const before = fresh.requests.length;
+  await f.page.locator("#wins-new").click();
+  assert.equal(await f.page.evaluate(() => location.search), "?page=wins");
+  await f.page.locator('.nav-link[data-page="leaderboard"]').click();
+  assert.equal(await f.page.locator("#wins-new").isVisible(), false, "seen: it is gone");
+  assert.equal(fresh.requests.slice(before).filter((r) => /latest|home/.test(r.path)).length <= 2, true, "it adds no polling of its own");
+  await f.context.close();
+
+  const off = createServer({ session: null, features: { studentSignIn: true, avatarPersonalization: false, welcomeDialog: false, characterStudioV2: false, campusWins: ALL_OFF } });
+  const n = await open(browser, off, { baseUrl });
+  await n.page.waitForTimeout(400);
+  assert.equal(await n.page.locator("#wins-new").isVisible(), false, "feature disabled: hidden");
+  await n.context.close();
+
+  const caughtUp = createServer({ summary: { enabled: true, unread: 0, latestWinAt: new Date(Date.now() - 600000).toISOString(), winsSeenAt: new Date().toISOString(), celebration: null, popups: true } });
+  const k = await open(browser, caughtUp, { baseUrl });
+  await k.page.waitForFunction(() => document.querySelectorAll("#around-list .around-item").length === 3);
+  assert.equal(await k.page.locator("#wins-new").isVisible(), false, "nothing unseen: hidden");
+  await k.context.close();
+
+  // Mobile density: real content in the first viewport at the two common phone widths; every control keeps a 44px target.
+  for (const width of [375, 390]) {
+    const m = createServer();
+    const { page, context } = await open(browser, m, { baseUrl, path: "/?page=wins", viewport: { width, height: 812 } });
+    await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post, #wins-feed .win-digest").length > 0);
+    const firstTop = await page.locator("#wins-feed .win-post, #wins-feed .win-digest").first().evaluate((node) => Math.round(node.getBoundingClientRect().top));
+    await shot(page, root, `wins-mobile-density-${width}`);
+    assert.ok(firstTop <= 420, `first feed card starts at ${firstTop}px at ${width}px wide (was ~680)`);
+    assert.equal(await page.evaluate(NO_OVERFLOW), true);
+    const small = await page.evaluate(() => [...document.querySelectorAll("#page-wins .wins-filter, #page-wins #open-composer, #wins-guard-m summary")]
+      .filter((node) => node.getClientRects().length).map((node) => [node.textContent.trim(), Math.round(node.getBoundingClientRect().height)]).filter(([, h]) => h < 44));
+    assert.deepEqual(small, [], "touch targets");
+    // Every filter capability is still reachable by keyboard and pointer.
+    for (const [selector, label] of [['.wins-filter[data-filter="consistency"]', "category"], ['#wins-source [data-source="students"]', "source"], ['#wins-view [data-view="mine"]', "view"]]) {
+      const control = page.locator(selector);
+      await control.scrollIntoViewIfNeeded();
+      assert.equal(await control.isVisible(), true, label);
+    }
+    // The long explanation is one tap away and keeps its privacy and moderation meaning.
+    await page.locator("#wins-guard-m summary").click();
+    assert.match(await page.locator("#wins-guard-more").textContent(), /reviewed by staff.*share only what each student has chosen/is);
+    await shot(page, root, `wins-mobile-density-${width}`);
+    await context.close();
+  }
+}
+
 // ---------------------------------------------------------------------------------------------------------------------
 async function celebrations(browser, baseUrl, root) {
   const champion = { id: ID.note(9), tier: "champion", period: "Week 5" };
@@ -547,6 +686,7 @@ async function celebrations(browser, baseUrl, root) {
 
   // Shown once, with the student's consented look, no focus theft, no sound, dismissible.
   const once = fresh(champion);
+  once.recognition = { autoCelebrate: true, canRestore: 0, items: [{ tier: "champion", period: "Week 5", state: "public", postId: ID.champion }] };
   const { page, context, errors } = await open(browser, once, { baseUrl });
   await page.locator("#arena-celebrate").waitFor({ state: "visible" });
   assert.equal(await page.locator("#arena-celebrate-title").textContent(), "CHAMPION!");
@@ -802,7 +942,7 @@ async function mobileLayouts(browser, baseUrl, root) {
   const { page, context, errors } = await open(browser, s, { baseUrl, viewport: { width: 375, height: 812 } });
   const clipped = () => page.evaluate(() => [...document.querySelectorAll("main *, #arena-celebrate *")].filter((node) => {
     const rect = node.getBoundingClientRect();
-    return rect.width > 0 && getComputedStyle(node).position !== "fixed" && !node.closest("#around-list") && (rect.right > innerWidth + 1 || rect.left < -1);
+    return rect.width > 0 && getComputedStyle(node).position !== "fixed" && !node.closest("#around-list, .wins-filter-scroll") && (rect.right > innerWidth + 1 || rect.left < -1);
   }).map((node) => node.className || node.tagName).slice(0, 5));
   await page.locator("#arena-celebrate").waitFor({ state: "visible" });
   await page.waitForTimeout(1200); // the entry animation has settled
@@ -953,6 +1093,7 @@ export async function runCampusWinsV2MockedTests(browser, baseUrl, root) {
   await notificationPanel(browser, baseUrl, root);
   await notificationSheetMobile(browser, baseUrl, root);
   await celebrations(browser, baseUrl, root);
+  await refinement(browser, baseUrl, root);
   await polling(browser, baseUrl);
   await mineView(browser, baseUrl, root);
   await mobileLayouts(browser, baseUrl, root);

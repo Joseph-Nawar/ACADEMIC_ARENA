@@ -216,3 +216,30 @@ test("recognition_states_have_plain_labels_and_unknown_states_read_as_private", 
   }
   assert.equal(core.recognitionState("nonsense").label, "Private");
 });
+
+test("a_pop_up_waits_while_the_inbox_is_open", () => {
+  const facts = { celebration: { id: NOTE, tier: "champion", period: "Week 5" }, enabled: true, popups: true, shownIds: new Set(),
+    celebrationShownThisSession: false, visible: true, studioDirty: false, dialogOpen: false, focusInField: false };
+  assert.equal(core.celebrationDecision(facts).action, "show");
+  assert.deepEqual(core.celebrationDecision({ ...facts, inboxOpen: true }), { action: "defer", reason: "inbox-open" });
+  // A one-time rule still wins over waiting: an already shown celebration is skipped, never deferred.
+  assert.equal(core.celebrationDecision({ ...facts, inboxOpen: true, shownIds: new Set([NOTE]) }).action, "skip");
+});
+
+test("the_pop_up_button_never_implies_a_public_post_that_does_not_exist", () => {
+  const celebration = { id: NOTE, tier: "podium", period: "Week 5" };
+  const mine = { page: "wins", view: "mine", source: "all" };
+  const recognition = (state, extra = {}) => ({ items: [{ tier: "podium", period: "Week 5", state, ...extra }] });
+  const shared = core.celebrationAction(celebration, recognition("public", { postId: WIN }));
+  assert.deepEqual([shared.label, shared.shared, shared.route], ["SEE MY CELEBRATION ↗", true, { page: "wins", view: "post", win: WIN, source: "all" }]);
+  const waiting = core.celebrationAction(celebration, recognition("awaiting_consent"));
+  assert.deepEqual([waiting.shared, waiting.route], [false, mine]);
+  assert.match(waiting.label, /CHOOSE IF IT'S SHARED/u);
+  assert.match(waiting.note, /private/iu);
+  for (const result of [core.celebrationAction(celebration, null), core.celebrationAction(celebration, { items: [] }),
+    core.celebrationAction(celebration, recognition("withdrawn")), core.celebrationAction(celebration, recognition("private")),
+    core.celebrationAction(celebration, recognition("public", { postId: "not-a-uuid" })),
+    core.celebrationAction({ ...celebration, period: "Week 6" }, recognition("public", { postId: WIN }))]) {
+    assert.deepEqual([result.label, result.shared, result.route], ["OPEN MY CAMPUS WINS ↗", false, mine]);
+  }
+});
