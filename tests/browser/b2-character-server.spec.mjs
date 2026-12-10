@@ -7,6 +7,7 @@
 // session event) and the rewards panel.
 import assert from "node:assert/strict";
 import { join } from "node:path";
+import { runCampusWinsV2MockedTests } from "./campus-wins-v2.spec.mjs";
 
 const ready = (page) => page.waitForFunction(() => document.documentElement.dataset.appReady === "true", null, { timeout: 8000 });
 const json = (route, status, body) => route.fulfill({ status, contentType: "application/json", body: JSON.stringify(body) });
@@ -240,4 +241,6 @@ export async function runStaffDeskRaceTests(browser, baseUrl) {
     assert.equal(await page.locator("#rewards-grant").isDisabled(), true, "nothing can be granted while the switch is off");
     await context.close();
   }
+  // Campus Wins V2 student surfaces against scripted contract fixtures (production build).
+  await runCampusWinsV2MockedTests(browser, baseUrl);
 }

@@ -57,7 +57,7 @@ excludes=(
   -x app_private.auth_diagnostic_events
   -x app_private.role_permissions -x app_private.runtime_controls -x app_private.student_feature_controls
   -x app_private.cosmetic_collections -x app_private.character_v2_fields -x app_private.character_v2_values
-  -x app_private.rank_reward_rules -x app_private.feature_flags -x app_private.feature_flag_dependencies
+  -x app_private.rank_reward_rules -x app_private.feature_flags -x app_private.feature_flag_dependencies -x app_private.recognition_config -x app_private.recognition_status
 )
 
 if [[ "$command" == export ]]; then
@@ -67,6 +67,17 @@ if [[ "$command" == export ]]; then
   fi
   supabase db dump "${flag[@]}" --data-only -s auth,app_private,public "${excludes[@]}" -f "$workdir/data.sql" >/dev/null 2>&1 \
     || { echo "Export failed (details suppressed to avoid printing data)." >&2; exit 1; }
+  # Recognition configuration (cutoff, first-enabled time, timezone) is not in the data dump; carry it as one restore statement.
+  # A database from before the recognition migrations has no such function (nothing to carry), so ask first.
+  parse_statement='let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d.slice(d.indexOf("{")));const r=(j.rows||j.result||[])[0];if(!r||typeof r.statement!=="string"||!/^select app_private\.restore_recognition_config\(/.test(r.statement))process.exit(1);console.log(r.statement)})'
+  has_config=$(supabase db query "${flag[@]}" "select to_regprocedure('app_private.recognition_config_restore_statement()') is not null as present" 2>/dev/null \
+    | node -e 'let d="";process.stdin.on("data",c=>d+=c).on("end",()=>{const j=JSON.parse(d.slice(d.indexOf("{")));const r=(j.rows||j.result||[])[0];if(!r)process.exit(1);console.log(r.present===true?"yes":"no")})') \
+    || { echo "Export failed: could not inspect the schema." >&2; exit 1; }
+  if [[ "$has_config" == yes ]]; then
+    config_sql=$(supabase db query "${flag[@]}" "select app_private.recognition_config_restore_statement() as statement" 2>/dev/null | node -e "$parse_statement") \
+      || { echo "Export failed: could not read the recognition configuration." >&2; exit 1; }
+    printf '\n%s\n' "$config_sql" >> "$workdir/data.sql"
+  fi
   crypt encrypt "$workdir/data.sql" "$file"
   (cd "$file_dir" && shasum -a 256 "$(basename "$file")" > "$(basename "$file").sha256")
   echo "Encrypted export written: $file (+ .sha256 for transfer integrity). Copy both offsite."

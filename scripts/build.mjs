@@ -34,7 +34,7 @@ await copyFile(join(root, "public", "_headers"), join(outDir, "_headers"));
 
 const sourceAssets = join(root, "assets");
 const targetAssets = join(outDir, "assets");
-const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "display-names.js", "character-suggestions.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
+const packagedRootAssets = new Set(["app.css", "app.js", "data-access.js", "campus-wins-core.js", "campus-wins-ui.js", "notifications.js", "display-names.js", "character-suggestions.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
 await mkdir(targetAssets, { recursive: true });
 await cp(sourceAssets, targetAssets, {
   recursive: true,
@@ -83,6 +83,9 @@ if (mode === "demo") {
   } catch (error) {
     if (error.code !== "ENOENT") throw error;
   }
+  // Campus Wins V2 fictional demo data lives with the assets but is shipped only in demo builds.
+  await mkdir(join(outDir, "fixtures", "demo"), { recursive: true });
+  await copyFile(join(root, "assets", "demo", "campus-wins-v2.json"), join(outDir, "fixtures", "demo", "campus-wins-v2.json"));
 }
 
 console.log("Built " + mode + " mode at " + outDir);

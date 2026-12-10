@@ -21,7 +21,14 @@ cd "$(dirname "$0")/.."
 read -r -p "Configure Pages project $project with Supabase project $ref. Type the ref again to confirm: " confirm_ref
 [[ "$confirm_ref" == "$ref" ]] || { echo "Confirmation did not match; nothing changed." >&2; exit 2; }
 
-put() { npx --no-install wrangler pages secret put "$1" --project-name "$project" >/dev/null 2>&1 || { echo "failed to set $1" >&2; exit 1; }; }
+# AA_PAGES_ENV=preview writes the PREVIEW environment instead (used to test an exact reviewed commit on a branch preview of the
+# STAGING project without touching its production-environment deployment). Only the staging project may be given a preview environment.
+env_args=()
+if [[ -n "${AA_PAGES_ENV:-}" ]]; then
+  [[ "$AA_PAGES_ENV" == preview && "$project" == academic-arena-staging ]] || { echo "AA_PAGES_ENV=preview is only for academic-arena-staging" >&2; exit 2; }
+  env_args=(--env preview)
+fi
+put() { npx --no-install wrangler pages secret put "$1" --project-name "$project" "${env_args[@]}" >/dev/null 2>&1 || { echo "failed to set $1" >&2; exit 1; }; }
 
 keys_json=$(npx --no-install supabase projects api-keys --project-ref "$ref" --reveal -o json 2>/dev/null) \
   || { echo "could not read Supabase API keys (is the CLI logged in?)" >&2; exit 1; }
@@ -49,6 +56,6 @@ pick server | put SUPABASE_SERVICE_ROLE_KEY
 openssl rand 32 | python3 -c 'import base64,sys; sys.stdout.write(base64.urlsafe_b64encode(sys.stdin.buffer.read()).decode().rstrip("="))' | put SESSION_JWE_KEY
 openssl rand 32 | python3 -c 'import base64,sys; sys.stdout.write(base64.urlsafe_b64encode(sys.stdin.buffer.read()).decode().rstrip("="))' | put RATE_LIMIT_HMAC_KEY
 unset keys_json
-names=$(npx --no-install wrangler pages secret list --project-name "$project" 2>/dev/null | grep -oE 'SUPABASE_URL|ENVIRONMENT|SUPABASE_ANON_KEY|SUPABASE_SERVICE_ROLE_KEY|SESSION_JWE_KEY|RATE_LIMIT_HMAC_KEY' | sort -u | wc -l | tr -d ' ')
+names=$(npx --no-install wrangler pages secret list --project-name "$project" "${env_args[@]}" 2>/dev/null | grep -oE 'SUPABASE_URL|ENVIRONMENT|SUPABASE_ANON_KEY|SUPABASE_SERVICE_ROLE_KEY|SESSION_JWE_KEY|RATE_LIMIT_HMAC_KEY' | sort -u | wc -l | tr -d ' ')
 [[ "$names" == 6 ]] || { echo "expected 6 secrets on $project, found $names" >&2; exit 1; }
 echo "All 6 settings stored for $project (values not printed). Redeploy to apply."

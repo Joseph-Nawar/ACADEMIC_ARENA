@@ -34,6 +34,12 @@ npx supabase link --project-ref cynfnxlbmthjxgivllkg   # relink staging afterwar
 
 Excluded seeded tables (`role_permissions`, `runtime_controls`, `student_feature_controls`, and since Release B the generated catalogue `cosmetic_collections`, `character_v2_fields`, `character_v2_values`, `rank_reward_rules`) keep the target project's values, which the migrations create. After a restore, every student switch is therefore **off** until you re-enable it deliberately. The Campus Wins feature flags (`app_private.feature_flags`, `feature_flag_dependencies`, migration 202612090001) are excluded the same way. An excluded table **keeps the target's own values; a restore never resets it**. Into a freshly migrated project every flag is therefore off. Into an existing target the flags stay as they are, so `restore` first runs `scripts/restore-guard.sql` and **refuses** (nothing changed) if any flag is on. Turn flags off deliberately (owner-only `operator_set_feature_flag`) before restoring into such a target; the restore never resets them for you.
 
+**Recognition configuration (Phase 1).** The cutoff, first-enabled time and timezone live in the excluded `recognition_config` table, so
+the export appends one statement (`app_private.restore_recognition_config(...)`) that the restore runs last. It is owner-only and refuses
+a target with any flag on or a configuration already in use. Without it, switching celebrations on after a restore would treat every
+restored period as historical and withdraw its celebrations. Flags are always off after a restore (turn them on in the documented order);
+a sync afterwards creates no new achievements or notifications and republishes nothing. Drill: `scripts/verify-backup-restore-drill.mjs`.
+
 Copy the `.aabk` and `.aabk.sha256` to an institution-approved offsite
 location (for example an encrypted university drive). Keep at least 4 weekly
 and 3 monthly copies; delete older ones per the approved retention period.

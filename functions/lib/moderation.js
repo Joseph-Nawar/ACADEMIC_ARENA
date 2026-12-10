@@ -19,6 +19,8 @@ export async function listModeration(request, env, status) {
       status: item.status,
       created: displayDate(item.created_at),
       moderated: item.moderated_at ? displayDate(item.moderated_at) : null,
+      source: item.source_kind === "system" ? "system" : "student",
+      ...(item.source_kind === "system" && item.tier ? { tier: item.tier, period: String(item.period || "").slice(0, 40) } : {}),
       counts: [0, 0, 0],
     })),
   });

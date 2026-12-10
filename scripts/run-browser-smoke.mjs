@@ -14,6 +14,8 @@ import { runCharacterStudioV2DemoTests, runCharacterStudioV2ProductionTests } fr
 import { runIllustratedWardrobeTests } from "../tests/browser/v2-illustrated-wardrobe.spec.mjs";
 import { runRosterStudioTests } from "../tests/browser/v2-roster-studio.spec.mjs";
 import { runFinalRcTests } from "../tests/browser/v2-final-rc.spec.mjs";
+import { runCampusWinsV2MockedTests } from "../tests/browser/campus-wins-v2.spec.mjs";
+import { runCampusWinsAccessibilityTests } from "../tests/browser/campus-wins-a11y.spec.mjs";
 import { runVisualRegressionTests } from "../tests/browser/v2-visual.spec.mjs";
 import { runCharacterServerTests, runStaffDeskRaceTests } from "../tests/browser/b2-character-server.spec.mjs";
 
@@ -139,6 +141,26 @@ if (engineName === "webkit") {
 let server;
 try {
   server = await startPages();
+  if (process.env.AA_A11Y_ONLY === "1") {
+    // Focused iteration on the accessibility pass: production build + scripted fixtures only.
+    await stopPages(server);
+    server = null;
+    build("production");
+    server = await startPages();
+    await runCampusWinsAccessibilityTests(browser, server.baseUrl);
+    console.log(`PASS (${engineName}): Campus Wins accessibility pass.`);
+    process.exit(0);
+  }
+  if (process.env.AA_V2_ONLY === "1") {
+    // Focused iteration on the Campus Wins V2 mocked suite (includes the accessibility pass): production build + scripted fixtures only.
+    await stopPages(server);
+    server = null;
+    build("production");
+    server = await startPages();
+    await runCampusWinsV2MockedTests(browser, server.baseUrl, root);
+    console.log(`PASS (${engineName}): Campus Wins V2 mocked suite.`);
+    process.exit(0);
+  }
   await runDemoBrowserTests(browser, server.baseUrl, root);
   await runCharacterStudioV2DemoTests(browser, server.baseUrl, root);
   await runIllustratedWardrobeTests(browser, server.baseUrl, root);

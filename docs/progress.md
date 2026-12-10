@@ -2,6 +2,34 @@
 
 Keep short. Newest first.
 
+## 2026-12-10 — Campus Wins V2 final visual refinement (PR #29, not merged)
+
+- Owner approved the visual direction; one focused pass, no redesign: mobile Campus Wins first card ~380px from the top (was ~680–890)
+  via one-line heading, a single scrolling filter row, a "Reviewed by staff" disclosure and a prominent Share button; Champion/Podium
+  cards with stronger character emphasis; quiet "New on Campus Wins" home shortcut (reuses the server-backed unseen state, no new
+  requests); pop-ups: Champion a little more prestigious, Podium smaller, button label accurate to the real state (never implies a
+  public post that does not exist), pop-up waits while the inbox is open and steps aside (already acknowledged) if it is opened;
+  concise empty states with the right action. No migration, BFF, Character Studio, Staff Desk or reward change.
+- Screenshot package: `~/Downloads/campus-wins-v2-review/campus-wins-v2-final-refinement-screenshots.zip` (fictional data).
+- Note: a local `.dev.vars` (staging secrets, git-ignored) makes `check:security` and the production-mode browser test fail locally;
+  keep it outside the working tree (see `docs/operations/campus-wins-v2-staging-acceptance.md` §11).
+
+## 2026-12-09 (later) — Campus Wins V2 Phase 1 verified; hosted staging accepted (draft PR #29, not merged)
+
+- Local: populated upgrade drill, encrypted backup/restore drill (restore now carries the recognition cutoff/config), axe accessibility pass,
+  real multi-session R6 concurrency test, visual package. Hosted **staging only**: backup, migrations `202612090001`–`202612100005`,
+  exact PR head on a branch preview, 15-check acceptance passed, everything cleaned up, all flags off. Record:
+  `docs/operations/campus-wins-v2-staging-acceptance.md`.
+- Found/fixed a Release B defect: draft creation failed once the oldest published snapshot had a reward link (`202612100005`).
+- Production untouched; G2–G5 still apply. Staging backup: owner machine, `~/Downloads/campus-wins-v2-staging-backup/` (passphrase file beside it; move both offsite).
+
+## 2026-12-09 — Campus Wins V2 Phase 1 complete locally (branch `feature/campus-wins-v2-activation`, draft PR to follow)
+
+- PR #28 merged (`3383d4f`). Phase 1A-2…1D implemented behind flags that all default **off**: recognition core, consent/visibility,
+  notifications, feed v3, engagement (off), BFF routes (`12-phase-1-api-contract.md`), student UI. Runbook:
+  `docs/operations/campus-wins-v2-recognition.md`. Tests: pgTAP v21–v23, live `tests/m2/v24-*`, `tests/frontend/wins-v3-lib`.
+- Nothing applied to a hosted database or deployed. Production gates G2–G5 still apply.
+
 ## 2026-12-09 — Campus Wins V2 slice 1A-1: foundation (branch `feature/campus-wins-v2-foundation`, local, not pushed)
 
 - Migration `202612090001_campus_wins_foundation.sql` (not applied to any hosted database): 11 server flags + dependencies, all
@@ -675,3 +703,5 @@ university approval plus hosted fictional-staging verification.
   rollback), approved leaderboard API, Campus Wins templates/moderation/reactions.
 - M4: Cloudflare + Supabase hosting, backups/restore, responsive/security QA,
   launch. Fictional-data staging only until approvals.
+
+- Campus Wins V2 student frontend (feature/campus-wins-v2-activation): celebration cards, feed filters, Around Campus strip, notification centre, Mine view and demo data are built behind the `campusWins` flags; with all flags off the page is unchanged. Specs: `tests/browser/campus-wins-v2*.mjs`.

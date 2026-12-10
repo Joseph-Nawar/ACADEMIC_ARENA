@@ -7,6 +7,7 @@
 //  4. mobile layout of the studio with the Colours tab.
 import assert from "node:assert/strict";
 import { join } from "node:path";
+import { runCampusWinsV2DemoTests } from "./campus-wins-v2.spec.mjs";
 
 const ART = /avatar-v2\/illustrated\/([^/]+)\/(?:looks\/)?([^/]+)\.webp/u;
 const stems = (hrefs) => hrefs.map((href) => href.match(ART)).filter(Boolean).map((m) => m[2].replace(/\.(t|p)$/u, ""));
@@ -173,5 +174,7 @@ export async function runFinalRcTests(browser, baseUrl, root) {
     assert.deepEqual(errors, [], "mobile colours: no page errors");
     await context.close();
   }
+  // Campus Wins V2 (fictional offline demo): celebrations, digest, notifications, Mine.
+  await runCampusWinsV2DemoTests(browser, baseUrl, root);
   return report;
 }

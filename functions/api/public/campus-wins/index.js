@@ -1,50 +1,52 @@
-import { TEMPLATE_CATEGORIES, displayDate } from "../../../lib/campus-wins.js";
-import { publicConfig } from "../../../lib/character-v2.js";
+import { TEMPLATE_CATEGORIES } from "../../../lib/campus-wins.js";
 import { anonymousAuthClient } from "../../../lib/provider.js";
 import { jsonResponse } from "../../../lib/response.js";
-import { CHARACTER_BADGES, CHARACTER_FAMILIES, CHARACTER_IDS, CHARACTER_TONES } from "../../../lib/validation.js";
+import { decodeFeedCursor, encodeFeedCursor, mapItem, mapPost, validPeriodId } from "../../../lib/wins-v3.js";
 
-// Issue #25: a win shows its author's *current* saved look only while the
-// author is active and has given the separate Campus Wins consent. Otherwise
-// a neutral figure (no character fields). The look stored when the win was
-// approved is never used.
-function postCharacter(post) {
-  const v2 = post.character_v2 ? publicConfig(post.character_v2) : null;
-  if (v2) return { v2 };
-  if (CHARACTER_IDS.has(post.avatar_key) && CHARACTER_FAMILIES.has(post.avatar_family) &&
-      CHARACTER_TONES.has(post.avatar_tone) && CHARACTER_BADGES.has(post.avatar_badge)) {
-    return { avatar: post.avatar_key, style: post.avatar_family, tone: post.avatar_tone, badge: post.avatar_badge };
-  }
-  return {};
-}
+const PAGE = 24;
 
+// Ordering is decided in the database (two lanes, student:celebration 2:1, no popularity); this route only
+// validates the filters, maps rows and carries the per-lane cursors.
 export async function onRequestGet({ request, env }) {
-  const category = new URL(request.url).searchParams.get("category") || "all";
-  if (!["all", "academic", "consistency", "community"].includes(category)) {
+  const url = new URL(request.url);
+  const category = url.searchParams.get("category") || "all";
+  // Public names are students / celebrations; the database speaks student / system. Both spellings are accepted.
+  const SOURCE_NAMES = { all: "all", students: "student", student: "student", celebrations: "system", system: "system" };
+  const rawSource = url.searchParams.get("source") || "all";
+  const source = Object.hasOwn(SOURCE_NAMES, rawSource) ? SOURCE_NAMES[rawSource] : null;
+  const period = url.searchParams.get("period");
+  if (!["all", "academic", "consistency", "community"].includes(category) || !source ||
+      (period !== null && !validPeriodId(period))) {
     return jsonResponse({ error: "invalid_filter" }, 400);
   }
+  const cursor = decodeFeedCursor(url.searchParams.get("cursor"));
+  if (!cursor) return jsonResponse({ error: "invalid_filter" }, 400);
+  // A student-template category only ever describes student posts.
+  const effectiveSource = category !== "all" && source === "all" ? "student" : source;
   const templates = Object.keys(TEMPLATE_CATEGORIES).filter((key) => category === "all" || TEMPLATE_CATEGORIES[key] === category);
   const client = anonymousAuthClient(env);
-  let { data, error } = await client.rpc("public_campus_wins_v2", { p_templates: templates });
+  let { data, error } = await client.rpc("public_campus_wins_v3", {
+    p_templates: templates, p_source: effectiveSource, p_period_id: period,
+    p_student_before: cursor.student.time, p_student_before_id: cursor.student.id,
+    p_celebration_before: cursor.celebration.time, p_celebration_before_id: cursor.celebration.id, p_limit: PAGE,
+  });
   if (error?.code === "PGRST202") {
-    // Database not yet migrated: fail closed to neutral figures rather than
-    // show the possibly outdated, unconsented look stored at approval.
-    ({ data, error } = await client
-      .from("campus_wins_public")
-      .select("post_id,template_key,public_author_name,published_at,heart_count,clap_count,fire_count")
-      .in("template_key", templates)
-      .order("published_at", { ascending: false })
-      .limit(60));
+    // Database not yet migrated to v3: the unchanged student-only feed.
+    ({ data, error } = await client.rpc("public_campus_wins_v2", { p_templates: templates }));
+    if (!error && Array.isArray(data)) {
+      const posts = data.map((row) => mapPost({ ...row, source_kind: "student" }));
+      return jsonResponse({ posts, items: posts.map((post) => ({ kind: "post", post })), next: null });
+    }
   }
   if (error || !Array.isArray(data)) return jsonResponse({ error: "unavailable" }, 503);
-  return jsonResponse({
-    posts: data.map((post) => ({
-      id: post.post_id,
-      author: post.public_author_name,
-      ...postCharacter(post),
-      type: post.template_key,
-      created: displayDate(post.published_at),
-      counts: [post.heart_count, post.clap_count, post.fire_count],
-    })),
-  });
+  const page = data.slice(0, PAGE);
+  let student = cursor.student.time ? { time: cursor.student.time, id: cursor.student.id } : null;
+  let celebration = cursor.celebration.time ? { time: cursor.celebration.time, id: cursor.celebration.id } : null;
+  for (const row of page) {
+    if (row.lane === "student") student = { time: row.published_at, id: row.sort_key };
+    else celebration = { time: row.published_at, id: row.sort_key };
+  }
+  const next = data.length > PAGE ? encodeFeedCursor(student, celebration) : null;
+  const items = page.map(mapItem);
+  return jsonResponse({ posts: items.filter((item) => item.kind === "post").map((item) => item.post), items, next });
 }
