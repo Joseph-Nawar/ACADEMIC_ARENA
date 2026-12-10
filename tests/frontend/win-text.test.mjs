@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import "../../assets/win-text.js";
+import "../../assets/win-catalog.js";
 import { checkText, MAX_LENGTH } from "../../functions/lib/win-text.js";
 import { CATEGORY_OF, STAFF_TEMPLATES, STUDENT_CATEGORIES, STUDENT_TEMPLATES, isStaffTemplate, isStudentTemplate } from "../../functions/lib/win-catalog.js";
 
@@ -36,4 +38,22 @@ test("the catalogue is consistent and staff templates never overlap student ones
 test("the catalogue matches the database seed", () => {
   const sql = readFileSync(new URL("../../supabase/migrations/202612110001_composer_core.sql", import.meta.url), "utf8");
   for (const key of [...STUDENT_TEMPLATES, ...STAFF_TEMPLATES]) assert.ok(sql.includes(`'${key}'`), key);
+});
+
+test("the browser mirror of the text rule agrees with the server and the corpus", () => {
+  const browser = globalThis.AcademicArenaWinText;
+  assert.equal(browser.MAX_LENGTH, MAX_LENGTH);
+  for (const { input, valid } of corpus) assert.equal(browser.checkText(input).ok, valid, JSON.stringify(input));
+});
+
+test("the browser catalogue matches the server catalogue key for key", () => {
+  const browser = globalThis.AcademicArenaWinCatalog;
+  assert.deepEqual([...browser.studentKeys].sort(), [...STUDENT_TEMPLATES].sort());
+  assert.deepEqual([...browser.staffKeys].sort(), [...STAFF_TEMPLATES].sort());
+  assert.deepEqual([...browser.categoryKeys].sort(), Object.keys(STUDENT_CATEGORIES).sort());
+  for (const key of browser.studentKeys) assert.equal(browser.categoryOf(key), CATEGORY_OF[key], key);
+  for (const [key, template] of Object.entries(browser.templates)) {
+    assert.ok(template.title && template.label && template.icon && template.tone, key);
+    assert.ok(!/[<>&"]/.test(template.title + template.label), key);
+  }
 });

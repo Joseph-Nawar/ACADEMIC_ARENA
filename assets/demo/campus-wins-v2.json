@@ -416,5 +416,190 @@
     "earnedAt": "2026-11-07T10:00:00.000Z"
    }
   ]
+ },
+ "r2": {
+  "prompt": {
+   "key": "finally_understood",
+   "text": "What is something you finally understood this week?",
+   "templateKey": "concept_clicked",
+   "category": "academic",
+   "weekStart": "2026-12-07",
+   "weekEnd": "2026-12-13"
+  },
+  "students": [
+   {
+    "id": "e1000000-0000-4000-8000-000000000001",
+    "author": "Mariam",
+    "avatar": "mariam",
+    "style": "cartoon3d",
+    "type": "concept_clicked",
+    "source": "student",
+    "created": "8 Dec 2026",
+    "createdAt": "2026-12-08T09:30:00.000Z",
+    "counts": [
+     12,
+     7,
+     5
+    ],
+    "description": "Recursion finally clicked after drawing the call stack.",
+    "prompt": "What is something you finally understood this week?"
+   },
+   {
+    "id": "e1000000-0000-4000-8000-000000000002",
+    "author": "Youssef",
+    "avatar": "youssef",
+    "style": "cartoon3d",
+    "type": "first_build",
+    "source": "student",
+    "created": "7 Dec 2026",
+    "createdAt": "2026-12-07T15:00:00.000Z",
+    "counts": [
+     9,
+     4,
+     3
+    ],
+    "description": "My first working to-do app, even with the bugs."
+   },
+   {
+    "id": "e1000000-0000-4000-8000-000000000003",
+    "author": "Salma",
+    "avatar": "habiba2",
+    "style": "cartoon3d",
+    "type": "cert_earned",
+    "source": "student",
+    "created": "6 Dec 2026",
+    "createdAt": "2026-12-06T11:10:00.000Z",
+    "counts": [
+     15,
+     9,
+     6
+    ]
+   },
+   {
+    "id": "e1000000-0000-4000-8000-000000000004",
+    "author": "Omar",
+    "avatar": "omar",
+    "style": "cartoon3d",
+    "type": "study_group",
+    "source": "student",
+    "created": "5 Dec 2026",
+    "createdAt": "2026-12-05T17:45:00.000Z",
+    "counts": [
+     8,
+     6,
+     2
+    ],
+    "description": "We now meet every Thursday to go over past papers."
+   },
+   {
+    "id": "e1000000-0000-4000-8000-000000000005",
+    "author": "Dina",
+    "avatar": "dina",
+    "style": "cartoon3d",
+    "type": "hackathon",
+    "source": "student",
+    "created": "4 Dec 2026",
+    "createdAt": "2026-12-04T20:00:00.000Z",
+    "counts": [
+     21,
+     14,
+     17
+    ],
+    "description": "First hackathon, 24 hours, lots of coffee."
+   },
+   {
+    "id": "e1000000-0000-4000-8000-000000000006",
+    "author": "Tariq",
+    "avatar": "tariq",
+    "style": "cartoon3d",
+    "type": "small_step",
+    "source": "student",
+    "created": "3 Dec 2026",
+    "createdAt": "2026-12-03T08:20:00.000Z",
+    "counts": [
+     5,
+     3,
+     1
+    ],
+    "description": "Studied for one hour before breakfast three days in a row."
+   }
+  ],
+  "staff": [
+   {
+    "id": "e2000000-0000-4000-8000-000000000001",
+    "author": "Mariam",
+    "avatar": "mariam",
+    "style": "cartoon3d",
+    "type": "staff_teamwork",
+    "source": "staff",
+    "created": "7 Dec 2026",
+    "createdAt": "2026-12-07T12:00:00.000Z",
+    "counts": [
+     10,
+     8,
+     3
+    ],
+    "description": "Thank you for keeping the group project calm and on track."
+   },
+   {
+    "id": "e2000000-0000-4000-8000-000000000002",
+    "author": "Tariq",
+    "avatar": "tariq",
+    "style": "cartoon3d",
+    "type": "staff_improvement",
+    "source": "staff",
+    "created": "4 Dec 2026",
+    "createdAt": "2026-12-04T09:00:00.000Z",
+    "counts": [
+     7,
+     5,
+     2
+    ]
+   }
+  ],
+  "invites": [
+   {
+    "id": "e3000000-0000-4000-8000-000000000001",
+    "type": "staff_helping",
+    "context": "You explained the lab setup to three classmates.",
+    "ageMinutes": 90,
+    "post": {
+     "id": "e2000000-0000-4000-8000-000000000003",
+     "author": "Demo student",
+     "avatar": "amara",
+     "style": "cartoon3d",
+     "type": "staff_helping",
+     "source": "staff",
+     "created": "10 Dec 2026",
+     "createdAt": "2026-12-10T09:00:00.000Z",
+     "counts": [
+      0,
+      0,
+      0
+     ],
+     "description": "You explained the lab setup to three classmates."
+    }
+   },
+   {
+    "id": "e3000000-0000-4000-8000-000000000002",
+    "type": "staff_effort",
+    "ageMinutes": 2000,
+    "post": {
+     "id": "e2000000-0000-4000-8000-000000000004",
+     "author": "Demo student",
+     "avatar": "amara",
+     "style": "cartoon3d",
+     "type": "staff_effort",
+     "source": "staff",
+     "created": "9 Dec 2026",
+     "createdAt": "2026-12-09T09:00:00.000Z",
+     "counts": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  ]
  }
 }
