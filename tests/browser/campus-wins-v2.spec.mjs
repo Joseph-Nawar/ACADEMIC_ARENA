@@ -1017,7 +1017,7 @@ async function staffDesk(browser, baseUrl, root) {
     if (path === "/api/staff/recognition/sync") return respond({ result: { busy: false, examined: 5, recorded: 4, failed: 1, stalled: 0 } });
     if (path === "/api/staff/recognition/preview") return respond({ period: "2026-27:week-05", label: "Week 5", entitled: { champion: 1, podium: 4, elite: 0 }, historical: false, wouldPublish: 5 });
     if (path === "/api/staff/recognition/reconcile") return respond({ ok: true });
-    if (path === "/api/staff/engagement") return respond({ weeks: [{ week: "2026-W49", students: { visitors: 40, reactors: "<5", authors: 6, repeatAuthors: "<5" }, posts: { student: 9, system: 5 }, reacted: 12, medianFirstReactionHours: 1.5, moderationMedianHours: null }] });
+    if (path === "/api/staff/engagement") return respond({ weeks: [{ week: "2026-W49", visitors: { weekly: 40 }, reactions: { currentReactors: "<5", postsWithReaction: 12, medianFirstReactionHours: 1.5 }, authors: { distinct: 6, repeatWithin4Weeks: "<5", studentPosts: 9 }, celebrations: { published: 5 }, moderation: { medianTurnaroundHours: null } }] });
     if (path === "/api/staff/campus-wins/pending") return respond({ posts: [] });
     if (path === "/api/staff/campus-wins/history") return respond(campusPosts(url.searchParams.get("status")));
     if (path === "/api/staff/leaderboards/history") return respond({ publications: [] });
