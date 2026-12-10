@@ -14,10 +14,13 @@ test("cursors round-trip and reject anything malformed", () => {
   }
 });
 
-test("the two-lane feed cursor round-trips, allows an untouched lane and rejects tampering", () => {
+test("the three-lane feed cursor round-trips, allows an untouched lane and rejects tampering", () => {
   const both = encodeFeedCursor({ time: "2026-12-09T10:00:00Z", id }, { time: "2026-12-08T10:00:00Z", id: id2 });
   assert.deepEqual(decodeFeedCursor(both), {
-    student: { time: "2026-12-09T10:00:00.000Z", id }, celebration: { time: "2026-12-08T10:00:00.000Z", id: id2 } });
+    student: { time: "2026-12-09T10:00:00.000Z", id }, celebration: { time: "2026-12-08T10:00:00.000Z", id: id2 }, staff: { time: null, id: null } });
+  const three = encodeFeedCursor(null, null, { time: "2026-12-07T10:00:00Z", id: id2 });
+  assert.deepEqual(decodeFeedCursor(three).staff, { time: "2026-12-07T10:00:00.000Z", id: id2 });
+  assert.equal(decodeFeedCursor(btoa(JSON.stringify({ s: null, c: null, r: { t: "x", i: id } }))), null);
   const one = encodeFeedCursor(null, { time: "2026-12-08T10:00:00Z", id: id2 });
   assert.deepEqual(decodeFeedCursor(one).student, { time: null, id: null });
   assert.deepEqual(decodeFeedCursor(undefined).celebration, { time: null, id: null });

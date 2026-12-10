@@ -19,7 +19,8 @@ export async function onRequestGet({ request, env }) {
           ...(row.invitation ? { invitation: row.invitation } : {}), ...(row.reason_code ? { feedback: row.reason_code } : {}),
           // Links are built here from a fixed allowlist, never from stored text.
           ...(available && row.post_id ? { link: `/?win=${row.post_id}` } : {}),
-          ...(available && row.kind === "submission.rejected" ? { link: "/?page=wins&mine=1" } : {}),
+          ...(available && (row.kind === "submission.rejected" || row.kind === "recognition.invited") ? { link: "/?page=wins&mine=1" } : {}),
+          ...(row.kind === "recognition.invited" && row.recognition_id ? { recognitionId: row.recognition_id } : {}),
         };
       });
       const last = page.at(-1);

@@ -58,6 +58,7 @@ excludes=(
   -x app_private.role_permissions -x app_private.runtime_controls -x app_private.student_feature_controls
   -x app_private.cosmetic_collections -x app_private.character_v2_fields -x app_private.character_v2_values
   -x app_private.rank_reward_rules -x app_private.feature_flags -x app_private.feature_flag_dependencies -x app_private.recognition_config -x app_private.recognition_status
+  -x app_private.campus_win_templates -x app_private.contribution_config -x app_private.prompt_bank
 )
 
 if [[ "$command" == export ]]; then
