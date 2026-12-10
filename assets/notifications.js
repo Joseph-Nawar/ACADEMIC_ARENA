@@ -117,6 +117,8 @@
       if (!route) return;
       if (!item.read) void markRead([item.id]);
       closePanel({ restoreFocus: false });
+      // An invitation opens My Wins and brings that invitation into view.
+      if (item.kind === "recognition.invited" && item.recognitionId) host.focusRecognition(item.recognitionId);
       host.navigate(route);
     }
 

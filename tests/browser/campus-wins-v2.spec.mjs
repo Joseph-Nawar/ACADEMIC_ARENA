@@ -1122,13 +1122,13 @@ export async function runCampusWinsV2DemoTests(browser, baseUrl, root) {
     assert.equal(await page.locator(".demo-stamp").isVisible(), true, "labelled as a fictional demo");
     assert.equal(await page.evaluate(NO_OVERFLOW), true, "home");
     await page.locator("#notif-entry").waitFor({ state: "visible" });
-    assert.equal(await page.locator("#notif-entry").getAttribute("aria-label"), "Notifications, 3 unread");
+    assert.equal(await page.locator("#notif-entry").getAttribute("aria-label"), "Notifications, 5 unread", "Release 2 adds two staff-recognition invitations to the three Phase 1 samples");
     await shot(page, root, `demo-home-${viewport.width}`);
 
     await page.locator('.nav-link[data-page="wins"]').click();
-    await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 4);
+    await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 12);
     assert.equal(await page.locator("#wins-feed .win-digest").count(), 1, "the busy week is one digest");
-    assert.equal(await page.locator("#wins-feed .win-post").count(), 4, "the four student posts are unchanged");
+    assert.equal(await page.locator("#wins-feed .win-post").count(), 12, "the four Phase 1 student posts, the six Release 2 student wins and two staff recognitions");
     await shot(page, root, `demo-wins-${viewport.width}`);
     await page.locator("#wins-feed .digest-open").click();
     await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 3);
@@ -1149,7 +1149,7 @@ export async function runCampusWinsV2DemoTests(browser, baseUrl, root) {
 
     // Inbox: samples, an invitation, a quiet unavailable item.
     await page.locator("#notif-entry").click();
-    await page.waitForFunction(() => document.querySelectorAll("#notif-list .notif-item").length === 6);
+    await page.waitForFunction(() => document.querySelectorAll("#notif-list .notif-item").length === 8);
     assert.match(await page.locator("#notif-demo").textContent(), /Fictional demo/);
     assert.equal(await page.locator(".notif-choice").count(), 2, "an opt-in invitation");
     assert.equal(await page.locator(".notif-gone").count(), 1);

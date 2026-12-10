@@ -12,11 +12,13 @@
 
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   const PERIOD = /^[A-Za-z0-9][A-Za-z0-9 ._:-]{0,47}$/;
-  const SOURCES = Object.freeze(["all", "students", "celebrations"]);
-  const CATEGORIES = Object.freeze(["all", "academic", "consistency", "community"]);
+  const SOURCES = Object.freeze(["all", "students", "celebrations", "staff"]);
+  // Phase 1 categories plus the Release 2 ones (the page offers whichever set its flags allow).
+  const CATEGORIES = Object.freeze(["all", "academic", "consistency", "community", "projects", "certifications", "progress", "competitions",
+    "career", "helping", "campus", "other"]);
   const TIERS = Object.freeze(["champion", "podium", "elite"]);
-  const NOTIFICATION_KINDS = Object.freeze(["achievement.earned", "submission.approved", "submission.rejected", "reactions.received"]);
-  const FEEDBACK = Object.freeze(["not_a_fit", "unclear", "duplicate", "other"]);
+  const NOTIFICATION_KINDS = Object.freeze(["achievement.earned", "submission.approved", "submission.rejected", "reactions.received", "recognition.invited"]);
+  const FEEDBACK = Object.freeze(["not_a_fit", "unclear", "duplicate", "other", "private_info", "link_or_contact", "inappropriate", "description_removed"]);
   const SYSTEM_TYPES = Object.freeze({ rank_champion: "champion", rank_podium: "podium", rank_elite: "elite" });
   const POLL_INTERVAL_MS = 120_000;
   const REFOCUS_AFTER_MS = 60_000;
@@ -135,9 +137,13 @@
     project: ["PROJECT DONE!", "finished project"], helped: ["BETTER TOGETHER!", "helping hand"],
   });
 
+  const catalogue = () => globalThis.AcademicArenaWinCatalog || null;
+  const isStaffPost = (post) => Boolean(post) && (post.source === "staff" || Boolean(catalogue() && catalogue().isStaffTemplate(post.type)));
+
   function postDescriptor(post) {
     const tier = tierOf(post);
     if (tier) return TIER_COPY[tier].descriptor;
+    if (isStaffPost(post)) return "staff recognition";
     return STUDENT_TITLES[post && post.type] ? STUDENT_TITLES[post.type][1] : "win";
   }
 
@@ -188,6 +194,10 @@
     unclear: "Staff couldn't tell which milestone this was. Feel free to try again.",
     duplicate: "This looked like a milestone you have already shared. Another one is always welcome.",
     other: "It wasn't published this time. You can share another milestone whenever you like.",
+    private_info: "The note seemed to include personal details, like a name or a number, so staff couldn't publish it. Leave those out and share again whenever you like.",
+    link_or_contact: "Campus Wins can't show links or contact details, so this one wasn't published. A few plain words about your win are all it needs.",
+    inappropriate: "This one wasn't the right fit for a shared space like Campus Wins. You are welcome to share another milestone.",
+    description_removed: "Your win was published without your note. Staff took the note out so the rest could go up.",
   });
 
   function rejectionCopy(code) {
@@ -215,7 +225,7 @@
         return { title, body: "Well done. This is yours to enjoy.", tone: "achievement", invitation: null, openLabel: "SEE MY CELEBRATIONS" };
       }
       case "submission.approved":
-        return { title: "Your win is on Campus Wins", body: "Staff approved it. Classmates can cheer for it now.", tone: "moderation", invitation: null, openLabel: "SEE POST" };
+        return { title: "Your win is on Campus Wins", body: n.feedback === "description_removed" ? rejectionCopy("description_removed") : "Staff approved it. Classmates can cheer for it now.", tone: "moderation", invitation: null, openLabel: "SEE POST" };
       case "submission.rejected":
         return { title: "Your win wasn't published", body: rejectionCopy(n.feedback), tone: "moderation", invitation: null, openLabel: "" };
       case "reactions.received": {
@@ -223,6 +233,8 @@
         const title = count === 1 ? "A classmate cheered your win" : `${count} classmates cheered your win`;
         return { title, body: "Open the post to see the cheers.", tone: "reaction", invitation: null, openLabel: "SEE POST" };
       }
+      case "recognition.invited":
+        return { title: "Arena staff would like to recognise you", body: "Open My Wins to read it and choose. Nothing is shared unless you accept.", tone: "recognition", invitation: null, openLabel: "SEE INVITATION" };
       default:
         return { title: "Campus Wins update", body: "", tone: "info", invitation: null, openLabel: "" };
     }
@@ -318,6 +330,40 @@
     return { kicker: "ON THE PODIUM", title: "ON THE PODIUM!", text: `You reached the podium${where}. Well earned.`, major: false };
   }
 
+  // ---- Release 2: categories, recognitions -------------------------------------------------------------------------
+  // The category a post belongs to for tone, label and filters: the Release 2 one (topic) when the server sends it.
+  function categoryLabel(post) {
+    const key = post && (post.topic || post.category);
+    const found = catalogue() && catalogue().category(key);
+    if (found) return found.label;
+    return typeof key === "string" && key ? key.charAt(0).toUpperCase() + key.slice(1) : "";
+  }
+
+  // Days until an invitation lapses, as honest copy (never a countdown that pressures).
+  function expiryText(expiresAt, now = Date.now()) {
+    const end = Date.parse(expiresAt);
+    if (!Number.isFinite(end)) return "";
+    const days = Math.ceil((end - now) / 86_400_000);
+    if (days <= 0) return "Closes today";
+    if (days === 1) return "Open until tomorrow";
+    if (days <= 14) return `Open for ${days} more days`;
+    return `Open until ${new Date(end).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}`;
+  }
+
+  const RECOGNITION_FROM = "Arena staff";
+  // A recognition addressed to the student, as fixed wording from the catalogue (the context line is shown by the caller as plain text).
+  function describeRecognition(item, now = Date.now()) {
+    const template = catalogue() && catalogue().templates[item && item.type];
+    return {
+      title: template ? template.title : "RECOGNITION",
+      label: template ? template.label : "Recognition",
+      icon: template ? template.icon : "✦",
+      tone: template ? template.tone : "gold",
+      from: RECOGNITION_FROM,
+      expires: item && item.state === "invited" ? expiryText(item.expiresAt, now) : "",
+    };
+  }
+
   // ---- Settings ----------------------------------------------------------
   const SETTING_KEYS = Object.freeze(["achievements", "moderation", "reactions", "popups"]);
   function cleanSettings(value) {
@@ -334,7 +380,7 @@
     UUID, PERIOD, SOURCES, CATEGORIES, TIERS, NOTIFICATION_KINDS, FEEDBACK, SYSTEM_TYPES, SETTING_KEYS, TIER_COPY,
     POLL_INTERVAL_MS, REFOCUS_AFTER_MS,
     parseRoute, buildSearch, safeLink, validCursor, feedQuery, itemKey, appendItems, tierOf, attribution, postDescriptor,
-    reactionLabel, digestCopy, recognitionState, badgeText, bellLabel, rejectionCopy, describeNotification, relativeTime,
+    reactionLabel, categoryLabel, expiryText, describeRecognition, isStaffPost, RECOGNITION_FROM, digestCopy, recognitionState, badgeText, bellLabel, rejectionCopy, describeNotification, relativeTime,
     hasNewActivity, shouldPoll, celebrationDecision, celebrationCopy, celebrationAction, cleanSettings,
   });
 });
