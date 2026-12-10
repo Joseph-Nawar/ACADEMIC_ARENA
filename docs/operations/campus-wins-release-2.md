@@ -56,3 +56,15 @@ no text is written to analytics or logs.
 
 `campus_win_templates`, `contribution_config` and `prompt_bank` are migration-seeded and excluded from exports
 (`scripts/db-backup.sh`); see `docs/operations/backup-restore.md`.
+
+## Verification evidence (local, fictional data)
+
+- Feed/home/prompt/usage/moderation queries on a synthetic workload (3,001 accounts, 24,000 approved wins, 2,500 staff
+  posts, 600 invitations, 1,500 pending), `scripts/perf-release2.sql`: feed first page 41.8 ms, category filter 15.7 ms,
+  staff filter 12.7 ms, deep page 22.0 ms, home 29.7 ms, weekly prompt 0.9 ms, usage 0.14 ms, queue 0.02 ms.
+- Populated-DB upgrade (`scripts/verify-release2-upgrade.sh`), racing submissions/accepts/invitations
+  (`scripts/verify-release2-concurrency.sh`), encrypted backup and restore with Release 2 rows
+  (`scripts/verify-backup-restore-drill.mjs`): all pass.
+- Mutation tests: 20/20 killed (five are Release 2 invariants).
+- WebKit: the Playwright WebKit run cannot execute on a Mac whose display is asleep or absent (the suite detects and
+  refuses it); it is covered by GitHub CI.

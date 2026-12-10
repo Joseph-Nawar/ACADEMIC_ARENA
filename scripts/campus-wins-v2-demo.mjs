@@ -119,14 +119,14 @@ perform app_private.sync_recognition(200);
 
 -- ---- Release 2 (fictional): wins with descriptions across categories, a moderator backlog, rejected feedback,
 -- staff recognitions (one published, one waiting for the student to answer), and a scheduled weekly prompt.
-insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, created_at, moderated_at, description, prompt_key, public_author_name, approved_avatar_key, approved_avatar_family)
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, created_at, moderated_at, description, prompt_key, prompt_week, public_author_name, approved_avatar_key, approved_avatar_family)
 values
-  ('${students[6]}',  'concept_clicked', 'approved', now() - interval '3 hours', now() - interval '2 hours', 'Recursion finally clicked after I drew the call stack.', 'finally_understood', 'Nour Hassan', 'amara', 'cartoon3d'),
-  ('${students[7]}',  'first_build',     'approved', now() - interval '5 hours', now() - interval '4 hours', 'My first working to-do app, bugs and all.', null, 'Hana Samir', 'omar', 'cartoon3d'),
-  ('${students[8]}',  'cert_earned',     'approved', now() - interval '8 hours', now() - interval '7 hours', null, null, 'Tamer Gaber', 'youssef', 'cartoon3d'),
-  ('${students[9]}',  'study_group',     'approved', now() - interval '1 day',   now() - interval '23 hours', 'We now meet every Thursday to go over past papers.', null, 'Dalia Fouad', 'amara', 'cartoon3d'),
-  ('${students[10]}', 'hackathon',       'approved', now() - interval '2 days',  now() - interval '47 hours', 'First hackathon: 24 hours and a lot of tea.', null, 'Ziad Mansour', 'omar', 'cartoon3d'),
-  ('${students[11]}', 'small_step',      'approved', now() - interval '3 days',  now() - interval '71 hours', 'One hour of study before breakfast, three days running.', null, 'Rana Wahba', 'habiba2', 'cartoon3d');
+  ('${students[6]}',  'concept_clicked', 'approved', now() - interval '3 hours', now() - interval '2 hours', 'Recursion finally clicked after I drew the call stack.', 'finally_understood', date_trunc('week', now())::date, 'Nour Hassan', 'amara', 'cartoon3d'),
+  ('${students[7]}',  'first_build',     'approved', now() - interval '5 hours', now() - interval '4 hours', 'My first working to-do app, bugs and all.', null, null, 'Hana Samir', 'omar', 'cartoon3d'),
+  ('${students[8]}',  'cert_earned',     'approved', now() - interval '8 hours', now() - interval '7 hours', null, null, null, 'Tamer Gaber', 'youssef', 'cartoon3d'),
+  ('${students[9]}',  'study_group',     'approved', now() - interval '1 day',   now() - interval '23 hours', 'We now meet every Thursday to go over past papers.', null, null, 'Dalia Fouad', 'amara', 'cartoon3d'),
+  ('${students[10]}', 'hackathon',       'approved', now() - interval '2 days',  now() - interval '47 hours', 'First hackathon: 24 hours and a lot of tea.', null, null, 'Ziad Mansour', 'omar', 'cartoon3d'),
+  ('${students[11]}', 'small_step',      'approved', now() - interval '3 days',  now() - interval '71 hours', 'One hour of study before breakfast, three days running.', null, null, 'Rana Wahba', 'habiba2', 'cartoon3d');
 insert into public.campus_wins_public (post_id, template_key, public_author_name, avatar_key, avatar_family, published_at, heart_count, clap_count, fire_count)
 select id, template_key, public_author_name, approved_avatar_key, approved_avatar_family, moderated_at, 3, 2, 1 from app_private.campus_wins_submissions
 where owner_account_id in (${list([6, 7, 8, 9, 10, 11])}) and status = 'approved' and source_kind = 'student' and template_key in ('concept_clicked','first_build','cert_earned','study_group','hackathon','small_step');
