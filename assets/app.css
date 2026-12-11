@@ -560,6 +560,7 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 .mine-state[data-state=public],.mine-state[data-state=approved]{background:var(--gold)}
 .mine-state[data-state=awaiting_consent],.mine-state[data-state=pending]{background:#cfe6dc}
 .mine-state[data-state=withdrawn],.mine-state[data-state=rejected]{background:#f7e9db;border-style:dashed}
+.mine-state[data-state=paused]{background:#f7e9db;border-style:dashed}
 .mine-state[data-state=earlier]{border-style:dashed}
 .mine-open{min-height:44px;padding:8px 12px;font-size:12px}
 .mine-block .outline-btn{min-height:44px}

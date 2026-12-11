@@ -95,6 +95,11 @@ async function flagsOff(browser, baseUrl) {
   await withHistory.page.locator("#mine-recognitions").waitFor();
   assert.equal(await withHistory.page.locator('#mine-recognitions .mine-invite[data-state="invited"]').count(), 0, "no invitation controls while the feature is off");
   assert.match(await withHistory.page.locator("#mine-recognitions").textContent(), /paused/);
+  // The accepted item is labelled honestly (not "On Campus Wins"), offers no link to a post, and stays removable.
+  const pausedRow = withHistory.page.locator('.mine-invite[data-state="accepted"]');
+  assert.match(await pausedRow.locator(".mine-state").textContent(), /Paused/);
+  assert.equal(await pausedRow.locator(".mine-open").count(), 0, "no broken public-post link while paused");
+  assert.equal(await pausedRow.getByRole("button", { name: /Remove from Campus Wins/ }).count(), 1);
   await withHistory.page.getByRole("button", { name: /Remove from Campus Wins/ }).click();
   await withHistory.page.getByRole("button", { name: "YES, REMOVE IT" }).click();
   await withHistory.page.waitForFunction(() => !document.getElementById("mine-recognitions"));

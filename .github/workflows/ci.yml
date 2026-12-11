@@ -31,6 +31,10 @@ jobs:
       - name: Install pinned dependencies
         run: npm ci
 
+      # The live suite includes a real-app browser test (r2-live-app); same pinned install as the validate job.
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
       - name: Start local Supabase and test fictional identities
         run: npm run test:m2:local
         env:

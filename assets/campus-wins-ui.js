@@ -855,10 +855,12 @@
         no.addEventListener("click", () => void answer(false));
         actions.append(yes, no);
       } else {
-        const chip = el("span", "mine-state", "On Campus Wins");
-        chip.dataset.state = "public";
+        // While staff recognition is switched off the post is not shown publicly, so say so and offer no link.
+        const live = flags().staffRecognition === true;
+        const chip = el("span", "mine-state", live ? "On Campus Wins" : "Paused · not currently public");
+        chip.dataset.state = live ? "public" : "paused";
         body.append(chip);
-        if (item.postId) {
+        if (item.postId && live) {
           const view = el("button", "outline-btn mine-open", "VIEW POST");
           view.type = "button";
           view.setAttribute("aria-label", `View post: ${copy.title}`);
