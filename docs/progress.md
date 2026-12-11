@@ -2,6 +2,17 @@
 
 Keep short. Newest first.
 
+## 2026-12-11 — Campus Wins Release 2 hardened and accepted on hosted staging (draft PR #30, not merged)
+
+- Hardening: recipient privacy controls always available (accepted recognition listable/removable with both flags off); recognition cooldown
+  counts from acceptance/response, a decline starts a 30-day cooldown with the same neutral refusal, open ≤3 and ≤5 per 7 days per student;
+  idempotent create re-validates recipient/template/note; scoped expiry and a fixed lock order; prompt conversion is a true intersection
+  (≤100%, small groups suppressed). Policy: `docs/operations/campus-wins-release-2.md`.
+- Evidence: pgTAP 1014, unit 259, live m2 54/54 (incl. real-app UI test), mutations 26/26, concurrency 1–6, upgrade/backup drills.
+- Hosted **staging only**: encrypted backup (restored locally, identical counts), migrations `202612110001`–`202612110003`, exact commit on branch
+  preview `pr30-46d74ca`, 19-step acceptance passed (`scripts/release2-acceptance.mjs`), all flags back off, fixtures suspended/banned.
+  Record: `docs/operations/campus-wins-release-2.md` "Hosted staging acceptance". Production untouched; all gates still apply.
+
 ## 2026-12-10 — Campus Wins V2 final visual refinement (PR #29, not merged)
 
 - Owner approved the visual direction; one focused pass, no redesign: mobile Campus Wins first card ~380px from the top (was ~680–890)

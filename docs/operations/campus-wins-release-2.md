@@ -96,3 +96,21 @@ prompt) and `prompt_converted` (students in both, matched inside the report by r
 `prompt_conversion_pct = prompt_converted / prompt_viewers`, shown only when both counts are at least five; it cannot
 exceed 100. A submission is attributed to a prompt only when it is the prompt in force and the student kept the template
 it suggests. Nothing student-written is recorded. `engagement_metrics` stays off by default.
+
+## Hosted staging acceptance (2026-12-11, staging only)
+
+| Item | Result |
+|---|---|
+| Target | staging `cynfnxlbmthjxgivllkg`, Pages project `academic-arena-staging`; production `jhukafyrdredfkzyzggw` never used |
+| Baseline | migrations through `202612100005`; 31 accounts (30 fictional `.test`, the owner's administrator); all 11 flags off; 0 live publications, 0 public posts |
+| Original configuration | all flags off; student switches: sign-in, provisioning, avatars, welcome on; Character Studio v2 and cosmetic rewards off; celebration cutoff `2026-12-09 19:53:43Z` untouched (forward-only) |
+| Backup | encrypted export `staging-2026-12-11-pre-release2.aabk` (+ `.sha256`) in the owner's `~/AcademicArena-Backups/`, passphrase in the macOS Keychain (service `academic-arena-staging-backup-2026-12-11`); restored into a scratch local stack with identical counts, the three Release 2 migrations then rehearsed on that copy (flags stay off) |
+| Migrations applied | `202612110001`, `202612110002`, `202612110003` only (checked with a dry run first) |
+| Deployment | branch preview `pr30-46d74ca` (commit `46d74ca`), static build + Functions; the staging production-environment deployment was not touched |
+| Acceptance | 19 steps (20 checks) passed in one uninterrupted run: `AA_STAGING_SITE=… scripts/release2-acceptance.mjs`. Two earlier attempts stopped on test-script issues (a Phase 1 seven-day window on reused fixtures, and a 30-day recognition cooldown left by the interrupted attempt — the policy under test); no application defect was found |
+| Engagement | `engagement_metrics` never enabled |
+| After the run | all flags off; limits back to 1/5; no prompt schedule or teaching term; moderator fixture back to its administrator role; 6 fixtures suspended + banned, authenticator factors deleted, sessions revoked; 0 public posts, 0 notices, 0 open invitations |
+| Retained | 10 fictional `staff_recognitions` rows (accepted/declined/withdrawn/revoked) and 48 additional removed fictional submissions as audit history; their posts are removed and invisible; the fixtures' recognition cooldowns (30 days) remain for the templates used. The celebration cutoff was not moved and nothing was reset |
+
+Test-only database edits during the run (fictional rows, same precedent as Phase 1): already-removed fixture submissions are aged by 8 days so
+the Phase 1 seven-day window clears, and one open invitation is back-dated to exercise expiry.
