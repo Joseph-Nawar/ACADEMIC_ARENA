@@ -172,6 +172,24 @@ test("Campus Wins Release 2: composer, limits, moderation, prompts, staff recogn
   feature("staff_recognition", "on");
   assert.equal((await feed("?source=staff")).posts.length, 0, "a revoked recognition never returns");
 
+  // notifications off: the invitation is created without a notice, and the student still sees and answers it
+  feature("notifications", "off");
+  const quietInvite = await call(moderator, "/api/staff/recognitions", { method: "POST", body: { studentId: found[0].id, type: "staff_initiative", requestKey: crypto.randomUUID() } });
+  assert.equal(quietInvite.status, 201);
+  const quietId = (await json(quietInvite)).id;
+  assert.equal(((await json(await call(ana, "/api/me/notifications"))).items ?? []).some((item) => item.recognitionId === quietId), false, "no notice while notifications are off");
+  assert.equal((await json(await call(ana, "/api/me/recognitions"))).items.some((item) => item.id === quietId && item.state === "invited"), true, "but the invitation is listed for the student");
+  assert.equal((await call(ana, `/api/me/recognitions/${quietId}/decline`, { method: "POST", body: {} })).status, 200);
+  // the decline cooldown: same refusal as an open or accepted one, no hint of the decline
+  const repeatInvite = await call(moderator, "/api/staff/recognitions", { method: "POST", body: { studentId: found[0].id, type: "staff_initiative", requestKey: crypto.randomUUID() } });
+  assert.deepEqual([repeatInvite.status, (await json(repeatInvite)).error], [409, "duplicate_recognition"]);
+  // the same key reused for a different note or student is refused
+  const key = crypto.randomUUID();
+  const base = { studentId: found[0].id, type: "staff_competition", context: "Great steady effort", requestKey: key };
+  assert.equal((await call(moderator, "/api/staff/recognitions", { method: "POST", body: base })).status, 201);
+  assert.equal((await call(moderator, "/api/staff/recognitions", { method: "POST", body: { ...base, context: "A different note" } })).status, 400);
+  feature("notifications", "on");
+
   // rollback: composer off hides Release 2 posts and descriptions, keeps legacy ones
   feature("wins_composer_v2", "off");
   const rolledBack = (await feed()).posts;
