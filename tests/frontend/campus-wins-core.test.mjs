@@ -103,7 +103,7 @@ test("notification_copy_is_fixed_grouped_and_never_raw_server_text", () => {
     assert.doesNotMatch(JSON.stringify(copy), /SECRET|RAW/);
     sentences.add(copy.body);
   }
-  assert.equal(sentences.size, 4);
+  assert.equal(sentences.size, 8, "Release 2 adds four feedback codes, each with its own sentence");
   assert.equal(core.describeNotification({ kind: "submission.rejected", feedback: "<img src=x>" }).body, core.rejectionCopy("other"));
   assert.equal(core.describeNotification({ kind: "something.new", title: "RAW" }).title, "Campus Wins update");
   assert.equal(core.describeNotification(null).title, "Campus Wins update");

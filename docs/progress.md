@@ -2,6 +2,17 @@
 
 Keep short. Newest first.
 
+## 2026-12-11 — Campus Wins Release 2 hardened and accepted on hosted staging (draft PR #30, not merged)
+
+- Hardening: recipient privacy controls always available (accepted recognition listable/removable with both flags off); recognition cooldown
+  counts from acceptance/response, a decline starts a 30-day cooldown with the same neutral refusal, open ≤3 and ≤5 per 7 days per student;
+  idempotent create re-validates recipient/template/note; scoped expiry and a fixed lock order; prompt conversion is a true intersection
+  (≤100%, small groups suppressed). Policy: `docs/operations/campus-wins-release-2.md`.
+- Evidence: pgTAP 1014, unit 259, live m2 54/54 (incl. real-app UI test), mutations 26/26, concurrency 1–6, upgrade/backup drills.
+- Hosted **staging only**: encrypted backup (restored locally, identical counts), migrations `202612110001`–`202612110003`, exact commit on branch
+  preview `pr30-46d74ca`, 19-step acceptance passed (`scripts/release2-acceptance.mjs`), all flags back off, fixtures suspended/banned.
+  Record: `docs/operations/campus-wins-release-2.md` "Hosted staging acceptance". Production untouched; all gates still apply.
+
 ## 2026-12-10 — Campus Wins V2 final visual refinement (PR #29, not merged)
 
 - Owner approved the visual direction; one focused pass, no redesign: mobile Campus Wins first card ~380px from the top (was ~680–890)
@@ -705,3 +716,5 @@ university approval plus hosted fictional-staging verification.
   launch. Fictional-data staging only until approvals.
 
 - Campus Wins V2 student frontend (feature/campus-wins-v2-activation): celebration cards, feed filters, Around Campus strip, notification centre, Mine view and demo data are built behind the `campusWins` flags; with all flags off the page is unchanged. Specs: `tests/browser/campus-wins-v2*.mjs`.
+
+- Campus Wins Release 2 (feature/campus-wins-v2-contributions, draft PR, unmerged, nothing applied to hosted projects): composer with descriptions, one-a-day limit, staff recognition with student consent, weekly prompts, Staff Desk moderation/recognition/prompts, instrumentation; all behind `wins_composer_v2` / `staff_recognition` (off by default). Migrations 202612110001–3, pgTAP v26–v28, live test `tests/m2/r2-composer-recognition…`, drills `scripts/verify-release2-*.sh`, screenshots `scripts/capture-release2-screens.mjs`. Operations: `docs/operations/campus-wins-release-2.md`. Pending before any activation: owner review, gates G2–G5, hosted staging verification.

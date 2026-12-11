@@ -4,8 +4,6 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const templateTitles = { top3: "Top three", workshop: "Workshop challenge", project: "Project finished", helped: "Helped classmates" };
-  const systemTitles = { rank_champion: "Champion", rank_podium: "Podium finish", rank_elite: "Top ten" };
   const stateLabels = { live: "Live", draft: "Draft", previous: "Previous", withdrawn: "Withdrawn" };
   let api = null;
   let showPage = () => {};
@@ -13,7 +11,6 @@
   let canModerate = false;
   let isAdmin = false;
   let draftId = "";
-  let queue = "pending";
   let bound = false;
 
   function status(message, state = "info") {
@@ -497,59 +494,6 @@
     }
   }
 
-  const decisions = {
-    pending: [["APPROVE", "approved"], ["REJECT", "rejected"]],
-    approved: [["HIDE", "hidden"], ["REMOVE", "removed"]],
-    hidden: [["RESTORE", "approved"], ["REMOVE", "removed"]],
-    rejected: [],
-    removed: [],
-  };
-
-  async function loadQueue() {
-    const list = $("moderation-list");
-    list.replaceChildren();
-    try {
-      const { posts } = queue === "pending" ? await api.staff.listPendingCampusWins() : await api.staff.listCampusWinHistory(queue);
-      if (!posts.length) list.append(listItem([textNode("span", "Nothing here.")]));
-      for (const post of posts) {
-        // Celebrations are automatic: moderators may only hide or remove them, never approve, reject or restore.
-        const system = post.source === "system";
-        const allowed = system ? decisions[queue].filter(([, decision]) => decision === "hidden" || decision === "removed") : decisions[queue];
-        const actions = allowed.map(([label, decision]) => button(label, async () => {
-          if (decision === "removed" && !window.confirm("Remove this post permanently from Campus Wins?")) return;
-          try {
-            await api.staff.moderateCampusWin(post.id, decision);
-            status("Moderation saved.", "ready");
-            await loadQueue();
-          } catch (error) {
-            failure(error, "Moderation failed.");
-          }
-        }, decision === "approved"));
-        const chip = textNode("span", system ? "Celebration" : "Student", "source-chip");
-        chip.dataset.source = system ? "system" : "student";
-        const title = system ? `${systemTitles[post.type] || "Celebration"}${post.period ? " · " + post.period : ""}` : templateTitles[post.type];
-        list.append(listItem([
-          chip,
-          textNode("strong", post.author),
-          textNode("span", title),
-          textNode("span", post.created),
-        ], actions));
-      }
-    } catch (error) {
-      failure(error, "The moderation queue is unavailable.");
-    }
-  }
-
-  function setQueue(next) {
-    queue = next;
-    document.querySelectorAll("[data-queue]").forEach((element) => {
-      const active = element.dataset.queue === next;
-      element.classList.toggle("current", active);
-      element.setAttribute("aria-pressed", String(active));
-    });
-    void loadQueue();
-  }
-
   async function savePublicName(event) {
     event.preventDefault();
     try {
@@ -748,15 +692,21 @@
 
   async function loadEngagement() {
     const body = $("rec-engagement").querySelector("tbody");
+    const releaseBody = $("rec-engagement-r2").querySelector("tbody");
     body.replaceChildren();
+    releaseBody.replaceChildren();
+    const messageRow = (target, message, span) => {
+      const row = document.createElement("tr");
+      const cell = textNode("td", message);
+      cell.colSpan = span;
+      row.append(cell);
+      target.append(row);
+    };
     try {
       const weeks = await api.staff.engagement(8);
       if (!weeks.length) {
-        const row = document.createElement("tr");
-        const cell = textNode("td", "No data yet.");
-        cell.colSpan = 10;
-        row.append(cell);
-        body.append(row);
+        messageRow(body, "No data yet.", 10);
+        messageRow(releaseBody, "No data yet.", 9);
       }
       for (const week of weeks) {
         const row = document.createElement("tr");
@@ -765,13 +715,16 @@
         for (const [index, value] of cells.entries()) row.append(textNode(index === 0 ? "th" : "td", String(value)));
         row.firstElementChild.scope = "row";
         body.append(row);
+        // Release 2 measures (assets/staff-wins.js formats them; cells under 5 stay as given).
+        const releaseRow = document.createElement("tr");
+        const releaseCells = window.AcademicArenaStaffWins?.release2Cells(week) || [week.week];
+        for (const [index, value] of releaseCells.entries()) releaseRow.append(textNode(index === 0 ? "th" : "td", String(value)));
+        releaseRow.firstElementChild.scope = "row";
+        releaseBody.append(releaseRow);
       }
     } catch {
-      const row = document.createElement("tr");
-      const cell = textNode("td", "Engagement counts are unavailable.");
-      cell.colSpan = 10;
-      row.append(cell);
-      body.append(row);
+      messageRow(body, "Engagement counts are unavailable.", 10);
+      messageRow(releaseBody, "Engagement counts are unavailable.", 9);
     }
   }
 
@@ -852,10 +805,10 @@
     $("rec-refresh").addEventListener("click", loadRecognition);
     $("rec-preview-form").addEventListener("submit", previewRecognition);
     $("rec-reconcile-form").addEventListener("submit", reconcileRecognition);
-    document.querySelectorAll("[data-queue]").forEach((element) => element.addEventListener("click", () => setQueue(element.dataset.queue)));
     $("staff-nav").addEventListener("click", () => {
       if (canPublish) void loadHistory();
-      if (canModerate) void loadQueue();
+      // The Release 2 panels (moderation queue, recognition, prompts) live in assets/staff-wins.js.
+      if (canModerate) window.AcademicArenaStaffWins?.refresh();
       if (isAdmin) loadRecognition();
     });
   }
@@ -880,10 +833,12 @@
     if (canPublish) void loadArtworkPublications();
     if (verifiedStaff && user.role === "admin") { void loadLinkPublications(); void loadRewardPublications(); }
     if (!verifiedStaff) {
+      window.AcademicArenaStaffWins?.onSession({ api, status, canModerate: false, isAdmin: false });
       if (!$("page-staff").hidden) showPage("leaderboard");
       return;
     }
     bind();
+    window.AcademicArenaStaffWins?.onSession({ api, status, canModerate, isAdmin });
     if (isAdmin) loadRecognition();
     status("Signed in with staff verification.", "ready");
   }

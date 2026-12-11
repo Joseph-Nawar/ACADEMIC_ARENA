@@ -38,7 +38,7 @@ test("Campus Wins V2: automatic recognition, notifications and moderation", asyn
 
   // Every V2 flag is off by default: the public state says so and nothing is recorded.
   const flagsOff = (await json(await api("/api/public/features"))).campusWins;
-  assert.deepEqual(Object.values(flagsOff), [false, false, false, false, false, false]);
+  assert.deepEqual(Object.values(flagsOff), [false, false, false, false, false, false, false, false]);
 
   feature("cosmetic_rewards", "on");
   for (const flag of ["recognition_intake", "notifications", "achievement_notifications", "auto_celebrations", "celebration_popups"]) feature(flag, "on");

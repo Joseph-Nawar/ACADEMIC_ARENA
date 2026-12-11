@@ -76,14 +76,13 @@ export async function runDemoBrowserTests(browser, baseUrl, root) {
   assert.equal(await page.locator("#studio-stage").getAttribute("data-tone"), "coral");
 
   await page.locator('.nav-link[data-page="wins"]').click();
-  await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 4);
+  // Release 2 (the demo has every flag on): 4 Phase 1 student wins + 6 Release 2 wins + 2 staff recognitions, the nine categories.
+  await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 12);
   await page.screenshot({ path: join(root, "test-results", "academic-arena-wins-desktop.png"), fullPage: true });
-  await page.locator('.wins-filter[data-filter="academic"]').click();
-  assert.equal(await page.locator("#wins-feed .win-post").count(), 2);
-  await page.locator('.wins-filter[data-filter="consistency"]').click();
-  assert.equal(await page.locator("#wins-feed .win-post").count(), 1);
-  await page.locator('.wins-filter[data-filter="community"]').click();
-  assert.equal(await page.locator("#wins-feed .win-post").count(), 1);
+  for (const [filter, count] of [["academic", 3], ["projects", 2], ["campus", 1], ["helping", 2]]) {
+    await page.locator(`.wins-filter[data-filter="${filter}"]`).click();
+    await page.waitForFunction((n) => document.querySelectorAll("#wins-feed .win-post").length === n, count);
+  }
   await page.locator('.wins-filter[data-filter="all"]').click();
   const reaction = page.locator("#wins-feed .win-post").first().locator(".react-btn").first();
   const oldCount = await reaction.textContent();
@@ -91,12 +90,14 @@ export async function runDemoBrowserTests(browser, baseUrl, root) {
   await page.waitForFunction((oldValue) =>
     document.querySelector("#wins-feed .win-post .react-btn").textContent !== oldValue, oldCount);
   await page.locator("#open-composer").click();
-  await page.locator("#achievement-type").selectOption("project");
-  assert.equal(await page.locator("textarea").count(), 0);
-  await page.locator('#achievement-form button[type="submit"]').click();
+  await page.locator('.cv2-cat[data-category="projects"]').click();
+  await page.locator('.cv2-tpl[data-template="project"]').click();
+  await page.getByRole("button", { name: /CHECK IT/ }).click();
+  await page.getByRole("button", { name: "SEND FOR REVIEW" }).click();
+  await page.getByRole("button", { name: "DONE" }).click();
   assert.equal(await page.locator("#pending-panel").isVisible(), true);
   await page.locator("#approve-demo").click();
-  await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 5);
+  await page.waitForFunction(() => document.querySelectorAll("#wins-feed .win-post").length === 13);
 
   await page.setViewportSize({ width: 390, height: 844 });
   const mobileWins = await page.evaluate(() => ({
@@ -106,7 +107,7 @@ export async function runDemoBrowserTests(browser, baseUrl, root) {
     reactionVisible: document.querySelector("#wins-feed .react-btn").getBoundingClientRect().width > 0,
   }));
   assert.ok(mobileWins.documentWidth <= mobileWins.width + 1, "Campus Wins must not overflow on mobile");
-  assert.equal(mobileWins.postCount, 5);
+  assert.equal(mobileWins.postCount, 13);
   assert.equal(mobileWins.reactionVisible, true);
   const mobileReaction = page.locator("#wins-feed .win-post").first().locator(".react-btn").first();
   const oldMobileCount = await mobileReaction.textContent();

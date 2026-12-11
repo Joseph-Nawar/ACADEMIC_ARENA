@@ -6,6 +6,7 @@
 <meta name="theme-color" content="#182526" />
 <title>Academic Arena · European Universities in Egypt</title>
 <link rel="stylesheet" href="assets/app.css" />
+<link rel="stylesheet" href="assets/staff-wins.css" />
 </head>
 <body>
 <div class="app">
@@ -64,6 +65,7 @@
     <div class="wins-page-head"><h1 class="hero-title" id="wins-title">CAMPUS<br/><span>WINS.</span></h1><p class="aside">Celebrating what students do, not just where they rank.</p></div>
     <div class="wins-guardrail">Every win is reviewed by staff before it appears.</div>
     <details class="wins-guardrail-m" id="wins-guard-m"><summary>Reviewed by staff before they appear</summary><p id="wins-guard-more">Every win is reviewed by staff before it appears.</p></details>
+    <aside class="wins-prompt" id="wins-prompt" aria-label="This week's prompt" hidden><span class="wins-prompt-kicker">THIS WEEK</span><p class="wins-prompt-text" id="wins-prompt-text"></p><button type="button" class="button-solid wins-prompt-go" id="wins-prompt-go" data-requires-student>ANSWER</button></aside>
     <div class="wins-toolbar"><div class="wins-filter-scroll"><div class="wins-filters" role="group" aria-label="Filter achievements"><button class="wins-filter current" data-filter="all" aria-pressed="true">All wins</button><button class="wins-filter" data-filter="academic" aria-pressed="false">Academic</button><button class="wins-filter" data-filter="consistency" aria-pressed="false">Consistency</button><button class="wins-filter" data-filter="community" aria-pressed="false">Community</button></div><div class="wins-filters wins-source" id="wins-source" role="group" aria-label="Show posts from" hidden><button type="button" class="wins-filter current" data-source="all" aria-pressed="true">Everything</button><button type="button" class="wins-filter" data-source="students" aria-pressed="false">Student wins</button><button type="button" class="wins-filter" data-source="celebrations" aria-pressed="false">Celebrations</button></div></div><div class="wins-toolbar-end"><div class="wins-view" id="wins-view" role="group" aria-label="View" hidden><button type="button" class="wins-filter current" data-view="feed" aria-pressed="true">Everyone</button><button type="button" class="wins-filter" data-view="mine" aria-pressed="false">Mine</button></div><button id="open-composer" class="button-solid" data-requires-student>+ SHARE A WIN</button></div></div>
     <p id="wins-status" class="data-status" role="status" aria-live="polite">Loading approved Campus Wins…</p>
     <div class="pending-panel" id="pending-panel" hidden><h2>SUBMITTED FOR REVIEW</h2><p id="pending-description"></p><ul id="my-submissions" class="staff-list"></ul><button id="approve-demo" class="outline-btn">APPROVE IN DEMO</button><p class="pending-demo-note" id="pending-demo-note"></p></div>
@@ -144,13 +146,88 @@
      <ul id="publication-history" class="staff-list"></ul>
      <button class="outline-btn" type="button" id="withdraw-rankings">WITHDRAW LIVE RANKINGS</button>
     </section>
-    <section class="staff-panel" id="staff-moderation" hidden aria-labelledby="moderation-heading">
+    <!-- Release 2 Staff Desk: moderation queue, staff recognition, weekly prompts (administrators: teaching terms and limits). Filled by assets/staff-wins.js. -->
+    <section class="staff-panel sw-panel" id="staff-moderation" hidden aria-labelledby="moderation-heading">
      <h2 class="sheet-title" id="moderation-heading">CAMPUS WINS <em>REVIEW</em></h2>
+     <p class="staff-note">Review every student win before it appears. The oldest wait first. Rejection reasons are private feedback to the student and are never shown publicly. There is no bulk approval: each win is decided on its own.</p>
+     <ul class="sw-summary" id="mod-summary" aria-label="Review queue summary"></ul>
      <div class="wins-filters" role="group" aria-label="Moderation queue">
-      <button class="wins-filter current" data-queue="pending" aria-pressed="true">Pending</button><button class="wins-filter" data-queue="approved" aria-pressed="false">Published</button><button class="wins-filter" data-queue="hidden" aria-pressed="false">Hidden</button><button class="wins-filter" data-queue="rejected" aria-pressed="false">Rejected</button><button class="wins-filter" data-queue="removed" aria-pressed="false">Removed</button>
+      <button type="button" class="wins-filter current" data-queue="pending" aria-pressed="true">Pending</button><button type="button" class="wins-filter" data-queue="approved" aria-pressed="false">Published</button><button type="button" class="wins-filter" data-queue="hidden" aria-pressed="false">Hidden</button><button type="button" class="wins-filter" data-queue="rejected" aria-pressed="false">Rejected</button><button type="button" class="wins-filter" data-queue="removed" aria-pressed="false">Removed</button>
      </div>
-     <ul id="moderation-list" class="staff-list"></ul>
+     <div class="sw-filterbar" id="mod-filters" hidden>
+      <div class="sw-chips" id="mod-source" role="group" aria-label="Filter by source"></div>
+      <div class="sw-chips" id="mod-category" role="group" aria-label="Filter by category"></div>
+     </div>
+     <p class="sw-count" id="mod-count"></p>
+     <p class="sw-hint" id="mod-hint" hidden></p>
+     <ul id="moderation-list" class="staff-list sw-queue" aria-label="Campus Wins review list"></ul>
     </section>
+    <section class="staff-panel sw-panel" id="staff-recognize" hidden aria-labelledby="recognize-heading">
+     <h2 class="sheet-title" id="recognize-heading">STAFF <em>RECOGNITION</em></h2>
+     <p class="staff-note">Say well done to a student. They get a private invitation and choose whether it is shared on Campus Wins. Find students by the approved public name they use on Campus Wins.</p>
+     <form id="recog-form" class="sw-recog" novalidate autocomplete="off">
+      <div class="sw-step">
+       <label for="recog-search" class="sw-label">1 · Student</label>
+       <div class="sw-combo">
+        <input id="recog-search" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="recog-results" aria-describedby="recog-search-help" autocomplete="off" spellcheck="false" maxlength="60" />
+        <ul id="recog-results" class="sw-results" role="listbox" aria-label="Matching students" hidden></ul>
+       </div>
+       <p id="recog-search-help" class="sw-help" role="status" aria-live="polite">Type at least 3 letters of the name students see on Campus Wins.</p>
+       <p id="recog-selected" class="sw-selected" hidden>Selected: <strong id="recog-selected-name"></strong></p>
+      </div>
+      <fieldset class="sw-step sw-templates">
+       <legend class="sw-label">2 · Recognition</legend>
+       <div class="sw-template-grid" id="recog-template-grid"></div>
+      </fieldset>
+      <div class="sw-step">
+       <label for="recog-note" class="sw-label">3 · Note for the student (optional, plain text)</label>
+       <input id="recog-note" type="text" autocomplete="off" spellcheck="true" aria-describedby="recog-note-help recog-note-error" aria-invalid="false" />
+       <p id="recog-note-help" class="sw-help"><span id="recog-note-count">0</span> of 140 characters. No links, email addresses or phone numbers.</p>
+       <p id="recog-note-error" class="sw-error"></p>
+      </div>
+      <div class="sw-preview" id="recog-preview" aria-labelledby="recog-preview-heading">
+       <h3 id="recog-preview-heading">PREVIEW</h3>
+       <div id="recog-preview-body" aria-live="polite"></div>
+       <p class="sw-consent">The student is invited privately. It appears on Campus Wins only if they accept. No points, XP or rank are given.</p>
+      </div>
+      <p id="recog-error" class="sw-error" role="alert"></p>
+      <button type="submit" class="button-solid" id="recog-review">REVIEW INVITATION</button>
+      <div class="sw-confirm" id="recog-confirm" hidden>
+       <p id="recog-confirm-text" class="sw-confirm-text"></p>
+       <div class="staff-actions"><button type="button" class="button-solid" id="recog-send">CONFIRM AND SEND INVITATION</button><button type="button" class="outline-btn" id="recog-back">BACK TO EDIT</button></div>
+      </div>
+      <p id="recog-result" class="sw-result" role="status" aria-live="polite"></p>
+     </form>
+     <h3>RECENT RECOGNITIONS</h3>
+     <p class="staff-note">“Closed” means an invitation is no longer open. Staff are not told why.</p>
+     <ul id="recog-history" class="staff-list sw-rec-list" aria-label="Recent recognitions"></ul>
+    </section>
+    <section class="staff-panel sw-panel" id="staff-prompts" hidden aria-labelledby="prompts-heading">
+     <h2 class="sheet-title" id="prompts-heading">WEEKLY <em>PROMPTS</em></h2>
+     <p class="staff-note">Weeks start on Monday in the institution time zone. With nothing scheduled, prompts rotate automatically through the curated list. Outside teaching terms no prompt is shown.</p>
+     <ul id="prompts-schedule" class="staff-list sw-weeks" aria-label="Prompts for the next 12 weeks"></ul>
+     <div id="prompts-admin" hidden>
+      <h3 id="terms-heading">TEACHING TERMS (ADMINISTRATORS)</h3>
+      <ul id="terms-list" class="staff-list" aria-labelledby="terms-heading"></ul>
+      <form id="term-form" class="staff-form" novalidate>
+       <div class="staff-field"><label for="term-label">Term name</label><input id="term-label" maxlength="60" autocomplete="off" /></div>
+       <div class="staff-field"><label for="term-start">First day</label><input id="term-start" type="date" /></div>
+       <div class="staff-field"><label for="term-end">Last day</label><input id="term-end" type="date" /></div>
+       <button class="button-solid" type="submit" id="term-save">ADD TERM</button>
+      </form>
+      <p id="term-error" class="sw-error" role="alert"></p>
+      <h3>SUBMISSION LIMITS (ADMINISTRATORS)</h3>
+      <p class="staff-note">How many wins one student can submit. Changes are audited and take effect immediately. While Composer V2 is off, the earlier one-win-per-week rule applies instead.</p>
+      <p id="limits-current" class="sw-help" role="status" aria-live="polite">Loading the current limits…</p>
+      <form id="limits-form" class="staff-form" novalidate>
+       <div class="staff-field"><label for="limit-daily">Per day (1 to 10)</label><input id="limit-daily" type="number" inputmode="numeric" min="1" max="10" step="1" /></div>
+       <div class="staff-field"><label for="limit-weekly">Per week (up to 30)</label><input id="limit-weekly" type="number" inputmode="numeric" min="1" max="30" step="1" /></div>
+       <button class="button-solid" type="submit" id="limits-save">SAVE LIMITS</button>
+      </form>
+      <p id="limits-error" class="sw-error" role="alert"></p>
+     </div>
+    </section>
+    <!-- end Release 2 Staff Desk -->
     <section class="staff-panel" id="staff-artwork" hidden aria-labelledby="artwork-heading">
      <h2 class="sheet-title" id="artwork-heading">BOARD <em>CHARACTERS</em></h2>
      <p class="staff-note">Choose the default 3D character for each ranked row of a publication. <strong>Suggest from first names</strong> only pre-fills the list. It is a guess, not a verified attribute, and is never saved or sent. Check every row, decide the flagged ones yourself, and don’t assume religious dress or disability. Only the characters you approve are stored. Each publication needs its own approval. A student’s own opted-in character always takes precedence, and rows left on <em>neutral</em> show a neutral illustration.</p>
@@ -222,6 +299,10 @@
      <h3>ENGAGEMENT BY WEEK</h3>
      <p class="staff-note">Anonymous counts. Any cell under 5 is shown as &lt;5.</p>
      <div class="rec-table-wrap" role="region" aria-label="Campus Wins engagement by week" tabindex="0"><table class="rec-table" id="rec-engagement"><caption class="sr-only">Campus Wins engagement by week</caption><thead><tr><th scope="col">Week</th><th scope="col">Visitors</th><th scope="col">Reactors</th><th scope="col">Authors</th><th scope="col">Repeat authors</th><th scope="col">Student posts</th><th scope="col">Celebrations</th><th scope="col">Reacted</th><th scope="col">First reaction (h)</th><th scope="col">Review (h)</th></tr></thead><tbody></tbody></table></div>
+     <h3>RELEASE 2 MEASURES BY WEEK</h3>
+     <p class="staff-note">Contributions, prompts and recognition. Any cell under 5 is shown as &lt;5; a dash means there is nothing to measure yet.</p>
+     <div class="rec-table-wrap" role="region" aria-label="Campus Wins Release 2 measures by week" tabindex="0"><table class="rec-table sw-r2-table" id="rec-engagement-r2"><caption class="sr-only">Campus Wins Release 2 measures by week</caption><thead><tr><th scope="col">Week</th><th scope="col">Repeat contributors (8 weeks)</th><th scope="col">Prompt viewers</th><th scope="col">Answered the prompt</th>
+<th scope="col">Saw it and answered</th><th scope="col">Prompt conversion</th><th scope="col">Recognitions issued</th><th scope="col">Recognitions accepted</th><th scope="col">Reaction coverage</th><th scope="col">Top categories</th></tr></thead><tbody></tbody></table></div>
     </section>
     <section class="staff-panel" id="staff-accounts" hidden aria-labelledby="names-heading">
      <h2 class="sheet-title" id="names-heading">APPROVED <em>PUBLIC NAMES</em></h2>
@@ -315,7 +396,7 @@
   </div>
  </div>
 </div>
-<div class="dialog-backdrop" id="composer-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="composer-title"><h2 id="composer-title">SHARE YOUR WIN ✦</h2><p>Choose an approved milestone. Submissions stay private until staff review.</p><form id="achievement-form"><label for="achievement-type">Milestone</label><select id="achievement-type" required><option value="top3">Made the top three</option><option value="workshop">Completed a workshop challenge</option><option value="project">Finished a project</option><option value="helped">Helped classmates</option></select><p id="submission-hint">Just pick a milestone, no text or photos needed. Staff review every win before it’s posted.</p><div class="dialog-footer"><button type="button" class="outline-btn" id="close-composer">CANCEL</button><button class="button-solid" type="submit">SUBMIT FOR REVIEW</button></div><div id="composer-status" class="dialog-status" role="status"></div></form></div></div>
+<div class="dialog-backdrop" id="composer-backdrop" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="composer-title"><h2 id="composer-title">SHARE YOUR WIN ✦</h2><p>Choose an approved milestone. Submissions stay private until staff review.</p><form id="achievement-form"><label for="achievement-type">Milestone</label><select id="achievement-type" required><option value="top3">Made the top three</option><option value="workshop">Completed a workshop challenge</option><option value="project">Finished a project</option><option value="helped">Helped classmates</option></select><p id="submission-hint">Just pick a milestone, no text or photos needed. Staff review every win before it’s posted.</p><div class="dialog-footer"><button type="button" class="outline-btn" id="close-composer">CANCEL</button><button class="button-solid" type="submit">SUBMIT FOR REVIEW</button></div><div id="composer-status" class="dialog-status" role="status"></div></form><div id="composer-v2" class="cv2" hidden></div></div></div>
 <div class="dialog-backdrop welcome-backdrop" id="welcome-backdrop" hidden><div class="dialog welcome-dialog" role="dialog" aria-modal="true" aria-labelledby="welcome-title" aria-describedby="welcome-copy"><button type="button" class="welcome-close" id="welcome-close" aria-label="Close welcome message">×</button><div class="section-prelude"><span class="prelude-swatch"></span>WELCOME TO THE ARENA</div><h2 id="welcome-title">YOUR NAME.<br/><span>YOUR CHARACTER.</span></h2><p id="welcome-copy">Academic Arena celebrates your achievements. Students with university-issued Arena accounts can sign in and make their character their own.</p><div class="dialog-footer"><button type="button" class="outline-btn" id="welcome-explore">EXPLORE LEADERBOARDS</button><button type="button" class="button-solid" id="welcome-signin">SIGN IN &amp; PERSONALIZE</button></div></div></div>
 <div class="arena-toast" id="arena-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 <script src="assets/runtime-config.js" defer></script>
@@ -325,13 +406,17 @@
 <script src="assets/avatar-v2/hybrid-manifest.js" defer></script>
 <script src="assets/avatar-v2/hybrid.js" defer></script>
 <script src="assets/avatar-v2/illustrated.js" defer></script>
+<script src="assets/win-text.js" defer></script>
+<script src="assets/win-catalog.js" defer></script>
 <script src="assets/data-access.js" defer></script>
 <script src="assets/campus-wins-core.js" defer></script>
 <script src="assets/campus-wins-ui.js" defer></script>
 <script src="assets/notifications.js" defer></script>
+<script src="assets/composer-v2.js" defer></script>
 <script src="assets/display-names.js" defer></script>
 <script src="assets/character-suggestions.js" defer></script>
 <script src="assets/app.js" defer></script>
+<script src="assets/staff-wins.js" defer></script>
 <script src="assets/staff.js" defer></script>
 <script src="assets/studio-v2.js" defer></script>
 </body>

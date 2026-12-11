@@ -13,7 +13,9 @@
   const BADGES = new Set(["✦", "⚡", "♥", "★", ""]);
   const ROLES = new Set(["student", "moderator", "staff", "publisher", "admin"]);
   const REACTIONS = new Set(["heart", "clap", "fire"]);
-  const CATEGORIES = new Set(["all", "academic", "consistency", "community"]);
+  // Feed filters: Phase 1 vocabulary plus the Release 2 categories (the server decides which set applies).
+  const CATEGORIES = new Set(["all", "academic", "consistency", "community", "projects", "certifications", "progress",
+    "competitions", "career", "helping", "campus", "other"]);
   const TEMPLATES = Object.freeze({
     top3: { category: "academic" },
     workshop: { category: "consistency" },
@@ -23,10 +25,14 @@
   const FIXTURE_PATH = "/fixtures/demo/academic-arena.json";
   const DEMO_V2_PATH = "/fixtures/demo/campus-wins-v2.json";
   const DEMO_LATEST_AT = "2026-12-08T09:00:00.000Z";
-  const CAMPUS_WINS_FLAGS = ["notifications", "achievementNotifications", "autoCelebrations", "celebrationPopups", "homeWinsPreview", "engagementMetrics"];
-  const ENGAGEMENT_EVENTS = new Set(["wins_view", "home_preview_view", "home_to_feed", "notification_open"]);
-  const NOTIFICATION_KINDS = new Set(["achievement.earned", "submission.approved", "submission.rejected", "reactions.received"]);
-  const FEEDBACK_CODES = new Set(["not_a_fit", "unclear", "duplicate", "other"]);
+  const CAMPUS_WINS_FLAGS = ["notifications", "achievementNotifications", "autoCelebrations", "celebrationPopups", "homeWinsPreview", "engagementMetrics",
+    "composerV2", "staffRecognition"];
+  const ENGAGEMENT_EVENTS = new Set(["wins_view", "home_preview_view", "home_to_feed", "notification_open", "prompt_view"]);
+  const NOTIFICATION_KINDS = new Set(["achievement.earned", "submission.approved", "submission.rejected", "reactions.received", "recognition.invited"]);
+  const FEEDBACK_CODES = new Set(["not_a_fit", "unclear", "duplicate", "other", "private_info", "link_or_contact", "inappropriate", "description_removed"]);
+  const REJECT_REASONS = ["not_a_fit", "unclear", "duplicate", "other", "private_info", "link_or_contact", "inappropriate"];
+  const STAFF_RECOGNITION_STATUSES = new Set(["invited", "published", "withdrawn", "closed"]);
+  const MODERATION_STATUSES = new Set(["pending", "approved", "rejected", "hidden", "removed", "withdrawn"]);
   const INVITATIONS = new Set(["open", "accepted", "declined"]);
   const RECOGNITION_STATES = new Set(["public", "private", "withdrawn", "awaiting_consent", "earlier"]);
   const NOTIFICATION_LINK = /^\/\?(win=[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|page=wins&mine=1)$/;
@@ -138,7 +144,30 @@
   const SYSTEM_TYPES = Object.freeze({ rank_champion: "champion", rank_podium: "podium", rank_elite: "elite" });
   const TIERS = new Set(["champion", "podium", "elite"]);
   const PERIOD_LABEL = /^[A-Za-z0-9][A-Za-z0-9 ._:-]{0,47}$/;
-  const SOURCES = new Set(["all", "students", "celebrations"]);
+  const SOURCES = new Set(["all", "students", "celebrations", "staff"]);
+  const PROMPT_KEY = /^[a-z][a-z0-9_]{2,47}$/;
+
+  // Release 2 helpers. The catalogue and the text rule are separate assets; without them (tests, old pages) the four
+  // Phase 1 templates still work and descriptions are dropped rather than shown unchecked.
+  const catalogue = () => root.AcademicArenaWinCatalog || null;
+  const textRule = () => root.AcademicArenaWinText || null;
+  function plainDescription(value) {
+    const rule = textRule();
+    if (typeof value !== "string" || !rule) return "";
+    const checked = rule.checkText(value);
+    return checked.ok && checked.text ? checked.text : "";
+  }
+  function plainLine(value, max) {
+    return typeof value === "string" && !/[\u0000-\u001f\u007f<>`]/.test(value) ? value.trim().slice(0, max) : "";
+  }
+  function templateInfo(type) {
+    const catalog = catalogue();
+    // category keeps the Phase 1 meaning for the four original templates; topic is the Release 2 category (cards, filters).
+    if (Object.hasOwn(TEMPLATES, type)) return { source: "student", category: TEMPLATES[type].category, topic: catalog?.categoryOf(type) || TEMPLATES[type].category };
+    if (catalog?.isStudentTemplate(type)) return { source: "student", category: catalog.categoryOf(type), topic: catalog.categoryOf(type) };
+    if (catalog?.isStaffTemplate(type)) return { source: "staff", category: "recognition", topic: "recognition" };
+    return null;
+  }
 
   function isoOrNull(value) {
     return typeof value === "string" && value.length <= 40 && Number.isFinite(Date.parse(value)) ? value : null;
@@ -155,7 +184,8 @@
     const avatar = CHARACTER_IDS.has(value.avatar) ? value.avatar : null;
     const style = AVATAR_STYLES.has(value.style) ? value.style : null;
     const system = Object.hasOwn(SYSTEM_TYPES, value.type);
-    const type = system || Object.hasOwn(TEMPLATES, value.type) ? value.type : null;
+    const info = system ? null : templateInfo(value.type);
+    const type = system || info ? value.type : null;
     const created = text(value.created);
     const counts = Array.isArray(value.counts) && value.counts.length === 3
       ? value.counts.map((count) => Number.isSafeInteger(count) && count >= 0 ? count : 0)
@@ -163,7 +193,8 @@
     if (!id || !author || !type || !created) return null;
     // Release B2 (issue #25): the author's consented current look, or none
     // at all (the page draws a neutral figure). Never a default character.
-    const win = { id, author, type, category: system ? "academic" : TEMPLATES[type].category, created, counts };
+    const win = { id, author, type, category: system ? "academic" : info.category, created, counts };
+    if (info && info.topic !== info.category) win.topic = info.topic;
     const v2 = value.v2 ? validV2(value.v2) : null;
     if (v2) win.v2 = v2;
     else if (avatar && style) Object.assign(win, { avatar, style });
@@ -174,12 +205,34 @@
       Object.assign(win, { source: "system", tier: SYSTEM_TYPES[type] });
       if (period) win.period = period;
       if (typeof value.periodId === "string" && PERIOD_LABEL.test(value.periodId)) win.periodId = value.periodId;
+    } else if (info.source === "staff") {
+      // A staff recognition: a plain thank-you with no score, XP or rank implied.
+      win.source = "staff";
     } else if (value.source === "student") {
       win.source = "student";
     }
+    // Student-written text: re-checked here and only ever drawn with textContent. A value that fails the rule is dropped.
+    const description = system ? "" : plainDescription(value.description);
+    if (description) win.description = description;
+    const prompt = system || info.source !== "student" ? "" : plainLine(value.prompt, 110);
+    if (prompt) win.prompt = prompt;
     const createdAt = isoOrNull(value.createdAt);
-    if (createdAt && (system || value.source === "student")) win.createdAt = createdAt;
+    if (createdAt && (system || value.source === "student" || value.source === "staff")) win.createdAt = createdAt;
     if (includeViewerReaction) win.myReaction = REACTIONS.has(value.myReaction) ? value.myReaction : null;
+    return win;
+  }
+
+  // A Staff Desk queue row: the public card fields plus what only a reviewer sees (status, full description, the
+  // prompt it answers, the last reason code and exact time). Never rendered with innerHTML.
+  function sanitizeQueueItem(value) {
+    const win = sanitizeWin(value, false);
+    if (!win) return null;
+    win.status = MODERATION_STATUSES.has(value.status) ? value.status : "pending";
+    if (typeof value.moderated === "string") win.moderated = text(value.moderated);
+    if (REJECT_REASONS.includes(value.reason) || value.reason === "description_removed") win.reason = value.reason;
+    const created = isoOrNull(value.createdAt);
+    if (created) win.createdAt = created;
+    if (value.source === "system" && win.source !== "system") win.source = "system";
     return win;
   }
 
@@ -250,6 +303,7 @@
     if (typeof value.period === "string" && PERIOD_LABEL.test(value.period)) item.period = value.period;
     if (INVITATIONS.has(value.invitation)) item.invitation = value.invitation;
     if (FEEDBACK_CODES.has(value.feedback)) item.feedback = value.feedback;
+    if (value.kind === "recognition.invited" && UUID.test(String(value.recognitionId))) item.recognitionId = value.recognitionId;
     // An unavailable item never carries a destination; any other link must be one of the two known shapes.
     if (available && typeof value.link === "string" && NOTIFICATION_LINK.test(value.link)) item.link = value.link;
     return item;
@@ -363,7 +417,7 @@
               line: Number.isSafeInteger(item?.line) ? item.line : 0,
               message: text(item?.message, "Invalid value."),
             }))
-          : [];
+          : typeof payload?.reason === "string" && SERVER_ERROR_CODE.test(payload.reason) ? [{ line: 0, message: payload.reason }] : [];
         throw new ArenaDataError("Request could not be completed.",
           response.status === 401 ? "unauthorized" : serverCode || "request_failed", details);
       }
@@ -485,36 +539,53 @@
       return sanitizeWin({ ...post, source, counts, myReaction }, true);
     }
 
+    const demoRecognitionState = () => ({ accepted: [], declined: [], revoked: [], ...storageRead("arena-v1-demo-recognitions", {}) });
+    const demoNotificationId = (inviteId) => inviteId.replace(/^e3/, "e4");
+
     async function demoPosts() {
       const [fixture, v2] = await Promise.all([loadFixture(), loadDemoV2()]);
       const own = storageRead("arena-v1-demo-reactions", {});
+      const r2 = v2.r2 || {};
+      const recognitions = demoRecognitionState();
+      const acceptedStaff = (r2.invites || []).filter((invite) => recognitions.accepted.includes(invite.id) && !recognitions.revoked.includes(invite.id)).map((invite) => invite.post);
+      const students = [...(r2.students || []), ...fixture.wins].map((post) => demoDecorate(post, own, "student")).filter(Boolean)
+        .sort((a, b) => (b.createdAt ? Date.parse(b.createdAt) : 0) - (a.createdAt ? Date.parse(a.createdAt) : 0));
       return {
-        students: fixture.wins.map((post) => demoDecorate(post, own, "student")).filter(Boolean),
+        students,
+        staff: [...acceptedStaff, ...(r2.staff || [])].map((post) => demoDecorate(post, own, "staff")).filter(Boolean),
         celebrations: v2.celebrations.map((post) => demoDecorate(post, own, "system")).filter(Boolean),
         digests: v2.digests.map(sanitizeDigest).filter(Boolean),
       };
     }
 
     async function demoPost(id) {
-      const { students, celebrations } = await demoPosts();
-      return [...celebrations, ...students].find((post) => post.id === id) || null;
+      const { students, celebrations, staff } = await demoPosts();
+      return [...celebrations, ...students, ...staff].find((post) => post.id === id) || null;
     }
 
     const DEMO_PAGE = 3;
     async function demoFeed({ category, source, period, cursor }) {
-      const { students, celebrations, digests } = await demoPosts();
+      const { students, celebrations, digests, staff } = await demoPosts();
       const post = (item) => ({ kind: "post", post: item });
       let items;
       let next = null;
-      if (source === "celebrations") {
+      if (source === "staff") {
+        items = staff.map(post);
+      } else if (source === "celebrations") {
         const all = celebrations.filter((item) => !period || item.period === period || item.periodId === period);
         const offset = cursor && /^o\d{1,4}$/.test(cursor) ? Number(cursor.slice(1)) : 0;
         items = all.slice(offset, offset + DEMO_PAGE).map(post);
         if (offset + DEMO_PAGE < all.length) next = "o" + (offset + DEMO_PAGE);
       } else {
-        const own = students.filter((item) => category === "all" || item.category === category).map(post);
+        const own = students.filter((item) => category === "all" || item.category === category || item.topic === category).map(post);
         // The digest stands in for a period's celebrations in the "All" feed only.
-        items = source === "students" || category !== "all" ? own : [...digests.map((digest) => ({ ...digest })), ...own];
+        if (source === "students" || category !== "all") items = own;
+        else {
+          // Staff recognitions are woven in sparsely (never popularity-ranked): after the 2nd and 5th student wins.
+          const woven = [...own];
+          staff.slice(0, 2).forEach((item, index) => woven.splice(2 + index * 3, 0, post(item)));
+          items = [...digests.map((digest) => ({ ...digest })), ...woven];
+        }
       }
       return { state: items.length ? "ok" : "empty", items, next };
     }
@@ -526,6 +597,17 @@
       return { state: items.length ? "ok" : "empty", items };
     }
 
+    // The fictional preview mirrors the production limits (one a day, five a week) so the composer shows real feedback.
+    const DEMO_LIMITS = { daily: 1, weekly: 5 };
+    function demoUsage(items) {
+      const now = new Date();
+      const today = now.toISOString().slice(0, 10);
+      const tomorrow = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
+      const mine = (Array.isArray(items) ? items : []).filter((item) => typeof item?.createdAt === "string");
+      return { daily: mine.filter((item) => item.createdAt.slice(0, 10) === today).length,
+        weekly: mine.filter((item) => now.getTime() - Date.parse(item.createdAt) < 7 * 86400000).length, nextDay: tomorrow };
+    }
+
     const demoState = () => ({ read: [], invitations: {}, settings: { achievements: true, moderation: true, reactions: true, popups: true }, auto: false, restored: false, seen: null,
       ...storageRead("arena-v1-demo-notifications", {}) });
     const demoSave = (state) => storageWrite("arena-v1-demo-notifications", state);
@@ -533,11 +615,19 @@
       const v2 = await loadDemoV2();
       const state = demoState();
       const now = Date.now();
-      return (Array.isArray(v2.notifications) ? v2.notifications : []).map((item) => {
+      const base = (Array.isArray(v2.notifications) ? v2.notifications : []).map((item) => {
         const read = item.read === true || state.read.includes(item.id);
         const invitation = item.invitation ? (state.invitations[item.id] || item.invitation) : undefined;
         return sanitizeNotification({ ...item, createdAt: new Date(now - (Number(item.ageMinutes) || 0) * 60000).toISOString(), read, invitation });
       }).filter(Boolean);
+      const recognitions = demoRecognitionState();
+      const invites = (v2.r2?.invites || []).filter((invite) => !recognitions.declined.includes(invite.id) && !recognitions.revoked.includes(invite.id)).map((invite) => {
+        const id = demoNotificationId(invite.id);
+        return sanitizeNotification({ id, kind: "recognition.invited", recognitionId: invite.id, link: "/?page=wins&mine=1",
+          createdAt: new Date(now - (Number(invite.ageMinutes) || 0) * 60000).toISOString(),
+          read: state.read.includes(id) || recognitions.accepted.includes(invite.id) });
+      }).filter(Boolean);
+      return [...invites, ...base].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt));
     }
 
     const publicApi = {
@@ -613,6 +703,26 @@
           return Object.fromEntries(CAMPUS_WINS_FLAGS.map((flag) => [flag, raw[flag] === true]));
         } catch {
           return off;
+        }
+      },
+
+      // The weekly prompt in force, or null (flag off, nothing scheduled, outside a teaching term).
+      async getWeeklyPrompt() {
+        const clean = (value) => {
+          const key = typeof value?.key === "string" && PROMPT_KEY.test(value.key) ? value.key : "";
+          const promptText = plainLine(value?.text, 110);
+          const catalog = catalogue();
+          if (!key || !promptText || !catalog?.isStudentTemplate(value?.templateKey) || !catalog.category(value?.category)) return null;
+          return { key, text: promptText, templateKey: value.templateKey, category: value.category,
+            weekStart: /^\d{4}-\d{2}-\d{2}$/.test(String(value.weekStart)) ? value.weekStart : "", weekEnd: /^\d{4}-\d{2}-\d{2}$/.test(String(value.weekEnd)) ? value.weekEnd : "" };
+        };
+        if (mode === "demo") {
+          try { return { prompt: clean((await loadDemoV2()).r2?.prompt) }; } catch { return { prompt: null }; }
+        }
+        try {
+          return { prompt: clean((await request("GET", "/public/campus-wins/prompt"))?.prompt) };
+        } catch {
+          return { prompt: null };
         }
       },
 
@@ -695,7 +805,7 @@
       trackEngagement(event, source) {
         if (mode === "demo" || !ENGAGEMENT_EVENTS.has(event)) return;
         const body = { event };
-        if (source === "student" || source === "system") body.source = source;
+        if (source === "student" || source === "system" || source === "staff") body.source = source;
         void request("POST", "/public/engagement", body).catch(() => {});
       },
 
@@ -902,28 +1012,129 @@
         if (!state) throw new ArenaDataError("Character data is unavailable.", "unavailable");
         return state;
       },
+      // A win: a guided template plus an optional plain-text description (max 140) and the weekly prompt it answers.
+      // The Phase 1 body {type} is still sent for a template-only submission of one of the four original templates.
       async submitAchievement(input) {
         const type = input && input.type;
-        if (!Object.hasOwn(TEMPLATES, type)) throw new ArenaDataError("Choose an approved achievement.", "invalid_achievement");
+        const catalog = catalogue();
+        const legacy = Object.hasOwn(TEMPLATES, type);
+        if (!legacy && !catalog?.isStudentTemplate(type)) throw new ArenaDataError("Choose an approved achievement.", "invalid_achievement");
+        let description = null;
+        if (input.description !== undefined && input.description !== null && input.description !== "") {
+          const rule = textRule();
+          const checked = rule ? rule.checkText(input.description) : { ok: false, reason: "unavailable" };
+          if (!checked.ok) throw new ArenaDataError("Check the description.", "invalid_description", [{ line: 0, message: checked.reason }]);
+          description = checked.text;
+        }
+        const promptKey = typeof input.promptKey === "string" && PROMPT_KEY.test(input.promptKey) ? input.promptKey : null;
         if (mode === "demo") {
           const pending = storageRead("arena-v1-demo-pending", []);
-          const item = { id: "local-demo-" + Date.now(), type, status: "pending" };
+          const usage = demoUsage(pending);
+          if (pending.some((item) => item.status === "pending")) throw new ArenaDataError("A win is already waiting for review.", "submission_pending");
+          if (usage.daily >= DEMO_LIMITS.daily) throw new ArenaDataError("Daily limit reached.", "daily_limit");
+          if (usage.weekly >= DEMO_LIMITS.weekly) throw new ArenaDataError("Weekly limit reached.", "weekly_cap");
+          const item = { id: "local-demo-" + Date.now(), type, status: "pending", createdAt: new Date().toISOString(),
+            ...(description ? { description } : {}), ...(promptKey ? { promptKey } : {}) };
           const next = [item, ...pending].slice(0, 10);
           if (!storageWrite("arena-v1-demo-pending", next)) {
             throw new ArenaDataError("Browser storage is unavailable. Your preview submission was not saved.", "storage_unavailable");
           }
           return { state: "pending", id: item.id };
         }
-        return request("POST", "/me/achievements", { type });
+        if (legacy && description === null && promptKey === null) return request("POST", "/me/achievements", { type });
+        return request("POST", "/me/achievements", { type, ...(description ? { description } : {}), ...(promptKey ? { promptKey } : {}) });
+      },
+      // How much the student may still share, so the composer can say so before they type.
+      async getContributionStatus() {
+        const off = { enabled: false };
+        const count = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+        if (mode === "demo") {
+          const items = storageRead("arena-v1-demo-pending", []);
+          const usage = demoUsage(items);
+          return { enabled: true, daily: { limit: DEMO_LIMITS.daily, used: usage.daily }, weekly: { limit: DEMO_LIMITS.weekly, used: usage.weekly },
+            pending: items.some((item) => item.status === "pending"), nextAvailableAt: usage.daily >= DEMO_LIMITS.daily ? usage.nextDay : null };
+        }
+        try {
+          const p = await request("GET", "/me/contribution");
+          if (p?.enabled !== true) return off;
+          return { enabled: true, daily: { limit: count(p.daily?.limit), used: count(p.daily?.used) }, weekly: { limit: count(p.weekly?.limit), used: count(p.weekly?.used) },
+            pending: p.pending === true, nextAvailableAt: isoOrNull(p.nextAvailableAt) };
+        } catch (error) {
+          if (error?.code === "unauthorized") throw error;
+          return off;
+        }
       },
       async getMySubmissions() {
-        if (mode === "demo") return [];
+        if (mode === "demo") {
+          return storageRead("arena-v1-demo-pending", []).filter((item) => item && typeof item.id === "string" && (Object.hasOwn(TEMPLATES, item.type) || catalogue()?.isStudentTemplate(item.type)))
+            .map((item) => ({ id: item.id, type: item.type, status: SUBMISSION_STATES.has(item.status) ? item.status : "pending", created: "Just now",
+              ...(plainDescription(item.description) ? { description: plainDescription(item.description) } : {}) }));
+        }
         const payload = await request("GET", "/me/achievements");
         return Array.isArray(payload?.submissions)
           ? payload.submissions
-              .filter((item) => item && UUID.test(item.id) && Object.hasOwn(TEMPLATES, item.type) && SUBMISSION_STATES.has(item.status))
-              .map((item) => ({ id: item.id, type: item.type, status: item.status, created: text(item.created) }))
+              .filter((item) => item && UUID.test(item.id) && (Object.hasOwn(TEMPLATES, item.type) || catalogue()?.isStudentTemplate(item.type)) && SUBMISSION_STATES.has(item.status))
+              .map((item) => ({ id: item.id, type: item.type, status: item.status, created: text(item.created),
+                ...(plainDescription(item.description) ? { description: plainDescription(item.description) } : {}),
+                ...(FEEDBACK_CODES.has(item.feedback) ? { feedback: item.feedback } : {}) }))
           : [];
+      },
+      // Staff recognitions addressed to this student: open invitations and the ones already accepted.
+      async listMyRecognitions() {
+        const sanitize = (item) => {
+          const catalog = catalogue();
+          if (!item || !catalog?.isStaffTemplate(item.type) || !["invited", "accepted"].includes(item.state)) return null;
+          const out = { id: String(item.id), type: item.type, state: item.state, createdAt: isoOrNull(item.createdAt), expiresAt: isoOrNull(item.expiresAt) };
+          const context = plainDescription(item.context);
+          if (context) out.context = context;
+          if (item.state === "accepted" && UUID.test(String(item.postId))) out.postId = item.postId;
+          return out;
+        };
+        if (mode === "demo") {
+          const v2 = await loadDemoV2();
+          const state = demoRecognitionState();
+          const now = Date.now();
+          return (v2.r2?.invites || []).filter((invite) => !state.declined.includes(invite.id) && !state.revoked.includes(invite.id))
+            .map((invite) => sanitize({ id: invite.id, type: invite.type, context: invite.context, state: state.accepted.includes(invite.id) ? "accepted" : "invited",
+              createdAt: new Date(now - (Number(invite.ageMinutes) || 0) * 60000).toISOString(), expiresAt: new Date(now + 20 * 86400000).toISOString(),
+              postId: invite.post?.id })).filter((item) => item && (item.state === "invited" || UUID.test(String(item.postId)))).filter(Boolean);
+        }
+        const payload = await request("GET", "/me/recognitions");
+        return Array.isArray(payload?.items) ? payload.items.slice(0, 20).map(sanitize).filter(Boolean) : [];
+      },
+      async acceptRecognition(id) {
+        if (mode === "demo") {
+          const state = demoRecognitionState();
+          if (!state.accepted.includes(id)) state.accepted.push(id);
+          storageWrite("arena-v1-demo-recognitions", state);
+          return { ok: true, postId: null };
+        }
+        if (!UUID.test(String(id))) throw new ArenaDataError("Choose an invitation.", "invalid_request");
+        const p = await request("POST", "/me/recognitions/" + encodeURIComponent(id) + "/accept", {});
+        return { ok: true, postId: UUID.test(String(p?.postId)) ? p.postId : null };
+      },
+      async declineRecognition(id) {
+        if (mode === "demo") {
+          const state = demoRecognitionState();
+          if (!state.declined.includes(id)) state.declined.push(id);
+          storageWrite("arena-v1-demo-recognitions", state);
+          return { ok: true };
+        }
+        if (!UUID.test(String(id))) throw new ArenaDataError("Choose an invitation.", "invalid_request");
+        await request("POST", "/me/recognitions/" + encodeURIComponent(id) + "/decline", {});
+        return { ok: true };
+      },
+      // Taking an accepted recognition down is always available, even if the feature is later switched off.
+      async revokeRecognition(id) {
+        if (mode === "demo") {
+          const state = demoRecognitionState();
+          if (!state.revoked.includes(id)) state.revoked.push(id);
+          storageWrite("arena-v1-demo-recognitions", state);
+          return { ok: true };
+        }
+        if (!UUID.test(String(id))) throw new ArenaDataError("Choose a recognition.", "invalid_request");
+        await request("POST", "/me/recognitions/" + encodeURIComponent(id) + "/revoke", {});
+        return { ok: true };
       },
       async getMyReactions() {
         if (mode === "demo") return {};
@@ -1166,7 +1377,7 @@
       async listCampusWinHistory(status) {
         if (mode === "demo" || !["approved", "hidden", "rejected", "removed"].includes(status)) return { posts: [] };
         const payload = await request("GET", "/staff/campus-wins/history?" + new URLSearchParams({ status }).toString());
-        return { posts: Array.isArray(payload.posts) ? payload.posts.map(sanitizeWin).filter(Boolean) : [] };
+        return { posts: Array.isArray(payload.posts) ? payload.posts.map(sanitizeQueueItem).filter(Boolean) : [] };
       },
       async setPublicName(username, publicName) {
         if (mode === "demo") throw new ArenaDataError("Account management is unavailable in the fictional preview.", "unauthorized");
@@ -1181,15 +1392,136 @@
       async listPendingCampusWins() {
         if (mode === "demo") return { posts: [] };
         const payload = await request("GET", "/staff/campus-wins/pending");
-        return { posts: Array.isArray(payload.posts) ? payload.posts.map(sanitizeWin).filter(Boolean) : [] };
+        return { posts: Array.isArray(payload.posts) ? payload.posts.map(sanitizeQueueItem).filter(Boolean) : [] };
       },
-      async moderateCampusWin(postId, decision) {
+      // decision approved | rejected | hidden | removed. options.reason (rejections only) is one of the reason codes;
+      // options.clearDescription approves the win without its description.
+      async moderateCampusWin(postId, decision, options = {}) {
         const id = text(postId);
         if (!id || !["approved", "rejected", "hidden", "removed"].includes(decision)) {
           throw new ArenaDataError("Choose a valid moderation decision.", "invalid_moderation");
         }
+        const body = { decision };
+        if (options.reason !== undefined && options.reason !== null) {
+          if (decision !== "rejected" || !REJECT_REASONS.includes(options.reason)) throw new ArenaDataError("Choose a valid reason.", "invalid_moderation");
+          body.reason = options.reason;
+        }
+        if (options.clearDescription === true) {
+          if (decision !== "approved") throw new ArenaDataError("Choose a valid moderation decision.", "invalid_moderation");
+          body.clearDescription = true;
+        }
         if (mode === "demo") throw new ArenaDataError("Staff moderation is unavailable in the fictional preview.", "unauthorized");
-        return request("POST", "/staff/campus-wins/" + encodeURIComponent(id) + "/moderation", { decision });
+        return request("POST", "/staff/campus-wins/" + encodeURIComponent(id) + "/moderation", body);
+      },
+      // Queue health: waiting, oldest wait, recent turnaround (hours, null when there is too little data).
+      async moderationSummary() {
+        if (mode === "demo") return { pending: 0, oldestPendingAt: null, decided7d: 0, medianTurnaroundHours: null };
+        const p = await request("GET", "/staff/campus-wins/summary");
+        const n = (v) => (Number.isSafeInteger(v) && v >= 0 ? v : 0);
+        return { pending: n(p?.pending), oldestPendingAt: isoOrNull(p?.oldestPendingAt), decided7d: n(p?.decided7d),
+          medianTurnaroundHours: typeof p?.medianTurnaroundHours === "number" && Number.isFinite(p.medianTurnaroundHours) && p.medianTurnaroundHours >= 0 ? Math.round(p.medianTurnaroundHours * 10) / 10 : null };
+      },
+      // Administrators: the submission limits (audited server-side).
+      async getContributionLimits() {
+        if (mode === "demo") throw new ArenaDataError("Limits are unavailable in the fictional preview.", "unauthorized");
+        const p = await request("GET", "/staff/campus-wins/limits");
+        const n = (v) => (Number.isSafeInteger(v) && v >= 1 ? v : 0);
+        return { daily: n(p?.daily), weekly: n(p?.weekly), promptRotation: p?.promptRotation === true };
+      },
+      async setContributionLimits(input) {
+        const daily = input?.daily;
+        const weekly = input?.weekly;
+        if (!Number.isInteger(daily) || !Number.isInteger(weekly) || daily < 1 || daily > 10 || weekly < daily || weekly > 30) {
+          throw new ArenaDataError("Daily must be 1 to 10, and weekly from the daily value up to 30.", "invalid_request");
+        }
+        if (mode === "demo") throw new ArenaDataError("Limits are unavailable in the fictional preview.", "unauthorized");
+        await request("PUT", "/staff/campus-wins/limits", { daily, weekly });
+        return { daily, weekly };
+      },
+      // ---- Staff recognition (moderator/admin, AAL2): search by approved public name, invite, history, withdraw ----
+      async searchRecognitionStudents(query) {
+        const q = typeof query === "string" ? query.normalize("NFKC").trim().slice(0, 60) : "";
+        if (mode === "demo" || q.length < 3) return [];
+        const p = await request("GET", "/staff/recognitions/students?" + new URLSearchParams({ q }).toString());
+        return Array.isArray(p?.students) ? p.students.slice(0, 10).filter((item) => item && UUID.test(String(item.id)) && text(item.name))
+          .map((item) => ({ id: item.id, name: text(item.name) })) : [];
+      },
+      // requestKey is a fresh UUID per confirmation; a retry with the same key never sends a second invitation.
+      async createRecognition(input) {
+        const catalog = catalogue();
+        if (!UUID.test(String(input?.studentId)) || !catalog?.isStaffTemplate(input?.type) || !UUID.test(String(input?.requestKey))) {
+          throw new ArenaDataError("Choose a student and a recognition.", "invalid_request");
+        }
+        let context = null;
+        if (input.context !== undefined && input.context !== null && input.context !== "") {
+          const rule = textRule();
+          const checked = rule ? rule.checkText(input.context) : { ok: false, reason: "unavailable" };
+          if (!checked.ok) throw new ArenaDataError("Check the note.", "invalid_description", [{ line: 0, message: checked.reason }]);
+          context = checked.text;
+        }
+        if (mode === "demo") throw new ArenaDataError("Staff recognition is unavailable in the fictional preview.", "unauthorized");
+        const p = await request("POST", "/staff/recognitions", { studentId: input.studentId, type: input.type, requestKey: input.requestKey, ...(context ? { context } : {}) });
+        return { id: UUID.test(String(p?.id)) ? p.id : null };
+      },
+      async listRecognitions() {
+        if (mode === "demo") return [];
+        const p = await request("GET", "/staff/recognitions");
+        const catalog = catalogue();
+        return Array.isArray(p?.items) ? p.items.slice(0, 200).filter((item) => item && UUID.test(String(item.id)) && catalog?.isStaffTemplate(item.type) && STAFF_RECOGNITION_STATUSES.has(item.status))
+          .map((item) => ({ id: item.id, recipient: text(item.recipient), type: item.type, status: item.status, createdAt: isoOrNull(item.createdAt), expiresAt: isoOrNull(item.expiresAt),
+            mine: item.mine === true, ...(plainDescription(item.context) ? { context: plainDescription(item.context) } : {}) })) : [];
+      },
+      async withdrawRecognition(id) {
+        if (!UUID.test(String(id))) throw new ArenaDataError("Choose a recognition.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Staff recognition is unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/recognitions/" + encodeURIComponent(id) + "/withdraw", {});
+        return { ok: true };
+      },
+      // ---- Weekly prompts (moderators schedule; administrators set teaching terms) ----
+      async promptSchedule() {
+        if (mode === "demo") return { schedule: [], bank: [] };
+        const p = await request("GET", "/staff/prompts");
+        const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : "");
+        return {
+          schedule: Array.isArray(p?.schedule) ? p.schedule.slice(0, 26).filter((item) => date(item?.week)).map((item) => ({ week: date(item.week),
+            key: typeof item.key === "string" && PROMPT_KEY.test(item.key) ? item.key : null, text: plainLine(item.text, 110) || null,
+            origin: ["scheduled", "rotation", "none"].includes(item.origin) ? item.origin : "none" })) : [],
+          bank: Array.isArray(p?.bank) ? p.bank.slice(0, 80).filter((item) => typeof item?.key === "string" && PROMPT_KEY.test(item.key))
+            .map((item) => ({ key: item.key, text: plainLine(item.text, 110), type: plainLine(item.type, 32), active: item.active === true })) : [],
+        };
+      },
+      async schedulePrompt(week, key) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(week)) || !PROMPT_KEY.test(String(key))) throw new ArenaDataError("Choose a week and a prompt.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Prompts are unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/prompts", { week, key });
+        return { ok: true };
+      },
+      async clearPrompt(week) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(String(week))) throw new ArenaDataError("Choose a week.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Prompts are unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/prompts", { week });
+        return { ok: true };
+      },
+      async teachingTerms() {
+        if (mode === "demo") return [];
+        const p = await request("GET", "/staff/prompts/terms");
+        const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : "");
+        return Array.isArray(p?.terms) ? p.terms.slice(0, 40).filter((item) => UUID.test(String(item?.id)) && date(item.start) && date(item.end))
+          .map((item) => ({ id: item.id, label: text(item.label), start: date(item.start), end: date(item.end) })) : [];
+      },
+      async saveTeachingTerm(input) {
+        const date = (v) => (/^\d{4}-\d{2}-\d{2}$/.test(String(v)) ? String(v) : "");
+        const label = text(input?.label).slice(0, 60);
+        if (!label || !date(input?.start) || !date(input?.end) || input.end < input.start) throw new ArenaDataError("Give the term a name and valid dates.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Prompts are unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/prompts/terms", { label, start: input.start, end: input.end });
+        return { ok: true };
+      },
+      async removeTeachingTerm(id) {
+        if (!UUID.test(String(id))) throw new ArenaDataError("Choose a term.", "invalid_request");
+        if (mode === "demo") throw new ArenaDataError("Prompts are unavailable in the fictional preview.", "unauthorized");
+        await request("POST", "/staff/prompts/terms/" + encodeURIComponent(id) + "/remove", {});
+        return { ok: true };
       },
       async rewardPeriods() {
         if (mode === "demo") return [];
@@ -1262,16 +1594,28 @@
         const count = Number.isSafeInteger(weeks) ? Math.min(12, Math.max(1, weeks)) : 8;
         if (mode === "demo") throw new ArenaDataError("Engagement is unavailable in the fictional preview.", "unauthorized");
         const p = await request("GET", "/staff/engagement?" + new URLSearchParams({ weeks: String(count) }).toString());
-        // Cells are counts or the string "<5"; nothing else is shown.
-        const cell = (v) => (v === "<5" ? "<5" : Number.isSafeInteger(v) && v >= 0 ? v : "<5");
+        // Cells are counts or the string "<5"; nothing else is shown. Medians arrive only with at least five observations.
+        const cell = (v) => (v === "<5" ? "<5" : typeof v === "string" && /^\d{1,7}$/.test(v) ? Number(v) : Number.isSafeInteger(v) && v >= 0 ? v : "<5");
         const hours = (v) => (v === null || v === undefined ? null : v === "<5" ? "<5" : typeof v === "number" && Number.isFinite(v) && v >= 0 ? Math.round(v * 10) / 10 : null);
-        return Array.isArray(p?.weeks) ? p.weeks.slice(0, 12).filter((w) => typeof w?.week === "string").map((w) => ({
-          week: w.week.slice(0, 20),
-          students: { visitors: cell(w.students?.visitors), reactors: cell(w.students?.reactors), authors: cell(w.students?.authors), repeatAuthors: cell(w.students?.repeatAuthors) },
-          posts: { student: cell(w.posts?.student), system: cell(w.posts?.system) },
-          reacted: cell(w.reacted),
-          medianFirstReactionHours: hours(w.medianFirstReactionHours), moderationMedianHours: hours(w.moderationMedianHours),
-        })) : [];
+        const pct = (v) => (typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 100 ? Math.round(v * 10) / 10 : null);
+        return Array.isArray(p?.weeks) ? p.weeks.slice(0, 12).filter((w) => typeof w?.week === "string").map((w) => {
+          const cats = {};
+          if (w.contributions?.categories && typeof w.contributions.categories === "object") {
+            for (const [key, value] of Object.entries(w.contributions.categories)) if (catalogue()?.category(key)) cats[key] = cell(value);
+          }
+          return {
+            week: w.week.slice(0, 20),
+            students: { visitors: cell(w.visitors?.weekly), reactors: cell(w.reactions?.currentReactors), authors: cell(w.authors?.distinct), repeatAuthors: cell(w.authors?.repeatWithin4Weeks) },
+            posts: { student: cell(w.authors?.studentPosts), system: cell(w.celebrations?.published) },
+            reacted: cell(w.reactions?.postsWithReaction),
+            medianFirstReactionHours: hours(w.reactions?.medianFirstReactionHours), moderationMedianHours: hours(w.moderation?.medianTurnaroundHours),
+            release2: {
+              repeatAuthors8w: cell(w.contributions?.repeatWithin8Weeks), categories: cats,
+              promptViewers: cell(w.prompts?.viewers), promptAuthors: cell(w.prompts?.authors), promptConverted: cell(w.prompts?.converted), promptConversionPct: pct(w.prompts?.conversionPct),
+              recognitionsIssued: cell(w.recognition?.issued), recognitionsAccepted: cell(w.recognition?.accepted), reactionCoveragePct: pct(w.reactionCoveragePct),
+            },
+          };
+        }) : [];
       },
       async provisionStudent(input) {
         if (!input || typeof input.username !== "string" || typeof input.temporaryPassword !== "string" ||

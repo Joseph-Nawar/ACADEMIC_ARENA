@@ -62,12 +62,19 @@
     let winsViewTracked = false;
     const activity = { latest: null, serverSeen: undefined, dotNodes: [] };
 
-    const extras = { previewCelebration: () => {}, onSettingsChanged: () => {} };
+    const extras = { previewCelebration: () => {}, onSettingsChanged: () => {}, refreshBell: () => {} };
     // The notification centre is built after this module; it hands back what the Mine view calls.
     const attachNotifications = (more) => Object.assign(extras, more);
     const flags = () => host.getCampusFlags();
     const anyFlag = () => Object.values(flags()).some(Boolean);
-    const sourceChips = () => flags().autoCelebrations === true;
+    // Release 2 surfaces follow their own flags; with both off every line below behaves exactly as Phase 1.
+    const r2 = () => flags().composerV2 === true || flags().staffRecognition === true;
+    const sourceChips = () => flags().autoCelebrations === true || flags().staffRecognition === true;
+    const sourceAllowed = (source) => source === "all" ||
+      (source === "celebrations" && flags().autoCelebrations === true) ||
+      (source === "students" && sourceChips()) ||
+      (source === "staff" && flags().staffRecognition === true);
+    const UUID = core.UUID;
 
     // ---------------------------------------------------------------- reactions
     const currentReaction = (post) => (host.viewerReactions.has(post.id) ? host.viewerReactions.get(post.id) : post.myReaction);
@@ -150,27 +157,75 @@
       avatar.append(image);
     }
 
-    function renderStudentCard(post, compact) {
-      const template = host.templates[post.type];
-      if (!template) return null;
-      const card = el("article", `win-post${compact ? " is-compact" : ""}`);
-      card.dataset.source = "student";
-      card.setAttribute("aria-label", `${post.author}: ${template.title}`);
+    // The optional description (plain text, three lines in the feed, whole in the single-post view) and the prompt it answers.
+    function appendNote(card, post, { compact, expanded, preview }) {
+      if (post.description) {
+        const note = el("p", `win-note${expanded ? " is-open" : ""}`, post.description);
+        card.append(note);
+        // A long note is cut in the feed; "Read more" opens the post on its own (only for posts that exist as a public page).
+        if (!expanded && !preview && UUID.test(String(post.id)) && post.description.length > (compact ? 70 : 100)) {
+          const more = el("button", "win-readmore", "READ MORE");
+          more.type = "button";
+          more.setAttribute("aria-label", `Read more of ${post.author}'s win`);
+          more.addEventListener("click", () => host.navigate({ page: "wins", view: "post", win: post.id, source: "all" }));
+          card.append(more);
+        }
+      }
+      if (post.prompt) card.append(el("p", "win-prompt-chip", `Answered: ${post.prompt}`));
+    }
+
+    function cardHeader(post, subText, chip) {
       const header = el("header");
       const avatar = el("span", "win-avatar");
       lookInto(avatar, "win-v2", post);
       const details = el("div", "win-details");
-      details.append(el("p", "win-author", post.author), el("span", "win-sub", `${post.created} · ${post.category}`));
+      details.append(el("p", "win-author", post.author), el("span", "win-sub", subText));
       header.append(avatar, details);
-      if (sourceChips()) header.append(el("span", "win-chip win-chip-student", "STUDENT WIN"));
+      if (chip) header.append(chip);
+      return header;
+    }
 
+    function renderStudentCard(post, options = {}) {
+      const { compact = false, preview = false, expanded = false } = options;
+      const template = host.templates[post.type];
+      if (!template) return null;
+      const card = el("article", `win-post${compact ? " is-compact" : ""}${preview ? " is-preview" : ""}`);
+      card.dataset.source = "student";
+      if (r2()) card.dataset.topic = post.topic || post.category;
+      card.setAttribute("aria-label", `${post.author}: ${template.title}`);
+      const sub = r2() ? `${post.created} · ${core.categoryLabel(post)}` : `${post.created} · ${post.category}`;
+      const chip = sourceChips() ? el("span", "win-chip win-chip-student", "STUDENT WIN") : null;
       const tile = el("div", "win-sticker");
       tile.dataset.theme = template.tone;
       const title = el("div", "sticker-text", template.title);
       const icon = el("span", "sticker-icon", template.icon);
       icon.setAttribute("aria-hidden", "true");
       tile.append(title, icon);
-      card.append(header, tile, renderReactions(post));
+      card.append(cardHeader(post, sub, chip), tile);
+      appendNote(card, post, { compact, expanded, preview });
+      if (!preview) card.append(renderReactions(post));
+      return card;
+    }
+
+    // Staff recognition: a thank-you from Arena staff, warm in tone, never a score, XP or rank. Same three reactions.
+    function renderStaffCard(post, options = {}) {
+      const { compact = false, preview = false, expanded = false } = options;
+      const template = host.templates[post.type];
+      if (!template) return null;
+      const card = el("article", `win-post is-staff${compact ? " is-compact" : ""}${preview ? " is-preview" : ""}`);
+      card.dataset.source = "staff";
+      card.setAttribute("aria-label", `${post.author}: ${template.title} Staff recognition`);
+      const chip = el("span", "win-chip win-chip-staff", "STAFF RECOGNITION");
+      const tile = el("div", "win-sticker staff-sticker");
+      tile.dataset.theme = template.tone;
+      const text = el("div", "staff-text");
+      text.append(el("div", "sticker-text", template.title), el("div", "staff-label", (root.AcademicArenaWinCatalog?.templates[post.type]?.label) || "Thank you"));
+      const icon = el("span", "sticker-icon", template.icon);
+      icon.setAttribute("aria-hidden", "true");
+      tile.append(text, icon);
+      card.append(cardHeader(post, `${core.RECOGNITION_FROM} · ${post.created}`, chip), tile);
+      appendNote(card, post, { compact, expanded, preview });
+      if (!preview) card.append(renderReactions(post));
       return card;
     }
 
@@ -208,8 +263,9 @@
       return card;
     }
 
-    function renderPostCard(post, { compact = false } = {}) {
-      return core.tierOf(post) ? renderCelebrationCard(post, compact) : renderStudentCard(post, compact);
+    function renderPostCard(post, options = {}) {
+      if (core.tierOf(post)) return renderCelebrationCard(post, options.compact === true);
+      return core.isStaffPost(post) ? renderStaffCard(post, options) : renderStudentCard(post, options);
     }
 
     function renderDigestCard(digest, { compact = false } = {}) {
@@ -254,6 +310,48 @@
     }
 
     // ------------------------------------------------------------------- feed
+    // Release 2 filters: the nine categories and the staff source. Built once per flag combination; with both flags off the
+    // Phase 1 markup is left exactly as it is.
+    let chromeKey = "";
+    function ensureR2Chrome() {
+      const key = `${flags().composerV2 === true}|${flags().staffRecognition === true}`;
+      if (key === chromeKey) return;
+      chromeKey = key;
+      const group = document.querySelector("#page-wins .wins-toolbar .wins-filters[aria-label='Filter achievements']");
+      group.querySelectorAll("[data-r2]").forEach((node) => node.remove());
+      group.querySelectorAll(".wins-filter[data-filter]").forEach((button) => { button.hidden = false; });
+      if (flags().composerV2 === true) {
+        group.querySelectorAll('[data-filter="consistency"], [data-filter="community"]').forEach((button) => { button.hidden = true; });
+        let after = group.querySelector('[data-filter="academic"]');
+        for (const category of root.AcademicArenaWinCatalog.categories) {
+          if (category.key === "academic") continue;
+          const button = el("button", "wins-filter", category.label);
+          button.type = "button";
+          button.dataset.filter = category.key;
+          button.dataset.r2 = "1";
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => setCategory(category.key));
+          after.after(button);
+          after = button;
+        }
+      }
+      const sources = $("wins-source");
+      sources.querySelectorAll("[data-r2]").forEach((node) => node.remove());
+      if (r2()) {
+        const labels = { all: "All", students: "Students", celebrations: "Automatic celebrations" };
+        sources.querySelectorAll("[data-source]").forEach((button) => { if (labels[button.dataset.source]) button.textContent = labels[button.dataset.source]; });
+      }
+      if (flags().staffRecognition === true) {
+        const button = el("button", "wins-filter", "Staff recognition");
+        button.type = "button";
+        button.dataset.source = "staff";
+        button.dataset.r2 = "1";
+        button.setAttribute("aria-pressed", "false");
+        button.addEventListener("click", () => setSource("staff"));
+        sources.append(button);
+      }
+    }
+
     function syncControls() {
       document.querySelectorAll(".wins-filter[data-filter]").forEach((button) => {
         const active = button.dataset.filter === state.category;
@@ -273,8 +371,10 @@
     }
 
     function syncChrome() {
+      ensureR2Chrome();
       const student = host.isStudent();
       $("wins-source").hidden = !sourceChips();
+      $("wins-source").querySelectorAll("[data-source]").forEach((button) => { button.hidden = !sourceAllowed(button.dataset.source); });
       $("wins-view").hidden = !(student && anyFlag());
       const mine = state.view === "mine";
       document.querySelector("#page-wins .wins-toolbar .wins-filters[aria-label='Filter achievements']").hidden = mine;
@@ -283,16 +383,21 @@
       $("wins-more-wrap").hidden = mine || !state.next;
       $("wins-mine").hidden = !mine;
       $("pending-panel").hidden = mine || $("pending-panel").dataset.has !== "1";
-      const guardText = sourceChips()
-        ? "Student wins are reviewed by staff before they appear. Celebrations are automatic and share only what each student has chosen."
-        : "Every win is reviewed by staff before it appears.";
+      const guardText = flags().autoCelebrations === true
+        ? "Student wins are reviewed by staff before they appear. Celebrations are automatic and share only what each student has chosen." +
+          (flags().staffRecognition === true ? " Staff recognitions appear only when the student says yes." : "")
+        : flags().staffRecognition === true
+          ? "Student wins are reviewed by staff before they appear. Staff recognitions appear only when the student says yes."
+          : "Every win is reviewed by staff before it appears.";
       document.querySelector("#page-wins .wins-guardrail").textContent = guardText;
       $("wins-guard-more").textContent = guardText;
       if (mine) $("wins-status").textContent = "";
+      paintPrompt();
       syncControls();
     }
 
     function emptyCopy() {
+      if (state.source === "staff") return "No staff recognitions are on Campus Wins yet.";
       return state.source === "celebrations" ? "No celebrations are on Campus Wins yet." : "No approved wins are available in this category yet.";
     }
 
@@ -304,7 +409,9 @@
       const celebrations = state.source === "celebrations";
       const box = el("section", "wins-empty");
       box.id = "wins-empty";
-      const [title, text] = celebrations
+      const [title, text] = state.source === "staff"
+        ? ["NO RECOGNITIONS YET", "A staff recognition appears here after a student accepts it. Nothing is shared without their yes."]
+        : celebrations
         ? ["NO CELEBRATIONS YET", "Celebrations appear here when students reach the podium and choose to share it."]
         : filtered
           ? ["NOTHING HERE YET", "No approved wins in this view yet. Try all wins, or share something of your own."]
@@ -340,7 +447,7 @@
     function paintFeed() {
       const feed = $("wins-feed");
       feed.replaceChildren();
-      const own = state.source === "celebrations" ? [] : host.previewPosts().map((post) => ({ kind: "post", post }));
+      const own = state.source === "celebrations" || state.source === "staff" ? [] : host.previewPosts().map((post) => ({ kind: "post", post }));
       const items = [...own, ...state.items];
       for (const item of items) {
         const card = renderItem(item);
@@ -413,7 +520,7 @@
       back.addEventListener("click", () => host.navigate({ page: "wins", view: "feed", source: "all" }));
       if (result.state === "ok") {
         head.append(el("p", "wins-single-note", "One post, shared with you."), back);
-        const card = renderPostCard(result.post);
+        const card = renderPostCard(result.post, { expanded: true });
         box.append(head);
         if (card) {
           card.classList.add("is-target");
@@ -460,7 +567,7 @@
         clearSingle();
       }
       if (next.view === "feed" || next.view === "post") {
-        state.source = sourceChips() || next.source === "all" ? next.source : "all";
+        state.source = sourceAllowed(next.source) ? next.source : "all";
         state.period = state.source === "celebrations" ? next.period || "" : "";
       }
       syncChrome();
@@ -475,6 +582,43 @@
       }
       markSeen();
       syncChrome();
+      void loadPrompt();
+    }
+
+    // ------------------------------------------------------------ weekly prompt
+    // A slim banner at the top of Campus Wins; absent (no empty box) when nothing is scheduled. Optional, never required.
+    const promptCache = { prompt: null, at: 0, tracked: false, loading: null };
+    function ensurePrompt() {
+      if (flags().composerV2 !== true) return Promise.resolve(null);
+      if (promptCache.at && Date.now() - promptCache.at < 600_000) return Promise.resolve(promptCache.prompt);
+      if (!promptCache.loading) {
+        promptCache.loading = api.public.getWeeklyPrompt().then((result) => {
+          promptCache.prompt = result && result.prompt ? result.prompt : null;
+          promptCache.at = Date.now();
+          return promptCache.prompt;
+        }).catch(() => null).finally(() => { promptCache.loading = null; });
+      }
+      return promptCache.loading;
+    }
+
+    function paintPrompt() {
+      const banner = $("wins-prompt");
+      if (!banner) return;
+      const prompt = flags().composerV2 === true ? promptCache.prompt : null;
+      if (!prompt) { banner.hidden = true; return; }
+      $("wins-prompt-text").textContent = prompt.text;
+      $("wins-prompt-go").setAttribute("aria-label", `Answer this week's prompt: ${prompt.text}`);
+      banner.hidden = state.view !== "feed" || host.currentPage() !== "wins";
+      if (!banner.hidden && !promptCache.tracked) {
+        promptCache.tracked = true;
+        track("prompt_view", "student");
+      }
+    }
+
+    async function loadPrompt() {
+      if (!$("wins-prompt") || flags().composerV2 !== true) return;
+      await ensurePrompt();
+      paintPrompt();
     }
 
     // ---------------------------------------------------------------- new activity
@@ -658,6 +802,153 @@
       return list;
     }
 
+    // ---------------------------------------------------- staff recognition (Mine)
+    // Invitations from Arena staff and the recognitions already accepted. Everything shown is fixed wording plus the
+    // optional plain-text context (textContent); declining is private and removal is always one confirmed click away.
+    function recognitionRow(item, ctx) {
+      const copy = core.describeRecognition(item);
+      const accepted = item.state === "accepted";
+      const li = el("li", "mine-invite");
+      li.dataset.recognitionId = item.id;
+      li.dataset.state = item.state;
+      const icon = el("span", "invite-icon", copy.icon);
+      icon.setAttribute("aria-hidden", "true");
+      icon.dataset.tone = copy.tone;
+      const body = el("div", "invite-body");
+      const title = el("h3", "invite-title", copy.title);
+      title.tabIndex = -1;
+      body.append(title, el("p", "invite-kind", `${copy.label} · from ${copy.from}`));
+      if (item.context) body.append(el("p", "invite-context", `“${item.context}”`));
+      const actions = el("div", "invite-actions");
+      const status = el("p", "mine-status invite-status");
+      status.setAttribute("role", "status");
+      if (!accepted) {
+        if (copy.expires) body.append(el("p", "invite-meta", copy.expires));
+        body.append(el("p", "invite-explain", "If you accept, this goes on Campus Wins under your approved name, with the character you have chosen to share. If you decline, it stays private and no one is told you declined."));
+        const yes = el("button", "button-solid invite-accept", "ACCEPT");
+        const no = el("button", "outline-btn invite-decline", "DECLINE");
+        yes.type = "button";
+        no.type = "button";
+        yes.setAttribute("aria-label", `Accept recognition: ${copy.title}`);
+        no.setAttribute("aria-label", `Decline recognition: ${copy.title}`);
+        const answer = async (accept) => {
+          yes.disabled = true;
+          no.disabled = true;
+          status.textContent = "Saving…";
+          try {
+            if (accept) await api.student.acceptRecognition(item.id);
+            else await api.student.declineRecognition(item.id);
+            await ctx.reload(accept
+              ? "Accepted. It is on Campus Wins now."
+              : "Declined. It stays private and no one is told you declined.", accept ? item.id : null);
+          } catch (error) {
+            yes.disabled = false;
+            no.disabled = false;
+            if (error && error.code === "not_found") {
+              await ctx.reload("This invitation is no longer open.", null);
+              return;
+            }
+            status.textContent = "That couldn't be saved, so nothing changed. Please try again.";
+          }
+        };
+        yes.addEventListener("click", () => void answer(true));
+        no.addEventListener("click", () => void answer(false));
+        actions.append(yes, no);
+      } else {
+        // While staff recognition is switched off the post is not shown publicly, so say so and offer no link.
+        const live = flags().staffRecognition === true;
+        const chip = el("span", "mine-state", live ? "On Campus Wins" : "Paused · not currently public");
+        chip.dataset.state = live ? "public" : "paused";
+        body.append(chip);
+        if (item.postId && live) {
+          const view = el("button", "outline-btn mine-open", "VIEW POST");
+          view.type = "button";
+          view.setAttribute("aria-label", `View post: ${copy.title}`);
+          view.addEventListener("click", () => host.navigate({ page: "wins", view: "post", win: item.postId, source: "all" }));
+          actions.append(view);
+        }
+        const remove = el("button", "outline-btn invite-remove", "REMOVE FROM CAMPUS WINS");
+        remove.type = "button";
+        remove.setAttribute("aria-label", `Remove from Campus Wins: ${copy.title}`);
+        remove.addEventListener("click", () => {
+          const confirmBox = el("div", "invite-confirm");
+          const ask = el("p", "invite-explain", "Remove this from Campus Wins? It stops being public straight away.");
+          const sure = el("button", "button-solid", "YES, REMOVE IT");
+          const keep = el("button", "outline-btn", "KEEP IT");
+          sure.type = "button";
+          keep.type = "button";
+          keep.addEventListener("click", () => { confirmBox.remove(); actions.hidden = false; remove.focus(); });
+          sure.addEventListener("click", async () => {
+            sure.disabled = true;
+            keep.disabled = true;
+            status.textContent = "Removing…";
+            try {
+              await api.student.revokeRecognition(item.id);
+              await ctx.reload("Removed. It is no longer on Campus Wins.", null);
+            } catch {
+              sure.disabled = false;
+              keep.disabled = false;
+              status.textContent = "That couldn't be saved, so nothing changed. Please try again.";
+            }
+          });
+          confirmBox.append(ask, el("div", "invite-actions"));
+          confirmBox.lastChild.append(sure, keep);
+          actions.hidden = true;
+          body.append(confirmBox);
+          keep.focus();
+        });
+        actions.append(remove);
+      }
+      body.append(actions, status);
+      li.append(icon, body);
+      return li;
+    }
+
+    function recognitionBlock(list, sequence) {
+      const invited = flags().staffRecognition === true ? list.filter((item) => item.state === "invited") : [];
+      const accepted = list.filter((item) => item.state === "accepted");
+      if (!invited.length && !accepted.length && flags().staffRecognition !== true) return null;
+      const block = mineBlock("STAFF RECOGNITION", flags().staffRecognition === true
+        ? "Arena staff may invite you to a thank-you on Campus Wins. Nothing is shared unless you accept."
+        : "New staff recognitions are paused. Ones you accepted earlier stay here, and you can remove them whenever you like.");
+      block.id = "mine-recognitions";
+      const heading = block.querySelector(".mine-heading");
+      heading.tabIndex = -1;
+      const live = statusLine();
+      live.id = "mine-recognition-status";
+      const ctx = {
+        reload: async (message, focusId) => {
+          let fresh = [];
+          try { fresh = await api.student.listMyRecognitions(); } catch { /* keep the message; the list shows what it can */ }
+          if (sequence !== state.seq || state.view !== "mine") return;
+          const next = recognitionBlock(fresh, sequence);
+          const current = $("mine-recognitions");
+          if (next && current) current.replaceWith(next); else if (current) current.remove();
+          const status = $("mine-recognition-status");
+          if (status) status.textContent = message;
+          host.announce("wins-status", message, "ready");
+          extras.refreshBell();
+          const target = focusId && document.querySelector(`[data-recognition-id="${focusId}"] .invite-title`);
+          (target || $("mine-recognitions")?.querySelector(".mine-heading"))?.focus();
+        },
+      };
+      block.append(live);
+      if (!invited.length && !accepted.length) {
+        block.append(el("p", "mine-intro invite-none", "No invitations right now. If staff recognise you, it will appear here first."));
+        return block;
+      }
+      const group = (rows, label) => {
+        if (!rows.length) return;
+        const ul = el("ul", "mine-list invite-list");
+        ul.setAttribute("aria-label", label);
+        for (const item of rows) ul.append(recognitionRow(item, ctx));
+        block.append(ul);
+      };
+      group(invited, "Open invitations");
+      group(accepted, "Accepted recognitions");
+      return block;
+    }
+
     async function renderMine() {
       const rootNode = $("wins-mine");
       const sequence = ++state.seq;
@@ -677,10 +968,14 @@
       rootNode.append(loading);
       const f = flags();
       const wantsRecognition = f.autoCelebrations || f.achievementNotifications;
-      const [recognitionResult, settingsResult, submissionsResult] = await Promise.allSettled([
+      // Always asked for: a recognition the student accepted must stay manageable (and removable) even after the feature is switched
+      // off. With nothing accepted and the feature off the block renders nothing; a server without Release 2 simply fails and is ignored.
+      const wantsStaff = true;
+      const [recognitionResult, settingsResult, submissionsResult, staffResult] = await Promise.allSettled([
         wantsRecognition ? api.student.getRecognition() : Promise.resolve(null),
         f.notifications ? api.student.getNotificationSettings() : Promise.resolve(null),
         api.student.getMySubmissions(),
+        wantsStaff ? api.student.listMyRecognitions() : Promise.resolve(null),
       ]);
       if (sequence !== state.seq || state.view !== "mine") return;
       rootNode.replaceChildren();
@@ -688,6 +983,21 @@
       intro.append(el("p", "mine-lede", "Your own corner of Campus Wins. Nothing here is visible to classmates unless you choose it."));
       if (mode === "demo") intro.append(el("p", "demo-note", "Fictional demo data. Nothing here is real."));
       rootNode.append(intro);
+
+      // Staff recognition: open invitations first (they are the only thing here that waits on the student).
+      if (wantsStaff) {
+        if (staffResult.status !== "fulfilled") {
+          if (f.staffRecognition === true) {
+            const failed = mineBlock("STAFF RECOGNITION");
+            failed.id = "mine-recognitions";
+            failed.append(el("p", "mine-intro", "Your recognitions couldn't be loaded right now. Please try again later."));
+            rootNode.append(failed);
+          }
+        } else {
+          const block = recognitionBlock(staffResult.value || [], sequence);
+          if (block) rootNode.append(block);
+        }
+      }
 
       // Automatic celebrations: a plain explanation of exactly what is shared.
       if (wantsRecognition) {
@@ -770,6 +1080,8 @@
           const row = el("li", "mine-row");
           const body = el("div", "mine-row-body");
           body.append(el("strong", "", host.templates[item.type]?.title || "Win"), el("span", "mine-row-text", item.created));
+          if (item.description) body.append(el("span", "mine-row-desc", `“${item.description}”`));
+          if (item.feedback) body.append(el("span", "mine-row-note", core.rejectionCopy(item.feedback)));
           const chip = el("span", "mine-state", SUBMISSION_LABELS[item.status] || "");
           chip.dataset.state = item.status;
           row.append(body, chip);
@@ -782,6 +1094,16 @@
       share.addEventListener("click", () => host.openComposer());
       mySubs.append(share);
       rootNode.append(mySubs);
+      // A notification about an invitation lands here: bring that invitation into view.
+      if (state.pendingFocus) {
+        const wanted = state.pendingFocus;
+        state.pendingFocus = null;
+        const target = document.querySelector(`[data-recognition-id="${wanted}"]`) || $("mine-recognitions");
+        if (target) {
+          target.scrollIntoView({ block: "start", behavior: motion.reduced() ? "auto" : "smooth" });
+          (target.querySelector(".invite-title") || target.querySelector(".mine-heading"))?.focus({ preventScroll: true });
+        }
+      }
 
       // Notification preferences.
       if (f.notifications) {
@@ -844,6 +1166,11 @@
       }
     }
 
+    // Called before navigating to Mine from a "recognition.invited" notification.
+    function focusRecognition(id) {
+      state.pendingFocus = typeof id === "string" ? id : null;
+    }
+
     function refresh() {
       if (state.view === "mine") return renderMine();
       if (state.view === "post" && state.win) void showSingle(state.win);
@@ -884,6 +1211,7 @@
         host.navigate({ page: "wins", view: "feed", source: "all" });
       });
       $("around-share").addEventListener("click", () => host.openComposer());
+      $("wins-prompt-go").addEventListener("click", () => host.openComposer({ prompt: promptCache.prompt }));
       $("wins-new").addEventListener("click", () => {
         track("home_to_feed");
         host.navigate({ page: "wins", view: "feed", source: "all" });
@@ -896,7 +1224,8 @@
 
     return Object.freeze({
       state, bind, renderPostCard, renderDigestCard, renderItem, renderReactions, loadFeed, loadMore, setCategory, setSource, setRoute, route, enter, refresh, syncChrome,
-      loadHome, refreshLatest, setSummary, markSeen, updateDot, renderMine, track, attachNotifications,
+      loadHome, refreshLatest, setSummary, markSeen, updateDot, renderMine, track, attachNotifications, ensurePrompt, focusRecognition,
+      currentPrompt: () => promptCache.prompt,
       artFor: (tier) => ART[tier],
     });
   }

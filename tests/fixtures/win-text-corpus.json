@@ -1,0 +1,190 @@
+[
+ {
+  "input": "Finally understood recursion!",
+  "valid": true
+ },
+ {
+  "input": "Node.js is fun",
+  "valid": true
+ },
+ {
+  "input": "see example.com",
+  "valid": false
+ },
+ {
+  "input": "visit www.x",
+  "valid": false
+ },
+ {
+  "input": "http://a",
+  "valid": false
+ },
+ {
+  "input": "mail me a@b",
+  "valid": false
+ },
+ {
+  "input": "call 01012345678",
+  "valid": false
+ },
+ {
+  "input": "<b>hi</b>",
+  "valid": false
+ },
+ {
+  "input": "=SUM(1)",
+  "valid": false
+ },
+ {
+  "input": "ok \ud83d\ude00 great",
+  "valid": true
+ },
+ {
+  "input": "\u062e\u0644\u0635\u062a \u0645\u0634\u0631\u0648\u0639\u064a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629",
+  "valid": true
+ },
+ {
+  "input": "zero\u200bwidth",
+  "valid": false
+ },
+ {
+  "input": "javascript:alert(1)",
+  "valid": false
+ },
+ {
+  "input": "Won 3 of 4 in 2026",
+  "valid": true
+ },
+ {
+  "input": "rtl\u202ex",
+  "valid": false
+ },
+ {
+  "input": "tab\tok",
+  "valid": true
+ },
+ {
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "valid": false
+ },
+ {
+  "input": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "valid": true
+ },
+ {
+  "input": "nfkc \uff46\uff55\uff4c\uff4c",
+  "valid": true
+ },
+ {
+  "input": "a\"b",
+  "valid": false
+ },
+ {
+  "input": "semi; colon",
+  "valid": false
+ },
+ {
+  "input": "back\\slash",
+  "valid": false
+ },
+ {
+  "input": "pipe | bar",
+  "valid": false
+ },
+ {
+  "input": "brace {x}",
+  "valid": false
+ },
+ {
+  "input": "[link](x)",
+  "valid": false
+ },
+ {
+  "input": "  spaced   out  ",
+  "valid": true
+ },
+ {
+  "input": "ZWJ\u200dtest",
+  "valid": false
+ },
+ {
+  "input": "bell\u0007",
+  "valid": false
+ },
+ {
+  "input": "DEL\u007f",
+  "valid": false
+ },
+ {
+  "input": "soft\u00adhyphen",
+  "valid": false
+ },
+ {
+  "input": "line\nbreak",
+  "valid": true
+ },
+ {
+  "input": "-leading dash",
+  "valid": false
+ },
+ {
+  "input": "+leading plus",
+  "valid": false
+ },
+ {
+  "input": "price $5",
+  "valid": true
+ },
+ {
+  "input": "A&B",
+  "valid": true
+ },
+ {
+  "input": "it's fine",
+  "valid": true
+ },
+ {
+  "input": "100% done",
+  "valid": true
+ },
+ {
+  "input": "ID 12345678",
+  "valid": false
+ },
+ {
+  "input": "score 95 and 87",
+  "valid": true
+ },
+ {
+  "input": "\u0660\u0661\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668",
+  "valid": false
+ },
+ {
+  "input": "Q.E.D.",
+  "valid": true
+ },
+ {
+  "input": "e.g. this",
+  "valid": true
+ },
+ {
+  "input": "ASP.NET course",
+  "valid": false
+ },
+ {
+  "input": "tag\udb40\udc41",
+  "valid": false
+ },
+ {
+  "input": "private\ue000use",
+  "valid": false
+ },
+ {
+  "input": "   ",
+  "valid": true
+ },
+ {
+  "input": "",
+  "valid": true
+ }
+]

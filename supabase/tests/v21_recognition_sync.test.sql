@@ -205,6 +205,7 @@ select ok(not exists (select 1 from app_private.feature_flags where enabled and 
 
 -- 46-47. Achievements never expose scores or account data through any browser-callable function.
 select ok(not exists (select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname like '%recognition%'
+  and p.proname <> 'search_recognition_students' -- Release 2: AAL2 recognizers pick a student by approved public name; covered by the Release 2 suite
   and pg_get_function_result(p.oid) ~* 'account_id|score|attendance'), 'no public recognition function returns account ids, scores or attendance');
 select is((select count(*)::int from app_private.achievements where state = 'active' and effective_tier is null), 0, 'an active achievement always has a tier');
 

@@ -11,6 +11,7 @@ const ROLE_PERMISSIONS = Object.freeze({
   "leaderboards.link": new Set(["admin"]),
   "rewards.process": new Set(["admin"]),
   "campus_wins.moderate": new Set(["moderator", "admin"]),
+  "campus_wins.recognize": new Set(["moderator", "admin"]),
 });
 
 export function hasServerPermission(session, permission) {

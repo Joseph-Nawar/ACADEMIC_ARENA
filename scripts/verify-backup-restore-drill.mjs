@@ -26,7 +26,9 @@ const sha = (rows) => createHash("sha256").update(rows.join("\n")).digest("hex")
 const EXCLUDED = new Set(["auth.schema_migrations", "auth.refresh_tokens", "auth.sessions", "auth.mfa_amr_claims", "auth.mfa_challenges", "auth.one_time_tokens", "auth.flow_state", "auth.audit_log_entries",
   "auth.saml_relay_states", "app_private.bff_sessions", "app_private.login_rate_limit_buckets", "app_private.credential_sync_operations", "app_private.auth_diagnostic_events", "app_private.role_permissions",
   "app_private.runtime_controls", "app_private.student_feature_controls", "app_private.cosmetic_collections", "app_private.character_v2_fields", "app_private.character_v2_values", "app_private.rank_reward_rules",
-  "app_private.feature_flags", "app_private.feature_flag_dependencies", "app_private.recognition_config", "app_private.recognition_status"]);
+  "app_private.feature_flags", "app_private.feature_flag_dependencies", "app_private.recognition_config", "app_private.recognition_status",
+  // Release 2 migration-seeded configuration (templates, prompt bank, limits) comes from the migrations, not the backup.
+  "app_private.campus_win_templates", "app_private.contribution_config", "app_private.prompt_bank"]);
 const dataTables = () => lines(`select table_schema||'.'||table_name from information_schema.tables where table_type='BASE TABLE'
   and ((table_schema in ('app_private','public')) or table_name = 'users' and table_schema = 'auth') order by 1`).filter((t) => !EXCLUDED.has(t));
 const tableRows = (table) => {
@@ -59,6 +61,29 @@ insert into app_private.student_recognition_settings (account_id, auto_celebrate
 select app_private.sync_recognition(200);
 commit;
 `);
+// Release 2 state: described wins (approved and pending), a rejected one with a reason, staff recognitions (accepted, invited), a scheduled prompt and a teaching term.
+psql(`
+begin;
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, description, moderated_at, public_author_name, approved_avatar_key, approved_avatar_family)
+select '${S(3)}', 'concept_clicked', 'approved', 'student', 'Recursion finally clicked.', now() - interval '2 hours', a.public_display_name, 'amara', 'cartoon3d' from app_private.accounts a where a.id = '${S(3)}';
+insert into public.campus_wins_public (post_id, template_key, public_author_name, avatar_key, avatar_family, published_at)
+select id, template_key, public_author_name, approved_avatar_key, approved_avatar_family, moderated_at from app_private.campus_wins_submissions where owner_account_id = '${S(3)}' and template_key = 'concept_clicked';
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, description, created_at)
+values ('${S(4)}', 'first_build', 'pending', 'student', 'My first working app.', now() - interval '1 day');
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, description, created_at, moderated_at, moderation_reason_code)
+values ('${S(6)}', 'small_step', 'rejected', 'student', 'One hour of study before breakfast.', now() - interval '3 days', now() - interval '3 days', 'not_a_fit');
+insert into app_private.campus_wins_submissions (owner_account_id, template_key, status, source_kind, description, moderated_at, public_author_name)
+select '${S(5)}', 'staff_teamwork', 'approved', 'staff', 'Thank you for keeping the group calm.', now() - interval '1 hour', a.public_display_name from app_private.accounts a where a.id = '${S(5)}';
+insert into public.campus_wins_public (post_id, template_key, public_author_name, published_at)
+select id, template_key, public_author_name, moderated_at from app_private.campus_wins_submissions where owner_account_id = '${S(5)}' and source_kind = 'staff';
+insert into app_private.staff_recognitions (recipient_account_id, created_by, request_key, template_key, context, state, post_id, responded_at, created_at, expires_at)
+select owner_account_id, '${S(3)}', gen_random_uuid(), template_key, description, 'accepted', id, moderated_at, now() - interval '2 hours', now() + interval '28 days' from app_private.campus_wins_submissions where source_kind = 'staff' and owner_account_id = '${S(5)}';
+insert into app_private.staff_recognitions (recipient_account_id, created_by, request_key, template_key, context, expires_at)
+values ('${S(6)}', '${S(3)}', gen_random_uuid(), 'staff_effort', 'Great effort this week.', now() + interval '30 days');
+insert into app_private.prompt_schedule (week_start, prompt_key, scheduled_by)
+select date_trunc('week', now() + interval '7 days')::date, prompt_key, '${S(3)}' from app_private.prompt_bank order by prompt_key limit 1;
+insert into app_private.teaching_terms (label, start_date, end_date) values ('Fall drill term', date '2026-09-20', date '2027-01-20');
+commit;`);
 // Student 5 withdraws and re-consents without restoring (consent epoch moved, allowance absent); a reaction produces a grouped notice.
 psql(`
 begin;
@@ -72,6 +97,7 @@ const counts = () => Object.fromEntries(["achievements", "notifications", "stude
 const stateBefore = counts();
 console.log("recognition state:", JSON.stringify(stateBefore));
 check(stateBefore.achievements >= 4 && stateBefore.notifications >= 3, "recognition, consent and notification records exist before the backup");
+check(Number(psql("select count(*) from app_private.staff_recognitions")) === 2 && Number(psql("select count(*) from app_private.campus_wins_submissions where description is not null")) >= 4, "Release 2 descriptions and staff recognitions exist before the backup");
 
 // What a rolled-back probe sees with the flags on and a fixed cutoff: visible celebrations and each student's notices.
 const CUTOFF = "now() - interval '2 hours'";
@@ -119,7 +145,7 @@ for (const table of Object.keys(before)) {
   let a = after[table] || [];
   if (table === "app_private.audit_events") { const added = a.filter((row) => /config_restored/u.test(row)); check(a.length === before[table].length + 1 && added.length === 1, "the restore wrote exactly one audit row (recognition.config_restored)"); a = a.filter((row) => !/config_restored/u.test(row)); }
   const ok = a.length === before[table].length && sha(a) === sha(before[table]);
-  if (!ok || ["app_private.achievements", "app_private.notifications", "app_private.student_recognition_settings", "public.campus_wins_public", "app_private.cosmetic_entitlements", "public.student_avatar_configs"].includes(table)) {
+  if (!ok || ["app_private.achievements", "app_private.notifications", "app_private.staff_recognitions", "app_private.prompt_schedule", "app_private.campus_wins_submissions", "app_private.student_recognition_settings", "public.campus_wins_public", "app_private.cosmetic_entitlements", "public.student_avatar_configs"].includes(table)) {
     check(ok, `${table}: ${before[table].length} rows`, ok ? `hash ${sha(a)}` : `after ${a.length} rows, hash differs`);
   } else if (!ok) check(false, table);
 }

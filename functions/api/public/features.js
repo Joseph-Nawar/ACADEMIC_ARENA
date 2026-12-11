@@ -1,7 +1,7 @@
 import { anonymousAuthClient } from "../../lib/provider.js";
 import { jsonResponse } from "../../lib/response.js";
 
-const campusOff = { notifications: false, achievementNotifications: false, autoCelebrations: false, celebrationPopups: false, homeWinsPreview: false, engagementMetrics: false };
+const campusOff = { notifications: false, achievementNotifications: false, autoCelebrations: false, celebrationPopups: false, homeWinsPreview: false, engagementMetrics: false, composerV2: false, staffRecognition: false };
 
 // Non-sensitive rollout switches set by the database owner. Any failure
 // reports every student feature as off.
@@ -14,7 +14,8 @@ export async function onRequestGet({ env }) {
     const row = Array.isArray(data) ? data[0] : data;
     if (error || !row) return jsonResponse(off);
     let campusWins = campusOff;
-    const v3 = await client.rpc("public_feature_state_v3");
+    let v3 = await client.rpc("public_feature_state_v4");
+    if (v3.error?.code === "PGRST202") v3 = await client.rpc("public_feature_state_v3");
     const flags = Array.isArray(v3.data) ? v3.data[0] : v3.data;
     if (!v3.error && flags) {
       campusWins = {
@@ -24,6 +25,8 @@ export async function onRequestGet({ env }) {
         celebrationPopups: flags.celebration_popups === true,
         homeWinsPreview: flags.home_wins_preview === true,
         engagementMetrics: flags.engagement_metrics === true,
+        composerV2: flags.wins_composer_v2 === true,
+        staffRecognition: flags.staff_recognition === true,
       };
     }
     return jsonResponse({

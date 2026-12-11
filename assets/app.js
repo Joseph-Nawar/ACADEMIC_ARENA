@@ -52,12 +52,24 @@
     art.innerHTML = renderer.render(row.v2, { context, backdrop: context !== "full", sticker: false, title: label, decorative: !label });
     return true;
   }
-  const templates = Object.freeze({
+  const legacyTemplates = {
     top3: { title: "TOP THREE!", icon: "🏆", category: "academic", tone: "gold" },
     workshop: { title: "WORKSHOP WIN!", icon: "🎯", category: "consistency", tone: "mint" },
     project: { title: "PROJECT DONE!", icon: "🚀", category: "academic", tone: "blue" },
     helped: { title: "BETTER TOGETHER!", icon: "✦", category: "community", tone: "mint" },
-  });
+  };
+  // Release 2: the 28 student templates and the staff-recognition ones come from the catalogue; the four Phase 1 templates keep
+  // their original definitions (and legacy categories) exactly.
+  const templates = (() => {
+    const all = { ...legacyTemplates };
+    const catalog = window.AcademicArenaWinCatalog;
+    if (catalog) {
+      for (const key of [...catalog.studentKeys, ...catalog.staffKeys]) {
+        if (!Object.hasOwn(all, key)) all[key] = { title: catalog.templates[key].title, icon: catalog.templates[key].icon, category: catalog.templates[key].category, tone: catalog.templates[key].tone };
+      }
+    }
+    return Object.freeze(all);
+  })();
   const reactionTypes = ["heart", "clap", "fire"];
   const reactionIcons = ["❤️", "👏", "🔥"];
   // V1: one public board per level (4, 5, 6). Semester/module boards are a later version.
@@ -88,10 +100,12 @@
   let lastUsername = "";
   let features = { studentSignIn: false, avatarPersonalization: false, welcomeDialog: false };
   // Campus Wins V2 switches (all off until the server says otherwise) and the modules built from them.
-  let campusFlags = { notifications: false, achievementNotifications: false, autoCelebrations: false, celebrationPopups: false, homeWinsPreview: false, engagementMetrics: false };
+  let campusFlags = { notifications: false, achievementNotifications: false, autoCelebrations: false, celebrationPopups: false, homeWinsPreview: false, engagementMetrics: false,
+    composerV2: false, staffRecognition: false };
   const wins = window.AcademicArenaCampusWinsCore;
   let winsUi = null;
   let notifications = null;
+  let composerUi = null;
   // Later deferred scripts (staff.js) may load after the first session event
   // fired; they read the latest one from here instead of missing it.
   let lastSessionDetail = null;
@@ -687,7 +701,7 @@
     for (const item of submissions.slice(0, 5)) {
       const entry = document.createElement("li");
       const title = document.createElement("strong");
-      title.textContent = templates[item.type].title;
+      title.textContent = templates[item.type]?.title || "Win";
       const state = document.createElement("span");
       state.className = "staff-state";
       state.dataset.state = item.status;
@@ -695,6 +709,19 @@
       const date = document.createElement("span");
       date.textContent = item.created;
       entry.append(title, state, date);
+      // Release 2: the optional note and the kind feedback code (fixed wording, never reviewer text).
+      if (item.description) {
+        const note = document.createElement("p");
+        note.className = "submission-note";
+        note.textContent = `“${item.description}”`;
+        entry.append(note);
+      }
+      if (item.feedback) {
+        const feedback = document.createElement("p");
+        feedback.className = "submission-feedback";
+        feedback.textContent = wins.rejectionCopy(item.feedback);
+        entry.append(feedback);
+      }
       list.append(entry);
     }
     $("pending-description").textContent = submissions.length
@@ -733,7 +760,10 @@
     if (!access) {
       // Leave a protected page and close student-only dialogs the moment access ends.
       if (currentPage === "avatar") showPage("leaderboard");
-      if (!$("composer-backdrop").hidden) $("composer-backdrop").hidden = true;
+      if (!$("composer-backdrop").hidden) {
+        if (composerUi?.isActive()) composerUi.forceClose();
+        $("composer-backdrop").hidden = true;
+      }
     }
   }
 
@@ -895,8 +925,17 @@
       setV2Art, faceArtwork, NEUTRAL_THUMB,
     };
     winsUi = window.AcademicArenaCampusWinsUI.create(shared);
+    if (window.AcademicArenaComposer?.create) {
+      composerUi = window.AcademicArenaComposer.create({
+        api, mode, templates, announce, navigate, sessionEnded,
+        ownConsentedLook, ensurePrompt: () => winsUi.ensurePrompt(),
+        renderPreview: (post) => winsUi.renderPostCard(post, { preview: true }),
+        afterSubmit: afterComposerSubmit,
+      });
+    }
     notifications = window.AcademicArenaNotifications.create({
       ...shared,
+      focusRecognition: (id) => winsUi.focusRecognition(id),
       activity: { setSummary: (summary) => winsUi.setSummary(summary) },
       track: (event, source) => winsUi.track(event, source),
       loadOwnLook: ownConsentedLook,
@@ -904,6 +943,7 @@
       onSettingsChanged: () => { void notifications.refresh("load"); },
     });
     winsUi.attachNotifications({
+      refreshBell: () => { void notifications.refresh("load"); },
       previewCelebration: async (tier) => {
         const look = tier === "champion" ? await ownConsentedLook().catch(() => ({})) : null;
         await notifications.showCelebration({ id: "00000000-0000-4000-8000-000000000000", tier, period: "Week 5" }, { look });
@@ -912,12 +952,17 @@
     });
   }
 
-  function openComposer() {
+  function openComposer(options) {
     if (mode === "production" && !session.authenticated) {
       showLoginRequired("Sign in with your Arena account to share a milestone.");
       return;
     }
     if (!characterAccess()) return;
+    // Composer V2 (flag): the guided dialog; otherwise the Phase 1 template-only form below.
+    if (campusFlags.composerV2 === true && composerUi) {
+      composerUi.open({ prompt: options && options.prompt ? options.prompt : null });
+      return;
+    }
     $("composer-status").textContent = "";
     $("composer-backdrop").hidden = false;
     $("achievement-type").focus();
@@ -951,6 +996,24 @@
     }
   }
 
+  // Composer V2 success: the composer shows its own confirmation; here the pending panel and Mine catch up.
+  async function afterComposerSubmit({ id, type, description, promptKey }) {
+    const prompt = winsUi.currentPrompt();
+    pendingSubmission = { type, id, description, prompt: prompt && prompt.key === promptKey ? prompt.text : "" };
+    $("approve-demo").hidden = mode !== "demo";
+    renderSubmissions(await api.student.getMySubmissions().catch(() => []));
+    if (currentPage === "wins" && winsUi.state.view === "mine") void winsUi.refresh();
+  }
+
+  // The fictional preview has no moderators: approving locally also closes the stored submission so the next one is allowed.
+  function markDemoSubmissionApproved(id) {
+    try {
+      const key = "arena-v1-demo-pending";
+      const items = JSON.parse(window.localStorage.getItem(key) || "[]");
+      window.localStorage.setItem(key, JSON.stringify(items.map((item) => (item.id === id ? { ...item, status: "approved" } : item))));
+    } catch { /* storage unavailable: the preview keeps its in-memory post */ }
+  }
+
   async function approveDemoSubmission() {
     if (mode !== "demo" || !pendingSubmission) return;
     const template = templates[pendingSubmission.type];
@@ -964,7 +1027,13 @@
       created: "just now",
       counts: [0, 0, 0],
       myReaction: null,
+      ...(pendingSubmission.description ? { description: pendingSubmission.description } : {}),
+      ...(pendingSubmission.prompt ? { prompt: pendingSubmission.prompt } : {}),
     });
+    if (campusFlags.composerV2 === true) {
+      markDemoSubmissionApproved(pendingSubmission.id);
+      renderSubmissions(await api.student.getMySubmissions().catch(() => []));
+    }
     previewPosts = previewPosts.slice(0, 10);
     pendingSubmission = null;
     setPendingPanel(false);
@@ -1014,6 +1083,8 @@
   }
 
   function closeComposer() {
+    // Composer V2 handles its own close (a draft asks before it is discarded).
+    if (composerUi?.requestClose()) return;
     $("composer-backdrop").hidden = true;
     $("open-composer").focus();
   }

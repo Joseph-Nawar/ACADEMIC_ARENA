@@ -3,6 +3,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
+import "../../assets/win-text.js";
+import "../../assets/win-catalog.js";
 import "../../assets/data-access.js";
 
 const { createArenaDataAccess } = globalThis.AcademicArenaDataAccess;
@@ -47,7 +49,7 @@ test("feed_items_are_posts_and_digests_with_allowlisted_fields_only", async () =
   const [celebration, student, digest] = feed.items;
   assert.deepEqual(celebration, { kind: "post", post: { id: WIN, author: "Sara", type: "rank_podium", category: "academic", created: "5 Dec 2026", counts: [1, 2, 3],
     source: "system", tier: "podium", period: "Week 5", createdAt: "2026-12-05T10:00:00.000Z" } }, "the tier always follows the template key, private fields never survive");
-  assert.deepEqual(student.post, { id: "p2", author: "Omar", type: "project", category: "academic", created: "4 Dec 2026", counts: [0, 0, 0], source: "student", createdAt: "2026-12-04T10:00:00.000Z" },
+  assert.deepEqual(student.post, { id: "p2", author: "Omar", type: "project", category: "academic", topic: "projects", created: "4 Dec 2026", counts: [0, 0, 0], source: "student", createdAt: "2026-12-04T10:00:00.000Z" },
     "the viewer reaction is never taken from a public item");
   assert.deepEqual(digest, { kind: "digest", period: "Week 5", periodId: "Week 5", count: 5, champions: 1, createdAt: "2026-12-05T10:00:00.000Z",
     faces: [{ avatar: "omar", style: "cartoon3d" }, {}, {}] });
@@ -112,7 +114,7 @@ test("latest_and_home_follow_the_contract_and_cap_the_strip_at_three", async () 
 });
 
 test("campus_wins_switches_default_to_off_and_share_the_one_features_request", async () => {
-  const names = ["notifications", "achievementNotifications", "autoCelebrations", "celebrationPopups", "homeWinsPreview", "engagementMetrics"];
+  const names = ["notifications", "achievementNotifications", "autoCelebrations", "celebrationPopups", "homeWinsPreview", "engagementMetrics", "composerV2", "staffRecognition"];
   const allOff = Object.fromEntries(names.map((name) => [name, false]));
   const { calls, fetchImpl } = recorder(() => response({ studentSignIn: true, campusWins: { notifications: true, autoCelebrations: "yes", homeWinsPreview: true, extra: true } }));
   const api = createArenaDataAccess({ mode: "production", fetchImpl });
@@ -245,7 +247,7 @@ test("staff_recognition_reads_are_bounded_and_cells_under_five_stay_hidden", asy
   const { calls, fetchImpl } = recorder((url) => {
     if (url.pathname.endsWith("/health")) return response({ flags: { recognitionIntake: true, autoCelebrations: 1 }, cutoff: null, lastSuccessAt: "2026-12-08T09:00:00Z", stale: true,
       pending: 2, retrying: 1, stalled: -4, reconcileSuggested: 0, failures: [{ ref: "r-1", period: "Week 5", step: "post", sqlstate: "23505", attempts: 3, state: "stalled", name: "Private Student" }, { ref: "../x" }] });
-    if (url.pathname.endsWith("/engagement")) return response({ weeks: [{ week: "2026-W49", students: { visitors: 12, reactors: "<5", authors: 3, repeatAuthors: "<5" }, posts: { student: 7, system: "<5" }, reacted: 9, medianFirstReactionHours: 1.234, moderationMedianHours: null }] });
+    if (url.pathname.endsWith("/engagement")) return response({ weeks: [{ week: "2026-W49", visitors: { weekly: "12", studentDays: "<5", homePreview: "<5", homeToFeed: "<5", notificationOpen: "<5" }, authors: { distinct: "3", studentPosts: "7", repeatWithin4Weeks: "<5" }, celebrations: { published: "<5" }, reactions: { historicalReactors: "<5", currentReactors: "<5", postsPublished: "9", postsWithReaction: "9", medianFirstReactionHours: 1.234 }, moderation: { medianTurnaroundHours: null }, optOuts: "<5", contributions: { repeatWithin8Weeks: "<5", categories: { academic: "6", projects: "<5", bogus: "9" } }, prompts: { viewers: "11", authors: "<5", converted: "<5", conversionPct: 18.2 }, recognition: { issued: "<5", accepted: "<5" }, reactionCoveragePct: 64 }] });
     if (url.pathname.endsWith("/preview")) return response({ period: "2026-27:week-05", label: "Week 5", entitled: { champion: 1, podium: 4, elite: 0 }, historical: false, wouldPublish: 5 });
     return response({ ok: true, result: { busy: false, examined: 4, recorded: 4, failed: 0, stalled: 0 } });
   });
@@ -257,6 +259,9 @@ test("staff_recognition_reads_are_bounded_and_cells_under_five_stay_hidden", asy
   const weeks = await staff.engagement(99);
   assert.equal(calls.at(-1).search, "?weeks=12");
   assert.deepEqual(weeks[0].students, { visitors: 12, reactors: "<5", authors: 3, repeatAuthors: "<5" });
+  assert.deepEqual(weeks[0].release2.categories, { academic: 6, projects: "<5" }, "only known categories, small groups stay hidden");
+  assert.equal(weeks[0].release2.promptConversionPct, 18.2);
+  assert.equal(weeks[0].release2.reactionCoveragePct, 64);
   assert.equal(weeks[0].medianFirstReactionHours, 1.2);
   assert.equal((await staff.recognitionPreview(" 2026-27:Week-05 ")).wouldPublish, 5);
   assert.equal(calls.at(-1).search, "?periodKey=2026-27%3Aweek-05");
@@ -289,10 +294,11 @@ test("demo_data_is_fictional_complete_and_needs_no_network_beyond_its_fixtures",
     throw new Error("unexpected request " + url);
   };
   const api = createArenaDataAccess({ mode: "demo", hostname: "127.0.0.1", fetchImpl, storage: undefined });
-  assert.deepEqual(await api.public.getCampusWinsFeatures(), { notifications: true, achievementNotifications: true, autoCelebrations: true, celebrationPopups: true, homeWinsPreview: true, engagementMetrics: false });
+  assert.deepEqual(await api.public.getCampusWinsFeatures(), { notifications: true, achievementNotifications: true, autoCelebrations: true, celebrationPopups: true, homeWinsPreview: true, engagementMetrics: false, composerV2: true, staffRecognition: true });
   const all = await api.public.getFeed({});
   assert.equal(all.items.filter((item) => item.kind === "digest").length, 1, "the busy week is one digest");
-  assert.equal(all.items.filter((item) => item.kind === "post").length, 4, "the four student posts are unchanged");
+  assert.equal(all.items.filter((item) => item.kind === "post" && item.post.source === "student").length, 10, "the four original student posts are unchanged, with the six Release 2 posts beside them");
+  assert.equal(all.items.filter((item) => item.kind === "post" && item.post.source === "staff").length, 2, "staff recognitions are woven in");
   const celebrations = await api.public.getFeed({ source: "celebrations", period: "Week 5" });
   assert.equal(celebrations.items.length, 3);
   assert.match(celebrations.next, /^o3$/);
@@ -306,7 +312,7 @@ test("demo_data_is_fictional_complete_and_needs_no_network_beyond_its_fixtures",
   assert.equal((await api.public.getWin(demoV2.celebrations[0].id)).state, "ok");
   assert.equal((await api.public.getWin("9f8c1c3a-5a0e-4c53-9d3b-2f6f2b0a7e22")).state, "not_found");
   const notifications = await api.student.listNotifications({ limit: 30 });
-  assert.equal(notifications.items.length, 6);
+  assert.equal(notifications.items.length, 8, "six notifications and two staff-recognition invitations");
   assert.ok(notifications.items.some((item) => item.invitation === "open"), "an opt-in invitation is included");
   assert.ok(notifications.items.some((item) => item.kind === "submission.rejected"));
   assert.ok(notifications.items.some((item) => !item.available), "an unavailable item is included");

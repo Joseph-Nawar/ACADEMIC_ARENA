@@ -27,27 +27,30 @@ export function decodeCursor(value) {
   } catch { return null; }
 }
 
-// Two-lane feed cursor: the last student item and the last celebration unit already delivered.
-export function encodeFeedCursor(student, celebration) {
+// Feed cursor: the last student item, the last celebration unit and the last staff recognition already delivered.
+// The third lane is optional so a cursor issued before staff recognition existed is still valid.
+export function encodeFeedCursor(student, celebration, staff = null) {
   const lane = (item) => (item ? { t: new Date(item.time).toISOString(), i: item.id } : null);
-  const raw = JSON.stringify({ s: lane(student), c: lane(celebration) });
+  const raw = JSON.stringify({ s: lane(student), c: lane(celebration), ...(staff ? { r: lane(staff) } : {}) });
   return btoa(raw).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/u, "");
 }
 export function decodeFeedCursor(value) {
-  const empty = { student: { time: null, id: null }, celebration: { time: null, id: null } };
+  const empty = { student: { time: null, id: null }, celebration: { time: null, id: null }, staff: { time: null, id: null } };
   if (value === null || value === undefined || value === "") return empty;
-  if (typeof value !== "string" || value.length > 400 || !/^[A-Za-z0-9_-]+$/u.test(value)) return null;
+  if (typeof value !== "string" || value.length > 600 || !/^[A-Za-z0-9_-]+$/u.test(value)) return null;
   try {
     const parsed = JSON.parse(atob(value.replaceAll("-", "+").replaceAll("_", "/")));
     const lane = (entry) => {
-      if (entry === null) return { time: null, id: null };
+      if (entry === null || entry === undefined) return { time: null, id: null };
       const time = new Date(entry?.t);
       if (Number.isNaN(time.getTime()) || !UUID.test(String(entry.i))) return undefined;
       return { time: time.toISOString(), id: entry.i };
     };
+    if (parsed.s === undefined || parsed.c === undefined) return null;
     const student = lane(parsed.s);
     const celebration = lane(parsed.c);
-    return student && celebration ? { student, celebration } : null;
+    const staff = lane(parsed.r);
+    return student && celebration && staff ? { student, celebration, staff } : null;
   } catch { return null; }
 }
 
@@ -63,13 +66,19 @@ export function postCharacter(post) {
 }
 
 export function mapPost(row) {
-  const system = row.source_kind === "system";
+  const kind = row.source_kind === "system" ? "system" : row.source_kind === "staff" ? "staff" : "student";
+  const system = kind === "system";
+  const text = (value, max) => (typeof value === "string" && value.length > 0 ? value.slice(0, max) : null);
+  const description = kind === "system" ? null : text(row.description, 140);
+  const prompt = kind === "student" ? text(row.prompt_text, 110) : null;
   return {
     id: row.post_id,
     author: row.public_author_name,
     ...postCharacter(row),
     type: row.template_key,
-    source: system ? "system" : "student",
+    source: kind,
+    ...(description ? { description } : {}),
+    ...(prompt ? { prompt } : {}),
     ...(system && TIERS.has(row.tier) ? { tier: row.tier } : {}),
     ...(system && row.period_label ? { period: String(row.period_label).slice(0, 40) } : {}),
     ...(system && row.period_id ? { periodId: row.period_id } : {}),

@@ -16,6 +16,8 @@ import { runRosterStudioTests } from "../tests/browser/v2-roster-studio.spec.mjs
 import { runFinalRcTests } from "../tests/browser/v2-final-rc.spec.mjs";
 import { runCampusWinsV2MockedTests } from "../tests/browser/campus-wins-v2.spec.mjs";
 import { runCampusWinsAccessibilityTests } from "../tests/browser/campus-wins-a11y.spec.mjs";
+import { runCampusWinsRelease2StaffTests } from "../tests/browser/campus-wins-release2-staff.spec.mjs";
+import { runCampusWinsRelease2DemoTests, runCampusWinsRelease2Tests } from "../tests/browser/campus-wins-release2.spec.mjs";
 import { runVisualRegressionTests } from "../tests/browser/v2-visual.spec.mjs";
 import { runCharacterServerTests, runStaffDeskRaceTests } from "../tests/browser/b2-character-server.spec.mjs";
 
@@ -158,6 +160,7 @@ try {
     build("production");
     server = await startPages();
     await runCampusWinsV2MockedTests(browser, server.baseUrl, root);
+    await runCampusWinsRelease2StaffTests(browser, server.baseUrl, root);
     console.log(`PASS (${engineName}): Campus Wins V2 mocked suite.`);
     process.exit(0);
   }
@@ -166,6 +169,7 @@ try {
   await runIllustratedWardrobeTests(browser, server.baseUrl, root);
   await runRosterStudioTests(browser, server.baseUrl, root);
   await runFinalRcTests(browser, server.baseUrl, root);
+  await runCampusWinsRelease2DemoTests(browser, server.baseUrl, root);
   await runVisualRegressionTests(browser, server.baseUrl);
   await stopPages(server);
   server = null;
@@ -179,7 +183,9 @@ try {
   await runPublicCharacterBrowserTests(browser, server.baseUrl, root);
   await runCharacterStudioV2ProductionTests(browser, server.baseUrl);
   await runCharacterServerTests(browser, server.baseUrl, root);
+  await runCampusWinsRelease2Tests(browser, server.baseUrl, root);
   await runStaffDeskRaceTests(browser, server.baseUrl);
+  await runCampusWinsRelease2StaffTests(browser, server.baseUrl, root);
   console.log(`PASS (${engineName}): Wrangler Pages demo, production-unavailable, filters, avatar, Campus Wins, authentication states, headers, and desktop/mobile checks.`);
 } catch (error) {
   await dumpFailure(error);

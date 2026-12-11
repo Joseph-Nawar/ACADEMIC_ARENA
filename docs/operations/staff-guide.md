@@ -57,6 +57,22 @@ longer shown" — never moderator identity or reasons.
 Suspending a student does not automatically hide their published posts; hide
 them if needed.
 
+### Release 2: descriptions, reasons, recognition, prompts (when switched on)
+
+- **Descriptions.** A win may carry up to 140 characters of plain text. You see the full text next to a faithful card
+  preview. **Approve** publishes it as written; **Approve without description** publishes the template only (the student is
+  told the text was not shown). **Reject** needs a reason: not a fit, unclear, duplicate, other, contains private
+  information, contains a link or contact detail, or inappropriate. The student sees a kind, specific sentence for the
+  reason, never your name. Nothing is approved in bulk. Keyboard: **j/k** move, **a** approve, **r** reject.
+- **Staff recognition** (moderators and administrators, with the second factor). Search a student by approved public name,
+  choose a template, optionally add a short plain-text note, preview and confirm. The student gets a private invitation and
+  decides in Campus Wins -> Mine. Only if they accept does it appear publicly, under their name. A declined or expired
+  invitation reads "Closed" for you; you are never told which. You can withdraw an invitation or a published recognition.
+  Recognition carries no points, XP, cosmetics or rank.
+- **Weekly prompts.** Staff Desk -> Prompts shows the next twelve weeks (weeks start Monday). Choose a prompt from the
+  curated list for a week, or clear it to return to the automatic rotation. Administrators also set teaching terms (no prompt
+  outside them) and the submission limits (default: one win a day, five a week; changes are audited).
+
 ## Approved public names (admin)
 
 Students cannot pick their public name. Staff Desk → Approved public names →
