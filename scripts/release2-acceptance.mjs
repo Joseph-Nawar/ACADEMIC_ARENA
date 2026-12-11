@@ -161,10 +161,22 @@ try {
   }
   const ids = (list) => list.map((f) => lit(f.account_id)).join(",");
   const students = [fixtures.s1, fixtures.s2, fixtures.s3, fixtures.s4];
+  // Fixtures reused from an earlier run may still be inside a 30-day recognition cooldown for some templates (the policy under test);
+  // each recipient is given a template that is not.
+  const STAFF_TEMPLATES = ["staff_teamwork", "staff_effort", "staff_helping", "staff_project", "staff_improvement", "staff_initiative", "staff_competition", "staff_engagement"];
+  const freeTemplate = async (fixture, preferred) => {
+    const blocked = (await sql(`select distinct template_key from app_private.staff_recognitions where recipient_account_id = ${lit(fixture.account_id)} and state in ('invited','accepted','declined','revoked') and coalesce(responded_at, closed_at, created_at) > now() - interval '31 days'`)).map((r) => r.template_key);
+    return [preferred, ...STAFF_TEMPLATES].find((t) => !blocked.includes(t));
+  };
+  const tpl = { s1: await freeTemplate(fixtures.s1, "staff_teamwork"), s2: await freeTemplate(fixtures.s2, "staff_effort"), s3: await freeTemplate(fixtures.s3, "staff_helping"), s4: await freeTemplate(fixtures.s4, "staff_project") };
   await sql(`update app_private.accounts set status = 'active', force_password_change = false, credential_update_pending = false where id in (${ids(Object.values(fixtures))})`);
   if (TARGET === "staging") {
     await sql(`delete from app_private.account_role_grants where account_id = ${lit(fixtures.mod.account_id)}`);
     await sql(`insert into app_private.account_role_grants (account_id, role_name) values (${lit(fixtures.mod.account_id)}, 'moderator')`);
+  }
+  if (TARGET === "staging") {
+    // Same supported step as the Phase 1 acceptance: fictional, already-removed submissions from an earlier run are aged past the seven-day window.
+    await sql(`update app_private.campus_wins_submissions set created_at = created_at - interval '8 days' where owner_account_id in (${ids(students)}) and status = 'removed' and created_at > now() - interval '7 days'`);
   }
   await studentFeature("student_sign_in", true);
   await studentFeature("avatar_personalization", true);
@@ -280,7 +292,7 @@ try {
   assert.equal((await call(s2, "/api/staff/recognitions/students?q=Rtwo%20Fict")).status, 403, "students cannot search");
   assert.equal((await call(modAal1, "/api/staff/recognitions/students?q=Rtwo%20Fict")).status, 403, "an AAL1 session cannot");
   const key1 = crypto.randomUUID();
-  const body1 = { studentId: search[0].id, type: "staff_teamwork", context: "Thank you for keeping the group calm", requestKey: key1 };
+  const body1 = { studentId: search[0].id, type: tpl.s1, context: "Thank you for keeping the group calm", requestKey: key1 };
   const inv1 = await call(mod, "/api/staff/recognitions", { method: "POST", body: body1 });
   assert.equal(inv1.status, 201);
   assert.deepEqual([(await call(mod, "/api/staff/recognitions", { method: "POST", body: body1 })).payload.id], [inv1.payload.id], "a retry returns the same invitation");
@@ -293,7 +305,7 @@ try {
   const accepted = await call(s1, `/api/me/recognitions/${inv1.payload.id}/accept`, { method: "POST", body: {} });
   assert.equal(accepted.status, 200);
   const staffPost = (await feed("?source=staff")).posts.find((p) => p.id === accepted.payload.postId);
-  assert.deepEqual([staffPost.source, staffPost.type, staffPost.author], ["staff", "staff_teamwork", LABELS.s1]);
+  assert.deepEqual([staffPost.source, staffPost.type, staffPost.author], ["staff", tpl.s1, LABELS.s1]);
   assert.doesNotMatch(postsText(staffPost), /ra0b0305|ra2f1d19|rb2f1d19|@|account|username/iu, "no identity fields");
   assert.equal((await feed("?source=students")).posts.some((p) => p.id === staffPost.id), false, "staff posts are not student posts");
   check(8, "search by approved public name only (names and opaque ids), refused to students and AAL1; creation idempotent per key and refused for a different note; invitation private until accepted; only the recipient can answer");
@@ -302,19 +314,19 @@ try {
   // ---------------------------------------------------------------- 10 decline, expiry, withdrawal
   section("10. Decline, expiry and withdrawal");
   const s2id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Two")}`)).payload.students[0].id;
-  const inv2 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: "staff_effort", requestKey: crypto.randomUUID() } });
+  const inv2 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: tpl.s2, requestKey: crypto.randomUUID() } });
   assert.equal((await call(s2, `/api/me/recognitions/${inv2.payload.id}/decline`, { method: "POST", body: {} })).status, 200);
   const histories = (await call(mod, "/api/staff/recognitions")).payload.items;
   assert.equal(histories.find((h) => h.id === inv2.payload.id).status, "closed", "staff are not told it was declined");
   assert.doesNotMatch(JSON.stringify(histories), /declin/iu);
-  const resend = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: "staff_effort", requestKey: crypto.randomUUID() } });
+  const resend = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: tpl.s2, requestKey: crypto.randomUUID() } });
   assert.deepEqual([resend.status, resend.payload.error], [409, "duplicate_recognition"], "cooldown after a decline, same refusal as an open invitation");
   const s3id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Three")}`)).payload.students[0].id;
-  const inv3 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s3id, type: "staff_helping", requestKey: crypto.randomUUID() } });
+  const inv3 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s3id, type: tpl.s3, requestKey: crypto.randomUUID() } });
   await sql(`update app_private.staff_recognitions set created_at = now() - interval '40 days', expires_at = now() - interval '10 days' where id = ${lit(inv3.payload.id)}`);
   assert.equal((await call(s3, "/api/me/recognitions")).payload.items.some((i) => i.id === inv3.payload.id), false, "an expired invitation is not offered");
   assert.equal((await call(s3, `/api/me/recognitions/${inv3.payload.id}/accept`, { method: "POST", body: {} })).status, 404, "and cannot be accepted");
-  const inv3b = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s3id, type: "staff_helping", requestKey: crypto.randomUUID() } });
+  const inv3b = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s3id, type: tpl.s3, requestKey: crypto.randomUUID() } });
   assert.equal(inv3b.status, 201, "an expiry starts no cooldown");
   assert.equal((await call(mod, `/api/staff/recognitions/${inv3b.payload.id}/withdraw`, { method: "POST", body: {} })).status, 200);
   assert.equal((await call(s3, "/api/me/recognitions")).payload.items.length, 0);
@@ -328,7 +340,9 @@ try {
   const own = (await feed()).posts.find((p) => p.id === legacy.payload.id);
   assert.equal(own.avatar === undefined && own.v2 === undefined, true, "neutral figure without Campus Wins consent");
   await consent(s4, true);
-  const shown = (await call(null, `/api/public/campus-wins/${legacy.payload.id}`)).payload.post;
+  const shownRes = await call(null, `/api/public/campus-wins/${legacy.payload.id}`);
+  assert.equal(shownRes.status, 200, `direct link after consent: ${shownRes.status} ${JSON.stringify(shownRes.payload).slice(0, 200)}`);
+  const shown = shownRes.payload.post;
   assert.equal(shown.avatar !== undefined || shown.v2 !== undefined, true, "with consent the chosen look is shown");
   await consent(s4, false);
   const neutral = (await call(null, `/api/public/campus-wins/${legacy.payload.id}`)).payload.post;
@@ -397,7 +411,7 @@ try {
   const s4id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Four")}`)).payload.students[0].id;
   await flag("notifications", false);
   assert.equal((await call(s4, "/api/me/notifications/summary")).payload.enabled, false, "no bell");
-  const quiet = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s4id, type: "staff_project", requestKey: crypto.randomUUID() } });
+  const quiet = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s4id, type: tpl.s4, requestKey: crypto.randomUUID() } });
   assert.equal(quiet.status, 201, "recognition works with notifications off");
   assert.equal((await inbox(s4)).some((n) => n.recognitionId === quiet.payload.id), false, "no notice is created");
   assert.equal((await call(s4, "/api/me/recognitions")).payload.items.some((i) => i.id === quiet.payload.id), true, "but the student can find and answer it in Mine");
