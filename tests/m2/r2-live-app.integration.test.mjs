@@ -27,7 +27,8 @@ const noOverflow = (page) => page.evaluate(() => document.documentElement.scroll
 
 test("Release 2 in the real app: contribution, moderation, recognition, prompts and rollback", async (context) => {
   const flags = ["recognition_intake", "notifications", "wins_composer_v2", "staff_recognition"];
-  context.after(() => { for (const flag of flags) feature(flag, "off"); feature("student_sign_in", "off"); });
+  // student_sign_in is shared harness state (later test files rely on it), so it is left as the other files leave it.
+  context.after(() => { for (const flag of flags) feature(flag, "off"); });
   feature("student_sign_in", "on");
   const admin = await staffSession(context, "live-admin", "admin");
   const mod = await staffSession(context, "live-mod", "moderator");
