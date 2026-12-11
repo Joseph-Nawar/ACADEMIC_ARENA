@@ -591,7 +591,7 @@ async function engagement(browser, baseUrl, root) {
   const cells = await page.locator("#rec-engagement-r2 tbody tr").first().locator("th, td").allTextContents();
   assert.deepEqual(cells, ["2026-W49", "7", "31", "9", "7", "29%", "8", "<5", "64.5%", "Academic 12, Projects 8, Helping classmates 6"]);
   assert.equal(await page.locator("#rec-engagement-r2 tbody tr").first().locator("th").getAttribute("scope"), "row");
-  assert.equal(await page.locator("#rec-engagement-r2 thead th[scope=col]").count(), 9);
+  assert.equal(await page.locator("#rec-engagement-r2 thead th[scope=col]").count(), 10);
   assert.equal(await page.locator("#rec-engagement-r2 caption").textContent(), "Campus Wins Release 2 measures by week");
   assert.equal(await page.locator("#rec-engagement-r2").evaluate((table) => table.closest("[role=region]").getAttribute("aria-label")), "Campus Wins Release 2 measures by week");
   const first = await page.locator("#rec-engagement tbody tr").first().locator("th, td").allTextContents();
