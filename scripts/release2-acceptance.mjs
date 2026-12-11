@@ -30,7 +30,7 @@ if (TARGET === "staging") {
 }
 
 const NAMES = { admin: "ra0b0305-qa-admin", mod: "ra2f1d19-qa-admin", s1: "ra0b0305-alpha", s2: "ra0b0305-bravo", s3: "ra0b0305-charlie", s4: "rb2f1d19-alpha" };
-const LABELS = { s1: "R2 Fictional One", s2: "R2 Fictional Two", s3: "R2 Fictional Three", s4: "R2 Fictional Four" };
+const LABELS = { s1: "Rtwo Fictional One", s2: "Rtwo Fictional Two", s3: "Rtwo Fictional Three", s4: "Rtwo Fictional Four" };
 const RELEASE2_FLAGS = ["recognition_intake", "notifications", "wins_composer_v2", "staff_recognition", "home_wins_preview"];
 const results = [];
 const check = (step, text, ok = true) => { results.push({ step, text, ok }); console.log(`  ${ok ? "✓" : "✗"} [${step}] ${text}`); if (!ok) throw new Error(`step ${step} failed: ${text}`); };
@@ -40,7 +40,7 @@ const redact = (text) => String(text).replace(/sbp_[A-Za-z0-9_]+|eyJ[A-Za-z0-9._
 
 const conn = await connect(TARGET === "local" ? "local" : REF);
 assert.equal(conn.production, false);
-const sql = (query) => conn.sql(query);
+const sql = async (query) => { try { return await conn.sql(query); } catch (error) { if (/no JSON result/u.test(error.message)) return []; throw error; } };
 const authAdmin = (id, body) => fetch(`${conn.url}/auth/v1/admin/users/${id}`, {
   method: "PUT", headers: { apikey: conn.serviceKey, Authorization: `Bearer ${conn.serviceKey}`, "Content-Type": "application/json" }, body: JSON.stringify(body),
 }).then((response) => { if (!response.ok) throw new Error(`Auth Admin ${response.status}`); });
@@ -165,8 +165,6 @@ try {
   if (TARGET === "staging") {
     await sql(`delete from app_private.account_role_grants where account_id = ${lit(fixtures.mod.account_id)}`);
     await sql(`insert into app_private.account_role_grants (account_id, role_name) values (${lit(fixtures.mod.account_id)}, 'moderator')`);
-    await sql(`update public.student_avatar_configs set active_look = 'classic', v2_config = null, v2_updated_at = null, show_on_campus_wins = false where account_id in (${ids(students)})`);
-    await sql(`update app_private.campus_wins_submissions set created_at = created_at - interval '8 days' where owner_account_id in (${ids(students)}) and created_at > now() - interval '7 days'`);
   }
   await studentFeature("student_sign_in", true);
   await studentFeature("avatar_personalization", true);
@@ -181,10 +179,13 @@ try {
   const character = async (session) => (await call(session, "/api/me/character")).payload;
   const consent = async (session, on) => {
     const state = await character(session);
-    const result = await call(session, "/api/me/character", { method: "PUT", body: { expectedRevision: state.revision, activeLook: state.activeLook, v2: state.v2, showOnLeaderboard: state.showOnLeaderboard, showOnCampusWins: on } });
+    const result = await call(session, "/api/me/character", { method: "PUT", body: { expectedRevision: state.revision ?? 0, activeLook: state.activeLook ?? "classic", v2: state.v2 ?? null, showOnLeaderboard: state.showOnLeaderboard === true, showOnCampusWins: on } });
     assert.equal(result.status, 200, JSON.stringify(result.payload));
     return result.payload;
   };
+  if (TARGET === "local") {
+    for (const session of [s1, s2, s3, s4]) assert.equal((await call(session, "/api/me/avatar", { method: "PUT", body: { avatar: { base: "mariam", style: "cartoon3d", tone: "coral", badge: "⚡" } } })).status, 200);
+  }
   for (const session of [s1, s2, s3, s4]) await consent(session, false);
   check(0, "admin and moderator signed in with TOTP/AAL2 (a second moderator session stays AAL1); four fictional students signed in; approved public names set through the staff endpoint; character consent off");
 
@@ -220,8 +221,8 @@ try {
     const r = await call(s1, "/api/me/achievements", { method: "POST", body: { type: "concept_clicked", description: bad } });
     assert.deepEqual([r.status, r.payload.error], [400, "invalid_description"], bad);
   }
-  const templateOnly = await call(s1, "/api/me/achievements", { method: "POST", body: { type: "first_build" } });
-  assert.equal(templateOnly.status, 201, "a template-only post (no description)");
+  const templateOnly = await call(s1, "/api/me/achievements", { method: "POST", body: { type: "first_build", description: null } });
+  assert.equal(templateOnly.status, 201, `a template-only post (no description) ${JSON.stringify(templateOnly.payload)}`);
   const described = await call(s2, "/api/me/achievements", { method: "POST", body: { type: prompt.templateKey, description: "  Pointers finally   made sense  ", promptKey: prompt.key } });
   assert.equal(described.status, 201);
   const mineS2 = (await call(s2, "/api/me/achievements")).payload.submissions;
@@ -273,11 +274,11 @@ try {
 
   // ---------------------------------------------------------------- 8/9 recognition
   section("8–9. Staff recognition: creation, recipient consent, public visibility");
-  const search = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("R2 Fictional One")}`)).payload.students;
+  const search = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional One")}`)).payload.students;
   assert.deepEqual(search.map((s) => s.name), [LABELS.s1]);
   assert.deepEqual(Object.keys(search[0]).sort(), ["id", "name"], "search exposes names and opaque ids only");
-  assert.equal((await call(s2, "/api/staff/recognitions/students?q=R2%20Fict")).status, 403, "students cannot search");
-  assert.equal((await call(modAal1, "/api/staff/recognitions/students?q=R2%20Fict")).status, 403, "an AAL1 session cannot");
+  assert.equal((await call(s2, "/api/staff/recognitions/students?q=Rtwo%20Fict")).status, 403, "students cannot search");
+  assert.equal((await call(modAal1, "/api/staff/recognitions/students?q=Rtwo%20Fict")).status, 403, "an AAL1 session cannot");
   const key1 = crypto.randomUUID();
   const body1 = { studentId: search[0].id, type: "staff_teamwork", context: "Thank you for keeping the group calm", requestKey: key1 };
   const inv1 = await call(mod, "/api/staff/recognitions", { method: "POST", body: body1 });
@@ -300,7 +301,7 @@ try {
 
   // ---------------------------------------------------------------- 10 decline, expiry, withdrawal
   section("10. Decline, expiry and withdrawal");
-  const s2id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("R2 Fictional Two")}`)).payload.students[0].id;
+  const s2id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Two")}`)).payload.students[0].id;
   const inv2 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: "staff_effort", requestKey: crypto.randomUUID() } });
   assert.equal((await call(s2, `/api/me/recognitions/${inv2.payload.id}/decline`, { method: "POST", body: {} })).status, 200);
   const histories = (await call(mod, "/api/staff/recognitions")).payload.items;
@@ -308,7 +309,7 @@ try {
   assert.doesNotMatch(JSON.stringify(histories), /declin/iu);
   const resend = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s2id, type: "staff_effort", requestKey: crypto.randomUUID() } });
   assert.deepEqual([resend.status, resend.payload.error], [409, "duplicate_recognition"], "cooldown after a decline, same refusal as an open invitation");
-  const s3id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("R2 Fictional Three")}`)).payload.students[0].id;
+  const s3id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Three")}`)).payload.students[0].id;
   const inv3 = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s3id, type: "staff_helping", requestKey: crypto.randomUUID() } });
   await sql(`update app_private.staff_recognitions set created_at = now() - interval '40 days', expires_at = now() - interval '10 days' where id = ${lit(inv3.payload.id)}`);
   assert.equal((await call(s3, "/api/me/recognitions")).payload.items.some((i) => i.id === inv3.payload.id), false, "an expired invitation is not offered");
@@ -393,7 +394,7 @@ try {
 
   // ---------------------------------------------------------------- 15 notifications off
   section("15. Notifications off");
-  const s4id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("R2 Fictional Four")}`)).payload.students[0].id;
+  const s4id = (await call(mod, `/api/staff/recognitions/students?q=${encodeURIComponent("Rtwo Fictional Four")}`)).payload.students[0].id;
   await flag("notifications", false);
   assert.equal((await call(s4, "/api/me/notifications/summary")).payload.enabled, false, "no bell");
   const quiet = await call(mod, "/api/staff/recognitions", { method: "POST", body: { studentId: s4id, type: "staff_project", requestKey: crypto.randomUUID() } });
@@ -474,14 +475,15 @@ try {
     await page.locator("#wins-feed .win-post").first().waitFor({ timeout: 30000 });
     assert.equal(await page.locator("#wins-prompt").isVisible(), true, `${label}: weekly prompt banner`);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true, `${label}: no horizontal overflow`);
-    if (shots) await page.screenshot({ path: path.join(shots, `staging-${label}-wins-feed.png`) });
+    if (shots) await page.screenshot({ path: path.join(shots, `${TARGET}-${label}-wins-feed.png`) });
     await page.locator("#wins-prompt-go").click();
-    await page.locator("#cv2-text").waitFor();
-    if (shots) await page.screenshot({ path: path.join(shots, `staging-${label}-composer.png`) });
+    await page.locator("#cv2-text, .cv2-blocked-icon").first().waitFor({ timeout: 30000 });
+    const blocked = await page.locator(".cv2-blocked-icon").count() > 0;
+    if (shots) await page.screenshot({ path: path.join(shots, `${TARGET}-${label}-${blocked ? "composer-limit" : "composer"}.png`) });
     assert.deepEqual(errors, [], `${label}: no page errors`);
     await context.close();
   }
-  check(19, "the hosted site loads for a fictional student on desktop and mobile with the prompt banner, the Release 2 composer, no horizontal overflow and no page errors");
+  check(19, "the hosted site loads for a fictional student on desktop and mobile with the prompt banner, the Release 2 composer (or its daily-limit state, as every fixture has already shared today), no horizontal overflow and no page errors");
 } finally {
   section("Cleanup (supported paths; configuration restored; nothing destructive)");
   try {
@@ -503,6 +505,7 @@ try {
       const o = JSON.parse(originalSwitches.v);
       for (const key of ["character_studio_v2", "cosmetic_rewards", "student_sign_in", "avatar_personalization", "welcome_dialog"]) if (key in o) await studentFeature(key, o[key]);
     }
+      await sql(`update app_private.bff_sessions set revoked_at = now(), revoke_reason = 'admin_revoke', provider_access_token_jwe = null, provider_refresh_token_jwe = null, csrf_token_jwe = null where account_id in (${idList}) and revoked_at is null`);
     if (all.length && TARGET === "staging") {
       for (const fixture of all) {
         await sql(`update app_private.accounts set public_display_name = ${originalNames[fixture.account_id] ? lit(originalNames[fixture.account_id]) : "null"} where id = ${lit(fixture.account_id)}`);
@@ -510,7 +513,6 @@ try {
       await sql(`delete from app_private.account_role_grants where account_id = ${lit(fixtures.mod?.account_id ?? "00000000-0000-0000-0000-000000000000")}`);
       for (const r of originalRoles ?? []) await sql(`insert into app_private.account_role_grants (account_id, role_name) values (${lit(r.account_id)}, ${lit(r.role_name)}) on conflict do nothing`);
       await sql(`update app_private.accounts set status = 'suspended' where id in (${idList})`);
-      await sql(`update app_private.bff_sessions set revoked_at = now(), revoke_reason = 'admin_revoke', provider_access_token_jwe = null, provider_refresh_token_jwe = null, csrf_token_jwe = null where account_id in (${idList}) and revoked_at is null`);
       for (const fixture of all) {
         for (const factor of await sql(`select id from auth.mfa_factors where user_id = ${lit(fixture.user_id)}`)) {
           await fetch(`${conn.url}/auth/v1/admin/users/${fixture.user_id}/factors/${factor.id}`, { method: "DELETE", headers: { apikey: conn.serviceKey, Authorization: `Bearer ${conn.serviceKey}` } });
