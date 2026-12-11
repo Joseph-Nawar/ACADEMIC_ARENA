@@ -234,8 +234,8 @@
 
   function recognitionError(error) {
     const code = error?.code;
-    if (code === "duplicate_recognition") return "This student already has this recognition.";
-    if (code === "too_many_open") return "This student already has three open invitations.";
+    if (code === "duplicate_recognition") return "This recognition was sent to this student recently, so it can't be sent again yet.";
+    if (code === "too_many_open") return "This student has had several recognitions recently. Please try again later.";
     if (code === "not_found") return "That student could not be found. Search again.";
     if (code === "invalid_description") return NOTE_MESSAGES[error?.details?.[0]?.message] || "The note is not allowed. Check it and try again.";
     if (code === "unauthorized") return "Your session ended. Sign in again.";
@@ -347,7 +347,7 @@
     const r = week.release2 || {};
     const percent = (value) => (value === null || value === undefined ? "–" : `${value}%`);
     const top = topCategories(r.categories, catalog);
-    return [week.week, r.repeatAuthors8w ?? "<5", r.promptViewers ?? "<5", r.promptAuthors ?? "<5", percent(r.promptConversionPct),
+    return [week.week, r.repeatAuthors8w ?? "<5", r.promptViewers ?? "<5", r.promptAuthors ?? "<5", r.promptConverted ?? "<5", percent(r.promptConversionPct),
       r.recognitionsIssued ?? "<5", r.recognitionsAccepted ?? "<5", percent(r.reactionCoveragePct), top.length ? top.join(", ") : "–"].map(String);
   }
 

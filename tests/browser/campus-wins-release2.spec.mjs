@@ -82,9 +82,25 @@ async function flagsOff(browser, baseUrl) {
   await page.locator('#wins-view [data-view="mine"]').click();
   await page.locator("#wins-mine .mine-block").first().waitFor();
   assert.equal(await page.locator("#mine-recognitions").count(), 0);
-  for (const path of ["/api/me/contribution", "/api/public/campus-wins/prompt", "/api/me/recognitions"]) assert.equal(requestsTo(s, path).length, 0, `${path} is not requested`);
+  for (const path of ["/api/me/contribution", "/api/public/campus-wins/prompt"]) assert.equal(requestsTo(s, path).length, 0, `${path} is not requested`);
+  assert.equal(requestsTo(s, "/api/me/recognitions").length, 1, "recognition history is always asked for (a failure is ignored), so an accepted one can be removed");
   assert.deepEqual(errors, []);
   await context.close();
+
+  // Both Release 2 flags off but a recognition was accepted earlier: the student can still see and remove it; an open invitation is hidden.
+  const kept = server(baseUrl, { features: { studentSignIn: true, avatarPersonalization: true, welcomeDialog: false, characterStudioV2: true, campusWins: ALL_ON }, prompt: PROMPT,
+    recognitions: [catalogItem(1), catalogItem(3, { state: "accepted", type: "staff_teamwork", postId: ID.note(701) })] });
+  const withHistory = await open(browser, kept);
+  await withHistory.page.locator('#wins-view [data-view="mine"]').click();
+  await withHistory.page.locator("#mine-recognitions").waitFor();
+  assert.equal(await withHistory.page.locator('#mine-recognitions .mine-invite[data-state="invited"]').count(), 0, "no invitation controls while the feature is off");
+  assert.match(await withHistory.page.locator("#mine-recognitions").textContent(), /paused/);
+  await withHistory.page.getByRole("button", { name: /Remove from Campus Wins/ }).click();
+  await withHistory.page.getByRole("button", { name: "YES, REMOVE IT" }).click();
+  await withHistory.page.waitForFunction(() => !document.getElementById("mine-recognitions"));
+  assert.equal(requestsTo(kept, `/api/me/recognitions/${ID.note(503)}/revoke`, "POST").length, 1, "the revoke call is made while the feature is off");
+  assert.deepEqual(withHistory.errors, []);
+  await withHistory.context.close();
 }
 
 async function composerFlow(browser, baseUrl) {

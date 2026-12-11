@@ -68,3 +68,31 @@ no text is written to analytics or logs.
 - Mutation tests: 20/20 killed (five are Release 2 invariants).
 - WebKit: the Playwright WebKit run cannot execute on a Mac whose display is asleep or absent (the suite detects and
   refuses it); it is covered by GitHub CI.
+
+## Staff recognition policy (final)
+
+Per student, enforced in the database under that student's own lock (so concurrent staff requests cannot race):
+
+| Rule | Value | Notes |
+|---|---|---|
+| Invitation lifetime | 30 days, then it closes quietly | An expiry is not treated as a decline. |
+| Same recognition (student + template) | not while one is open; not within 30 days after the student **accepted** (counted from the acceptance time), **declined** (from the answer) or **removed** it | One error for every case ("sent recently"), so staff cannot tell a decline from an open or accepted one. |
+| Staff withdrawal, unanswered expiry | no cooldown | Staff correcting themselves, or no answer at all, is not a signal. |
+| Open at once | 3 | Across all staff and templates. |
+| Created in any 7 days | 5 (withdrawn ones do not count) | Stops decline-and-resend, or several staff, adding up to pressure. Error text is generic ("several recognitions recently"). |
+| Request key | `(staff member, key)` is one operation | Same student, template and note returns the same recognition (HTTP 200, `existing`). The same key with anything different is refused (400), including when two requests race. |
+
+Staff history shows only Invited, Published, Withdrawn and Closed. A recipient can always remove an accepted recognition,
+even when `staff_recognition` is off, and a removed recognition never returns when the feature is switched back on.
+
+Lock order (no cycles): create, accept, decline, revoke and withdraw each take the recipient's advisory lock first, then
+the recognition row. The expiry sweep inside "create" only touches that student's rows; the daily sweep skips rows another
+transaction holds. Moderation of a published staff post touches only the post row.
+
+## Prompt conversion (final)
+
+`prompt_viewers` (students who saw the prompt that week), `prompt_authors` (students whose submission carried that week's
+prompt) and `prompt_converted` (students in both, matched inside the report by recomputing the same salted weekly hash).
+`prompt_conversion_pct = prompt_converted / prompt_viewers`, shown only when both counts are at least five; it cannot
+exceed 100. A submission is attributed to a prompt only when it is the prompt in force and the student kept the template
+it suggests. Nothing student-written is recorded. `engagement_metrics` stays off by default.

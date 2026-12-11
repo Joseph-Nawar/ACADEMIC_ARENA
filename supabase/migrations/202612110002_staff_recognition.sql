@@ -185,7 +185,9 @@ $$;
 -- ---------------------------------------------------------------------------
 -- 4. Expiry (an invitation that is never answered closes quietly) and shared helpers.
 -- ---------------------------------------------------------------------------
-create function app_private.expire_staff_recognitions()
+-- With a recipient it closes only that student's stale invitations (used under that student's lock, so it never contends with
+-- other students); without one it is the daily sweep, which skips rows another transaction is holding.
+create function app_private.expire_staff_recognitions(p_recipient uuid default null)
 returns integer
 language plpgsql
 security definer
@@ -194,10 +196,15 @@ as $$
 declare
   closed integer;
 begin
-  with expired as (
+  with stale as (
+    select r.id from app_private.staff_recognitions as r
+    where r.state = 'invited' and r.expires_at <= pg_catalog.clock_timestamp()
+      and (p_recipient is null or r.recipient_account_id = p_recipient)
+    for update skip locked),
+  expired as (
     update app_private.staff_recognitions as r
     set state = 'expired', closed_at = pg_catalog.clock_timestamp()
-    where r.state = 'invited' and r.expires_at <= pg_catalog.clock_timestamp()
+    from stale where r.id = stale.id
     returning r.id)
   update app_private.notifications as n set withdrawn_at = pg_catalog.clock_timestamp()
   from expired where n.subject_recognition_id = expired.id and n.withdrawn_at is null;
@@ -298,9 +305,10 @@ begin
   -- One writer per recipient: duplicate, cooldown and open-invitation checks cannot race.
   perform app_private.lock_recognition_account(p_recipient);
 
+  -- The same logical request (same recipient, template and note) returns the same recognition; a key reused for anything else is refused.
   select r.* into prior from app_private.staff_recognitions as r where r.created_by = actor and r.request_key = p_request_key;
   if found then
-    if prior.recipient_account_id <> p_recipient or prior.template_key <> p_template_key then
+    if prior.recipient_account_id <> p_recipient or prior.template_key <> p_template_key or prior.context is distinct from cleaned then
       raise exception using errcode = '22023', message = 'request key already used for another recognition';
     end if;
     return query select prior.id, true;
@@ -311,18 +319,27 @@ begin
     select 1 from app_private.accounts as a where a.id = p_recipient and a.public_display_name is not null) then
     raise exception using errcode = 'AAW05', message = 'recipient not found';
   end if;
+  -- Bounded protection against unwanted repeats. For one student and template, no new invitation while one is open or within
+  -- 30 days after the student answered it (accepted or declined) or removed it. The error is the same in every case, so
+  -- staff cannot tell a decline from an open or accepted one. A staff withdrawal or an unanswered expiry starts no cooldown.
   if exists (select 1 from app_private.staff_recognitions as r
              where r.recipient_account_id = p_recipient and r.template_key = p_template_key
-               and (r.state = 'invited' and r.expires_at > pg_catalog.clock_timestamp()
-                    or r.state = 'accepted' and r.created_at > pg_catalog.clock_timestamp() - interval '30 days')) then
+               and ((r.state = 'invited' and r.expires_at > pg_catalog.clock_timestamp())
+                    or (r.state in ('accepted', 'declined') and r.responded_at > pg_catalog.clock_timestamp() - interval '30 days')
+                    or (r.state = 'revoked' and r.closed_at > pg_catalog.clock_timestamp() - interval '30 days'))) then
     raise exception using errcode = 'AAW13', message = 'this recognition was already sent';
   end if;
+  -- At most three open invitations, and at most five created in any seven days, per student across all staff and templates
+  -- (withdrawn ones do not count), so repeated decline-and-resend cannot add up to pressure.
   if (select pg_catalog.count(*) from app_private.staff_recognitions as r
-      where r.recipient_account_id = p_recipient and r.state = 'invited' and r.expires_at > pg_catalog.clock_timestamp()) >= 3 then
-    raise exception using errcode = 'AAW14', message = 'too many open recognitions for this student';
+      where r.recipient_account_id = p_recipient and r.state = 'invited' and r.expires_at > pg_catalog.clock_timestamp()) >= 3
+     or (select pg_catalog.count(*) from app_private.staff_recognitions as r
+         where r.recipient_account_id = p_recipient and r.state <> 'withdrawn'
+           and r.created_at > pg_catalog.clock_timestamp() - interval '7 days') >= 5 then
+    raise exception using errcode = 'AAW14', message = 'too many recent recognitions for this student';
   end if;
   -- A stale open row (past expiry, not yet swept) must not block the unique open-invitation index.
-  perform app_private.expire_staff_recognitions();
+  perform app_private.expire_staff_recognitions(p_recipient);
 
   select c.recognition_invitation_days into invitation_days from app_private.contribution_config as c;
   insert into app_private.staff_recognitions (recipient_account_id, created_by, request_key, template_key, context, expires_at)
@@ -331,7 +348,11 @@ begin
   on conflict (created_by, request_key) do nothing
   returning * into made;
   if made.id is null then
+    -- A concurrent request with the same key won the insert: it is the same operation only if it is the same recognition.
     select r.* into made from app_private.staff_recognitions as r where r.created_by = actor and r.request_key = p_request_key;
+    if made.recipient_account_id <> p_recipient or made.template_key <> p_template_key or made.context is distinct from cleaned then
+      raise exception using errcode = '22023', message = 'request key already used for another recognition';
+    end if;
     return query select made.id, true;
     return;
   end if;
@@ -565,7 +586,7 @@ begin
 end
 $$;
 
-revoke all on function app_private.expire_staff_recognitions(), app_private.close_staff_recognition(uuid, text)
+revoke all on function app_private.expire_staff_recognitions(uuid), app_private.close_staff_recognition(uuid, text)
   from public, anon, authenticated, service_role;
 revoke all on function public.search_recognition_students(text), public.create_staff_recognition(uuid, text, text, uuid),
   public.list_staff_recognitions(), public.withdraw_staff_recognition(uuid), public.my_staff_recognitions(),

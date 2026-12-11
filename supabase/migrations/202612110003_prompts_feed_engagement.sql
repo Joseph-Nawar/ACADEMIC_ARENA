@@ -499,8 +499,13 @@ $$;
 --   manual_posts / authors   student-authored submissions and the distinct students behind them (never automatic or staff posts)
 --   repeat_authors_4w / _8w  this week's authors who also submitted in the preceding 3 / 7 weeks
 --   categories               manual submissions per category (each cell suppressed below 5)
---   prompt_viewers           distinct students who saw the weekly prompt;  prompt_authors  students whose submission carried it
---   prompt_conversion_pct    prompt_authors / prompt_viewers
+--   prompt_viewers           distinct students who saw the weekly prompt that week
+--   prompt_authors           distinct students whose submission carried that week's prompt (attributed at submission time, only for the
+--                            prompt in force and the template it suggests), whether or not a view was recorded
+--   prompt_converted         the students in BOTH groups: they saw the prompt and later submitted an answer to it. Matched
+--                            inside the report by recomputing the same salted weekly hash, so no identity leaves the database
+--   prompt_conversion_pct    prompt_converted / prompt_viewers; this is a true rate (it cannot exceed 100) and is shown only when
+--                            both counts are at least five
 --   recognitions_issued / recognitions_accepted   staff recognitions created / accepted that week (counts only, no names)
 --   reaction_coverage_pct    posts published that week that received at least one reaction, as a share of posts published
 drop function public.staff_engagement_summary(integer);
@@ -510,7 +515,7 @@ returns table (
   authors text, student_posts text, system_posts text, repeat_authors_4w text,
   reactors_ever text, reactors_now text, posts_published text, posts_with_reaction text,
   median_first_reaction_hours numeric, moderation_median_hours numeric, opt_outs text,
-  repeat_authors_8w text, categories jsonb, prompt_viewers text, prompt_authors text, prompt_conversion_pct numeric,
+  repeat_authors_8w text, categories jsonb, prompt_viewers text, prompt_authors text, prompt_converted text, prompt_conversion_pct numeric,
   recognitions_issued text, recognitions_accepted text, reaction_coverage_pct numeric)
 language plpgsql
 stable
@@ -533,7 +538,7 @@ begin
   with wk as (
     select (this_week - 7 * g)::date as start from pg_catalog.generate_series(0, weeks - 1) as g),
   submissions as (
-    select s.owner_account_id, s.status, s.created_at, s.moderated_at, s.template_key, s.prompt_key,
+    select s.owner_account_id, s.status, s.created_at, s.moderated_at, s.template_key, s.prompt_key, s.prompt_week,
            pg_catalog.date_trunc('week', s.created_at at time zone zone)::date as created_week
     from app_private.campus_wins_submissions as s
     where s.source_kind = 'student' and s.created_at >= (this_week - 7 * (weeks + 7))::timestamp at time zone zone),
@@ -547,7 +552,12 @@ begin
       (select pg_catalog.count(distinct v.actor_hash) from app_private.engagement_visits as v where v.week_start = wk.start and v.event = 'prompt_view') as prompt_viewers,
       (select pg_catalog.count(distinct s.owner_account_id) from submissions as s where s.created_week = wk.start) as authors,
       (select pg_catalog.count(*) from submissions as s where s.created_week = wk.start) as student_posts,
-      (select pg_catalog.count(distinct s.owner_account_id) from submissions as s where s.created_week = wk.start and s.prompt_key is not null) as prompt_authors,
+      (select pg_catalog.count(distinct s.owner_account_id) from submissions as s where s.prompt_week = wk.start) as prompt_authors,
+      (select pg_catalog.count(distinct s.owner_account_id) from submissions as s
+        join app_private.engagement_weeks as ew on ew.week_start = wk.start
+        where s.prompt_week = wk.start and exists (
+          select 1 from app_private.engagement_visits as v
+          where v.week_start = wk.start and v.event = 'prompt_view' and v.actor_hash = pg_catalog.md5(ew.salt || s.owner_account_id::text))) as prompt_converted,
       (select pg_catalog.count(*) from app_private.campus_wins_submissions as s
         where s.source_kind = 'system' and s.created_at >= wk.start::timestamp at time zone zone and s.created_at < (wk.start + 7)::timestamp at time zone zone) as system_posts,
       (select pg_catalog.count(distinct s.owner_account_id) from submissions as s
@@ -611,7 +621,8 @@ begin
     stats.categories,
     case when stats.prompt_viewers between 1 and 4 then '<5' else stats.prompt_viewers::text end,
     case when stats.prompt_authors between 1 and 4 then '<5' else stats.prompt_authors::text end,
-    case when stats.prompt_viewers >= 5 and stats.prompt_authors >= 5 then pg_catalog.round(100.0 * stats.prompt_authors / stats.prompt_viewers, 1) end,
+    case when stats.prompt_converted between 1 and 4 then '<5' else stats.prompt_converted::text end,
+    case when stats.prompt_viewers >= 5 and stats.prompt_converted >= 5 then pg_catalog.round(100.0 * stats.prompt_converted / stats.prompt_viewers, 1) end,
     case when stats.recog_issued between 1 and 4 then '<5' else stats.recog_issued::text end,
     case when stats.recog_accepted between 1 and 4 then '<5' else stats.recog_accepted::text end,
     case when stats.posts_published >= 5 and stats.posts_with_reaction >= 5 then pg_catalog.round(100.0 * stats.posts_with_reaction / stats.posts_published, 1) end

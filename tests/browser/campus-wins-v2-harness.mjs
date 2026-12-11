@@ -320,7 +320,7 @@ export function staffR2Install(s, state) {
     if (path === "/api/staff/engagement") {
       return json(route, { weeks: [{ week: "2026-W49", visitors: { weekly: 40 }, reactions: { currentReactors: "<5", postsWithReaction: 12, medianFirstReactionHours: 1.5 }, authors: { distinct: 6, repeatWithin4Weeks: "<5", studentPosts: 9 },
         celebrations: { published: 5 }, moderation: { medianTurnaroundHours: null },
-        contributions: { repeatWithin8Weeks: 7, categories: { academic: 12, projects: 8, career: "<5", helping: 6 } }, prompts: { viewers: 31, authors: 9, conversionPct: 29.0 },
+        contributions: { repeatWithin8Weeks: 7, categories: { academic: 12, projects: 8, career: "<5", helping: 6 } }, prompts: { viewers: 31, authors: 9, converted: 7, conversionPct: 29.0 },
         recognition: { issued: 8, accepted: "<5" }, reactionCoveragePct: 64.5 }] });
     }
     if (path === "/api/staff/recognition/health") return json(route, { flags: { recognitionIntake: true, autoCelebrations: true, notifications: true }, cutoff: null, lastSuccessAt: staffR2Iso(5), stale: false, pending: 0, retrying: 0, stalled: 0, reconcileSuggested: 0, failures: [] });

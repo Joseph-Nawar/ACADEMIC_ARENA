@@ -8,9 +8,9 @@ import { readFileSync } from "node:fs";
 
 const M = "supabase/migrations/";
 const FILES = { core: "202612100001_recognition_core.sql", vis: "202612100002_recognition_visibility.sql", notif: "202612100003_notifications_and_celebration_effects.sql",
-  feed: "202612100004_feed_v3_and_engagement.sql", r2a: "202612110001_composer_core.sql", r2b: "202612110002_staff_recognition.sql", rb: "202611270001_release_b_character_v2_and_rewards.sql" };
+  feed: "202612100004_feed_v3_and_engagement.sql", r2a: "202612110001_composer_core.sql", r2b: "202612110002_staff_recognition.sql", r2c: "202612110003_prompts_feed_engagement.sql", rb: "202611270001_release_b_character_v2_and_rewards.sql" };
 const T = { lifecycle: "supabase/tests/v24_recognition_hardening.test.sql", feed: "supabase/tests/v23_feed_v3_engagement.test.sql",
-  composer: "supabase/tests/v26_composer_v2.test.sql", staffRec: "supabase/tests/v27_staff_recognition_prompts.test.sql" };
+  composer: "supabase/tests/v26_composer_v2.test.sql", staffRec: "supabase/tests/v27_staff_recognition_prompts.test.sql", hardening: "supabase/tests/v29_release2_hardening.test.sql" };
 
 const MUTATIONS = [
   { name: "an old allowance bypasses a withdrawal", file: "vis", fn: "app_private.recognition_has_allowance", old: "and allowance.created_at >= settings.consented_at", neu: "", test: "lifecycle" },
@@ -34,6 +34,12 @@ const MUTATIONS = [
   { name: "an expired staff recognition can be accepted", file: "r2b", fn: "public.accept_staff_recognition", old: "or rec.expires_at <= pg_catalog.clock_timestamp()", neu: "", test: "staffRec" },
   { name: "another student can accept a staff recognition", file: "r2b", fn: "public.accept_staff_recognition", old: "where r.id = p_id and r.recipient_account_id = me for update", neu: "where r.id = p_id for update", test: "staffRec" },
   { name: "staff recognition posts stay public when the flag is off", file: "r2b", view: "app_private.visible_campus_wins", old: "where (select app_private.feature_enabled('staff_recognition'))\n  and exists", neu: "where true\n  and exists", test: "staffRec" },
+  { name: "the recognition cooldown is measured from creation, not acceptance", file: "r2b", fn: "public.create_staff_recognition", old: "or (r.state in ('accepted', 'declined') and r.responded_at >", neu: "or (r.state in ('accepted', 'declined') and r.created_at >", test: "hardening" },
+  { name: "a declined recognition can be re-sent at once", file: "r2b", fn: "public.create_staff_recognition", old: "r.state in ('accepted', 'declined') and r.responded_at", neu: "r.state = 'accepted' and r.responded_at", test: "hardening" },
+  { name: "the seven-day invitation cap is not enforced", file: "r2b", fn: "public.create_staff_recognition", old: "interval '7 days') >= 5 then", neu: "interval '7 days') >= 5000 then", test: "hardening" },
+  { name: "a request key can be reused with a different note", file: "r2b", fn: "public.create_staff_recognition", old: "or prior.context is distinct from cleaned then", neu: "then", test: "hardening" },
+  { name: "prompts are attributed to any template", file: "r2a", fn: "public.submit_campus_win_v2", old: " and prompt_now.template_key = p_template_key then", neu: " then", test: "hardening" },
+  { name: "prompt conversion divides all attributed authors by viewers", file: "r2c", fn: "public.staff_engagement_summary", old: "pg_catalog.round(100.0 * stats.prompt_converted / stats.prompt_viewers, 1)", neu: "pg_catalog.round(100.0 * stats.prompt_authors / stats.prompt_viewers, 1)", test: "hardening" },
 ];
 
 function dbUrl() {

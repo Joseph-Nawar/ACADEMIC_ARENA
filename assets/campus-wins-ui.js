@@ -907,7 +907,8 @@
       const accepted = list.filter((item) => item.state === "accepted");
       if (!invited.length && !accepted.length && flags().staffRecognition !== true) return null;
       const block = mineBlock("STAFF RECOGNITION", flags().staffRecognition === true
-        ? "Arena staff may invite you to a thank-you on Campus Wins. Nothing is shared unless you accept." : "");
+        ? "Arena staff may invite you to a thank-you on Campus Wins. Nothing is shared unless you accept."
+        : "New staff recognitions are paused. Ones you accepted earlier stay here, and you can remove them whenever you like.");
       block.id = "mine-recognitions";
       const heading = block.querySelector(".mine-heading");
       heading.tabIndex = -1;
@@ -965,7 +966,9 @@
       rootNode.append(loading);
       const f = flags();
       const wantsRecognition = f.autoCelebrations || f.achievementNotifications;
-      const wantsStaff = f.staffRecognition === true || f.composerV2 === true;
+      // Always asked for: a recognition the student accepted must stay manageable (and removable) even after the feature is switched
+      // off. With nothing accepted and the feature off the block renders nothing; a server without Release 2 simply fails and is ignored.
+      const wantsStaff = true;
       const [recognitionResult, settingsResult, submissionsResult, staffResult] = await Promise.allSettled([
         wantsRecognition ? api.student.getRecognition() : Promise.resolve(null),
         f.notifications ? api.student.getNotificationSettings() : Promise.resolve(null),

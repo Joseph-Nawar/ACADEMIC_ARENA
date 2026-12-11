@@ -1611,7 +1611,7 @@
             medianFirstReactionHours: hours(w.reactions?.medianFirstReactionHours), moderationMedianHours: hours(w.moderation?.medianTurnaroundHours),
             release2: {
               repeatAuthors8w: cell(w.contributions?.repeatWithin8Weeks), categories: cats,
-              promptViewers: cell(w.prompts?.viewers), promptAuthors: cell(w.prompts?.authors), promptConversionPct: pct(w.prompts?.conversionPct),
+              promptViewers: cell(w.prompts?.viewers), promptAuthors: cell(w.prompts?.authors), promptConverted: cell(w.prompts?.converted), promptConversionPct: pct(w.prompts?.conversionPct),
               recognitionsIssued: cell(w.recognition?.issued), recognitionsAccepted: cell(w.recognition?.accepted), reactionCoveragePct: pct(w.reactionCoveragePct),
             },
           };

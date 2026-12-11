@@ -33,7 +33,7 @@ export async function onRequestGet({ request, env }) {
         // Release 2 (null until the database reports them; small groups arrive as "<5").
         contributions: { repeatWithin8Weeks: cell(row.repeat_authors_8w ?? "<5"),
           categories: categories(row.categories) },
-        prompts: { viewers: cell(row.prompt_viewers ?? "<5"), authors: cell(row.prompt_authors ?? "<5"), conversionPct: pct(row.prompt_conversion_pct) },
+        prompts: { viewers: cell(row.prompt_viewers ?? "<5"), authors: cell(row.prompt_authors ?? "<5"), converted: cell(row.prompt_converted ?? "<5"), conversionPct: pct(row.prompt_conversion_pct) },
         recognition: { issued: cell(row.recognitions_issued ?? "<5"), accepted: cell(row.recognitions_accepted ?? "<5") },
         reactionCoveragePct: pct(row.reaction_coverage_pct),
       })),

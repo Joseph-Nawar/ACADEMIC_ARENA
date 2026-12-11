@@ -362,11 +362,11 @@ async function recognitionCreate(browser, baseUrl, root) {
   // Errors keep the same confirmation (same request key); then it succeeds without a duplicate.
   state.createErrors.push({ code: "too_many_open", status: 409 }, { code: "duplicate_recognition", status: 409 });
   await page.locator("#recog-send").click();
-  await page.waitForFunction(() => /already has three open invitations/.test(document.getElementById("recog-error").textContent));
-  assert.equal(await page.locator("#recog-error").textContent(), "This student already has three open invitations.");
+  await page.waitForFunction(() => /several recognitions recently/.test(document.getElementById("recog-error").textContent));
+  assert.equal(await page.locator("#recog-error").textContent(), "This student has had several recognitions recently. Please try again later.");
   await page.locator("#recog-send").click();
-  await page.waitForFunction(() => /already has this recognition/.test(document.getElementById("recog-error").textContent));
-  assert.equal(await page.locator("#recog-error").textContent(), "This student already has this recognition.");
+  await page.waitForFunction(() => /sent to this student recently/.test(document.getElementById("recog-error").textContent));
+  assert.equal(await page.locator("#recog-error").textContent(), "This recognition was sent to this student recently, so it can't be sent again yet.");
   state.failures["/api/staff/recognitions"] = { method: "POST", status: 503, body: { error: "unavailable" }, once: true };
   await page.locator("#recog-send").click();
   await page.waitForFunction(() => /Nothing is duplicated/.test(document.getElementById("recog-error").textContent));
@@ -589,7 +589,7 @@ async function engagement(browser, baseUrl, root) {
   const { page, context, errors } = await start(browser, baseUrl);
   await page.locator("#rec-engagement-r2 tbody tr").first().waitFor();
   const cells = await page.locator("#rec-engagement-r2 tbody tr").first().locator("th, td").allTextContents();
-  assert.deepEqual(cells, ["2026-W49", "7", "31", "9", "29%", "8", "<5", "64.5%", "Academic 12, Projects 8, Helping classmates 6"]);
+  assert.deepEqual(cells, ["2026-W49", "7", "31", "9", "7", "29%", "8", "<5", "64.5%", "Academic 12, Projects 8, Helping classmates 6"]);
   assert.equal(await page.locator("#rec-engagement-r2 tbody tr").first().locator("th").getAttribute("scope"), "row");
   assert.equal(await page.locator("#rec-engagement-r2 thead th[scope=col]").count(), 9);
   assert.equal(await page.locator("#rec-engagement-r2 caption").textContent(), "Campus Wins Release 2 measures by week");

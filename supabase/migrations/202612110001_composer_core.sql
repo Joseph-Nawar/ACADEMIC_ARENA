@@ -459,8 +459,10 @@ begin
 
   -- A prompt is attributed only while it is the active one; a stale choice is quietly dropped (never an error).
   if p_prompt_key is not null then
-    select p.prompt_key, p.week_start into prompt_now from app_private.weekly_prompt_at() as p;
-    if prompt_now.prompt_key is not null and prompt_now.prompt_key = p_prompt_key then
+    select p.prompt_key, p.week_start, bank.template_key into prompt_now
+    from app_private.weekly_prompt_at() as p join app_private.prompt_bank as bank on bank.prompt_key = p.prompt_key;
+    -- Attributed only for the prompt in force this week and the template that prompt suggests.
+    if prompt_now.prompt_key is not null and prompt_now.prompt_key = p_prompt_key and prompt_now.template_key = p_template_key then
       attributed_key := prompt_now.prompt_key;
       attributed_week := prompt_now.week_start;
     end if;

@@ -199,8 +199,8 @@ test("recognition notes: plain text only, with a specific message per reason", (
 });
 
 test("recognition error copy is specific", () => {
-  assert.equal(wins.recognitionError({ code: "duplicate_recognition" }), "This student already has this recognition.");
-  assert.equal(wins.recognitionError({ code: "too_many_open" }), "This student already has three open invitations.");
+  assert.equal(wins.recognitionError({ code: "duplicate_recognition" }), "This recognition was sent to this student recently, so it can't be sent again yet.");
+  assert.equal(wins.recognitionError({ code: "too_many_open" }), "This student has had several recognitions recently. Please try again later.");
   assert.match(wins.recognitionError({ code: "not_found" }), /could not be found/);
   assert.equal(wins.recognitionError({ code: "invalid_description", details: [{ message: "link" }] }), wins.NOTE_MESSAGES.link);
   assert.match(wins.recognitionError({ code: "rate_limited" }), /Too many requests/);
@@ -262,9 +262,9 @@ test("teaching term and limits validation", () => {
 });
 
 test("release 2 engagement cells keep <5 as given and name top categories", () => {
-  const week = { week: "2026-W49", release2: { repeatAuthors8w: 7, categories: { academic: 12, projects: 8, career: "<5", helping: 6 }, promptViewers: "<5", promptAuthors: 9, promptConversionPct: 29,
+  const week = { week: "2026-W49", release2: { repeatAuthors8w: 7, categories: { academic: 12, projects: 8, career: "<5", helping: 6 }, promptViewers: "<5", promptAuthors: 9, promptConverted: 7, promptConversionPct: 29,
     recognitionsIssued: 8, recognitionsAccepted: "<5", reactionCoveragePct: null } };
-  assert.deepEqual(wins.release2Cells(week, catalog), ["2026-W49", "7", "<5", "9", "29%", "8", "<5", "–", "Academic 12, Projects 8, Helping classmates 6"]);
+  assert.deepEqual(wins.release2Cells(week, catalog), ["2026-W49", "7", "<5", "9", "7", "29%", "8", "<5", "–", "Academic 12, Projects 8, Helping classmates 6"]);
   assert.deepEqual(wins.topCategories({ academic: "<5", projects: "<5" }, catalog, 3), ["Academic <5", "Projects <5"]);
   assert.deepEqual(wins.release2Cells({ week: "2026-W50" }, catalog).slice(-1), ["–"]);
 });
