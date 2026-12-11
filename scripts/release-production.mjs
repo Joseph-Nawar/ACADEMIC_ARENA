@@ -4,7 +4,7 @@
 //   node scripts/release-production.mjs verify  --tree <40-hex>
 //   node scripts/release-production.mjs migrate --tree <40-hex> --expect 202611230001_character_publication_state.sql
 //   node scripts/release-production.mjs deploy  --tree <40-hex>
-//   node scripts/release-production.mjs smoke
+//   node scripts/release-production.mjs smoke [--campus-wins-off]
 //
 // <tree> comes from the release report and the PR comment, never from this
 // repository: `git rev-parse <reviewed-head>^{tree}`. A merge commit of the
@@ -20,7 +20,7 @@ const root = path.resolve(import.meta.dirname, "..");
 const PRODUCTION = { ref: "jhukafyrdredfkzyzggw", pages: "academic-arena", site: "https://academic-arena.pages.dev" };
 const die = (message) => { console.error(`STOP: ${message}`); process.exit(1); };
 const [command, ...rest] = process.argv.slice(2);
-const { values } = parseArgs({ args: rest, options: { tree: { type: "string" }, expect: { type: "string", multiple: true } }, strict: true });
+const { values } = parseArgs({ args: rest, options: { tree: { type: "string" }, expect: { type: "string", multiple: true }, "campus-wins-off": { type: "boolean" } }, strict: true });
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: root, encoding: "utf8", stdio: opts.capture ? ["ignore", "pipe", "inherit"] : "inherit" });
 
 function guard() {
@@ -45,8 +45,15 @@ if (command === "smoke") {
   // Wins feed must answer, and the new private routes must refuse anonymous calls.
   try {
     const features = await (await fetch(`${PRODUCTION.site}/api/public/features`)).json();
-    const off = features.characterStudioV2 === false;
-    console.log(`${off ? "ok  " : "FAIL"} character_studio_v2 off: ${JSON.stringify(features.characterStudioV2)}`); failed ||= !off;
+    // Character Studio V2 was switched on in production after Release B's own gate; it is reported, not required off.
+    const known = typeof features.characterStudioV2 === "boolean";
+    console.log(`${known ? "ok  " : "FAIL"} character_studio_v2 reported: ${JSON.stringify(features.characterStudioV2)}`); failed ||= !known;
+    if (values["campus-wins-off"]) {
+      // Pre-activation smoke: every Campus Wins V2 flag must still be off (publicly reported flags only; no data).
+      const wins = features.campusWins && typeof features.campusWins === "object" ? Object.entries(features.campusWins) : [];
+      const allOff = wins.length > 0 && wins.every(([, value]) => value === false);
+      console.log(`${allOff ? "ok  " : "FAIL"} campus wins v2 flags all off (${wins.length} reported)`); failed ||= !allOff;
+    }
   } catch { console.log("FAIL features unreadable"); failed = true; }
   const wins = await status(`${PRODUCTION.site}/api/public/campus-wins?category=all`);
   console.log(`${wins.code === 200 ? "ok  " : "FAIL"} campus wins feed: ${wins.code}`); failed ||= wins.code !== 200;
