@@ -58,7 +58,8 @@ Keep short. Newest first.
 - **Owner-approved correction:** Comic Original retired. Stored `ink` is kept and drawn as 3D; Comic files are never shipped.
 - **Staging:** deployment `2cccde1c` (`ca25abd`), both migrations applied after a backup, switches off afterwards. Acceptance
   20/22 in one run, check 17 passed on a targeted rerun, check 18 partly verified (`character-studio-v1-release.md` §2).
-- **Production untouched.** Rollout and rollback: `character-studio-v1-release.md` §4–§6. The PR is open and not merged.
+- **Production deployed 2026-12-10** (`7d68e6f0…`, `main` `3383d4f`, 19 migrations, `character_studio_v2` ON, `cosmetic_rewards` and Campus Wins flags off). Backup in `~/.academic-arena-backups/`; no offsite copy yet.
+  Character Studio V1 is live for signed-in students; closed to further development. Rewards stay off until approved.
 - **Open:** the JOSEPH drive copy of the backups; the production backup; the university approvals (§6); provenance L1–L8.
   The repository is public, which is the owner's call.
 
