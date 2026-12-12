@@ -3,7 +3,7 @@
 -- Responses carry counts, row numbers and error codes, never a register, a
 -- username or an account id.
 --
--- Errors: AAI01 imports switched off, AAI02 preview out of date, AAI03 preview
+-- Errors: AAI01 Rise staff tools switched off (rise_import), AAI02 preview out of date, AAI03 preview
 -- has errors, AAI04 unmatched rows not acknowledged, AAI06 correction needs
 -- permission or a reason, AAI07 not allowed in this season state, AAI08 still
 -- processing, AAI09 incomplete data not acknowledged, AAI10 season cannot open,
@@ -21,6 +21,24 @@ begin
     raise exception using errcode = '42501', message = 'staff permission required';
   end if;
   return app_private.current_account_id();
+end
+$$;
+
+-- The whole staff surface is closed while rise_import is off.
+create function app_private.rise_require_staff(p_permission text)
+returns uuid
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $$
+declare
+  actor uuid := app_private.rise_require(p_permission);
+begin
+  if not app_private.feature_enabled('rise_import') then
+    raise exception using errcode = 'AAI01', message = 'Rise is switched off';
+  end if;
+  return actor;
 end
 $$;
 
@@ -91,7 +109,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.configure');
+  actor uuid := app_private.rise_require_staff('rise.configure');
   season_id uuid;
 begin
   perform app_private.rise_lock();
@@ -117,7 +135,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.configure');
+  actor uuid := app_private.rise_require_staff('rise.configure');
   season app_private.rise_seasons%rowtype;
 begin
   perform app_private.rise_lock();
@@ -146,7 +164,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.configure');
+  actor uuid := app_private.rise_require_staff('rise.configure');
   season app_private.rise_seasons%rowtype;
 begin
   perform app_private.rise_lock();
@@ -241,7 +259,7 @@ begin
   update pg_temp.rise_staging set error = 'wrong_season' where error is null and value ->> 'season_id' <> p_season.season_key;
 
   if expected @> array['student_ref'] then
-    update pg_temp.rise_staging set ref = value ->> 'student_ref';
+    update pg_temp.rise_staging set ref = value ->> 'student_ref' where value ? 'student_ref';
     update pg_temp.rise_staging set error = 'bad_reference' where error is null and (ref !~ key_pattern or ref like '%:%' or ref ~ '^[0-9]+$');
   end if;
   if expected @> array['teaching_week'] then
@@ -318,7 +336,7 @@ begin
       from app_private.rise_participants as item
       where row.error is null and item.season_id = p_season.id and item.account_id = row.account_id
         and (row.week < item.eligible_from_week or row.week > coalesce(item.eligible_to_week, 60));
-      update pg_temp.rise_staging set reason = nullif(value ->> 'correction_reason', '');
+      update pg_temp.rise_staging set reason = nullif(value ->> 'correction_reason', '') where value ? 'correction_reason';
       update pg_temp.rise_staging set error = 'bad_reason'
       where error is null and reason not in ('register_error', 'late_evidence', 'excusal_approved', 'session_cancelled', 'identity_error');
 
@@ -564,7 +582,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.import');
+  actor uuid := app_private.rise_require_staff('rise.import');
   season app_private.rise_seasons%rowtype;
   staged jsonb;
   impact jsonb;
@@ -585,9 +603,6 @@ begin
   -- Who takes part and what is taught is configuration, not data entry.
   if p_kind in ('roster', 'schedule', 'enrolment') then
     perform app_private.rise_require('rise.configure');
-  end if;
-  if not app_private.feature_enabled('rise_import') then
-    raise exception using errcode = 'AAI01', message = 'imports are switched off';
   end if;
   perform app_private.rise_lock();
   season := app_private.rise_season_at(p_season_id, null);
@@ -626,15 +641,12 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.import');
+  actor uuid := app_private.rise_require_staff('rise.import');
   preview app_private.rise_import_previews%rowtype;
   season app_private.rise_seasons%rowtype;
   batch_id uuid;
   remaining integer := 0;
 begin
-  if not app_private.feature_enabled('rise_import') then
-    raise exception using errcode = 'AAI01', message = 'imports are switched off';
-  end if;
   perform app_private.rise_lock();
   select * into preview from app_private.rise_import_previews
   where id = p_preview_id and actor_account_id = actor and expires_at > pg_catalog.clock_timestamp();
@@ -694,7 +706,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  perform app_private.rise_require('rise.import');
+  perform app_private.rise_require_staff('rise.import');
   return app_private.rise_process(p_season_id, 100);
 end
 $$;
@@ -708,7 +720,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.configure');
+  actor uuid := app_private.rise_require_staff('rise.configure');
   season app_private.rise_seasons%rowtype;
 begin
   perform app_private.rise_lock();
@@ -774,7 +786,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  perform app_private.rise_require('rise.configure');
+  perform app_private.rise_require_staff('rise.configure');
   return app_private.rise_week_readiness(p_season_id, p_week)
     || pg_catalog.jsonb_build_object('revision', (select revision from app_private.rise_seasons where id = p_season_id));
 end
@@ -787,7 +799,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  actor uuid := app_private.rise_require('rise.configure');
+  actor uuid := app_private.rise_require_staff('rise.configure');
   season app_private.rise_seasons%rowtype;
   readiness jsonb;
 begin
@@ -821,7 +833,7 @@ security definer
 set search_path = ''
 as $$
 begin
-  perform app_private.rise_require('rise.import');
+  perform app_private.rise_require_staff('rise.import');
   return pg_catalog.jsonb_build_object(
     'switches', pg_catalog.jsonb_build_object(
       'import', app_private.feature_enabled('rise_import'), 'progression', app_private.feature_enabled('rise_progression'),
@@ -869,7 +881,7 @@ begin
   for signature in
     select p.oid::regprocedure::text from pg_catalog.pg_proc as p
     where p.pronamespace = 'app_private'::regnamespace and p.proname in (
-      'rise_require', 'rise_audit', 'rise_season_at', 'rise_write_weeks', 'rise_columns', 'rise_stage', 'rise_apply',
+      'rise_require', 'rise_require_staff', 'rise_audit', 'rise_season_at', 'rise_write_weeks', 'rise_columns', 'rise_stage', 'rise_apply',
       'rise_affected', 'rise_impact', 'rise_week_readiness')
   loop
     execute pg_catalog.format('revoke all on function %s from public, anon, authenticated, service_role', signature);

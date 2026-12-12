@@ -44,6 +44,12 @@ select is((select count(*)::int from pg_proc where pronamespace = 'app_private':
 select is((select count(*)::int from pg_proc where pronamespace in ('public'::regnamespace, 'app_private'::regnamespace) and proname like '%rise%'
   and prosecdef and not coalesce(proconfig @> array['search_path=""'], false)), 0, 'every definer function pins an empty search_path');
 
+-- The API connection loads safeupdate, which refuses UPDATE or DELETE without WHERE.
+select is((select count(*)::int from pg_proc as f
+  cross join lateral regexp_matches(f.prosrc, '(?:^|\n)\s*((?:update|delete from)\s[^;]*;)', 'gi') as statement(found)
+  where f.pronamespace in ('public'::regnamespace, 'app_private'::regnamespace) and f.proname like '%rise%'
+    and statement.found[1] !~* '\mwhere\M'), 0, 'no Rise function updates or deletes without WHERE');
+
 select pg_temp.as_user(4, 'aal1');
 select throws_ok('select public.my_rise()', 'AAI12', null, 'student view is off by default');
 
@@ -62,6 +68,10 @@ select pg_temp.as_user(2);
 select throws_ok('select public.rise_create_season(''v30-a'', ''Fictional A'', ''sessions'', true, (select j from weeks_json))',
   '42501', null, 'a publisher cannot configure seasons');
 select pg_temp.as_user(1);
+select throws_ok('select public.rise_staff_overview()', 'AAI01', null, 'the staff surface is closed while imports are off');
+select throws_ok('select public.rise_create_season(''v30-a'', ''Fictional A'', ''sessions'', true, (select j from weeks_json))',
+  'AAI01', null, 'so is season configuration');
+select app_private.operator_set_feature_flag('rise_import', true);
 create temp table s as select public.rise_create_season('v30-a', 'Fictional A', 'sessions', true, (select j from weeks_json)) as id;
 select is((select count(*)::int from app_private.rise_season_rewards where season_id = (select id from s)), 10, 'ten default rewards');
 
@@ -94,8 +104,6 @@ create function pg_temp.week(p_week int, p_ref text, p_attended int, p_reason te
     'student_ref', p_ref, 'status', case when i <= p_attended then 'attended' else 'absent' end, 'correction_reason', p_reason))
   from generate_series(1, 5) as i $$;
 
-select throws_ok($$select pg_temp.preview('roster', jsonb_build_array(pg_temp.roster(4, 'stu-a')))$$, 'AAI01', null, 'imports are off by default');
-select app_private.operator_set_feature_flag('rise_import', true);
 select pg_temp.as_user(2);
 select throws_ok($$select pg_temp.preview('roster', jsonb_build_array(pg_temp.roster(4, 'stu-a')))$$, '42501', null,
   'a publisher cannot change who takes part');
