@@ -5,17 +5,19 @@
 
 export const PROVISIONAL_POLICY = deepFreeze({
   id: "rise-provisional",
-  version: 1,
+  version: 2,
   attendance: { weeklyMaxXp: 100, targetPercent: 80 },
   activities: { xp: { quiz: 10, workshop: 10 }, weeklyCapXp: 20 },
   season: {
     targetXpPerTeachingWeek: 80,
     // Percent of the season target at which each of the ten tiers unlocks.
     tierPercents: [5, 15, 25, 35, 45, 55, 65, 75, 85, 100],
-    // Lower bound on the weeks used for a student's target (late enrolment,
-    // long excused absence). 0 = pure pro-rating. An open policy decision.
-    minTargetWeeks: 0,
+    // A student who joins after the first teaching week is pro-rated, but never
+    // below this share of the season's scheduled teaching weeks (rounded up).
+    // Excused, cancelled and empty weeks still come off that floor, one for one.
+    lateEnrolmentFloorPercent: 50,
   },
+  momentum: { graceWeeksPerSeason: 1 },
   lateEnrolment: "prorate", // "prorate" | "full-target"
 });
 
@@ -34,7 +36,8 @@ export function validatePolicy(policy) {
   if (!(policy.season?.targetXpPerTeachingWeek <= atTarget)) errors.push("target_unreachable_at_attendance_target");
   const tiers = policy.season?.tierPercents;
   if (!Array.isArray(tiers) || !tiers.length || !tiers.every((p, i) => int(p, 1, 100) && (i === 0 || p > tiers[i - 1]))) errors.push("tiers");
-  if (!int(policy.season?.minTargetWeeks, 0, 60)) errors.push("min_target_weeks");
+  if (!int(policy.season?.lateEnrolmentFloorPercent, 0, 100)) errors.push("late_floor");
+  if (!int(policy.momentum?.graceWeeksPerSeason, 0, 4)) errors.push("grace_weeks");
   if (!["prorate", "full-target"].includes(policy.lateEnrolment)) errors.push("late_enrolment");
   return errors;
 }

@@ -35,3 +35,4 @@ art-intake/deliveries/
 /node_modules
 .demo-shots/
 dist-*/
+.rise-stack/

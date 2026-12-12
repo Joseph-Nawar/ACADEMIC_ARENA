@@ -53,14 +53,16 @@ test("excused and cancelled sessions leave the denominator; an empty reported we
   assert.equal(week({ eligible: 0, cancelled: 5 }).status, "exempt");
 });
 
-test("unresolved sessions give a lower bound that only rises as they resolve", () => {
-  const pending = week({ eligible: 5, attended: 3, unknown: 2 });
-  assert.deepEqual([pending.status, pending.attendanceXp], ["pending", 60]);
+test("attendance XP is withheld until the week is finalised and complete for that student", () => {
+  assert.deepEqual([week({ eligible: 5, attended: 3, unknown: 2 }).status, week({ eligible: 5, attended: 3, unknown: 2 }).attendanceXp], ["pending", 0]);
+  // Even a week that is already on target waits for the unresolved session.
+  assert.deepEqual([week({ eligible: 5, attended: 4, unknown: 1 }).status, week({ eligible: 5, attended: 4, unknown: 1 }).attendanceXp], ["pending", 0]);
+  const open = week({ eligible: 5, attended: 5, closed: false });
+  assert.deepEqual([open.status, open.attendanceXp, open.met], ["open", 0, false]);
   assert.equal(week({ eligible: 5, attended: 5 }).attendanceXp, 100);
-  assert.equal(week({ eligible: 5, attended: 3 }).attendanceXp, 60);
   assert.equal(week({ eligible: 3, attended: 3, excused: 2 }).attendanceXp, 100);
-  // Already on target despite an unresolved session: it can only stay met.
-  assert.equal(week({ eligible: 5, attended: 4, unknown: 1 }).status, "met");
+  // Verified optional activities do not wait for the register.
+  assert.equal(week({ eligible: 5, attended: 3, unknown: 2, activities: ["quiz"] }).activityXp, 10);
 });
 
 test("a partial weekly aggregate awards no attendance XP until complete", () => {
@@ -74,12 +76,49 @@ test("a week with nothing imported is pending when closed and upcoming when not"
   assert.equal(week({ reported: false }).countsTowardTarget, true);
 });
 
-test("momentum: misses reset, breaks, exempt and pending weeks do not, best is kept", () => {
-  const run = (statuses, carried) => computeMomentum(statuses.map((status) => ({ status })), carried);
-  assert.deepEqual(run(["met", "met", "break", "exempt", "pending", "met"]), { current: 3, best: 3 });
-  assert.deepEqual(run(["met", "met", "met", "missed", "met"]), { current: 1, best: 3 });
-  assert.deepEqual(run(["met"], { current: 4, best: 6 }), { current: 5, best: 6 });
-  assert.deepEqual(run(["missed"], { current: 4, best: 6 }), { current: 0, best: 6 });
+const run = (statuses, carried, graceWeeks = 0) => computeMomentum(statuses.map((status, i) => ({ week: i + 1, status })), carried, { graceWeeks });
+const core = (m) => [m.current, m.best, m.provisional];
+
+test("momentum: misses reset, breaks and exempt weeks do not, best is kept", () => {
+  assert.deepEqual(core(run(["met", "met", "break", "exempt", "met"])), [3, 3, null]);
+  assert.deepEqual(core(run(["met", "met", "met", "missed", "met"])), [1, 3, null]);
+  assert.deepEqual(core(run(["met"], { current: 4, best: 6 })), [5, 6, null]);
+  assert.deepEqual(core(run(["missed"], { current: 4, best: 6 })), [0, 6, null]);
+  assert.deepEqual(core(run(["met", "met", "upcoming", "open"])), [2, 2, null]);
+});
+
+test("one grace week keeps a run without extending it", () => {
+  const kept = run(["met", "met", "missed", "met"], undefined, 1);
+  assert.deepEqual([kept.current, kept.best, kept.graceAvailable, kept.graceWeek], [3, 3, 0, 3]);
+  assert.deepEqual(core(run(["met", "missed", "met", "missed", "met"], undefined, 1)), [1, 2, null]);
+  // Exempt weeks and weeks without data never spend it.
+  assert.equal(run(["met", "exempt", "break", "pending"], undefined, 1).graceAvailable, 1);
+});
+
+test("a gap awaiting data never confirms a run across it, and filling it only raises the confirmed run", () => {
+  assert.deepEqual(core(run(["met", "met", "pending"])), [2, 2, null], "a trailing gap changes nothing");
+  assert.deepEqual(core(run(["met", "met", "pending", "met"])), [1, 2, 3]);
+  const statuses = ["met", "missed", "exempt"];
+  for (let n = 0; n < 3 ** 6; n += 1) {
+    const base = Array.from({ length: 6 }, (_, i) => ["met", "missed", "pending"][Math.floor(n / 3 ** i) % 3]);
+    const gap = base.indexOf("pending");
+    if (gap < 0 || !base.slice(gap + 1).some((status) => status !== "pending")) continue;
+    const before = run(base, undefined, 1);
+    for (const status of statuses) {
+      const after = run(base.map((value, i) => (i === gap ? status : value)), undefined, 1);
+      assert.ok(after.current >= before.current && after.best >= before.best, `${base} -> ${status}`);
+    }
+  }
+});
+
+test("an optional mission is only missed when an opportunity is known to have existed", () => {
+  const state = (over, id) => computeMissions(P, week(over)).find((m) => m.id === id).state;
+  assert.equal(state({ eligible: 5, attended: 5 }, "quiz"), "not-applicable");
+  assert.equal(computeMissions(P, computeWeek(P, { ...facts(1, { eligible: 5 }), opportunities: ["quiz"] })).find((m) => m.id === "quiz").state, "not-met");
+  assert.equal(state({ eligible: 5, activities: ["quiz"] }, "quiz"), "met");
+  assert.equal(state({ eligible: 5, attended: 1 }, "attendance"), "not-met");
+  assert.equal(state({ eligible: 5, unknown: 1 }, "attendance"), "pending");
+  assert.equal(state({ eligible: 0, excused: 5 }, "attendance"), "not-applicable");
 });
 
 test("consistent 80% attendance with no activities completes every season length and timetable", () => {
@@ -99,12 +138,29 @@ test("tiers use the documented thresholds", () => {
   assert.equal(result.tiersReached, 0);
 });
 
-test("late enrolment pro-rates, full-target and a floor behave as configured", () => {
-  const weeks = season(10, (w) => facts(w, w < 6 ? { reported: false } : { attended: 4 }));
-  assert.equal(computeSeason(P, weeks, { eligibleFromWeek: 6 }).target, 400);
-  assert.equal(computeSeason({ ...P, lateEnrolment: "full-target" }, weeks, { eligibleFromWeek: 6 }).target, 800);
-  const floored = { ...P, season: { ...P.season, minTargetWeeks: 7 } };
-  assert.equal(computeSeason(floored, weeks, { eligibleFromWeek: 6 }).target, 560);
+test("late joiners are pro-rated, but never below half the scheduled teaching weeks", () => {
+  const weeks = (from) => season(10, (w) => facts(w, w < from ? { reported: false } : { attended: 4 }));
+  const target = (from, policy = P) => computeSeason(policy, weeks(from), { eligibleFromWeek: from }).target;
+  assert.equal(target(3), 640);
+  assert.equal(target(9), 400, "floor: ceil(10 * 50%) weeks");
+  assert.equal(target(9, { ...P, season: { ...P.season, lateEnrolmentFloorPercent: 0 } }), 160);
+  assert.equal(target(9, { ...P, lateEnrolment: "full-target" }), 800);
+  assert.equal(computeSeason(P, season(11, (w) => facts(w, { eligible: 0, reported: false })), { eligibleFromWeek: 9 }).targetWeeks, 6, "odd counts round up");
+});
+
+test("exempt weeks come off the late floor too, and an all-exempt window owes nothing", () => {
+  const excused = (w) => facts(w, { eligible: 0, excused: 5 });
+  const one = season(10, (w) => (w === 10 ? excused(w) : facts(w, { attended: 4 })));
+  assert.equal(computeSeason(P, one, { eligibleFromWeek: 9 }).targetWeeks, 4);
+  const both = season(10, (w) => (w >= 9 ? excused(w) : facts(w, { attended: 4 })));
+  assert.deepEqual([computeSeason(P, both, { eligibleFromWeek: 9 }).target, computeSeason(P, both, { eligibleFromWeek: 9 }).tiersReached], [0, 0]);
+});
+
+test("eligibility ending never shrinks the target or unlocks a tier", () => {
+  const weeks = season(10, (w) => facts(w, { attended: 4 }));
+  const left = computeSeason(P, weeks, { eligibleToWeek: 2 });
+  assert.deepEqual([left.xp, left.target, left.tiersReached], [160, 800, 2]);
+  assert.equal(left.weeks[5].status, "ended");
 });
 
 test("a season with nothing owed has no target and unlocks nothing", () => {

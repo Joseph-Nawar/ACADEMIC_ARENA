@@ -49,6 +49,69 @@ const completionWeek = (policy, weeks, options) => {
   return null;
 };
 
+// "Completion at an average weekly rate of 80%": XP is the sum of each week's
+// rounded-up rate, so it follows the mean of the weekly shares, not the pooled
+// share of all sessions.
+function averageRate(policy) {
+  const measure = (pairs) => {
+    const result = computeSeason(policy, season(pairs.length, (w, i) => facts(w, { eligible: pairs[i][1], attended: pairs[i][0] })));
+    const weekly = pairs.reduce((sum, [a, e]) => sum + a / e, 0) / pairs.length;
+    const pooled = pairs.reduce((sum, [a]) => sum + a, 0) / pairs.reduce((sum, [, e]) => sum + e, 0);
+    return { weekly, pooled, complete: result.complete, xp: result.xp, target: result.target };
+  };
+  const random = seeded(80);
+  let atLeast = 0;
+  let shortfalls = 0;
+  let below = 0;
+  let lowest = 1;
+  for (let run = 0; run < 20000; run += 1) {
+    const m = measure(Array.from({ length: 10 }, () => {
+      const eligible = 1 + Math.floor(random() * 8);
+      return [eligible - Math.floor(random() * random() * eligible), eligible];
+    }));
+    if (m.weekly >= 0.8 - 1e-9) { atLeast += 1; if (!m.complete) shortfalls += 1; }
+    else if (m.complete) { below += 1; lowest = Math.min(lowest, m.weekly); }
+  }
+  const examples = [
+    ["Full small week + 60% large week", [[1, 1], [3, 5]]],
+    ["Pooled 50%, weekly mean 72%", [[1, 1], [4, 9]]],
+    ["Pooled 82%, weekly mean 45%", [[9, 10], [0, 1]]],
+    ["Ten 7-session weeks, four at 5 and six at 6", Array.from({ length: 10 }, (_, i) => [i < 4 ? 5 : 6, 7])],
+  ].map(([name, pairs]) => ({ name, ...measure(pairs) }));
+  return { runs: 20000, atLeast, shortfalls, below, lowest, examples };
+}
+
+// Chance of meeting the weekly mission at attendance probability p, under the
+// adopted rule and alternatives that are NOT adopted. Exact binomial sums.
+function fairness() {
+  const choose = (n, k) => (k === 0 ? 1 : (choose(n, k - 1) * (n - k + 1)) / k);
+  const atLeast = (n, need, p) => Array.from({ length: n - need + 1 }, (_, i) => need + i).reduce((sum, k) => sum + choose(n, k) * p ** k * (1 - p) ** (n - k), 0);
+  const share = (x) => Math.round(x * 100);
+  return [1, 2, 3, 4, 5].flatMap((n) => [0.8, 0.9].map((p) => ({
+    perWeek: n, p: share(p),
+    adopted: share(atLeast(n, Math.ceil((n * 80) / 100), p)),
+    oneAbsence: share(atLeast(n, Math.max(1, Math.floor((n * 80) / 100)), p)),
+    at75: share(atLeast(n, Math.ceil((n * 75) / 100), p)),
+    fortnight: share(atLeast(2 * n, Math.ceil((2 * n * 80) / 100), p)),
+  })));
+}
+
+// What a change to the personal target does to tiers for unchanged XP.
+function targetChanges(policy) {
+  const at = (attended, eligible = 5) => (w) => facts(w, { eligible, attended });
+  const excused = (w) => facts(w, { eligible: 0, excused: 5 });
+  const run = (build, options) => computeSeason(policy, season(10, build), options);
+  const base = (w) => (w <= 6 ? at(4)(w) : at(0)(w));
+  const row = (name, before, after) => ({ name, xp: `${before.xp} -> ${after.xp}`, target: `${before.target} -> ${after.target}`, tiers: `${before.tiersReached} -> ${after.tiersReached}` });
+  return [
+    row("Missed week 10 later excused", run(base), run((w) => (w === 10 ? excused(w) : base(w)))),
+    row("Four missed weeks excused", run(base), run((w) => (w > 6 ? excused(w) : base(w)))),
+    row("All but one week excused", run(base), run((w) => (w > 1 ? excused(w) : base(w)))),
+    row("Eligibility ends after week 2", run(base), run(base, { eligibleToWeek: 2 })),
+    row("Join week corrected from 1 to 5", run((w) => (w < 5 ? at(0)(w) : at(4)(w))), run((w) => (w < 5 ? at(0)(w) : at(4)(w)), { eligibleFromWeek: 5 })),
+  ];
+}
+
 export function runSimulations(policy = PROVISIONAL_POLICY) {
   const lengths = [4, 8, 10, 12];
   const rates = [0, 10, 20, 30, 40, 50, 60, 70, 75, 80, 85, 90, 100];
@@ -102,21 +165,19 @@ export function runSimulations(policy = PROVISIONAL_POLICY) {
     summary("One week of cancelled classes", ten((w) => (w === 5 ? facts(w, { eligible: 0, cancelled: 5 }) : full(w)))),
     summary("Holiday (non-teaching) week", computeSeason(policy, season(11, (w) => (w === 6 ? facts(w, { eligible: 0, teaching: false, reported: false }) : full(w)))), "Momentum carries over the break."),
     summary("Week 10 not yet imported", ten((w) => (w === 10 ? facts(w, { eligible: 5, reported: false }) : full(w))), "Awaiting verification; no deduction."),
-    summary("Week 9 has two unresolved sessions", ten((w) => (w === 9 ? facts(w, { eligible: 5, attended: 3, unknown: 2 }) : full(w))), "Lower bound until resolved."),
+    summary("Week 6 has two unresolved sessions", ten((w) => (w === 6 ? facts(w, { eligible: 5, attended: 3, unknown: 2 }) : full(w))), "Nothing for that week until resolved; the run across the gap is only provisional."),
+    summary("One missed week", ten((w) => (w === 4 ? facts(w, { eligible: 5, attended: 1 }) : full(w))), "Grace week keeps the run."),
     summary("Interrupted: two missed weeks", ten((w) => (w === 4 || w === 5 ? facts(w, { eligible: 5, attended: 1 }) : full(w)))),
   ];
 
-  // Late enrolment from week 6 of 10, at 80% from then on.
-  const late = ["prorate", "prorate, floor 5 weeks", "full-target"].map((mode) => {
-    const variant = mode === "full-target" ? { ...policy, lateEnrolment: "full-target" }
-      : mode.includes("floor") ? { ...policy, season: { ...policy.season, minTargetWeeks: 5 } } : policy;
-    return [6, 9].map((from) => {
-      const weeks = season(10, (w) => (w < from ? facts(w, { eligible: 5, reported: false }) : full(w)));
-      const at80 = computeSeason(variant, weeks, { eligibleFromWeek: from });
-      const best = computeSeason(variant, season(10, (w) => (w < from ? facts(w, { eligible: 5, reported: false }) : facts(w, { eligible: 5, attended: 5, activities: ["quiz", "workshop"] }))), { eligibleFromWeek: from });
+  // Late enrolment from week 6 or 9 of 10, at 80% from then on.
+  const late = [["floor 50% (provisional)", policy], ["no floor", { ...policy, season: { ...policy.season, lateEnrolmentFloorPercent: 0 } }], ["full target", { ...policy, lateEnrolment: "full-target" }]]
+    .flatMap(([mode, variant]) => [6, 9].map((from) => {
+      const weeks = (build) => season(10, (w) => (w < from ? facts(w, { eligible: 5, reported: false }) : build(w)));
+      const at80 = computeSeason(variant, weeks(full), { eligibleFromWeek: from });
+      const best = computeSeason(variant, weeks((w) => facts(w, { eligible: 5, attended: 5, activities: ["quiz", "workshop"] })), { eligibleFromWeek: from });
       return { mode, from, target: at80.target, tiers80: at80.tiersReached, tiersBest: best.tiersReached };
-    });
-  }).flat();
+    }));
 
   // Corrections and duplicates through the append-only ledger.
   const before = ten(full);
@@ -136,6 +197,7 @@ export function runSimulations(policy = PROVISIONAL_POLICY) {
   const suspended = ten(full, { suspended: true });
 
   return {
+    average: averageRate(policy), fairness: fairness(), targetChanges: targetChanges(policy),
     policy: { id: policy.id, version: policy.version }, lengths, grid, loads, irregular, cases, late, corrections, transition,
     suspension: { xp: suspended.xp, held: suspended.unlocksHeld },
     completion: lengths.map((length) => ({
@@ -168,6 +230,28 @@ ${table(["Sessions/week", "XP at 80%", "Tiers at 80%", "Weeks meeting 80%", "XP 
 
 Finding: XP (and therefore tiers) depends only on the attendance share, but the weekly mission and momentum need
 whole sessions. With 1 to 4 sessions a week, "80%" means attending every session in that week.
+
+## Average weekly rate against pooled rate
+XP is the sum of each week's rounded-up attendance share, so completion follows the **mean of the weekly shares**, not
+the share of all sessions pooled together. ${sim.average.runs} seeded seasons of 10 weeks with 1 to 8 sessions a week:
+
+- ${sim.average.atLeast} had a weekly mean of at least 80%; ${sim.average.shortfalls} of those failed to complete.
+- ${sim.average.below} completed with a weekly mean below 80% (rounding up); the lowest was ${(sim.average.lowest * 100).toFixed(2)}%.
+
+${table(["Case", "Weekly mean", "Pooled", "XP / target", "Completes"], sim.average.examples.map((e) => [e.name, `${(e.weekly * 100).toFixed(1)}%`, `${(e.pooled * 100).toFixed(1)}%`, `${e.xp}/${e.target}`, e.complete ? "yes" : "no"]))}
+
+## The weekly mission with 1 to 5 sessions a week
+Chance (%) of meeting the week when each session is attended with probability p. Only the first rule is implemented;
+the others are shown for the institution to choose from and change nothing.
+
+${table(["Sessions/week", "p", "80% (implemented)", "One absence allowed", "75%", "80% over two weeks"], sim.fairness.map((r) => [r.perWeek, `${r.p}%`, r.adopted, r.oneAbsence, r.at75, r.fortnight]))}
+
+## What a change of target does (XP unchanged)
+
+${table(["Change", "XP", "Target", "Tiers"], sim.targetChanges.map((r) => [r.name, r.xp, r.target, r.tiers]))}
+
+Excusals raise tiers because they are legitimate reductions of what was owed; an all-but-one excusal shows the extreme,
+which staff see in the import preview before committing. Ending eligibility leaves the target unchanged.
 
 ## Irregular attendance
 10 weeks, 5 sessions a week, each session attended independently with probability p, 200 seeded runs.
