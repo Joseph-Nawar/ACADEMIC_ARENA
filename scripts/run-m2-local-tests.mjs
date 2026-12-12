@@ -380,7 +380,9 @@ try {
       throw new Error("Could not verify the local Supabase stack state; refusing to start or reset an unknown stack.");
     }
   } else {
-    if (stackStatus.identity?.project_root !== root || !Array.isArray(stackStatus.services)) {
+    // SUPABASE_WORKDIR (honoured by the CLI) names an isolated copy such as scripts/rise-stack.mjs.
+    const ownedRoot = process.env.SUPABASE_WORKDIR ? path.resolve(process.env.SUPABASE_WORKDIR) : root;
+    if (stackStatus.identity?.project_root !== ownedRoot || !Array.isArray(stackStatus.services)) {
       throw new Error("Could not verify ownership of the local Supabase stack; refusing to start or reset it.");
     }
     const requiredServices = new Set(["database", "rest", "auth"]);
