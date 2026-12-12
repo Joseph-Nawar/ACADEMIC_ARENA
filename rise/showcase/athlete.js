@@ -1,6 +1,6 @@
 // Direction A: The Athlete's Journey. A sports-career profile: stadium hero,
 // broadcast typography, a match-day mission sheet and a season form guide.
-import { h, markup, avatar, worn, titleText, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, WEEK_STATUS, missionText, comeback, lookArt, animate } from "./shared.js";
+import { h, markup, avatar, worn, titleText, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, tierName, WEEK_STATUS, missionText, comeback, lookArt, animate } from "./shared.js";
 import { sceneArt, emblemArt, lockIcon } from "./art.js";
 import { TYPE_LABEL } from "./model.js";
 
@@ -120,8 +120,8 @@ function road(app) {
         const s = tierState(app, t);
         return h("li", null, h("button", {
           type: "button", class: `ath-jersey is-${s}`, "data-focus": `tier-${t.tier}`, "aria-current": t.tier === selected.tier ? "true" : undefined,
-          "aria-label": `${tierSummary(t)}. ${STATE_TEXT[s]}. ${t.threshold} XP.`, onclick: () => app.actions.select(t.tier),
-        }, h("b", null, pad(t.tier)), rewardThumb(t.reward, "ath-jersey-art"), h("small", null, t.owned ? STATE_TEXT[s] : `${t.threshold} XP`)));
+          onclick: () => app.actions.select(t.tier),
+        }, tierName(t, s), h("b", { "aria-hidden": "true" }, pad(t.tier)), rewardThumb(t.reward, "ath-jersey-art"), h("small", { "aria-hidden": "true" }, t.owned ? STATE_TEXT[s] : `${t.threshold} XP`)));
       }))),
   ];
 }

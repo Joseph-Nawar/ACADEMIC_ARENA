@@ -1,6 +1,6 @@
 // Direction B: The Circuit. The season is a place: an illustrated route with
 // ten checkpoints, a base camp for this week and a stamped passport.
-import { h, markup, avatar, characterArt, lookArt, titleText, worn, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, WEEK_STATUS, missionText, comeback, animate, reducedMotion } from "./shared.js";
+import { h, markup, avatar, characterArt, lookArt, titleText, worn, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, tierName, WEEK_STATUS, missionText, comeback, animate, reducedMotion } from "./shared.js";
 import { sceneArt, lockIcon } from "./art.js";
 import { TYPE_LABEL } from "./model.js";
 import { ROUTES, worldSvg, legLengths } from "./world-map.js";
@@ -42,8 +42,8 @@ function route(app) {
     return h("li", { css: percent(geometry.points[t.tier]) },
       h("button", {
         type: "button", class: `cir-node is-${s}${v.next?.tier === t.tier ? " is-next" : ""}`, "data-focus": `tier-${t.tier}`, "aria-current": selected.tier === t.tier ? "true" : undefined,
-        "aria-label": `${tierSummary(t)}. ${STATE_TEXT[s]}. ${t.threshold} XP.`, onclick: () => app.actions.select(t.tier),
-      }, t.owned ? rewardThumb(t.reward, "cir-node-art") : markup(lockIcon(), "cir-node-lock"), h("b", { "aria-hidden": "true" }, String(t.tier))),
+        onclick: () => app.actions.select(t.tier),
+      }, tierName(t, s), t.owned ? rewardThumb(t.reward, "cir-node-art") : markup(lockIcon(), "cir-node-lock"), h("b", { "aria-hidden": "true" }, String(t.tier))),
       h("span", { class: "cir-node-label", "aria-hidden": "true" }, t.reward.name, h("small", null, t.owned ? STATE_TEXT[s] : `${t.threshold} XP`)));
   }));
   const token = h("div", { class: "cir-token", role: "img", "aria-label": `You are here: ${where(v)}` },

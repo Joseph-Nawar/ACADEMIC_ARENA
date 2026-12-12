@@ -88,6 +88,7 @@ body[data-direction=circuit]{background:var(--cream);color:var(--ink)}
 .cir-stones li{display:grid;justify-items:center;gap:6px}
 .cir-stones li:nth-child(even){transform:translateY(12px)}
 .cir-stones span{width:min(64px,100%);aspect-ratio:1.35;border-radius:50%;border:3px solid var(--ink);background:#cfd6cc;display:grid;place-items:center;font-family:var(--display);font-size:22px;box-shadow:0 6px 0 rgba(24,37,38,.3)}
+.cir-stones li{min-width:0}
 .cir-stones small{font-size:10px;font-weight:900}
 .cir-stones .is-met span{background:var(--gold)}
 .cir-stones .is-missed span{background:#8fb9b4;box-shadow:none;transform:translateY(5px)}
@@ -165,7 +166,7 @@ body[data-direction=circuit]{background:var(--cream);color:var(--ink)}
   .cir-signs li{padding:0 0 18px}
   .cir-post{left:34px;height:40px;bottom:-2px}
   .cir-sign{min-height:0}
-  .cir-stones{grid-template-columns:repeat(6,1fr);row-gap:18px}
+  .cir-stones{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:18px}
   .cir-page{padding:18px 14px}
   .cir-book{padding:7px}
   .cir-stamps{grid-template-columns:repeat(2,minmax(0,1fr))}

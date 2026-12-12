@@ -66,7 +66,12 @@ export const titleText = (app) => rewardById(worn(app).title)?.name ?? "No title
 export const artStatus = (reward) => h("span", { class: `art-status art-${reward.art}` },
   reward.art === "concept" ? "Concept only: no character artwork yet" : "Provisional artwork");
 
-export const rewardThumb = (reward, className = "") => markup(rewardArt(reward), `reward-thumb ${className}`);
+// Artwork is decorative: the reward's name is always written next to it.
+export const rewardThumb = (reward, className = "") => {
+  const node = markup(rewardArt(reward), `reward-thumb ${className}`);
+  node.setAttribute("aria-hidden", "true");
+  return node;
+};
 
 export function tierState(app, tier) {
   if (!tier.owned) return "locked";
@@ -89,6 +94,10 @@ export function rewardActions(app, tier) {
 }
 
 export const tierSummary = (tier) => `Tier ${tier.tier}: ${tier.reward.name}, ${TYPE_LABEL[tier.reward.type].toLowerCase()}`;
+
+// The spoken name of a tier button. Its visible parts are hidden from the
+// accessibility tree so the two never disagree.
+export const tierName = (tier, state) => h("span", { class: "visually-hidden" }, `${tierSummary(tier)}. ${STATE_TEXT[state]}. ${tier.threshold} XP.`);
 
 export const WEEK_STATUS = {
   met: ["✓", "On target"], missed: ["–", "Below target"], pending: ["?", "Awaiting verification"],

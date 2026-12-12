@@ -1,6 +1,6 @@
 // Direction C: The Champion's Vault. A collection gallery at night: the
 // character under one light, ten glass cases to inspect, and a hall of history.
-import { h, markup, avatar, worn, titleText, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, WEEK_STATUS, missionText, comeback, lookArt, animate } from "./shared.js";
+import { h, markup, avatar, worn, titleText, artStatus, rewardThumb, rewardActions, tierState, STATE_TEXT, tierSummary, tierName, WEEK_STATUS, missionText, comeback, lookArt, animate } from "./shared.js";
 import { sceneArt, emblemArt, lockIcon } from "./art.js";
 import { TYPE_LABEL } from "./model.js";
 
@@ -88,8 +88,8 @@ function cases(app) {
       const s = tierState(app, t);
       return h("li", null, h("button", {
         type: "button", class: `vlt-case is-${s}`, "data-focus": `tier-${t.tier}`, "aria-pressed": String(selected?.tier === t.tier),
-        "aria-label": `${tierSummary(t)}. ${STATE_TEXT[s]}. ${t.threshold} XP.`, onclick: () => app.actions.select(selected?.tier === t.tier ? null : t.tier),
-      }, h("span", { class: "vlt-num" }, String(t.tier).padStart(2, "0")), glass(app, t), h("span", { class: "vlt-name" }, t.reward.name), h("span", { class: "vlt-state" }, t.owned ? STATE_TEXT[s] : `${t.threshold} XP`)));
+        onclick: () => app.actions.select(selected?.tier === t.tier ? null : t.tier),
+      }, tierName(t, s), h("span", { class: "vlt-num", "aria-hidden": "true" }, String(t.tier).padStart(2, "0")), glass(app, t), h("span", { class: "vlt-name", "aria-hidden": "true" }, t.reward.name), h("span", { class: "vlt-state", "aria-hidden": "true" }, t.owned ? STATE_TEXT[s] : `${t.threshold} XP`)));
     })),
   ];
 }
@@ -106,9 +106,9 @@ function history(app) {
           h("h2", null, `Season ${v.seasonNumber}: ${v.seasonName}`),
           h("p", null, `${v.complete ? "Complete" : "In progress"} · ${v.xp} XP · ${v.tiersReached} of 10 pieces`),
           h("ul", null, v.tiers.filter((t) => t.owned).map((t) => h("li", null,
-            h("button", { type: "button", class: `vlt-mini is-${tierState(app, t)}`, "data-focus": `equip-${t.reward.id}`, disabled: t.reward.type === "apparel",
-              "aria-label": `${t.reward.name}: ${tierState(app, t) === "equipped" ? "equipped, take off" : "equip"}`, onclick: () => app.actions.equip(t.reward.id) },
-              rewardThumb(t.reward), h("span", null, t.reward.name), tierState(app, t) === "equipped" && h("b", null, "Equipped")))))),
+            h("button", { type: "button", class: `vlt-mini is-${tierState(app, t)}`, "data-focus": `equip-${t.reward.id}`, disabled: t.reward.type === "apparel", onclick: () => app.actions.equip(t.reward.id) },
+              rewardThumb(t.reward), h("span", null, t.reward.name), " ", tierState(app, t) === "equipped" && h("b", null, "Equipped"),
+              t.reward.type !== "apparel" && h("span", { class: "visually-hidden" }, tierState(app, t) === "equipped" ? ", take off" : ", equip")))))),
         [...v.history].reverse().map((s) => h("li", null, h("h2", null, s.name), h("p", null, `Archived · ${s.xp} XP · ${s.tiers} of 10 pieces · best run ${s.best}`))),
         v.history.length === 0 && h("li", { class: "empty" }, h("h2", null, "Your first season"), h("p", null, "Archived seasons will hang here."))),
       h("section", { class: "vlt-portrait", "aria-labelledby": "vlt-honour-title" },

@@ -84,9 +84,10 @@ const actions = {
 function revealDetail() {
   const panel = root.querySelector("[data-detail]");
   if (!panel) return;
-  const { top, bottom } = panel.getBoundingClientRect();
+  const { top, bottom, height } = panel.getBoundingClientRect();
   const visible = Math.min(bottom, window.innerHeight) - Math.max(top, 0);
-  if (visible < Math.min(260, bottom - top)) panel.scrollIntoView({ block: "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
+  if (visible >= Math.min(height, window.innerHeight * 0.6)) return;
+  panel.scrollIntoView({ block: height > window.innerHeight * 0.8 ? "start" : "nearest", behavior: reducedMotion() ? "auto" : "smooth" });
 }
 
 // ---------- reward reveal ----------
