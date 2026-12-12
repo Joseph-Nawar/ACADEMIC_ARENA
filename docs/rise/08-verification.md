@@ -1,38 +1,60 @@
-# Verification
+# Verification (Batch 2)
 
-Run on 2026-12-12, macOS, Node 24, in the `feature/arena-rise` worktree.
+Run on 2026-12-12, macOS, Node 24, `feature/arena-rise`, isolated local stack, fictional data. Baseline: Batch 1
+`d91f644` (on `origin/main` `47cb18f`).
 
-| Check | Baseline (`47cb18f`) | Final |
+| Check | Command | Result |
 |---|---|---|
-| `npm test` | 259/259 | 289/289 (30 new in `tests/rise/`) |
-| `npm run check:security` (production build and secret scans) | pass | pass |
-| `npm run test:security` | not recorded | 4/4 |
-| `npm run test:browser` (Chromium, existing app) | pass | pass |
-| `npm run test:rise:browser` | n/a | 29/29 with screenshots |
-| `npm audit --omit=dev` | not recorded | 0 vulnerabilities |
+| Unit and frontend | `npm test` | 297/297 |
+| pgTAP/RLS | inside `test:m2:local` | 1134/1134, 25 files (Batch 1 baseline: 1014) |
+| Live BFF, Auth, browser | `node scripts/rise-stack.mjs exec npm run test:m2:local` | 62/62, then lifecycle gate 1/1, none skipped |
+| Mutation | `… exec npm run test:mutation` (after reset) | 26/26 killed |
+| Secrets and production build | `npm run check:security`, `npm run test:security` | pass; 4/4 |
+| Existing app, Chromium and WebKit | `npm run test:browser`, `npm run test:browser:webkit` | pass; pass |
+| Rise prototypes | `npm run test:rise:browser` | 26/26 |
+| Upgrade, recovery, rollback, backup | `… exec node scripts/verify-rise-drill.mjs <dir>` | 22/22 |
+| Earlier drills on the same stack | phase 1 upgrade and backup, Release 2, foundation, restore guard | pass |
+| `npm audit --omit=dev` | | 0 |
+| `npm audit` | | 3 high in the `wrangler` development tool (`ws`); dependencies unchanged by Rise |
 
-`test:rise:browser` covers, for each direction: navigation, locked and unlocked rewards, preview and equip, import,
-reveal, completion, next season and reset; all seven scenarios; keyboard only; reduced motion; no horizontal overflow at
-320, 390, 768, 1024 and 1440; axe (WCAG 2.2 AA and best practice); no console errors, CSP violations or external
-requests; and that a production build contains nothing from Rise.
+## What the Rise tests cover
 
-WebKit: a one-off smoke (three directions, 390 and 1440, navigation and one import) passed. It is not part of the
-committed suite. WebKit reports CSP style errors during Playwright screenshots; they disappear without screenshots.
+- `tests/m2/rise-equivalence`: database and JavaScript engines agree on 3,000 seeded cases.
+- `tests/m2/rise-concurrency`: double commit, concurrent processing, equip against revocation and related races.
+- `tests/m2/rise-flow`: staff to student loop through the real BFF, correction, authorisation, CSRF, origin, hostile
+  files, switched-off behaviour, no leaderboard reward granted.
+- `tests/m2/rise-staff-desk`: the Staff Desk in Chromium at 1280 and 375 px: import, errors, confirm, finalise, correct,
+  close, archive, keyboard, Axe (WCAG 2.1 A/AA), no overflow, 44 px targets, switched off.
+- `supabase/tests/v30_rise`: permissions, forced RLS, function grants, lifecycle, ownership sources, suspension, grace,
+  pending weeks, late joiners.
 
-**Existing behaviour:** outside new Rise files, the diff against `origin/main` is `package.json` (scripts; `npm test` now
-includes `tests/rise/`) and `docs/progress.md`. No file under `assets/`, `functions/` or `supabase/` changed.
+## Problems found and fixed during testing
+
+- Commits failed through the API (which refuses `UPDATE` without `WHERE`) although database tests passed; fixed and
+  covered by a check.
+- The staff script crashed on an empty response and would have shown a broken section on a database without Rise.
+- Season facts overflowed sideways on desktop.
+- Preview and finalise took 5 s at 3,000 to 5,000 rows; now under 1.2 s. Storage fell from 74 MB to 30 MB per 1,000
+  students.
+- The Batch 1 isolation check now allows exactly the two Staff Desk files and still refuses prototypes, engine and
+  fixtures.
+- Test expectations changed in one existing test (`v20`): the flag count is 16, still asserting all are off.
+
+## Workload (`scripts/rise-workload.mjs 1000 12`, 5 sessions a week)
+
+| Call | median / max ms |
+|---|---|
+| attendance week preview | 436 / 1103 |
+| attendance week commit | 146 / 340 |
+| process 100 students | 96 / 289 |
+| week readiness / finalise | 280 / 294, 349 / 548 |
+
+29.5 MB per season of 1,000 students; 60,000 records, 12,000 ledger rows. A 3,000 × 4-week run finalised in under
+0.3 s. Local hardware: hosted Free-tier timings are unknown.
 
 ## Not verified
 
-- pgTAP (`supabase test db`) and live `tests/m2/`: Docker was not running. No SQL or BFF code changed.
-- No hosted system was accessed; release facts come from repository branches.
-- No real devices, screen readers, students or staff. Automated accessibility checks do not replace these.
-- The full WebKit and mutation suites were not run here.
-- The economy is tested on constructed data only.
-
-## Known limitations
-
-- Reward art is provisional; the two apparel rewards are concepts without character artwork.
-- The showcase shows one fictional student using contract A. Contract B is tested but has no interface.
-- There is no staff import interface; the "Simulate verified import" button runs the real preview and commit functions.
-- Entitlement, ledger and import logic are in-memory models, not database behaviour: concurrency is untested.
+- Nothing hosted: no migration, switch or deployment was touched.
+- The retained FastAPI baseline (`tests/smoke_api.py`): its Python packages are not installed here. No Python changed.
+- The Staff Desk section in WebKit, on real devices or with a screen reader; no staff or student has used it.
+- Real institutional exports: no spreadsheet format is known.

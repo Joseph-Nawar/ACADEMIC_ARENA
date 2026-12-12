@@ -2,6 +2,13 @@
 
 Keep short. Newest first.
 
+## 2026-12-12 — Arena: Rise Batch 2 (branch `feature/arena-rise`, local, not pushed)
+
+- Migrations `202612130001`–`004`, staff imports and Staff Desk section, private student API, all behind five switches
+  that are off. No student screens. Evidence and limits: `docs/rise/08-verification.md`; guide: `10-operator-guide.md`.
+- Before real use: institutional attendance authorisation, policy and artwork approval (`docs/rise/09-open-questions.md`).
+  Nothing applied to any hosted project.
+
 ## 2026-12-12 — Arena: Rise Batch 1 (branch `feature/arena-rise`, local, not pushed)
 
 - Pure progression engine, import contracts, simulator and three loopback-only fictional prototypes. No migration, BFF,

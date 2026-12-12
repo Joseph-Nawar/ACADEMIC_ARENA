@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
-import { join } from "node:path";
+import { join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 import { startShowcase } from "./rise-showcase.mjs";
@@ -273,12 +273,14 @@ await check("no console errors, CSP violations, failed or external requests", ()
 await browser.close();
 server.close();
 
-await check("production build contains nothing from Rise", () => {
+// The Staff Desk section (hidden until the database owner switches Rise on) is the only Rise file that ships.
+const SHIPPED = new Set(["assets/staff-rise.js", "assets/staff-rise.css"]);
+await check("production build contains no Rise prototype, engine or fixtures", () => {
   execFileSync(process.execPath, ["scripts/build.mjs", "--mode", "production"], { cwd: root, stdio: "pipe" });
   const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
   const files = walk(join(root, "dist"));
   assert.ok(files.length > 10, "build produced files");
-  const named = files.filter((file) => /\brise\b|showcase/iu.test(file.slice(root.length)));
+  const named = files.filter((file) => /\brise\b|showcase/iu.test(file.slice(root.length)) && !SHIPPED.has(relative(join(root, "dist"), file)));
   assert.deepEqual(named, []);
   const marked = files.filter((file) => /\.(?:html|js|css|json|txt)$/u.test(file) || !/\.[a-z0-9]+$/iu.test(file))
     .filter((file) => /riseShowcase|rise-provisional|Rise lab|riseEngine|rise\/engine/u.test(readFileSync(file, "utf8")));

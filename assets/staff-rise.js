@@ -156,18 +156,21 @@
   async function refresh(announce = true) {
     if (!allowed) return;
     const ticket = ++loading;
-    let next;
+    let next = null;
+    let failure = null;
     try {
       next = await client.staff.riseOverview();
     } catch (error) {
-      if (ticket !== loading) return;
-      // Switched off: the section does not exist for this deployment.
-      if (error?.code === "rise_off") { $("staff-rise").hidden = true; return; }
-      $("staff-rise").hidden = false;
-      say(failureText(error?.code), "error");
-      return;
+      failure = error;
     }
     if (ticket !== loading) return;
+    // Switched off, not installed or unreadable: the section never appears. A section already on screen keeps its
+    // contents and says what went wrong.
+    if (!Array.isArray(next?.seasons)) {
+      if (failure?.code === "rise_off") $("staff-rise").hidden = true;
+      else if (!$("staff-rise").hidden) say(failureText(failure?.code), "error");
+      return;
+    }
     overview = next;
     $("staff-rise").hidden = false;
     if (!season()) selectedId = overview.seasons.find((item) => item.status === "open")?.id || overview.seasons[0]?.id || "";

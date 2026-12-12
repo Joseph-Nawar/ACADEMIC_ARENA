@@ -1,7 +1,9 @@
 # Participation data and import contracts
 
-The application holds no participation data today. These contracts are proposals, implemented as pure functions in
-[imports.js](../../rise/engine/imports.js) and tested in `tests/rise/imports.test.mjs`. All fixtures are fictional.
+These contracts are implemented in the database (`202612130003`) with the reference model in
+[imports.js](../../rise/engine/imports.js). Differences in the database: rows also carry the roster (`username`) kind,
+unmatched rows are reported and left out only after confirmation, and a week in which an enrolled student had nothing
+scheduled counts as reported and exempt (the reference model reads it as not reported). All fixtures are fictional.
 
 ## Which contract
 

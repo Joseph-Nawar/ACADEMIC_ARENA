@@ -1,100 +1,65 @@
-# Batch 2 backend architecture (proposal)
+# Backend architecture (implemented in Batch 2)
 
-Design only. Nothing here is implemented, migrated or deployed. It assumes the baseline in `01-audit.md`, Supabase Free
-and Pages Functions Free. All new tables live in `app_private` with RLS forced and no grants to `anon`, `authenticated`
-or `service_role`; access is only through `security definer` functions with an empty `search_path`, as today.
+Local only: the migrations have not been applied to any hosted project and every switch is off.
+
+## Migrations (additive)
+
+| File | Contents |
+|---|---|
+| `202612130001_rise_foundation.sql` | five switches and dependencies, `rise.*` permissions, tables, seeded policy and catalogue, forced RLS, owner-only approval functions |
+| `202612130002_rise_engine.sql` | calculation, reconciliation, queue, ledger, rewards, achievements, reactivation trigger |
+| `202612130003_rise_staff_api.sql` | staff functions: seasons, weeks, preview, commit, process, finalise, recalculate, overview |
+| `202612130004_rise_student_api.sql` | `my_rise`, `rise_equip`, `rise_acknowledge_receipts`, operator grant |
+
+Tables are in `app_private` with RLS forced and no grants; access is only through `security definer` functions with an
+empty `search_path`.
 
 ## Data model
 
-| Table | Key points |
-|---|---|
-| `rise_seasons` | id, label, status `draft/open/closing/closed/archived`, policy id and version, contract `sessions` or `weekly`; at most one open |
-| `rise_season_weeks` | season, number, start date, teaching, finalised_at; dates interpreted in the institution timezone |
-| `rise_policies` | immutable `(id, version)` rows holding the JSON that `validatePolicy` accepts |
-| `rise_participants` | season, account, eligible_from_week, eligible_to_week; the institution reference maps here, operator-side |
-| `rise_sessions`, `rise_enrolments` | contract A only |
-| `rise_import_batches` | contract, mode, scope, SHA-256, actor, base and committed revision, counts; no raw file kept |
-| `rise_import_previews` | short-lived normalised rows with expiry, bound to actor and base revision |
-| `rise_records` | canonical current record per key, revision, removed flag |
-| `rise_record_history` | append-only before and after with batch and reason |
-| `rise_xp_ledger` | append-only signed deltas per account, season, week, source; policy version; trigger refuses update and delete |
-| `rise_week_progress` | rebuildable projection: eligible, attended, XP, status, missions |
-| `rise_season_progress` | rebuildable: XP, target, tiers, momentum current and best |
-| `rise_achievements`, `rise_account_achievements` | permanent |
-| `rise_rewards` | season, tier, item key, artwork status; a season cannot open with a reward lacking approved artwork |
-| `rise_entitlements` | account, item key, source_kind, source_ref, granted/revoked and reason; unique per source |
-| `rise_unlock_receipts` | one per account and grant; claimed once for the reveal |
-
-`season`, weeks, dates, levels and the institution are data. Nothing hardcodes EUE, a calendar or a level. No tenant
-column is added now; keys are season-scoped so one can be added later without rewriting history.
-
-## Reconciliation
-
-Port `computeSeason`, `reconcileLedger` and `reconcileTierEntitlements` to one SQL function
-`rise_reconcile(season, account)`. The JavaScript engine stays the reference: the same fixture cases run against both and
-must match exactly. It takes `lock_character(account)` plus a season advisory lock, reads canonical records, appends only
-ledger differences, rebuilds projections, grants entitlements and writes receipts. Running it twice changes nothing.
-
-Commit flow: preview (writes only the preview) → commit, which checks the base revision, applies records, history and
-reconciliation for affected accounts in one transaction. For cohorts too large for one Pages request, commit records in
-one transaction and reconcile in bounded, resumable chunks tracked on the batch.
-
-## Entitlements
-
-Ownership of an item = it belongs to an owned collection (unchanged) **or** an active `rise_entitlements` row exists for
-that item. Implement as an added branch in `character_v2_errors` and the fallback function, replaced in a **new**
-migration; `cosmetic_entitlements`, rank rules and leaderboard processing are not touched.
-
-## Correction and revocation policy
-
-- XP follows the facts: a correction appends a negative or positive delta with its reason.
-- A tier grant is revoked only by an audited participation correction, never by a calendar or policy change.
-- Revocation closes **that source only**. An item stays owned while any other source (another season, a leaderboard
-  collection, a manual award) is active.
-- A revoked item in a saved look falls back through the existing owned-fallback path.
-- After a season closes, corrections are accepted for a published window (proposed: 14 days), then need admin override.
-- Students see "updated after a register correction", never another person's data.
-
-## Routes
-
-| Route | Auth | Purpose |
+| Group | Tables | Notes |
 |---|---|---|
-| `GET /api/me/rise` | student | own season, weeks, missions, momentum, tiers, history; no other accounts, no raw registers |
-| `POST /api/me/rise/equip`, `POST /api/me/rise/receipts/claim` | student + CSRF | owned items only; claim once |
-| `GET/POST /api/staff/rise/seasons` | staff AAL2, `seasons.configure` (admin) | draft, open, close |
-| `POST /api/staff/rise/imports/preview`, `.../commit` | staff AAL2, `participation.import` | as above |
-| `POST /api/staff/rise/corrections` | staff AAL2 | single audited change |
+| Rules | `rise_policies`, `rise_policy_approvals`, `rise_catalogue`, `rise_artwork_approvals` | policies are immutable |
+| Season | `rise_seasons`, `rise_season_weeks`, `rise_season_rewards` | `draft → open → closed → archived`, one open, revision number |
+| People | `rise_student_refs`, `rise_participants` | opaque reference per account; all-digit values refused |
+| Records | `rise_sessions`, `rise_enrolments`, `rise_records`, `rise_record_history` | current value plus append-only before and after |
+| Imports | `rise_import_previews` (30 min), `rise_import_batches`, `rise_reconcile_queue` | no uploaded file is stored |
+| Derived | `rise_xp_ledger` (append-only, signed), `rise_week_progress`, `rise_season_progress` | rebuildable |
+| Rewards | `rise_entitlements`, `rise_unlock_receipts`, `rise_loadouts`, `rise_account_achievements` | see below |
 
-Note: the project rule says attendance is never exposed to the browser. `GET /api/me/rise` returns the student's **own**
-weekly counts to that student. **This needs an explicit owner decision and a rule change before it is built**; the
-alternative is to return only XP and met/not-met states.
+## Reconciliation and concurrency
 
-Imports reuse the strict parser style with limits on bytes and rows; errors name line numbers and codes, not values.
+One advisory lock for all Rise writes, then a per-account lock, always in that order. A commit stores records, queues the
+affected students and processes a bounded batch; it reports `complete` only when nothing is left, `processing` while
+students remain (the Staff Desk continues, and it is safe to stop and repeat), or `stored` when progression is off.
+Previews are bound to the actor and the season revision. Re-importing identical data changes nothing.
 
-## Flags, migration, rollback
+## Ownership
 
-`rise_import` → `rise_progression` → `rise_student_view` → `rise_rewards` → `rise_notifications`, each depending on the
-previous one, all **off** by default; `rise_rewards` also requires `cosmetic_rewards`. `arenaPass` stays false until the
-student view is approved. **No migration turns anything on.**
+Rise rewards are source-specific entitlements (`arena_pass`, `staff_grant`), separate from the leaderboard
+`cosmetic_entitlements` and from the `cosmetic_rewards` switch. An item is owned while any source is unrevoked.
+`rise_loadouts` has its own slots (title, emblem, scene, frame, accent, banner) and a trigger refuses an unowned item or
+wrong slot on every write path. Rise items are not Character Studio parts, so saved characters and looks cannot carry
+them. A suspended account keeps history and rewards, gets nothing new, and is reconciled on reactivation.
 
-Migrations are additive and ordered: schema, functions, ownership extension, flags. Before a hosted apply: encrypted
-backup and restore drill, populated upgrade test, staging acceptance. Rollback is flags off (data is inert); schema is
-never edited, only superseded. Add the new tables to the backup and restore scripts and their flag guard. Projections can
-be rebuilt from records and the ledger.
+## Privacy
 
-Free-tier notes: season progress is a single row per account; no scheduled jobs are required (reconciliation runs on
-commit); retention for previews and receipts is bounded.
+The student response is derived state only: XP, tier, mission met/not-met/pending/not-applicable, momentum, rewards,
+history, correction notice. No counts, percentages, sessions, references or other students. The BFF rebuilds it from an
+allowlist. Progress still reveals participation indirectly, so real use needs institutional authorisation.
 
-## Acceptance criteria
+Staff screens show counts, row numbers, error codes and the submitted opaque references of unmatched rows. There is no
+attendance export. Uploaded files are not retained; normalised changes and their history are.
 
-1. SQL reconciliation equals the JavaScript engine on every shared fixture and randomised case.
-2. Committing the same batch twice, or two staff committing concurrently, produces no duplicate XP or grants.
-3. A stale preview, unacknowledged unmatched row or unexplained correction is refused.
-4. Ledger rows cannot be updated or deleted by any application role.
-5. A student can read only their own data; anonymous and other students get nothing (pgTAP and live tests).
-6. Staff routes require role, AAL2 and, for writes, CSRF and same origin.
-7. Revoking one source leaves items owned through another; leaderboard reward tests pass unchanged.
-8. With flags off, every existing page and API behaves as before.
-9. Missing, unknown, excused, cancelled and absent stay distinct end to end.
-10. A season cannot open while a reward lacks approved artwork for the characters offered it.
-11. Backup, restore and upgrade drills pass; no file or log contains grades, scores, student numbers or emails.
+## Free-tier assessment
+
+Measured locally with fictional data (`scripts/rise-workload.mjs`), so treat hosted timings as unknown.
+
+See [verification](08-verification.md) for the figures. Storage is about 31 MB per 1,000 students per 12-week season, so
+the 500 MB database limit holds several seasons for one institution of that size, but there is no automatic pruning: a
+retention period is needed. Files are limited to 5,000 rows and 384 KB; larger loads are split by week. Processing runs
+in steps of at most 100 students per request, well inside the 8 s statement limit in local tests.
+
+## Not built
+
+Student screens and artwork (Batch 3), scheduled processing (staff press "Finish processing"), past-season reissue,
+and a converter for institutional spreadsheets (`functions/lib/rise.js` defines the columns it must produce).

@@ -2,23 +2,20 @@
 
 ## Owner
 
-1. Which direction, or the recommended mix (`04-research-and-design.md`)?
-2. May a student see their **own** weekly attendance counts in the browser? The current non-negotiable forbids exposing
-   attendance. Batch 2 cannot show "4 of 5" without a rule change.
-3. Late enrolment: adopt the half-season floor, and should excused weeks be exempt from it?
-4. Momentum: add one "grace week" per season, or keep the strict rule?
-5. With 1 to 4 sessions a week, keep 80 % (all sessions) or use a sessions-missed rule?
-6. Season name and reward list; are past-season rewards ever offered again?
-7. Fund character artwork for wearables, or launch with titles, crests, scenes and frames?
-8. Merge or restate PR #27 so `main` describes production correctly.
+1. **80 % with 1 to 4 sessions** means all sessions for the weekly mission. Keep, or allow one absence / use 75 %?
+2. **Half-season floor** for late joiners and **no target reduction when eligibility ends**: confirm (both provisional).
+3. **One grace week** per season: confirm.
+4. Are past-season rewards ever offered again?
+5. Commission the ten rewards' artwork (none exists) and decide the season name.
+6. Retention period for participation records and history.
+7. Merge or restate PR #27 so `main` describes production correctly.
 
 ## Institution
 
-1. Can registers be exported per session, with stable session ids and reliable enrolment (contract A)? If not, which
-   weekly counts are available?
-2. What opaque student reference can be supplied, and who holds the mapping?
-3. Who may excuse an absence, who may correct a register, and when is a week final?
-4. Are quiz and workshop participation verifiable, and by whom?
-5. Teaching weeks, breaks, late-add deadline and season dates.
-6. Legal basis, retention period and student notice for processing attendance.
-7. Is there an appeal route for a disputed record?
+1. Written authorisation to process attendance and to show students derived progress; legal basis and student notice.
+2. Approval of the progression policy.
+3. Can registers be exported per session with stable ids and enrolment (contract A), or only weekly counts?
+4. What opaque student reference can be supplied, and who holds the mapping?
+5. Who may excuse, who may correct, when is a week final, and is there an appeal route?
+6. Are quiz and workshop participation verifiable, and by whom?
+7. Teaching weeks, breaks, late-add deadline and season dates.

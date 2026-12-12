@@ -1,13 +1,10 @@
-# Arena: Rise, Batch 1
+# Arena: Rise
 
-Foundation, research and three playable prototypes. **Fictional data only.** Nothing is pushed, merged or deployed, no
-migration was applied anywhere, and no existing page, API, asset or feature switch changed.
+Season progression from verified participation. **Fictional data only.** Branch `feature/arena-rise`, local: nothing is
+pushed, merged, deployed or applied to a hosted project, and every Rise switch is off.
 
-| | |
-|---|---|
-| Baseline | `origin/main` `47cb18f` |
-| Branch | `feature/arena-rise` (local only) |
-| Worktree | `.worktrees/arena-rise` |
+- **Batch 1** (`d91f644`): research and three clickable prototypes.
+- **Batch 2**: database engine, staff imports and Staff Desk section, private student API. No student screens yet.
 
 ## Run the prototypes
 
@@ -36,17 +33,38 @@ Other commands: `npm run rise:simulate`, `npm run test:rise:browser` (add `RISE_
 3. [Participation data and import contracts](03-participation-data.md)
 4. [Research and design rationale](04-research-and-design.md)
 5. [Economy simulation results](05-simulation-results.md)
-6. [Recommended progression rules](06-progression-rules.md)
-7. [Batch 2 architecture and acceptance criteria](07-batch2-architecture.md)
+6. [Progression rules](06-progression-rules.md)
+7. [Backend architecture, privacy and free-tier assessment](07-batch2-architecture.md)
 8. [Verification](08-verification.md)
 9. [Decisions needed](09-open-questions.md)
+10. [Staff and operator guide: imports, switches, rollback](10-operator-guide.md)
+11. [Batch 3 integration contract](11-batch3-integration.md)
 
 ## Screenshots
 
 In [screenshots/](screenshots/), named `<direction>-<desktop|mobile>-<view>.jpg`, where view is `arena`, `pass`,
 `collection`, `reveal` or `complete`, plus `<direction>-desktop-completion-reveal.jpg`.
 
+## Local backend
+
+```bash
+node scripts/rise-stack.mjs start
+```
+
+An isolated stack (ports 553xx). Demonstrations of the whole flow are the live tests `tests/m2/rise-*.test.mjs`:
+
+```bash
+node scripts/rise-stack.mjs stop
+```
+
+```bash
+node scripts/rise-stack.mjs exec npm run test:m2:local
+```
+
+Staff Desk screenshots: [screenshots/staff/](screenshots/staff/).
+
 ## Code
 
 `rise/engine/` (policy, economy, imports, simulator), `rise/fixtures/`, `rise/showcase/`, `scripts/rise-*.mjs`,
-`tests/rise/`.
+`tests/rise/`, `supabase/migrations/20261213*`, `functions/api/{staff,me}/rise/`,
+`assets/staff-rise.*`, `tests/m2/rise-*`.
