@@ -17,6 +17,9 @@ Run on 2026-12-12, macOS, Node 24, `feature/arena-rise`, isolated local stack, f
 | `npm audit --omit=dev` | | 0 |
 | `npm audit` | | 3 high in the `wrangler` development tool (`ws`); dependencies unchanged by Rise |
 
+The last change (editing a draft season's weeks in the Staff Desk) came after the full run; `npm test`,
+`check:security`, `test:browser` and the Rise live files (8/8, pgTAP 1134) were run again on it.
+
 ## What the Rise tests cover
 
 - `tests/m2/rise-equivalence`: database and JavaScript engines agree on 3,000 seeded cases.

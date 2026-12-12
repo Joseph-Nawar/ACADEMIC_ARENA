@@ -17,7 +17,7 @@ administrators (with authenticator) only while `rise_import` is on.
 2. **Roster** (`student_ref` + Arena username). `student_ref` must be an opaque reference made for Rise, **never a
    university number**. Keep the reference list on the operator's device.
 3. By session only: **schedule**, then **enrolment**.
-4. **Open season**.
+4. While it is a draft, weeks can be changed under "Teaching weeks and finalising". Then **Open season**.
 5. **Attendance** and **quizzes and workshops**: download the template, fill it, **Preview**, read the effect, commit.
    "Add and update" touches only listed rows. "Replace chosen weeks" treats the file as the whole truth for those weeks
    and removes what it omits.

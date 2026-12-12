@@ -118,6 +118,18 @@ test("Rise Staff Desk: season, imports, finalising, correction and closing in th
   assert.equal(file.suggestedFilename(), "rise-roster-v1.csv");
   assert.equal(readFileSync(await file.path(), "utf8"), "season_id,student_ref,username,from_week,to_week\n");
 
+  // A draft season's calendar can still be changed.
+  await page.click("#rise-weeks-block summary");
+  await page.fill("#rise-edit-breaks", "3-4");
+  await press("SAVE WEEKS");
+  await said(/Teaching weeks saved/u);
+  assert.match(await page.locator("#rise-weeks li").nth(2).textContent(), /break/u);
+  await page.fill("#rise-edit-breaks", "4");
+  await press("SAVE WEEKS");
+  await page.waitForFunction(() => /teaching/u.test(document.querySelectorAll("#rise-weeks li")[2]?.textContent ?? ""));
+  await accessible(page, "draft");
+  await page.click("#rise-weeks-block summary");
+
   await upload("roster", Buffer.from("wrong,header\n"));
   await said(/Fix the file/u);
   await upload("roster", csv(["season_id", "student_ref", "username", "from_week", "to_week"],

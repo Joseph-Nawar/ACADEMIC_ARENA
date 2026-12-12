@@ -15,3 +15,4 @@
 .rise-status[data-state=error]{color:#9b2c1f}
 .rise-status:empty{margin:0;min-height:0}
 .rise-panel ul,.rise-panel p{overflow-wrap:anywhere}
+.rise-week-editor{flex:1 1 100%;margin:0}

@@ -277,6 +277,56 @@
       }
       return row;
     }));
+    if (current.status === "draft" && overview.can.configure) $("rise-weeks").append(weekEditor(current));
+  }
+
+  // A draft season's calendar can still be replaced; an open one cannot be edited here.
+  function weekEditor(current) {
+    const row = el("li");
+    const form = el("form", null, "staff-form rise-week-editor");
+    form.noValidate = true;
+    const field = (id, label, type, value) => {
+      const wrap = el("div", null, "staff-field");
+      const caption = el("label", label);
+      const input = el("input");
+      input.id = id;
+      input.type = type;
+      input.value = value;
+      caption.htmlFor = id;
+      wrap.append(caption, input);
+      form.append(wrap);
+      return input;
+    };
+    const box = (label, checked) => {
+      const wrap = el("label", null, "optin-row");
+      const input = el("input");
+      input.type = "checkbox";
+      input.checked = checked;
+      wrap.append(input, el("span", label));
+      form.append(wrap);
+      return input;
+    };
+    const count = field("rise-edit-weeks", "Weeks", "number", current.weeks.length);
+    const breaks = field("rise-edit-breaks", "Break weeks", "text", current.weeks.filter((w) => !w.teaching).map((w) => w.week).join(", "));
+    const offered = (kind) => current.weeks.some((w) => w.opportunities.includes(kind));
+    const quiz = box("Quizzes on offer", offered("quiz"));
+    const workshop = box("Workshops on offer", offered("workshop"));
+    const save = el("button", "SAVE WEEKS", "button-solid");
+    save.type = "submit";
+    form.append(save);
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const weeks = buildWeeks(Number(count.value), parseWeekList(breaks.value),
+        [quiz.checked && "quiz", workshop.checked && "workshop"].filter(Boolean));
+      if (!weeks) return say("Give 1 to 60 weeks, and break weeks such as 6 or 6-7.", "error");
+      void attempt(async () => {
+        await client.staff.riseAction("weeks", current.id, { revision: current.revision, weeks });
+        await refresh(false);
+        say("Teaching weeks saved.", "ready");
+      });
+    });
+    row.append(form);
+    return row;
   }
 
   function clearPreview() {
