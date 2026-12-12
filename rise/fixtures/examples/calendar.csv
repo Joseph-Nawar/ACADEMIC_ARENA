@@ -1,0 +1,12 @@
+season_id,teaching_week,teaching,label
+demo-s1,1,yes,Week 1
+demo-s1,2,yes,Week 2
+demo-s1,3,yes,Week 3
+demo-s1,4,yes,Week 4
+demo-s1,5,yes,Week 5
+demo-s1,6,no,Break
+demo-s1,7,yes,Week 6
+demo-s1,8,yes,Week 7
+demo-s1,9,yes,Week 8
+demo-s1,10,yes,Week 9
+demo-s1,11,yes,Week 10

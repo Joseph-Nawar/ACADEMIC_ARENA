@@ -1,0 +1,14 @@
+season_id,student_ref,course_ref,from_week,to_week
+demo-s1,demo-s01,course-a,1,11
+demo-s1,demo-s01,course-b,1,11
+demo-s1,demo-s01,course-c,1,11
+demo-s1,demo-s02,course-a,1,11
+demo-s1,demo-s02,course-b,1,11
+demo-s1,demo-s02,course-c,1,11
+demo-s1,demo-s03,course-a,1,11
+demo-s1,demo-s03,course-b,1,11
+demo-s1,demo-s03,course-c,1,11
+demo-s1,demo-s04,course-d,1,11
+demo-s1,demo-s05,course-a,7,11
+demo-s1,demo-s05,course-b,7,11
+demo-s1,demo-s05,course-c,7,11
