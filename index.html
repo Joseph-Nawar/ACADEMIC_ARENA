@@ -7,6 +7,7 @@
 <title>Academic Arena · European Universities in Egypt</title>
 <link rel="stylesheet" href="assets/app.css" />
 <link rel="stylesheet" href="assets/staff-wins.css" />
+<link rel="stylesheet" href="assets/staff-rise.css" />
 </head>
 <body>
 <div class="app">
@@ -228,6 +229,52 @@
      </div>
     </section>
     <!-- end Release 2 Staff Desk -->
+    <!-- Arena Rise staff tools. Hidden unless the database owner has switched Rise imports on. Filled by assets/staff-rise.js. -->
+    <section class="staff-panel rise-panel" id="staff-rise" hidden aria-labelledby="rise-heading">
+     <h2 class="sheet-title" id="rise-heading">ARENA <em>RISE</em></h2>
+     <p class="staff-note">Season progress from verified participation. Files use an opaque student reference, never a university number. Uploaded files are not kept, and attendance is never shown to students or on any public page.</p>
+     <p class="staff-note" id="rise-switches"></p>
+     <p class="rise-status" id="rise-status" role="status" aria-live="polite"></p>
+     <div class="staff-form">
+      <div class="staff-field"><label for="rise-season">Season</label><select id="rise-season"></select></div>
+      <button class="outline-btn" type="button" id="rise-reload">RELOAD</button>
+     </div>
+     <p id="rise-none" hidden>No season yet.</p>
+     <details id="rise-new">
+      <summary>New season</summary>
+      <form id="rise-new-form" class="staff-form" novalidate autocomplete="off">
+       <div class="staff-field"><label for="rise-new-key">Season code</label><input id="rise-new-key" type="text" maxlength="32" spellcheck="false" /></div>
+       <div class="staff-field"><label for="rise-new-title">Title</label><input id="rise-new-title" type="text" maxlength="48" /></div>
+       <div class="staff-field"><label for="rise-new-weeks">Weeks</label><input id="rise-new-weeks" type="number" inputmode="numeric" min="1" max="60" value="12" /></div>
+       <div class="staff-field"><label for="rise-new-breaks">Break weeks</label><input id="rise-new-breaks" type="text" maxlength="60" placeholder="6 or 6-7" /></div>
+       <div class="staff-field"><label for="rise-new-contract">Attendance data</label><select id="rise-new-contract"><option value="weekly">By week</option><option value="sessions">By session</option></select></div>
+       <label class="optin-row"><input type="checkbox" id="rise-new-quiz" checked /><span>Quizzes on offer</span></label>
+       <label class="optin-row"><input type="checkbox" id="rise-new-workshop" /><span>Workshops on offer</span></label>
+       <label class="optin-row"><input type="checkbox" id="rise-new-synthetic" checked /><span>Test season (sample data only)</span></label>
+       <button class="button-solid" type="submit">CREATE SEASON</button>
+      </form>
+     </details>
+     <div id="rise-current" hidden>
+      <dl class="rise-facts" id="rise-facts"></dl>
+      <p class="staff-note" id="rise-tiers"></p>
+      <div class="rise-actions" id="rise-season-actions"></div>
+      <div id="rise-import-block">
+       <h3>IMPORT</h3>
+       <form id="rise-import-form" class="staff-form" novalidate>
+        <div class="staff-field"><label for="rise-kind">File type</label><select id="rise-kind"></select></div>
+        <div class="staff-field"><label for="rise-mode">How to apply</label><select id="rise-mode"><option value="patch">Add and update</option><option value="replace">Replace chosen weeks</option></select></div>
+        <div class="staff-field" id="rise-scope-field" hidden><label for="rise-scope">Weeks to replace</label><input id="rise-scope" type="text" maxlength="60" placeholder="3 or 3-4" /></div>
+        <div class="staff-field"><label for="rise-file">CSV file</label><input id="rise-file" type="file" accept=".csv,text/csv" /></div>
+        <button class="outline-btn" type="button" id="rise-template">DOWNLOAD TEMPLATE</button>
+        <button class="button-solid" type="submit">PREVIEW</button>
+       </form>
+       <div id="rise-preview" class="staff-preview" hidden></div>
+      </div>
+      <details id="rise-weeks-block"><summary>Teaching weeks and finalising</summary><ul id="rise-weeks" class="staff-list"></ul></details>
+     </div>
+     <details><summary>Progression policy</summary><ul id="rise-policy"></ul></details>
+     <details><summary>Import history</summary><ul id="rise-history" class="staff-list"></ul></details>
+    </section>
     <section class="staff-panel" id="staff-artwork" hidden aria-labelledby="artwork-heading">
      <h2 class="sheet-title" id="artwork-heading">BOARD <em>CHARACTERS</em></h2>
      <p class="staff-note">Choose the default 3D character for each ranked row of a publication. <strong>Suggest from first names</strong> only pre-fills the list. It is a guess, not a verified attribute, and is never saved or sent. Check every row, decide the flagged ones yourself, and don’t assume religious dress or disability. Only the characters you approve are stored. Each publication needs its own approval. A student’s own opted-in character always takes precedence, and rows left on <em>neutral</em> show a neutral illustration.</p>
@@ -417,6 +464,7 @@
 <script src="assets/character-suggestions.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/staff-wins.js" defer></script>
+<script src="assets/staff-rise.js" defer></script>
 <script src="assets/staff.js" defer></script>
 <script src="assets/studio-v2.js" defer></script>
 </body>
