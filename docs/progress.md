@@ -2,6 +2,12 @@
 
 Keep short. Newest first.
 
+## 2026-12-12 — Arena: Rise Batch 1 (branch `feature/arena-rise`, local, not pushed)
+
+- Pure progression engine, import contracts, simulator and three loopback-only fictional prototypes. No migration, BFF,
+  asset or switch change; nothing under `rise/` enters a build. Arena Pass stays frozen. Index: `docs/rise/README.md`.
+- Blocked on owner and institution decisions before Batch 2 (`docs/rise/09-open-questions.md`).
+
 ## 2026-12-11 — Campus Wins Release 2 hardened and accepted on hosted staging (draft PR #30, not merged)
 
 - Hardening: recipient privacy controls always available (accepted recognition listable/removable with both flags off); recognition cooldown
