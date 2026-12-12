@@ -28,7 +28,9 @@ const EXCLUDED = new Set(["auth.schema_migrations", "auth.refresh_tokens", "auth
   "app_private.runtime_controls", "app_private.student_feature_controls", "app_private.cosmetic_collections", "app_private.character_v2_fields", "app_private.character_v2_values", "app_private.rank_reward_rules",
   "app_private.feature_flags", "app_private.feature_flag_dependencies", "app_private.recognition_config", "app_private.recognition_status",
   // Release 2 migration-seeded configuration (templates, prompt bank, limits) comes from the migrations, not the backup.
-  "app_private.campus_win_templates", "app_private.contribution_config", "app_private.prompt_bank"]);
+  "app_private.campus_win_templates", "app_private.contribution_config", "app_private.prompt_bank",
+  // Rise policy and reward catalogue are seeded by migrations too (scripts/verify-rise-drill.mjs covers Rise data).
+  "app_private.rise_policies", "app_private.rise_catalogue"]);
 const dataTables = () => lines(`select table_schema||'.'||table_name from information_schema.tables where table_type='BASE TABLE'
   and ((table_schema in ('app_private','public')) or table_name = 'users' and table_schema = 'auth') order by 1`).filter((t) => !EXCLUDED.has(t));
 const tableRows = (table) => {
