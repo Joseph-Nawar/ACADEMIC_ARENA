@@ -4,7 +4,9 @@ Season progression from verified participation. **Fictional data only.** Branch 
 pushed, merged, deployed or applied to a hosted project, and every Rise switch is off.
 
 - **Batch 1** (`d91f644`): research and three clickable prototypes.
-- **Batch 2**: database engine, staff imports and Staff Desk section, private student API. No student screens yet.
+- **Batch 2**: database engine, staff imports and Staff Desk section, private student API.
+- **Batch 3**: the student experience (My Arena, Arena Pass, The Collection, Season gear, reveals) and provisional
+  Ascent artwork. Start with [14-student-experience.md](14-student-experience.md).
 
 ## Run the prototypes
 
@@ -39,6 +41,10 @@ Other commands: `npm run rise:simulate`, `npm run test:rise:browser` (add `RISE_
 9. [Decisions needed](09-open-questions.md)
 10. [Staff and operator guide: imports, switches, rollback](10-operator-guide.md)
 11. [Batch 3 integration contract](11-batch3-integration.md)
+12. [Ascent design system and asset contract](12-ascent-design-system.md)
+13. [Retention, archival and dependency advisories](13-retention.md)
+14. [Student experience: launch, demo, measurements](14-student-experience.md)
+15. [Artwork inventory and release readiness](15-artwork-and-release.md)
 
 ## Screenshots
 

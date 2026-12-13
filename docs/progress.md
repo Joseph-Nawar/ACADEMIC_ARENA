@@ -2,6 +2,11 @@
 
 Keep short. Newest first.
 
+## 2026-12-13 — Arena: Rise Batch 3 (branch `feature/arena-rise`, local, not pushed)
+
+- Student experience, provisional Ascent artwork, migrations `202612140001`–`002`, `wrangler` 4.171.0. Switches off.
+- Evidence: `docs/rise/08-verification.md`; launch and demo: `14-student-experience.md`; next: `15-artwork-and-release.md`.
+
 ## 2026-12-12 — Arena: Rise Batch 2 (branch `feature/arena-rise`, local, not pushed)
 
 - Migrations `202612130001`–`004`, staff imports and Staff Desk section, private student API, all behind five switches

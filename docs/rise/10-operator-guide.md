@@ -39,7 +39,7 @@ No migration turns anything on. Enable in this order with `app_private.operator_
 | `rise_import` | | staff section and all staff functions | staff surface closed, including processing; data kept |
 | `rise_progression` | | XP, tiers, momentum calculated | imports are stored and queued, nothing recalculated |
 | `rise_rewards` | progression | new rewards granted | no new grants; owned items stay; corrections still revoke |
-| `rise_student_view` | | student API, equip | student sees "unavailable"; nothing is deleted |
+| `rise_student_view` | | My Arena, Arena Pass, The Collection, Season gear, equip | those disappear and the app is as before; nothing is deleted |
 | `rise_notifications` | rewards, student view | unlock reveals listed | no reveals; ownership unaffected |
 
 ## Rollback
@@ -53,6 +53,11 @@ No migration turns anything on. Enable in this order with `app_private.operator_
 | Database loss | encrypted backup and restore ([runbook](../operations/backup-restore.md)); switches come back off |
 
 Turning a switch off never deletes records, XP, rewards or equip choices. There is no down-migration.
+
+## Housekeeping (database owner)
+
+`app_private.operator_purge_expired_rise_previews()` removes abandoned import previews;
+`app_private.operator_rise_retention_report()` shows counts. See [13-retention.md](13-retention.md).
 
 ## Real seasons
 
