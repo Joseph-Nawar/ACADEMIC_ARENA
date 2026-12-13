@@ -1,3 +1,44 @@
+# Verification (Batch 3)
+
+Run on 2026-12-13, macOS, Node 24, `feature/arena-rise` against `origin/main` `47cb18f` (unchanged), isolated local
+stack, fictional data. Baseline: Batch 2 `3f747be`. The review package records the exact commit tested.
+
+| Check | Command | Result |
+|---|---|---|
+| Unit and frontend | `npm test` | 297/297 |
+| pgTAP/RLS | inside `test:m2:local` | 1157/1157, 25 files (Batch 2: 1134) |
+| Live BFF, Auth, concurrency, browser | `node scripts/rise-stack.mjs exec npm run test:m2:local` | 64/64, then lifecycle gate 1/1, none skipped |
+| Rise student journey, Chromium and WebKit | inside the live run | pass |
+| Rise Staff Desk, Chromium and WebKit | inside the live run | pass; pass |
+| All 24 characters with every cosmetic | `npm run test:rise:roster` | 528 combinations per engine, 0 problems |
+| Mutation | `… exec npm run test:mutation` (after reset) | 26/26 killed |
+| Secrets and production build | `npm run check:security`, `npm run test:security` | pass; pass |
+| Existing app, Chromium and WebKit | `npm run test:browser`, `npm run test:browser:webkit` | pass; pass |
+| Rise prototypes and build isolation | `npm run test:rise:browser` | 26/26 |
+| Upgrade, recovery, rollback, backup (Rise) | `… exec node scripts/verify-rise-drill.mjs <dir>` | pass |
+| Earlier drills | phase 1 upgrade and backup, Release 2 upgrade and concurrency, foundation, restore guard | pass |
+| Legacy FastAPI smoke | Python 3.12 environment, `python tests/smoke_api.py` | pass |
+| `npm audit`, `npm audit --omit=dev` | | 0; 0 |
+
+The WebKit suite of the existing app refuses to run while the display is asleep; it was run with the display awake.
+It runs its login-redirect check in Chromium only (a Playwright WebKit limit, unchanged by Rise).
+
+## What Batch 3 adds to the tests
+
+- `tests/m2/rise-student.integration`: staff to student in both engines, reveals, equip, correction, a second source of
+  ownership, stale session, network failure, late, excused, returning and new students, two tabs, suspension, closing,
+  archival, switch-off, six widths, Axe and touch targets.
+- `tests/m2/rise-staff-desk.integration`: now runs in WebKit too.
+- `scripts/rise-roster.mjs`: every character, classic and Studio, with every cosmetic on the real stage.
+- `supabase/tests/v30_rise`: change note, draft-season week editing, preview purge and retention report.
+
+## Not covered
+
+Real Safari on a phone, a physical Android device, screen-reader speech, hosted latency and a hosted free-tier load.
+Import-impact estimates above 200 students are labelled as samples; no test builds a season that large in the browser.
+
+---
+
 # Verification (Batch 2)
 
 Run on 2026-12-12, macOS, Node 24, `feature/arena-rise`, isolated local stack, fictional data. Baseline: Batch 1
