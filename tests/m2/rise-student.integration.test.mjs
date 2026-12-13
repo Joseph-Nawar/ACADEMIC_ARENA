@@ -6,7 +6,6 @@
 // Secure session cookie and upgrades asset requests on plain http.
 // Set AA_RISE_SHOTS=<absolute dir> to write screenshots and recordings.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
@@ -15,12 +14,11 @@ import { chromium, webkit } from "playwright";
 import { createIdentity, json, setFictionalAccountRole } from "./bff-fixtures.mjs";
 import { call, staffSession } from "./m3-helpers.mjs";
 import { psql, setRiseFlags, weeksJson } from "./rise-fixtures.mjs";
+import { serveHttps } from "./rise-https.mjs";
 
 const SHOTS = process.env.AA_RISE_SHOTS;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const PORT = 8797;
-const SITE = `https://127.0.0.1:${PORT}`;
 const key = `e2e-${Date.now().toString(36)}`;
 const ENGINES = { chromium, webkit };
 const HEADERS = {
@@ -28,21 +26,6 @@ const HEADERS = {
   activities: ["season_id", "teaching_week", "activity_id", "kind", "student_ref", "status", "correction_reason"],
   roster: ["season_id", "student_ref", "username", "from_week", "to_week"],
 };
-
-async function serve(context) {
-  const server = spawn("npx", ["--no-install", "wrangler", "pages", "dev", "dist", "--ip", "127.0.0.1", "--port", String(PORT), "--local-protocol", "https"],
-    { stdio: "ignore", detached: true });
-  context.after(() => { try { process.kill(-server.pid, "SIGTERM"); } catch {} });
-  const agent = process.env.NODE_TLS_REJECT_UNAUTHORIZED;
-  for (let i = 0; i < 120; i += 1) {
-    process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"; // self-signed loopback certificate, this probe only
-    const up = await fetch(`${SITE}/`).then((r) => r.ok, () => false);
-    if (agent === undefined) delete process.env.NODE_TLS_REJECT_UNAUTHORIZED; else process.env.NODE_TLS_REJECT_UNAUTHORIZED = agent;
-    if (up) return;
-    await new Promise((resolve) => setTimeout(resolve, 500));
-  }
-  throw new Error("The HTTPS preview did not start.");
-}
 
 test("Rise end to end: staff to student, both engines, corrections, completion and switch-off", { timeout: 600_000 }, async (context) => {
   context.after(() => {
@@ -54,7 +37,7 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   setRiseFlags(true);
   psql(`select app_private.operator_set_student_feature('student_sign_in', true);
         select app_private.operator_set_student_feature('avatar_personalization', true);`);
-  await serve(context);
+  const SITE = await serveHttps(context, 8797);
   for (const [name, engine] of Object.entries(ENGINES)) browsers[name] = await engine.launch();
 
   // ---------- 1–3: staff configure, import, preview and commit ----------
@@ -145,7 +128,7 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   };
   let shot = 0;
   const capture = async (page, name, fullPage = true) => {
-    if (SHOTS) await page.screenshot({ path: path.join(SHOTS, `${String(++shot).padStart(2, "0")}-${name}.png`), fullPage });
+    if (SHOTS) await page.screenshot({ caret: "initial", path: path.join(SHOTS, `${String(++shot).padStart(2, "0")}-${name}.png`), fullPage });
   };
   const accessible = async (page, label, selector) => {
     // Measure the settled page, not a frame of an entrance animation.

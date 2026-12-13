@@ -19,3 +19,5 @@
 .rise-sample{border-left:6px solid #c4432f;background:#fff1cf;padding:10px 14px;font-weight:900;color:#182526}
 #rise-committed table{border-collapse:collapse;font-size:13px}
 #rise-committed th,#rise-committed td{border-bottom:1px solid #c4c7bb;padding:4px 18px 4px 0;text-align:left}
+/* WebKit ignores min-height on a native menulist. */
+.rise-panel select{-webkit-appearance:menulist-button;height:44px}

@@ -7,21 +7,22 @@ import { mkdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import test from "node:test";
-import { chromium } from "playwright";
+import { chromium, webkit } from "playwright";
 import * as OTPAuth from "otpauth";
-import { createIdentity, local, setFictionalAccountRole } from "./bff-fixtures.mjs";
+import { createIdentity, setFictionalAccountRole } from "./bff-fixtures.mjs";
 import { psql, setRiseFlags } from "./rise-fixtures.mjs";
+import { serveHttps } from "./rise-https.mjs";
 
 const SHOTS = process.env.AA_RISE_SHOTS;
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 const AXE = readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
-const SITE = new URL(local.pagesUrl).origin;
 const sizes = { desktop: { width: 1280, height: 900 }, mobile: { width: 375, height: 812 } };
-const key = `desk-${Date.now().toString(36)}`;
 const csv = (header, rows) => Buffer.from(`${[header, ...rows].map((row) => row.join(",")).join("\n")}\n`);
 const WEEKLY = ["season_id", "teaching_week", "student_ref", "attended_count", "eligible_count", "excused_count", "cancelled_count", "completeness", "correction_reason"];
 
-test("Rise Staff Desk: season, imports, finalising, correction and closing in the browser", async (context) => {
+for (const [engine, launcher, port] of [["chromium", chromium, 8798], ["webkit", webkit, 8799]]) {
+test(`Rise Staff Desk (${engine}): season, imports, finalising, correction and closing in the browser`, async (context) => {
+  const key = `desk-${engine.slice(0, 2)}-${Date.now().toString(36)}`;
   context.after(() => {
     psql(`update app_private.rise_seasons set status = 'closed' where season_key = '${key}' and status = 'open';`);
     setRiseFlags(false);
@@ -39,11 +40,12 @@ test("Rise Staff Desk: season, imports, finalising, correction and closing in th
   const admin = await person("desk-admin", "admin");
   const publisher = await person("desk-publisher", "publisher");
   const students = [await person("desk-one", "student"), await person("desk-two", "student")];
-  browser = await chromium.launch();
+  browser = await launcher.launch();
+  const SITE = await serveHttps(context, port);
 
   const errors = [];
   const signIn = async (identity, size) => {
-    const ctx = await browser.newContext({ viewport: sizes[size], reducedMotion: "reduce", acceptDownloads: true });
+    const ctx = await browser.newContext({ viewport: sizes[size], reducedMotion: "reduce", acceptDownloads: true, ignoreHTTPSErrors: true });
     await ctx.addInitScript(() => localStorage.setItem("arena-welcome-dismissed", "v1"));
     const page = await ctx.newPage();
     page.on("pageerror", (error) => errors.push(error.message));
@@ -67,7 +69,12 @@ test("Rise Staff Desk: season, imports, finalising, correction and closing in th
   };
   let shot = 0;
   const capture = async (page, name) => {
-    if (SHOTS) await page.locator("#staff-rise").screenshot({ path: path.join(SHOTS, `${String(++shot).padStart(2, "0")}-${name}.png`) });
+    if (!SHOTS) return;
+    const before = errors.length;
+    await page.locator("#staff-rise").screenshot({ path: path.join(SHOTS, `${engine}-${String(++shot).padStart(2, "0")}-${name}.png`) });
+    await page.waitForTimeout(100);
+    // WebKit refuses the style the screenshot tool itself injects. Only that message, only from this call.
+    errors.splice(before, errors.length - before, ...errors.slice(before).filter((text) => !/^Refused to apply a stylesheet/u.test(text)));
   };
   const accessible = async (page, label) => {
     await page.evaluate(AXE);
@@ -213,3 +220,4 @@ test("Rise Staff Desk: season, imports, finalising, correction and closing in th
   await page.locator("#staff-rise").waitFor({ state: "hidden" });
   assert.deepEqual(errors, [], "no page or CSP errors");
 });
+}
