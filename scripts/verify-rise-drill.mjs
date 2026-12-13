@@ -135,6 +135,8 @@ check(JSON.stringify(outcome()) === JSON.stringify(expected), "reprocessing adds
 const earned = students.find((s) => Number(psql(`select count(*) from app_private.rise_entitlements e join app_private.rise_catalogue c using (item_key) where account_id = '${s.id}' and c.slot = 'title'`)) > 0);
 check(Boolean(earned), "a student earned a title to equip");
 psql(`${asUser(earned, "aal1")} select public.rise_equip('title', 'rise.title.kickoff');`);
+psql(`${asUser(earned, "aal1")} select public.rise_journey();`);
+check(psql("select count(*) from app_private.rise_student_marks") !== "0", "a change note exists to be backed up");
 const kept = capture(shapeNow());
 fx.setRiseFlags(false);
 const refused = (sql) => { try { psql(sql); return false; } catch (error) { return /AAI\d\d/u.test(String(error.stderr)); } };

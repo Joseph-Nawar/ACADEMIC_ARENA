@@ -273,8 +273,11 @@ await check("no console errors, CSP violations, failed or external requests", ()
 await browser.close();
 server.close();
 
-// The Staff Desk section (hidden until the database owner switches Rise on) is the only Rise file that ships.
-const SHIPPED = new Set(["assets/staff-rise.js", "assets/staff-rise.css"]);
+// What ships for Rise, all hidden until the database owner switches it on: the Staff Desk section, the student
+// pages and the season artwork named by the asset manifest.
+const artFiles = readdirSync(join(root, "assets/rise")).map((name) => `assets/rise/${name}`);
+const SHIPPED = new Set(["assets/staff-rise.js", "assets/staff-rise.css", "assets/rise.js", "assets/rise-pass.js",
+  "assets/rise-collection.js", "assets/rise.css", "assets/rise", ...artFiles]);
 await check("production build contains no Rise prototype, engine or fixtures", () => {
   execFileSync(process.execPath, ["scripts/build.mjs", "--mode", "production"], { cwd: root, stdio: "pipe" });
   const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
