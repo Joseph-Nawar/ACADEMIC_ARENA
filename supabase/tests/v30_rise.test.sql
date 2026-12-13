@@ -84,6 +84,32 @@ select throws_ok('select public.rise_set_season_status((select id from s), null,
 update app_private.runtime_controls set allow_fictional_account_lifecycle = true;
 
 -- ---------------------------------------------------------------------------
+-- Editing a draft season's weeks: shorten, lengthen, breaks and refusals.
+create temp table d as select public.rise_create_season('v30-draft', 'Fictional draft', 'weekly', true, (select j from weeks_json)) as id;
+create function pg_temp.draft_rev() returns bigint language sql as $$ select revision from app_private.rise_seasons where id = (select id from d) $$;
+create function pg_temp.draft_weeks() returns text language sql as $$
+  select string_agg(week_no || case when teaching then '' else 'b' end, ',' order by week_no)
+  from app_private.rise_season_weeks where season_id = (select id from d) $$;
+select is(public.rise_save_weeks((select id from d), pg_temp.draft_rev(),
+  '[{"week":1,"teaching":true},{"week":2,"teaching":false},{"week":3,"teaching":true,"label":"Fictional three","opportunities":["workshop","quiz","quiz"]}]'), 0,
+  'a draft calendar can be shortened');
+select is(pg_temp.draft_weeks(), '1,2b,3', 'removed weeks are gone and breaks are kept');
+select is((select array_to_string(opportunities, ',') || '/' || label from app_private.rise_season_weeks where season_id = (select id from d) and week_no = 3),
+  'quiz,workshop/Fictional three', 'activities are de-duplicated and the label kept');
+select is(public.rise_save_weeks((select id from d), pg_temp.draft_rev(),
+  '[{"week":1,"teaching":true},{"week":2,"teaching":true},{"week":3,"teaching":true},{"week":4,"teaching":true}]'), 0, 'and lengthened again');
+select is(pg_temp.draft_weeks(), '1,2,3,4', 'a break can become a teaching week');
+select throws_ok($$select public.rise_save_weeks((select id from d), 1, '[{"week":1,"teaching":true}]')$$, 'AAI02', null, 'an out-of-date screen is refused');
+select throws_ok($$select public.rise_save_weeks((select id from d), pg_temp.draft_rev(), '[]')$$, '22023', null, 'at least one week');
+select throws_ok($$select public.rise_save_weeks((select id from d), pg_temp.draft_rev(), '[{"week":1,"teaching":true},{"week":1,"teaching":false}]')$$, '22023', null, 'no duplicate weeks');
+select throws_ok($$select public.rise_save_weeks((select id from d), pg_temp.draft_rev(), '[{"week":61,"teaching":true}]')$$, '22023', null, 'within sixty weeks');
+select throws_ok($$select public.rise_save_weeks((select id from d), pg_temp.draft_rev(), '[{"week":1}]')$$, '22023', null, 'teaching or break must be said');
+select is(pg_temp.draft_weeks(), '1,2,3,4', 'a refused save changes nothing');
+select pg_temp.as_user(2);
+select throws_ok($$select public.rise_save_weeks((select id from d), pg_temp.draft_rev(), '[{"week":1,"teaching":true}]')$$, '42501', null, 'a publisher cannot edit weeks');
+select pg_temp.as_user(1);
+
+-- ---------------------------------------------------------------------------
 -- Imports.
 create function pg_temp.preview(p_kind text, p_rows jsonb, p_mode text default 'patch', p_weeks int[] default null) returns jsonb
 language sql as $$
@@ -321,6 +347,17 @@ select throws_ok($$select pg_temp.preview('sessions', pg_temp.week(1, 'stu-a', 1
   'an archived season takes no more imports');
 select ok((public.rise_staff_overview() -> 'history')::text not like '%20000000-%', 'audit history exposes no account id');
 select ok((select count(*) >= 10 from app_private.audit_events where action_key like 'rise.%'), 'staff actions are audited');
+
+-- Retention: only abandoned previews are removed; participation is untouched.
+insert into app_private.rise_import_previews (season_id, actor_account_id, kind, mode, base_revision, file_sha256, changes, summary,
+  error_count, unmatched_count, has_corrections, expires_at)
+select (select id from s), pg_temp.aid(1), 'weekly', 'patch', 1, repeat('a', 64), '[]', '{}', 0, 0, false, now() - interval '1 minute';
+create temp table kept as select count(*) as n from app_private.rise_records;
+select ok(app_private.operator_purge_expired_rise_previews() >= 1, 'expired previews are cleared');
+select is((select count(*)::int from app_private.rise_import_previews where expires_at < now()), 0, 'none left');
+select is((select count(*) from app_private.rise_records), (select n from kept), 'participation records are kept');
+select ok((select detailed_rows > 0 from app_private.operator_rise_retention_report() where season_key = 'v30-a'), 'the report counts what is held');
+select ok(not has_function_privilege('authenticated', 'app_private.operator_purge_expired_rise_previews()', 'execute'), 'only the owner purges');
 
 select * from finish();
 rollback;

@@ -314,6 +314,9 @@
     const save = el("button", "SAVE WEEKS", "button-solid");
     save.type = "submit";
     form.append(save);
+    if (current.status === "open") {
+      form.append(el("p", "This season is open: finalised weeks stay as they are, and lowering the number of weeks does not remove any.", "staff-note"));
+    }
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const weeks = buildWeeks(Number(count.value), parseWeekList(breaks.value),
@@ -333,6 +336,7 @@
     preview = null;
     $("rise-preview").hidden = true;
     $("rise-preview").replaceChildren();
+    $("rise-committed").hidden = true;
   }
 
   function renderImport() {
@@ -400,8 +404,12 @@
     }
     if (preview.impact) {
       const i = preview.impact;
-      const sampled = i.sampled < i.participants ? ` (estimated from ${i.sampled} of ${i.participants})` : "";
-      nodes.push(el("p", `Effect on ${i.participants} students${sampled}: XP rises for ${i.xpUp} and falls for ${i.xpDown}; `
+      const sampled = i.sampled < i.participants;
+      if (sampled) {
+        nodes.push(el("p", `SAMPLE ESTIMATE ONLY. The figures below come from ${i.sampled} of the ${i.participants} affected students. `
+          + "They are not the effect on the whole group. Exact totals are shown after you commit and processing finishes.", "staff-note rise-sample"));
+      }
+      nodes.push(el("p", `${sampled ? `Within the sample of ${i.sampled}` : `Effect on ${i.participants} students`}: XP rises for ${i.xpUp} and falls for ${i.xpDown}; `
         + `${i.tiersUp} gain tiers, ${i.tiersDown} lose tiers. Weeks that are not finalised earn no attendance XP yet.`));
     }
     let acknowledge = null;
@@ -443,6 +451,8 @@
     if (preview.unmatchedRows && !acknowledge?.checked) return say("Tick the box to confirm the rows that will be left out.", "error");
     if (reason && !reason.value) return say("Choose a reason for the correction.", "error");
     const current = season();
+    const before = current.summary;
+    $("rise-committed").hidden = true;
     await attempt(async () => {
       const result = await client.staff.riseCommit({
         previewId: preview.previewId, acknowledgedUnmatched: preview.unmatchedRows, reason: reason ? reason.value : null,
@@ -455,7 +465,34 @@
         say(result.status === "stored" ? "Saved. Progression is switched off, so nothing was calculated."
           : result.status === "no_change" ? "Nothing changed." : "Saved and processed.", "ready");
       }
+      showCommitted(current.id, before, result.status);
     });
+  }
+
+  // Exact season totals after a commit, counted by the server over every
+  // participant (never a sample), beside the totals from before it.
+  function showCommitted(id, before, status) {
+    const box = $("rise-committed");
+    const after = overview.seasons.find((item) => item.id === id);
+    if (!after?.summary || status === "stored" || status === "no_change") return;
+    const tiers = after.summary.tiers || [];
+    const earlier = before?.tiers || [];
+    const table = el("table");
+    const head = el("tr");
+    head.append(...["Tier", "Before", "After"].map((label) => {
+      const cell = el("th", label);
+      cell.scope = "col";
+      return cell;
+    }));
+    table.append(head, ...tiers.map((count, tier) => {
+      const row = el("tr");
+      row.append(el("td", String(tier)), el("td", String(earlier[tier] ?? 0)), el("td", String(count)));
+      return row;
+    }));
+    box.replaceChildren(el("h4", "Committed result"),
+      el("p", after.queued > 0 ? `Not final yet: ${after.queued} students are still being processed.`
+        : `Exact totals for all ${after.participants} students: ${after.summary.complete} complete, ${after.summary.awaitingData} awaiting data, ${after.summary.held} held.`), table);
+    box.hidden = false;
   }
 
   function renderPolicy() {
