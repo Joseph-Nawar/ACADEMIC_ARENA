@@ -67,7 +67,7 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-ticket{margin-top:auto!important;display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--rise-cream);color:var(--ink);padding:16px 18px;border:2px solid var(--ink);position:relative}
 .rs-ticket:before,.rs-ticket:after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--rise-deep)}
 .rs-ticket:before{left:-10px}.rs-ticket:after{right:-10px}
-.rs-ticket .rs-kicker{color:var(--coral-text);margin-bottom:3px}
+.rs-ticket .rs-kicker{color:#a63a26;margin-bottom:3px}
 .rs-ticket h3{font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:28px;line-height:1;margin:0}
 .rs-ticket p{font-size:13px;margin:4px 0 0}
 .rs-ticket-art{width:96px;height:96px;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -290,3 +290,4 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rp-tall{overflow:hidden}
 .rp-zone-name{z-index:1}
 @media(max-width:750px){.rs-score{flex-wrap:nowrap;gap:18px}.rs-score strong{font-size:46px}.rs-score span{font-size:11px}}
+.rs-page .button-solid,.rs-dialog .button-solid,.rs-gear button{min-height:44px}
