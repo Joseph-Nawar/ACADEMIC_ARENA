@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="assets/app.css" />
 <link rel="stylesheet" href="assets/staff-wins.css" />
 <link rel="stylesheet" href="assets/staff-rise.css" />
+<link rel="stylesheet" href="assets/rise.css" />
 </head>
 <body>
 <div class="app">
@@ -16,6 +17,7 @@
   <nav class="rail-navigation">
    <button class="nav-link active" data-page="leaderboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20h18M5 17V9h4v8M10 17V4h4v13M15 17v-6h4v6"/></svg>Leaderboards</button>
    <button class="nav-link" data-page="wins"><span class="nav-emoji" aria-hidden="true">✦</span>Campus Wins</button>
+   <button class="nav-link" data-page="arena" id="rise-nav" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 20 12 6l8 14M8 20l4-7 4 7M12 3v3"/></svg>My Arena</button>
    <button class="nav-link" data-page="avatar" data-requires-student><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2"/></svg>My Character</button>
    <button class="nav-link" data-page="staff" id="staff-nav" hidden><span class="nav-emoji" aria-hidden="true">★</span>Staff Desk</button>
    <button class="nav-link" data-page="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg>How it works</button>
@@ -123,6 +125,7 @@
       <div class="studio-actions"><button class="button-solid" id="save-character">SAVE CHARACTER ↗</button><div class="save-note" id="save-note">Sign in with your Arena account to save.</div></div><div class="save-status" id="save-status" role="status" aria-live="polite"></div><div class="publication-state" id="publication-state" role="status" aria-live="polite" hidden><strong id="publication-state-label"></strong><p id="publication-state-text"></p><p class="publication-unsaved" id="publication-state-unsaved" hidden>You have unsaved changes. They are not public until you save.</p></div>
      </div>
     </div>
+    <section class="rs-gear" id="rise-gear" hidden aria-labelledby="rise-gear-title"></section>
    </section>
    <section id="page-staff" class="page staff-page" hidden aria-labelledby="staff-title">
     <div class="section-prelude"><span class="prelude-swatch"></span>STAFF ONLY / VERIFIED SESSION</div>
@@ -394,6 +397,12 @@
     <div class="about-steps"><div class="about-step"><b>01</b><div><h3>Find your level</h3><p>Switch between Level 4, 5 and 6 to see each level’s top ten. Anyone can view the standings; no sign-in needed.</p></div></div><div class="about-step"><b>02</b><div><h3>The characters</h3><p>Every ranked student appears as an illustrated 3D character, never a photo or a likeness. Staff choose a default character for each published ranking, and students with an Arena account can swap in their own.</p></div></div></div>
     <div class="about-signin" data-student-only><h2>SIGNING IN</h2><p>University staff give each student an Arena username and a temporary password. After your first sign-in you set your own password, then sign in again with it and open My Character to pick your look. It appears on the leaderboard only once staff confirm your ranking and you switch it on.</p></div>
    </section>
+   <section id="page-arena" class="page rs-page" hidden aria-labelledby="arena-title"><div id="arena-body"></div></section>
+   <section id="page-pass" class="page rs-page" hidden aria-labelledby="pass-title"><div id="pass-body"></div></section>
+   <section id="page-collection" class="page rs-page" hidden aria-labelledby="collection-title"><div id="collection-body"></div></section>
+   <dialog class="rs-dialog rs-reveal" id="rise-reveal" aria-labelledby="rise-reveal-title"></dialog>
+   <dialog class="rs-dialog rs-inspect" id="rise-inspect" aria-labelledby="rise-inspect-title"></dialog>
+   <p class="sr-only" id="rise-announce" role="status" aria-live="polite"></p>
   </main>
  </div>
 </div>
@@ -467,5 +476,8 @@
 <script src="assets/staff-rise.js" defer></script>
 <script src="assets/staff.js" defer></script>
 <script src="assets/studio-v2.js" defer></script>
+<script src="assets/rise.js" defer></script>
+<script src="assets/rise-pass.js" defer></script>
+<script src="assets/rise-collection.js" defer></script>
 </body>
 </html>
