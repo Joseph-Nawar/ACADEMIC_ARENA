@@ -62,8 +62,9 @@
       host.innerHTML = R.render(look.config, { context, backdrop: false, sticker: false, frame: false, decorative: true });
     } else if (look?.kind === "classic") {
       host.append(el("img", { src: `assets/characters/${look.base}-3d${context === "portrait" ? "-face.jpg" : ".png"}`, alt: "", width: 418, height: 418, decoding: "async" }));
-    } else {
-      // The renderer draws its neutral trophy for a look with no character.
+    } else if (context === "portrait") {
+      // The renderer draws its neutral trophy for a look with no character. On
+      // the full stage nothing is drawn, so the scene itself can be seen.
       host.innerHTML = R.render(window.AcademicArenaAvatarCatalog.DEFAULT_CONFIG, { context, decorative: true });
     }
     return host;

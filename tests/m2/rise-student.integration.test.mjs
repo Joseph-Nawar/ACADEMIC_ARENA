@@ -365,6 +365,7 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   await second.close();
   data = await mine(done);
   assert.equal(data.progress.complete, true);
+  assert.ok(await done.evaluate(() => [...document.querySelectorAll("#page-arena .rs-tabs")].every((tabs) => tabs.scrollWidth <= tabs.clientWidth + 1)), "all three tabs are in view");
   assert.equal(data.loadout.scene, "rise.scene.the-summit");
   await done.waitForTimeout(600);
   await capture(done, "mobile-completed-arena");

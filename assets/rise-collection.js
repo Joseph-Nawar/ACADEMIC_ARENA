@@ -104,6 +104,7 @@
         el("p", { class: "rs-kicker", text: "Academic Arena: Rise" }),
         el("h2", { id: "rise-gear-title", text: "Season gear" }),
         el("p", { class: "rs-note", text: "Dress your saved character. Choices save as you make them, only you can see them, and your character, outfit and public display stay exactly as they are." }),
+        rise.state.hasCharacter ? null : el("p", { class: "rs-note", text: "Save a character above to see it wearing your gear." }),
         ...groups.filter(Boolean)));
     if (focused) panel.querySelector(`[data-choice="${focused}"]`)?.focus({ preventScroll: true });
   }

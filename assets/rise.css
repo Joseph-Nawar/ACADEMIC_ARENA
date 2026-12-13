@@ -291,3 +291,5 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rp-zone-name{z-index:1}
 @media(max-width:750px){.rs-score{flex-wrap:nowrap;gap:18px}.rs-score strong{font-size:46px}.rs-score span{font-size:11px}}
 .rs-page .button-solid,.rs-dialog .button-solid,.rs-gear button{min-height:44px}
+/* All three tabs stay in view on a phone. */
+@media(max-width:500px){.rs-tabs button{flex:1 1 auto;padding-inline:6px;font-size:12px;letter-spacing:.3px}}

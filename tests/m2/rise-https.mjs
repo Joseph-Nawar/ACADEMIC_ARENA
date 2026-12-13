@@ -1,6 +1,9 @@
 // The built app served again over local HTTPS, for browser tests that need
 // WebKit: it refuses the Secure session cookie and upgrades asset requests on
 // plain http. Self-signed, loopback only.
+//
+// macOS: headless WebKit delivers mouse events to the wrong place while the
+// display is asleep. Run these under `caffeinate -d -u`.
 import { spawn } from "node:child_process";
 import https from "node:https";
 
