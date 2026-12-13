@@ -1,0 +1,472 @@
+{
+  "season": "ascent",
+  "version": 1,
+  "assets": [
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "zone-training",
+      "type": "circuit-zone",
+      "item": null,
+      "title": "Training grounds",
+      "source": "rise/art/zones.mjs",
+      "master": {
+        "width": 1000,
+        "height": 1000
+      },
+      "compatibility": "page art; no character dependency",
+      "fallback": "flat zone colour behind the route",
+      "outputs": [
+        {
+          "path": "assets/rise/zone-training.webp",
+          "width": 1000,
+          "height": 1000,
+          "bytes": 44308,
+          "sha256": "a376e2bc27a5d47f2ec40c5fd793a6626c1db4b4a4186373baf0f1d41489ea18"
+        },
+        {
+          "path": "assets/rise/zone-training-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 25200,
+          "sha256": "878e6da57f8c4e8bb7ebe0551664d3a592f304e8b418525a02ef9eca7450cd02"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "zone-stadium",
+      "type": "circuit-zone",
+      "item": null,
+      "title": "Relay stadium",
+      "source": "rise/art/zones.mjs",
+      "master": {
+        "width": 1000,
+        "height": 1000
+      },
+      "compatibility": "page art; no character dependency",
+      "fallback": "flat zone colour behind the route",
+      "outputs": [
+        {
+          "path": "assets/rise/zone-stadium.webp",
+          "width": 1000,
+          "height": 1000,
+          "bytes": 84846,
+          "sha256": "15463fd355fb3b9cf6bb69cbaf46d8661d1c7d7a644eb1acf60af261cff9e2ee"
+        },
+        {
+          "path": "assets/rise/zone-stadium-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 46790,
+          "sha256": "daa5885830226766305eb1936562ea7f545d5efbe85ec3aee59e7f5df7932768"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "zone-night",
+      "type": "circuit-zone",
+      "item": null,
+      "title": "Night district",
+      "source": "rise/art/zones.mjs",
+      "master": {
+        "width": 1000,
+        "height": 1000
+      },
+      "compatibility": "page art; no character dependency",
+      "fallback": "flat zone colour behind the route",
+      "outputs": [
+        {
+          "path": "assets/rise/zone-night.webp",
+          "width": 1000,
+          "height": 1000,
+          "bytes": 39998,
+          "sha256": "69a48f99c051ae033607efaccc8c796d0005431a0d107919f8be1d59fdc04e31"
+        },
+        {
+          "path": "assets/rise/zone-night-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 24776,
+          "sha256": "b2f9160bd7aa90ceab197063125f6a12c5513c3d94904c4468e67c8efd2d0955"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "zone-ridge",
+      "type": "circuit-zone",
+      "item": null,
+      "title": "Ridgeline",
+      "source": "rise/art/zones.mjs",
+      "master": {
+        "width": 1000,
+        "height": 1000
+      },
+      "compatibility": "page art; no character dependency",
+      "fallback": "flat zone colour behind the route",
+      "outputs": [
+        {
+          "path": "assets/rise/zone-ridge.webp",
+          "width": 1000,
+          "height": 1000,
+          "bytes": 25988,
+          "sha256": "27c4c5c6563fd1e91351df5c494d4e3a8506712f3d7608085f24e839dab433cb"
+        },
+        {
+          "path": "assets/rise/zone-ridge-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 14486,
+          "sha256": "1d017a6c07211a5112e1603a1ea8cde9492118508ec60ab1fb505851e175d5ee"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "zone-summit",
+      "type": "circuit-zone",
+      "item": null,
+      "title": "Championship summit",
+      "source": "rise/art/zones.mjs",
+      "master": {
+        "width": 1000,
+        "height": 1000
+      },
+      "compatibility": "page art; no character dependency",
+      "fallback": "flat zone colour behind the route",
+      "outputs": [
+        {
+          "path": "assets/rise/zone-summit.webp",
+          "width": 1000,
+          "height": 1000,
+          "bytes": 34486,
+          "sha256": "8788ea4c2538d2b7720ed15c67251797f610805e02eab6c23b84c44e9e4a6f22"
+        },
+        {
+          "path": "assets/rise/zone-summit-600.webp",
+          "width": 600,
+          "height": 600,
+          "bytes": 19900,
+          "sha256": "1e53ef701a86f484227d2f643f43a721faa0da8104e87f569f209aaa56ee3e7c"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "scene-warm-up",
+      "type": "scene",
+      "item": null,
+      "title": "Warm-up ground",
+      "source": "rise/art/scenes.mjs",
+      "master": {
+        "width": 960,
+        "height": 1200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (drawn behind the figure, never masks it)",
+      "fallback": "flat deep teal",
+      "outputs": [
+        {
+          "path": "assets/rise/scene-warm-up.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 32168,
+          "sha256": "06c33768ad07418ad893c80e8e0f82776a86ee9701ba0eaa99cbb9644bc8f7d7"
+        },
+        {
+          "path": "assets/rise/scene-warm-up-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 14736,
+          "sha256": "9ac59eb320b2b180e38ce1e3308bede74f881637f081b6f05ad1d0d548b38226"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "scene-night-laps",
+      "type": "scene",
+      "item": "rise.scene.night-laps",
+      "title": "Night Laps",
+      "source": "rise/art/scenes.mjs",
+      "master": {
+        "width": 960,
+        "height": 1200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (drawn behind the figure, never masks it)",
+      "fallback": "scene-warm-up",
+      "outputs": [
+        {
+          "path": "assets/rise/scene-night-laps.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 45006,
+          "sha256": "7a62e338cd14057617efe7ef47b2eeddca231f0e02fdc327443c5521a8925916"
+        },
+        {
+          "path": "assets/rise/scene-night-laps-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 21944,
+          "sha256": "432e5571e5a27ca4f12e9f0b67031bcc1f042f76567a061dfb889d490226ed96"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "scene-sunrise-stadium",
+      "type": "scene",
+      "item": "rise.scene.sunrise-stadium",
+      "title": "Sunrise Stadium",
+      "source": "rise/art/scenes.mjs",
+      "master": {
+        "width": 960,
+        "height": 1200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (drawn behind the figure, never masks it)",
+      "fallback": "scene-warm-up",
+      "outputs": [
+        {
+          "path": "assets/rise/scene-sunrise-stadium.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 72012,
+          "sha256": "917d0561d253d0c0e6b71a7ccabb6199059c8c36706154cb0b045bb087508028"
+        },
+        {
+          "path": "assets/rise/scene-sunrise-stadium-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 31866,
+          "sha256": "4aec2f83f4d7b74de8c862a5901a30749c3d46fc91cb8cdfbb27ef42481eee87"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "scene-the-summit",
+      "type": "scene",
+      "item": "rise.scene.the-summit",
+      "title": "The Summit",
+      "source": "rise/art/scenes.mjs",
+      "master": {
+        "width": 960,
+        "height": 1200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (drawn behind the figure, never masks it)",
+      "fallback": "scene-warm-up",
+      "outputs": [
+        {
+          "path": "assets/rise/scene-the-summit.webp",
+          "width": 960,
+          "height": 1200,
+          "bytes": 46268,
+          "sha256": "f61ef87933943ba70eee7d5816a68ce8981ad6b7919cde1642dee367c2103f80"
+        },
+        {
+          "path": "assets/rise/scene-the-summit-480.webp",
+          "width": 480,
+          "height": 600,
+          "bytes": 21856,
+          "sha256": "f86237a8dcc1035f659c15a73d79c816d6ede1a3babcc0955ab946dc0ca70c18"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "insignia-ascent",
+      "type": "insignia",
+      "item": null,
+      "title": "Ascent insignia",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 240,
+        "height": 240
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/insignia-ascent.svg",
+          "width": 240,
+          "height": 240,
+          "bytes": 695,
+          "sha256": "e3bbbee8bf9a35400ad01cd8a3f9277345d1a013187b0831abe85425699e15c0"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "emblem-spark-crest",
+      "type": "emblem",
+      "item": "rise.emblem.spark-crest",
+      "title": "Spark Crest",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 240,
+        "height": 248
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/emblem-spark-crest.svg",
+          "width": 240,
+          "height": 248,
+          "bytes": 914,
+          "sha256": "56a2ae8b73a62d784a4d17c7ce8fda8ccc1c859596237fcb1f239358bec41c85"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "frame-relay",
+      "type": "frame",
+      "item": "rise.frame.relay",
+      "title": "Relay Frame",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 200,
+        "height": 200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/frame-relay.svg",
+          "width": 200,
+          "height": 200,
+          "bytes": 2014,
+          "sha256": "09038654bc259b65e48683e05234bbf7fab98cc382f2e6b2c5b705db04905bf9"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "accent-velocity",
+      "type": "accent",
+      "item": "rise.accent.velocity",
+      "title": "Velocity",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 480,
+        "height": 600
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/accent-velocity.svg",
+          "width": 480,
+          "height": 600,
+          "bytes": 1175,
+          "sha256": "e88c9878860c589b4921418ae711e221a3e9328db5c3f0a4eb7f3551f8d8d6fc"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "emblem-ridgeline-crest",
+      "type": "emblem",
+      "item": "rise.emblem.ridgeline-crest",
+      "title": "Ridgeline Crest",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 280,
+        "height": 290
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/emblem-ridgeline-crest.svg",
+          "width": 280,
+          "height": 290,
+          "bytes": 2920,
+          "sha256": "ff7c89bc8cbdbe66ab31ada7b543c9152819c7806f532878b326d38a4a5cb6b8"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "banner-ascent-champion",
+      "type": "banner",
+      "item": "rise.banner.ascent-champion",
+      "title": "Ascent Champion",
+      "source": "rise/art/marks.mjs",
+      "master": {
+        "width": 900,
+        "height": 200
+      },
+      "compatibility": "all 24 catalogue characters and saved looks (separate layer, never masks the figure)",
+      "fallback": "the reward's text name",
+      "outputs": [
+        {
+          "path": "assets/rise/banner-ascent-champion.svg",
+          "width": 900,
+          "height": 200,
+          "bytes": 1782,
+          "sha256": "75c47a34d709b693deeebf1966f9e4f569c9f75892ca6cd466669338f9362e0a"
+        }
+      ]
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "title-kickoff",
+      "type": "title",
+      "item": "rise.title.kickoff",
+      "title": "Kickoff",
+      "source": "text",
+      "master": null,
+      "compatibility": "all characters",
+      "fallback": "none needed",
+      "outputs": []
+    },
+    {
+      "approval": "provisional",
+      "provenance": "Original artwork drawn in code for this project (no third-party or generated-model imagery).",
+      "license": "Project-owned; same terms as the repository.",
+      "id": "title-showing-up",
+      "type": "title",
+      "item": "rise.title.showing-up",
+      "title": "Showing Up",
+      "source": "text",
+      "master": null,
+      "compatibility": "all characters",
+      "fallback": "none needed",
+      "outputs": []
+    }
+  ]
+}
