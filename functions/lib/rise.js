@@ -111,3 +111,13 @@ export function studentProjection(data) {
     achievements: list(data?.achievements, 100).map((key) => text(key)).filter(Boolean),
   };
 }
+
+export function journeyProjection(data) {
+  const change = data?.change;
+  return {
+    thresholds: list(data?.thresholds, 10).map(int),
+    change: change && optionalInt(change.previousXp) !== null
+      ? { previousXp: int(change.previousXp), previousTier: int(change.previousTier), changedAt: text(change.changedAt, 40) }
+      : null,
+  };
+}

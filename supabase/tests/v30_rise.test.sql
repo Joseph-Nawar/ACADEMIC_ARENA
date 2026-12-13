@@ -206,9 +206,21 @@ select is((select public.rise_acknowledge_receipts(array(select (r ->> 'id')::uu
 select is((select public.rise_acknowledge_receipts(array(select (r ->> 'id')::uuid from jsonb_array_elements((select j -> 'receipts' from mine)) r))), 0,
   'acknowledging again changes nothing');
 select is(jsonb_array_length(public.my_rise() -> 'owned'), 5, 'seeing a reveal never removes the item');
+-- Journey: thresholds come from the policy; a change is noted only when progress moves.
+create temp table journey as select public.rise_journey() as j;
+select is((select jsonb_array_length(j -> 'thresholds') from journey), 10, 'ten tier thresholds');
+select ok((select (j -> 'change') = 'null'::jsonb from journey), 'a first look notes no change');
+select ok((public.rise_journey() -> 'change') = 'null'::jsonb, 'looking again notes nothing: visits are not tracked');
+update app_private.rise_student_marks set xp = xp + 1 where account_id = pg_temp.aid(4);
+select ok((public.rise_journey() -> 'change' ->> 'previousXp') is not null, 'a moved total is noted');
+select is((select count(*)::int from app_private.rise_student_marks), 1, 'one mark per student and season, only the caller');
+select pg_temp.as_user(1);
+select throws_ok('select public.rise_journey()', '42501', null, 'staff have no student journey');
+select pg_temp.as_user(4, 'aal1');
 select pg_temp.as_user(5, 'aal1');
 select is((select public.rise_acknowledge_receipts(array(select id from app_private.rise_unlock_receipts where account_id = pg_temp.aid(4)))), 0,
   'another student cannot acknowledge them');
+
 select ok((public.my_rise() -> 'loadout') = '{}'::jsonb, 'and sees only their own loadout');
 
 -- A second, independent source for the frame.
