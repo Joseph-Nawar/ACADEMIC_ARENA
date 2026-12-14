@@ -1,12 +1,16 @@
 // The served Season 01 artwork must be exactly what the manifest says it is,
-// made from masters that are exactly what the owner handed over.
+// recorded as made from the masters the owner handed over. The master files are
+// kept outside the repository and are checked wherever they are present.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import os from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 import vm from "node:vm";
+import { inspectMasters, RESTORE } from "../../scripts/lib/rise-masters.mjs";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
 const read = (path) => readFileSync(join(root, path));
@@ -29,14 +33,45 @@ function webp(bytes) {
   return { width: 1 + (bits & 0x3fff), height: 1 + ((bits >>> 14) & 0x3fff), alpha: ((bits >>> 28) & 1) === 1 };
 }
 
-test("every committed master is byte for byte the intake original", () => {
+test("the manifest records exactly the intake originals as its sources", () => {
   assert.equal(intake.assets.length, 15);
-  for (const asset of intake.assets) {
-    const bytes = read(`rise/art/${asset.file}`);
-    assert.equal(sha(bytes), asset.sha256, asset.file);
-    assert.equal(bytes.length, asset.bytes, asset.file);
+  assert.equal(drawn.length, 15);
+  for (const asset of drawn) {
+    const source = intake.assets.find((item) => `rise/art/${item.file}` === asset.master.path);
+    assert.ok(source, asset.id);
+    for (const key of ["sha256", "bytes", "width", "height"]) assert.equal(asset.master[key], source[key], `${asset.id} ${key}`);
+    assert.equal(asset.master.originalFilename, source.original_filename, asset.id);
   }
-  assert.deepEqual(drawn.map((a) => a.master.sha256).sort(), intake.assets.map((a) => a.sha256).sort());
+});
+
+test("master files, where present, are byte for byte the intake originals", (context) => {
+  const found = inspectMasters(root);
+  if (found.state === "none") { context.skip(`UNAVAILABLE: no master files here, so they were not verified. ${RESTORE}`); return; }
+  assert.deepEqual(found.problems, [], `${found.present} of ${found.expected} masters present`);
+});
+
+test("some masters, or a changed one, fail; the pipeline then touches nothing", (context) => {
+  const copy = mkdtempSync(join(os.tmpdir(), "rise-masters-"));
+  context.after(() => rmSync(copy, { recursive: true, force: true }));
+  for (const path of ["scripts/rise-art.mjs", "scripts/lib/rise-masters.mjs"]) cpSync(join(root, path), join(copy, path), { recursive: true });
+  const small = (name) => ({ file: `masters/${name}.png`, bytes: 1, sha256: sha(Buffer.from("x")) });
+  mkdirSync(join(copy, "rise/art/masters"), { recursive: true });
+  mkdirSync(join(copy, "assets/rise"), { recursive: true });
+  writeFileSync(join(copy, "assets/rise/served.webp"), "served");
+  writeFileSync(join(copy, "rise/art/intake-manifest.json"), JSON.stringify({ assets: [small("a"), small("b")] }));
+  assert.equal(inspectMasters(copy).state, "none");
+  writeFileSync(join(copy, "rise/art/masters/a.png"), "x");
+  assert.equal(inspectMasters(copy).state, "partial");
+  assert.deepEqual(inspectMasters(copy).problems, ["masters/b.png: missing"]);
+  writeFileSync(join(copy, "rise/art/masters/b.png"), "y");
+  assert.deepEqual(inspectMasters(copy).problems, ["masters/b.png: differs from the intake original"]);
+
+  cpSync(join(root, "node_modules/playwright"), join(copy, "node_modules/playwright"), { recursive: true });
+  cpSync(join(root, "node_modules/playwright-core"), join(copy, "node_modules/playwright-core"), { recursive: true });
+  const run = spawnSync(process.execPath, ["scripts/rise-art.mjs"], { cwd: copy, encoding: "utf8" });
+  assert.equal(run.status, 1, run.stderr);
+  assert.match(run.stderr, /Nothing was changed[\s\S]*masters\/b\.png/u);
+  assert.equal(readFileSync(join(copy, "assets/rise/served.webp"), "utf8"), "served");
 });
 
 test("every served file matches its manifest entry, its name and the browser map", () => {

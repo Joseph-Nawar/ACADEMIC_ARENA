@@ -1,20 +1,30 @@
-// Turns the Season 01 masters in rise/art/masters/ into the served artwork in
+// Turns the Season 01 masters in rise/art/masters/ (not committed; see
+// docs/rise/15-artwork-and-release.md) into the served artwork in
 // assets/rise/, the manifest and the file map the browser reads. Outputs are
 // committed; rerun only when a master or a setting here changes:
 //   node scripts/rise-art.mjs
-// Masters are verified against rise/art/intake-manifest.json and never written.
+// All masters are verified against rise/art/intake-manifest.json before anything
+// is touched, and are never written.
 // Resampling and WebP encoding use the installed Playwright Chromium.
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { inspectMasters, RESTORE } from "./lib/rise-masters.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const masters = join(root, "rise", "art", "masters");
 const out = join(root, "assets", "rise");
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const intake = JSON.parse(await readFile(join(root, "rise", "art", "intake-manifest.json"), "utf8"));
+
+// Refuse before launching a browser or removing a single served file.
+const found = inspectMasters(root);
+if (found.problems.length) {
+  console.error(`Nothing was changed. The artwork masters are not complete and original:\n  ${found.problems.join("\n  ")}\n${RESTORE}`);
+  process.exit(1);
+}
 
 // size: "" is the full output, "s" the small-screen one, "t" the thumbnail.
 const SCENE = { type: "scene", quality: 0.82, sizes: { "": [960, 1200], s: [480, 600], t: [240, 300] }, cover: true,
