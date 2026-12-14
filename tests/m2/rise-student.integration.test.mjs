@@ -50,6 +50,7 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   };
   const students = {};
   for (const name of ["main", "fresh", "late", "back", "excused", "finisher"]) students[name] = await person(`e2e-${name}`);
+  const outsider = await person("e2e-outsider"); // never in any roster
 
   const ok = async (response, status = 200) => {
     const body = await json(response).catch(() => null);
@@ -145,6 +146,24 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
     assert.deepEqual(small, [], `touch targets: ${label}`);
   };
 
+  const plated = async (view, label) => {
+    const found = await view.evaluate(() => [...document.querySelectorAll(".rs-look")].filter((node) => node.offsetParent || node.closest("dialog[open]")).map((node) => {
+      const stage = node.querySelector(":scope > .rs-stage").getBoundingClientRect();
+      const plate = node.querySelector(":scope > .rs-nameplate").getBoundingClientRect();
+      return { gap: plate.top - stage.bottom, inside: node.querySelector(".rs-stage .rs-plate") !== null };
+    }));
+    assert.ok(found.length, `a nameplate is on screen: ${label}`);
+    for (const { gap, inside } of found) assert.ok(gap >= -0.5 && !inside, `nameplate below the character: ${label} (${gap})`);
+  };
+  // Every button of an open dialog can be used without scrolling.
+  const reachable = async (view, label) => {
+    const hidden = await view.evaluate(() => [...document.querySelectorAll("dialog[open] button")].filter((node) => {
+      const r = node.getBoundingClientRect();
+      return r.top < 0 || r.bottom > innerHeight + 0.5;
+    }).map((node) => node.textContent));
+    assert.deepEqual(hidden, [], `dialog actions in view: ${label}`);
+  };
+
   // ---------- 4–9: first visit, in both engines ----------
   for (const engine of Object.keys(ENGINES)) {
     // Each engine gets its own first visit (fixture only: make the reveals unseen again).
@@ -184,6 +203,10 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
     const text = await (await arena(page)).textContent();
     assert.match(text, /440\s*Season XP/u);
     assert.match(text, /80 XP to tier 7/u);
+    // 440 XP is exactly tier 6: the bar is this tier's stretch, and says so.
+    assert.match(await page.locator("#arena-body .rs-tier-span").textContent(), /Tier 6\s*0 of 80 XP in this tier\s*Tier 7/u);
+    assert.equal(await page.locator("#arena-body .rs-meter").getAttribute("aria-valuenow"), "0");
+    assert.equal(await page.locator("#arena-body .rs-carried").count(), 0, "nothing carried over in a first season");
     assert.doesNotMatch(text, /@|ref-e2e|\d+%|attended|sessions?\b/iu, "no identity or raw attendance on My Arena");
     for (const forbidden of ["attended", "eligible", "percent", "studentRef", "accountId"]) assert.ok(!JSON.stringify(data).includes(forbidden), forbidden);
     await capture(page, `${engine}-my-arena`);
@@ -356,6 +379,10 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   assert.match(await done.locator("#rise-reveal").textContent(), /You reached the summit/u);
   await capture(done, "mobile-season-finale", false);
   await fits(done, "finale");
+  for (const [width, height] of [[375, 667], [1366, 768], [390, 844]]) {
+    await done.setViewportSize({ width, height });
+    await reachable(done, `finale at ${width}x${height}`);
+  }
   await done.locator("#rise-reveal").getByRole("button", { name: "Equip it" }).click();
   await done.locator("#rise-reveal .rs-equipped-word").waitFor();
   await done.locator("#rise-reveal").getByRole("button", { name: "Skip all" }).click();
@@ -367,6 +394,26 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   assert.equal(data.progress.complete, true);
   assert.ok(await done.evaluate(() => [...document.querySelectorAll("#page-arena .rs-tabs")].every((tabs) => tabs.scrollWidth <= tabs.clientWidth + 1)), "all three tabs are in view");
   assert.equal(data.loadout.scene, "rise.scene.the-summit");
+  // Wear the banner and check every place the character appears with it.
+  await tab(done, "The Collection");
+  await done.locator(".rc-case[data-item='rise.banner.ascent-champion']").click();
+  await done.locator("#rise-inspect[open]").waitFor();
+  await plated(done, "inspection");
+  await done.locator("#rise-inspect").getByRole("button", { name: "Equip" }).click();
+  await done.locator("#rise-inspect .rs-state[data-state='equipped']").waitFor();
+  for (const [width, height] of [[390, 844], [375, 667], [1366, 768]]) {
+    await done.setViewportSize({ width, height });
+    await reachable(done, `inspection at ${width}x${height}`);
+  }
+  await done.setViewportSize({ width: 390, height: 844 });
+  await done.keyboard.press("Escape");
+  await plated(done, "Collection showcase");
+  await tab(done, "My Arena");
+  await plated(done, "My Arena");
+  await done.locator(".nav-link[data-page=avatar]").click();
+  await done.locator("#rise-gear").waitFor();
+  await plated(done, "Season gear");
+  await done.locator(".nav-link[data-page=arena]").click();
   await done.waitForTimeout(600);
   await capture(done, "mobile-completed-arena");
 
@@ -411,6 +458,54 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   await tab(done, "The Collection");
   assert.match(await done.locator(".rc-history").textContent(), /Ascent[\s\S]*every tier reached/u);
   await capture(done, "mobile-archived-collection");
+
+  // The Pass says which circuit was completed and where it is kept.
+  await tab(done, "Arena Pass");
+  const archivedPass = done.locator("#pass-body .rp-archived");
+  assert.match(await archivedPass.textContent(), /Ascent is archived[\s\S]*You completed the circuit/u);
+  assert.equal(await done.locator("#pass-body .rp-map").count(), 0, "no archived map");
+  await fits(done, "archived pass");
+  await accessible(done, "archived pass", "#page-pass");
+  await capture(done, "mobile-archived-pass");
+  await archivedPass.getByRole("button", { name: "View season history" }).click();
+  await done.waitForFunction(() => document.activeElement?.id === "rc-history-title");
+  await tab(done, "Arena Pass");
+  await done.locator("#pass-body .rp-archived").getByRole("button", { name: "Open The Collection" }).click();
+  await done.locator("#page-collection:not([hidden]) .rc-case").first().waitFor();
+  // Part way through is told apart from completed, and from never having had a season.
+  for (const [student, wanted] of [[students.main, /Ascent is archived[\s\S]*You finished at tier 4 of 10 with 320 XP/u], [outsider, /No circuit yet/u]]) {
+    const view = await open("webkit", student, { width: 390, height: 844 });
+    await arena(view);
+    await dismissReveal(view);
+    await tab(view, "Arena Pass");
+    assert.match(await view.locator("#pass-body").textContent(), wanted);
+    await view.context().close();
+  }
+
+  // ---------- a second season: the run carries over and says so ----------
+  const nextKey = `${key}-next`;
+  const next = await ok(await post(admin, "/api/staff/rise/seasons", { key: nextKey, title: "Next Season", contract: "weekly", synthetic: true, weeks: weeksJson(10) }), 201);
+  const inNext = async (name, extra = {}) => ok(await post(admin, "/api/staff/rise/season", { action: name, seasonId: next.seasonId, ...extra }));
+  const nextSeason = async () => (await ok(await call(admin, "/api/staff/rise"))).overview.seasons.find((item) => item.id === next.seasonId);
+  const nextUpload = async (kind, rows) => {
+    const csv = `${[HEADERS[kind], ...rows].map((row) => row.join(",")).join("\n")}\n`;
+    const { preview } = await ok(await post(admin, "/api/staff/rise/imports/preview", { seasonId: next.seasonId, kind, mode: "patch", weeks: [], csv }));
+    const { result } = await ok(await post(admin, "/api/staff/rise/imports/commit", { previewId: preview.previewId, acknowledgedUnmatched: 0, reason: null }));
+    if (result.remaining > 0) await inNext("process");
+  };
+  await nextUpload("roster", [[nextKey, students.finisher.ref, students.finisher.username, 1, ""]]);
+  await inNext("status", { revision: (await nextSeason()).revision, status: "open" });
+  await nextUpload("weekly", [[nextKey, 1, students.finisher.ref, 5, 5, 0, 0, "complete", ""]]);
+  const ready = await inNext("readiness", { week: 1 });
+  await inNext("finalize", { revision: ready.revision, week: 1, expectedIncomplete: ready.incomplete });
+  for (let i = 0; i < 20 && (await nextSeason()).queued > 0; i += 1) await inNext("process");
+  await done.reload();
+  await arena(done);
+  await dismissReveal(done);
+  data = await mine(done);
+  assert.equal(data.progress.momentum.current, 8, "seven carried weeks and one new one");
+  assert.match(await done.locator("#arena-body .rs-carried").textContent(), /Includes 7 weeks carried over/u);
+  await capture(done, "mobile-carried-momentum");
 
   // ---------- switches: reveals off, then Rise off entirely ----------
   psql("select app_private.operator_set_feature_flag('rise_notifications', false);");

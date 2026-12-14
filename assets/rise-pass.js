@@ -226,6 +226,22 @@
     for (const zone of map.querySelectorAll(".rp-zone")) watcher.observe(zone);
   }
 
+  // No open circuit, but this student has been through one: say which, and where it is kept.
+  function archived(season) {
+    return el("div", { class: "rs-empty rp-archived" },
+      el("h2", { text: `${season.title} is archived` }),
+      el("p", { text: season.complete ? "You completed the circuit. Your results and rewards are kept."
+        : `You finished at tier ${season.tier} of 10 with ${number(season.xp)} XP. Your results and earned rewards are kept.` }),
+      el("div", { class: "rs-actions" },
+        el("button", { type: "button", class: "button-solid", text: "Open The Collection", onclick: () => rise.go("collection") }),
+        el("button", { type: "button", text: "View season history", onclick: () => {
+          rise.go("collection");
+          const heading = $("rc-history-title");
+          heading?.scrollIntoView({ block: "start" });
+          heading?.focus({ preventScroll: true });
+        } })));
+  }
+
   let shownFor = null;
   let lastScroll = null;
   function renderPass() {
@@ -241,10 +257,11 @@
         el("h1", { id: "pass-title", class: "rs-season", tabindex: "-1", text: data.season ? `The ${data.season.title} circuit` : "The circuit" }),
         el("p", { class: "rp-sub", text: data.progress ? (data.progress.complete ? "Circuit complete. All ten rewards are yours."
           : `${number(data.progress.xp)} XP · tier ${data.progress.tier} of 10${data.progress.xpToNextTier !== null ? ` · ${number(data.progress.xpToNextTier)} XP to the next checkpoint` : ""}`)
-          : data.state === "pending" ? "Your records are still being verified. Look ahead while you wait." : "Ten checkpoints, five zones, ten rewards." })));
+          : data.state === "pending" ? "Your records are still being verified. Look ahead while you wait."
+            : !data.track.length && data.history.length ? "No circuit is running for you right now." : "Ten checkpoints, five zones, ten rewards." })));
     if (!data.track.length) {
-      body.replaceChildren(rise.tabs("pass"), header, el("div", { class: "rs-empty" }, el("h2", { text: "No circuit yet" }),
-        el("p", { text: "The map appears when a season opens." })));
+      body.replaceChildren(rise.tabs("pass"), header, data.history.length ? archived(data.history[0])
+        : el("div", { class: "rs-empty" }, el("h2", { text: "No circuit yet" }), el("p", { text: "The map appears when a season opens." })));
       return;
     }
     const shape = narrow.matches ? "tall" : "wide";

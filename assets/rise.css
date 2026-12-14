@@ -83,6 +83,11 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-meter{height:16px;background:var(--rise-night);border:2px solid var(--rise-sea);overflow:hidden}
 .rs-meter i{display:block;height:100%;width:var(--fill,0%);background:repeating-linear-gradient(115deg,var(--rise-gold) 0 10px,var(--rise-pale) 10px 16px);transition:width .6s ease}
 .rs-next-line{font-size:13px;font-weight:800;margin-top:-6px!important}
+.rs-tier-span{display:flex;justify-content:space-between;gap:10px;margin:5px 0 0;font-size:11px;letter-spacing:.8px;text-transform:uppercase;font-weight:800;color:var(--rise-pale)}
+.rs-tier-span b{color:var(--rise-cream);text-align:center}
+.rs-carried{font-weight:800}
+.rp-archived .rs-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.rp-archived button{min-height:44px}
 .rs-ticket{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--rise-cream);color:var(--ink);padding:16px 18px;border:2px solid var(--ink);position:relative}
 .rs-ticket:before,.rs-ticket:after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--rise-deep)}
 .rs-ticket:before{left:-10px}.rs-ticket:after{right:-10px}
@@ -323,6 +328,9 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 /* One slow pass of light across the scene, then it rests. */
 .rs-finale .rs-reveal-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 38%,rgba(255,232,170,.55) 50%,transparent 62%) no-repeat;background-size:280% 100%;background-position:130% 0;mix-blend-mode:screen;animation:rs-sweep 1.6s ease-out .4s both}
 .rs-equipped-word{margin:0;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:12px;border:2px solid currentColor;padding:12px 14px}
+/* On a short screen the dialog scrolls, but its buttons stay on the bottom edge. */
+.rs-inspect-copy .rs-actions,.rs-reveal-copy .rs-actions{position:sticky;bottom:0;z-index:2;background:var(--rise-cream);padding-block:8px}
+.rs-reveal-copy .rs-actions{background:var(--rise-night)}
 
 @keyframes rs-drift{from{transform:translateY(5px) scale(1.012);opacity:.8}to{transform:translateY(-5px) scale(1.012);opacity:1}}
 @keyframes rs-seal{from{opacity:0;transform:scale(1.7) rotate(-8deg)}to{opacity:1;transform:none}}
@@ -410,6 +418,9 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-nameplate{padding:5px 8px}
 .rs-inspect-stage .rs-plate.rs-banner,.rs-reveal-art .rs-plate.rs-banner{width:min(100%,250px)}
 .rs-reveal-copy{padding:16px 16px 14px}
+.rs-inspect-copy{padding:14px 16px}
+.rs-inspect-art{height:84px;margin-bottom:10px}
+.rs-inspect-art>.rs-item-art{height:84px}
 .rs-reveal h2{font-size:32px;margin-bottom:8px}
 .rs-reveal .rs-reveal-copy>p{margin:6px 0}
 .rs-reveal .rs-actions{margin-top:12px;gap:8px}
@@ -419,3 +430,14 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-reveal-prize>img{height:84px;max-height:84px}
 }
 @media(max-width:750px){.rs-reveal-art .rs-scene{object-position:center 45%}}
+/* Small phones: a shorter picture and seal, so every action of a reveal is on screen. */
+@media(max-width:750px) and (max-height:720px){
+.rs-inspect-stage .rs-stage,.rs-reveal-art .rs-stage{height:min(28dvh,220px)}
+.rs-inspect-stage .rs-look>.rs-stage,.rs-reveal-art .rs-look>.rs-stage{height:min(24dvh,180px)}
+.rs-inspect-stage .rs-plate.rs-banner,.rs-reveal-art .rs-plate.rs-banner{width:min(100%,200px)}
+.rs-seal{width:60px}
+.rs-reveal-prize,.rs-reveal-prize>img{height:60px;max-height:60px}
+.rs-reveal h2{font-size:26px}
+.rs-reveal-copy{padding:10px 14px}
+.rs-reveal .rs-link{min-height:32px}
+}

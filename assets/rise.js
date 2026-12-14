@@ -282,11 +282,25 @@
     return to > from ? Math.min(1, Math.max(0, (progress.xp - from) / (to - from))) : 0;
   }
 
+  // The XP inside the current tier interval, for the words under the bar.
+  function interval() {
+    const progress = state.data.progress;
+    const t = state.journey.thresholds;
+    if (!progress || progress.complete || t[progress.tier] === undefined) return null;
+    const from = progress.tier ? t[progress.tier - 1] : 0;
+    return { tier: progress.tier, into: Math.max(0, progress.xp - from), size: t[progress.tier] - from };
+  }
+
+  // The bar is this tier's stretch only, never the whole season, and says so.
   function meter(label) {
     const value = Math.round(segment() * 100);
     const bar = el("i");
     bar.style.setProperty("--fill", `${value}%`);
-    return el("div", { class: "rs-meter", role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": value }, bar);
+    const span = interval();
+    const words = span ? `${number(span.into)} of ${number(span.size)} XP in this tier` : null;
+    return el("div", { class: "rs-tier" },
+      el("div", { class: "rs-meter", role: "progressbar", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": value, "aria-valuetext": words }, bar),
+      span ? el("p", { class: "rs-tier-span" }, el("span", { text: span.tier ? `Tier ${span.tier}` : "Start" }), el("b", { text: words }), el("span", { text: `Tier ${span.tier + 1}` })) : null);
   }
 
   function changeNote() {
@@ -410,6 +424,14 @@
       el("li", { "data-on": i < current ? "yes" : "no", "data-mark": i === 3 || i === 7 ? String(i + 1) : null })));
   }
 
+  // A run continues across seasons. When it is longer than this season's met
+  // weeks, the rest was carried over; a reset anywhere would make it shorter.
+  function carriedWeeks() {
+    const run = state.data.progress?.momentum.current || 0;
+    const met = state.data.weeks.filter((week) => week.attendance === "met").length;
+    return Math.max(0, run - met);
+  }
+
   function momentum() {
     const progress = state.data.progress;
     const owned = state.data.owned.length;
@@ -418,6 +440,7 @@
         el("p", { class: "rs-kicker", text: "Momentum" }),
         el("p", { class: "rs-big" }, el("strong", { text: number(progress.momentum.current) }), el("span", { text: progress.momentum.current === 1 ? "week in a row" : "weeks in a row" })),
         ladder(progress.momentum.current),
+        carriedWeeks() ? el("p", { class: "rs-carried", text: `Includes ${carriedWeeks()} ${carriedWeeks() === 1 ? "week" : "weeks"} carried over from an earlier season.` }) : null,
         el("p", { text: `Personal best: ${number(progress.momentum.best)}` }),
         el("p", { class: "rs-note", text: progress.momentum.graceAvailable ? "Your grace week is unused: one missed week won't break your run." : "Your grace week is used for this season." })) : null,
       el("div", { class: "rs-highlights" },

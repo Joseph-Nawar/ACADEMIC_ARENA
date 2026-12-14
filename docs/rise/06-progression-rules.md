@@ -47,6 +47,9 @@ season covers one finalised week below target: the run is kept but not extended,
 pending week breaks certainty: the response shows a confirmed run and, separately, a provisional one. Personal bests are
 kept; a correction removes a momentum achievement only when the streak that earned it never happened.
 
+A run **carries over** from the previous season the student took part in; the grace week does not. My Arena says how
+many weeks of the run were carried. The bar under the XP total covers the current tier interval only, not the season.
+
 ## The 80 % rule with few sessions
 
 With 1 to 4 sessions a week, 80 % means **every** session for the weekly mission (XP is unaffected). At an 80 %

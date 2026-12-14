@@ -32,7 +32,7 @@
   function history() {
     const past = state.data.history;
     return el("section", { class: "rc-history", "aria-labelledby": "rc-history-title" },
-      el("h2", { id: "rc-history-title", text: "Season history" }),
+      el("h2", { id: "rc-history-title", tabindex: "-1", text: "Season history" }),
       past.length ? el("ol", {}, past.map((season) => el("li", { "data-complete": season.complete ? "yes" : "no" },
         el("img", { src: art("insignia-ascent", "t"), alt: "", width: 128, height: 135, loading: "lazy", decoding: "async" }),
         el("div", {}, el("h3", { text: season.title }), el("p", { text: season.complete ? "Completed · every tier reached" : `Finished at tier ${season.tier} of 10` })),
@@ -77,6 +77,7 @@
     const shown = rows.filter((row) => filter === "all" || (filter === "owned" ? rise.owns(row.item) : row.slot === filter));
     const owned = rows.filter((row) => rise.owns(row.item)).length;
     const focused = body.contains(document.activeElement) ? document.activeElement.dataset.filter : null;
+    const onHistory = document.activeElement?.id === "rc-history-title";
     body.replaceChildren(...[rise.tabs("collection"),
       el("header", { class: "rc-head" }, el("div", {},
         el("p", { class: "rs-kicker", text: "The Collection" }),
@@ -93,6 +94,7 @@
           el("button", { type: "button", class: "button-solid", text: "View Arena Pass", onclick: () => rise.go("pass") })),
       records(), history()].filter(Boolean));
     if (focused) body.querySelector(`[data-filter="${focused}"]`)?.focus();
+    if (onHistory) $("rc-history-title")?.focus({ preventScroll: true });
   }
 
   // ---------- Character Studio: season gear ----------
