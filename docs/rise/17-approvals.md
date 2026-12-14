@@ -40,24 +40,42 @@ titles (approval of their wording), have an owner-recorded approval. Tests cover
 
 Also look at, though the database does not gate them: the five zones, the warm-up scene and the season insignia.
 
-Workflow, only after the checklist allows it:
+### Approval is for exact files
 
-1. Review each reward in the running app (Collection, Season gear, reveal) on a phone and a computer.
-2. Check the file is the reviewed one: `assets/rise/manifest.json` lists each master and output hash.
-3. As the database owner, once per reward, with a reference of 3 to 120 characters naming who, when and which file:
+The database records an approval against a reward's key only. The **revision** closes that gap: a hash of the master's
+hash and every served file's hash (for a title, its wording). `rise/art/approvals.json` records the revision and hashes
+that were reviewed; it is empty. `scripts/rise-release-check.mjs` fails when an approved reward's files or wording have
+changed since. The unit tests run it on every change, and `scripts/release-production.mjs` refuses to verify, migrate
+or deploy while it fails.
+
+### Workflow, only after the checklist allows it
+
+1. Print the current revisions: `node scripts/rise-release-check.mjs --list`.
+2. Review each reward in the running app (Collection, Season gear, reveal) on a phone and a computer.
+3. For each reward accepted, add an entry to `rise/art/approvals.json` with `item`, `revision`, `masterSha256` and
+   `outputs` exactly as printed, plus `reviewedBy`, `reviewedOn` and a written `reference`. Commit and review it.
+4. As the database owner, record the same approval. The reference (3 to 120 characters) must contain the printed
+   `rev:` token:
 
 ```sql
-select app_private.operator_approve_rise_artwork('<item key>', '<approver>, <date>, master <first 12 of SHA-256>');
-```
-
-4. Record the policy separately:
-
-```sql
+select app_private.operator_approve_rise_artwork('<item key>', 'rev:<12 characters>, <approver>, <date>');
 select app_private.operator_approve_rise_policy('rise-provisional', 2, '<approver>, <date>, <reference>');
 ```
 
-5. Verify: the Staff Desk policy panel reads "Institutional approval recorded" and "Artwork approved: 10 of 10".
+5. **Immediately before opening a real season**, export the database's approvals and check them against the artwork:
 
-An approval is tied to the reward's key, not to the file's bytes. If artwork is replaced, delete the row
-(`delete from app_private.rise_artwork_approvals where item_key = '<key>';`) and approve again. Ownership,
-entitlements and XP never depend on the file.
+```sql
+select coalesce(json_agg(json_build_object('item_key', item_key, 'reference', reference)), '[]')
+from app_private.rise_artwork_approvals;
+```
+
+```bash
+node scripts/rise-release-check.mjs --require-all --database approvals-from-database.json
+```
+
+It must report that every reward's current artwork is approved. The Staff Desk then reads "Artwork approved: 10 of 10".
+
+If artwork changes, delete its database row
+(`delete from app_private.rise_artwork_approvals where item_key = '<key>';`), remove its entry from the file and review
+again. **The limit of this guard:** the database itself cannot see file bytes, so step 5 is a required release step,
+not something the server enforces. Ownership, entitlements and XP never depend on the file.

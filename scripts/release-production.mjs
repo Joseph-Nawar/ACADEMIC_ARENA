@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import { checkRelease } from "./lib/release-guard.mjs";
+import { checkApprovals } from "./lib/rise-approvals.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const PRODUCTION = { ref: "jhukafyrdredfkzyzggw", pages: "academic-arena", site: "https://academic-arena.pages.dev" };
@@ -24,7 +25,8 @@ const { values } = parseArgs({ args: rest, options: { tree: { type: "string" }, 
 const run = (cmd, args, opts = {}) => spawnSync(cmd, args, { cwd: root, encoding: "utf8", stdio: opts.capture ? ["ignore", "pipe", "inherit"] : "inherit" });
 
 function guard() {
-  const problems = checkRelease({ cwd: root, expectedTree: values.tree });
+  // Recorded artwork approvals must still be for the artwork being released.
+  const problems = [...checkRelease({ cwd: root, expectedTree: values.tree }), ...checkApprovals({ root })];
   if (problems.length) {
     console.error("The checkout is not a verified release:");
     for (const problem of problems) console.error(`  - ${problem}`);
