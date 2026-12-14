@@ -5,9 +5,13 @@ time; one approval does not cover the next step.
 
 ## What is being released
 
-- Branch `feature/arena-rise`, merged with `origin/main` as of 2026-12-14 (no newer commits on main). The exact head
-  commit is recorded in the review package's `START-HERE.md`.
-- Six additive migrations, in order. None edits an earlier one; there is no down-migration.
+- Branch `feature/arena-rise`, on `origin/main` `47cb18f` (nothing newer to merge as of 2026-12-14). The verified commit
+  and results are in [08-verification.md](08-verification.md).
+- **Before the first push:** the artwork masters come out of the branch history ([18-history-cleanup.md](18-history-cleanup.md)).
+  That changes the commit hashes, so the full verification runs again on the new tip. Original and rewritten tips are
+  recorded in 18; the original stays recoverable from a Git bundle.
+- Six additive migrations, in order. None edits an earlier one; there is no down-migration. The review corrections added
+  none.
 
 | Migration | Adds |
 |---|---|
@@ -17,6 +21,12 @@ time; one approval does not cover the next step.
 | `202612130004_rise_student_api` | student projection, equip, reveal acknowledgement |
 | `202612140001_rise_student_journey` | tier thresholds and the change note |
 | `202612140002_rise_retention` | owner-only preview purge and retention report |
+
+## Artwork approval (before a real season)
+
+Approval is for exact files: a revision hash per reward, recorded in `rise/art/approvals.json` and named in the database
+reference. `node scripts/rise-release-check.mjs --require-all --database <export>` must pass immediately before a real
+season opens ([17-approvals.md](17-approvals.md)). Nothing is approved.
 
 ## Switches
 
@@ -37,24 +47,34 @@ All five are off after migrating. Turn on in this order, off in reverse.
 > Private, participation-based season progression: staff CSV imports with preview and audit, a Postgres progression
 > engine, My Arena / Arena Pass / The Collection / Season gear / reveals, and the Ascent artwork.
 >
-> - Additive migrations `202612130001`–`202612140002`. Every switch is off; real seasons cannot open without recorded
->   policy and artwork approval. No grades, scores or attendance counts reach a student's browser.
-> - CI change: the live-suite job now installs WebKit as well as Chromium.
-> - Artwork is owner-supplied (generated with ChatGPT), accepted for fictional-data testing, **not** approved for
->   production. The 15 PNG masters (about 31 MB) are committed; they are never built or served.
-> - Evidence: `docs/rise/08-verification.md`. Release steps: `docs/rise/16-release-plan.md`.
+> **Database.** Additive migrations `202612130001`–`004` and `202612140001`–`002`. Forced RLS, no API-role table
+> access. All five switches are off. Real seasons cannot open without recorded policy and artwork approval.
+>
+> **Privacy.** No grades, scores or attendance counts reach a student's browser. Season cosmetics are private.
+>
+> **Artwork.** Owner-supplied (generated with ChatGPT), accepted for fictional-data testing, **not** approved for
+> production. Only the optimised WebP files are in the repository. The original PNG masters are kept in an external
+> archive whose hashes are in `rise/art/intake-manifest.json`; builds and CI do not need them.
+>
+> **CI.** The live-suite job now installs WebKit as well as Chromium.
+>
+> **Evidence.** `docs/rise/08-verification.md`. **Release steps.** `docs/rise/16-release-plan.md`.
+>
+> **Not verified.** Real phones, screen readers, hosted platforms.
 >
 > 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
-Decide before pushing: the masters stay in Git history once pushed. To keep them out, say so and they can be removed
-from the branch's history first; the pipeline then needs them supplied locally.
+## CI acceptance (Linux)
 
-## CI acceptance
+All jobs in `.github/workflows/ci.yml` green on the pull request: local Supabase + live suite, build / security /
+baseline tests, mutation tests, WebKit smoke. In particular:
 
-All jobs in `.github/workflows/ci.yml` green on the pull request: local Supabase + live suite (now with WebKit),
-build / security / baseline tests, mutation tests, WebKit smoke. Linux WebKit has **not** run these tests yet; treat a
-first failure there as a finding, not as flakiness. `test:rise:roster`, `test:rise:browser`, `rise-perf.mjs` and the
-drills are local only. No security test may be weakened to pass.
+- The live suite runs the Rise student and Staff Desk journeys in **Linux WebKit**, which has never run them. Treat a
+  first failure as a finding, not as flakiness.
+- The unit tests must report exactly one skip, "master files … UNAVAILABLE". Any other skip or a master-file failure is
+  a problem.
+- `test:rise:roster`, `test:rise:browser`, `rise-perf.mjs` and the drills are local only.
+- No security test may be weakened to pass.
 
 ## Staging (fictional data only)
 
@@ -74,6 +94,8 @@ drills are local only. No security test may be weakened to pass.
 7. Acceptance with fictional students: roster; an import preview (and one with more than 200 rows: the figures must
    say they are a sample); unmatched rows; finalise; XP and tiers; a reveal once only; equip and reload; a locked
    reward stays preview-only; a correction withdraws what depended on it; close; archive; a second season.
+   Also: the banner and title sit below the character (try both wheelchair characters); the XP bar names its tier; a
+   second season shows carried momentum; an archived season's Pass links to The Collection.
 8. Check on a real iPhone (Safari), a real Android phone and with a screen reader (below).
 9. ★ Switch everything off in reverse order. Verify the app is as before and the season data is kept.
 
@@ -89,6 +111,7 @@ certificate):
   swiping; each must announce tier, reward and state; open and close a dialog and confirm focus returns; a reveal
   must announce its title and be dismissible.
 - **Reduced motion** on the device: no drifting accent, seal or light sweep.
+- **Small phone** (375 × 667 or less): every reveal and inspection button is reachable.
 
 ## Free-tier checks (after staging acceptance)
 

@@ -49,6 +49,7 @@ Other commands: `npm run rise:simulate`, `npm run test:rise:browser` (add `RISE_
 15. [Artwork: sources, pipeline, sizes and budgets](15-artwork-and-release.md)
 16. [Release plan](16-release-plan.md)
 17. [Approvals checklist and artwork approval workflow](17-approvals.md)
+18. [Removing the artwork masters from history](18-history-cleanup.md)
 
 ## Screenshots
 

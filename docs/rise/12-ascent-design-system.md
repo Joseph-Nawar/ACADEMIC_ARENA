@@ -32,7 +32,9 @@ band calm (the character stands there). No people, text or progression marks in 
 
 - Emblems: shields with a thick gold rim; the tier 8 crest adds laurel.
 - Frame: square; the clear opening is at least 64 % of the side, wider at the sides than at the top.
-- Banner: about 3.2 : 1, with a clear enamel panel in the middle for the name (HTML text).
+- Banner: about 3.2 : 1, with a clear enamel panel in the middle for the name (HTML text). The banner or title is a
+  nameplate **below** the character's picture, never over it; the roster check enforces this.
+- Corner cosmetics: the frame portrait is 19 % and the emblem 21 % of the width, clear of every character.
 - Accent: strokes at the sides only; the middle 60 % fully transparent.
 - Titles: text, shown on a ribbon.
 
@@ -67,5 +69,6 @@ reference **item keys only**, so replacing a file never changes what anyone owns
 
 ## Replacing artwork
 
-Put the new PNG in `rise/art/masters/`, record it in `rise/art/intake-manifest.json`, and run `node scripts/rise-art.mjs`.
-Keep the geometry above; the pipeline refuses lost transparency or a filled accent centre. Re-record any approval.
+Restore the masters from the external archive ([15](15-artwork-and-release.md#where-the-masters-are)), put the new PNG in `rise/art/masters/`, record it in `rise/art/intake-manifest.json`, and run `node scripts/rise-art.mjs`.
+Keep the geometry above; the pipeline refuses lost transparency or a filled accent centre. Update the external archive,
+and review and re-record any approval ([17](17-approvals.md)).

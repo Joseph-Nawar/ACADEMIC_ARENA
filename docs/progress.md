@@ -2,6 +2,12 @@
 
 Keep short. Newest first.
 
+## 2026-12-14 — Arena: Rise final acceptance corrections (local, not pushed)
+
+- Nameplate below the character; tier bar, carried momentum and archived circuit explained; artwork approval tied to
+  exact files; masters optional for builds and tests. No migrations. Switches off.
+- **Before pushing:** run `docs/rise/18-history-cleanup.md` (needs a backup on a second disk).
+
 ## 2026-12-14 — Arena: Rise Batch 4 (branch `feature/arena-rise`, local, not pushed)
 
 - Owner-supplied Ascent artwork integrated, visual refinement, release preparation. No new migrations. Switches off.

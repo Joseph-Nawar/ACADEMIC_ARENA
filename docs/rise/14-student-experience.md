@@ -15,6 +15,10 @@ Fictional data only. Local release candidate: nothing is pushed, merged, deploye
 With the switch off, a visitor or a student sees the app exactly as before. Season gear is private: it appears on no
 leaderboard and in no Campus Wins post.
 
+Under the XP total, the bar covers the **current tier interval** and says so ("Tier 6, 0 of 80 XP, Tier 7"). Momentum
+runs across seasons; My Arena says how many weeks were carried over. After a season is archived, the Arena Pass says
+which circuit the student finished or took part in and links to The Collection and season history.
+
 ## Run it locally
 
 From the worktree, after `npm ci`, with Docker running:
