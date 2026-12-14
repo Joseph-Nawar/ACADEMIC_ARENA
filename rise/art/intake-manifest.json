@@ -1,0 +1,156 @@
+{
+  "season": "ascent",
+  "assets": [
+    {
+      "file": "masters/scene-warm-up.png",
+      "original_filename": "Golden Valley Athletics Campus.png",
+      "width": 1122,
+      "height": 1402,
+      "mode": "RGB",
+      "sha256": "d6f060abffd793b97d07c3d74322614ae129e2d150637f0eda7e5413aec6ef6b",
+      "bytes": 2904128,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/scene-night-laps.png",
+      "original_filename": "Night Laps at the Academic Arena.png",
+      "width": 1122,
+      "height": 1402,
+      "mode": "RGB",
+      "sha256": "f610bb23be0786c7009fc6bc4b5de02907dab7a8abb0bd893df9e4a869c1b7fc",
+      "bytes": 2757725,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/scene-sunrise-stadium.png",
+      "original_filename": "Sunrise at the Empty Athletics Stadium.png",
+      "width": 1122,
+      "height": 1402,
+      "mode": "RGB",
+      "sha256": "c91653237594cdda7881f406ac8f5e53acb6a5e0b15ce42c350aeb16ad12c7b5",
+      "bytes": 2760469,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/scene-the-summit.png",
+      "original_filename": "Summit Arena at Golden Sunrise.png",
+      "width": 1122,
+      "height": 1402,
+      "mode": "RGB",
+      "sha256": "7f25658f07e165f06b6bc74c9b119f5665c81d5ced75685b9542e4946be8eb9d",
+      "bytes": 2701490,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/zone-training.png",
+      "original_filename": "Sunlit Mountain Sports Training Campus.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "291ccd3fc2cc3a54db02d055f09de7c8a0449aca43c6433b45b4d8cac47e056d",
+      "bytes": 3071751,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/zone-stadium.png",
+      "original_filename": "Golden Hour Athletics Stadium.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "0f984e3ad41132880f62ea7f84952411135b490082d2cb9903f6bbee119ed6b5",
+      "bytes": 3012235,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/zone-night.png",
+      "original_filename": "Twilight Athletics Campus.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "3413e1e6b89855546fc7463742219be19f453fbee3978098185998446d24bb95",
+      "bytes": 2970884,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/zone-ridge.png",
+      "original_filename": "Mountain Athletics Campus at Sunset.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "faffd5f3e7fc811e066aae93095592aa19b516ffccfda56d20ab5c75d965a732",
+      "bytes": 2934723,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/zone-summit.png",
+      "original_filename": "Golden Peak Sports Complex.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "sha256": "8b115d65b0b39a3957d899ea5a79f026daa720aee85c8af1816da73fd6632ca7",
+      "bytes": 3022891,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/insignia-ascent.png",
+      "original_filename": "Polished Mountain Ascent Crest.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "a789c25249f423c736a46e09c2c12fd4ce0945328f310599128a3b0e00643080",
+      "bytes": 1460400,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/emblem-spark-crest.png",
+      "original_filename": "Golden Teal Lightning Shield Badge.png",
+      "width": 1263,
+      "height": 1246,
+      "mode": "RGBA",
+      "sha256": "dee93d8ba74a82a2a7fa6a32132504c1819741d7e81727d8934022f0f8c517a3",
+      "bytes": 1343655,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/emblem-ridgeline-crest.png",
+      "original_filename": "Gilded Mountain Ascent Crest.png",
+      "width": 1233,
+      "height": 1276,
+      "mode": "RGBA",
+      "sha256": "3aac68175c03d11c8dcce792e4487ffee19956f88dae0d5cafe319061fbd557e",
+      "bytes": 1559886,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/frame-relay.png",
+      "original_filename": "Premium Teal and Gold Sports Frame.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "sha256": "42beaaa0c5eb63093e9105e8d5c2acba5fb270ad5c8a3128e2b1a22b6bb9107d",
+      "bytes": 804252,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/accent-velocity.png",
+      "original_filename": "Metallic Teal and Gold Sports Frame.png",
+      "width": 1122,
+      "height": 1402,
+      "mode": "RGBA",
+      "sha256": "ba7fb944a9a4f49daa74cc6bf4205528b37e787976b918ca6c1640220dcd7cd7",
+      "bytes": 655257,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    },
+    {
+      "file": "masters/banner-ascent-champion.png",
+      "original_filename": "Ornate Teal and Gold Trophy Banner.png",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGBA",
+      "sha256": "9ddd0352c26e1aa387e2f6cb3ad5a6f4b038a9eb92bc30b148ee5764ca8f43b8",
+      "bytes": 1287059,
+      "provenance": "User supplied, described as generated in ChatGPT; original PNG bytes retained; no independent generation metadata validation."
+    }
+  ],
+  "note": "Candidate artwork for integration; not production approval."
+}

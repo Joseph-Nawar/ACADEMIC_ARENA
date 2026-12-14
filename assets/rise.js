@@ -14,12 +14,15 @@
   if (!R || !nav) return;
 
   const PAGES = ["arena", "pass", "collection"];
-  const ART = "assets/rise/";
+  // Logical name -> hashed file (assets/rise-art-map.js). "s" is the small-screen
+  // file, "t" the thumbnail; a missing size falls back to the full one.
+  const FILES = window.AcademicArenaRiseArt || {};
+  const art = (id, size) => (size && FILES[`${id}@${size}`]) || FILES[id] || null;
   // Item key -> artwork. A key without a file (titles, or a future item) is drawn as its name.
   const ITEM_ART = Object.freeze({
     "rise.scene.night-laps": "scene-night-laps", "rise.scene.sunrise-stadium": "scene-sunrise-stadium", "rise.scene.the-summit": "scene-the-summit",
-    "rise.emblem.spark-crest": "emblem-spark-crest.svg", "rise.emblem.ridgeline-crest": "emblem-ridgeline-crest.svg",
-    "rise.frame.relay": "frame-relay.svg", "rise.accent.velocity": "accent-velocity.svg", "rise.banner.ascent-champion": "banner-ascent-champion.svg",
+    "rise.emblem.spark-crest": "emblem-spark-crest", "rise.emblem.ridgeline-crest": "emblem-ridgeline-crest",
+    "rise.frame.relay": "frame-relay", "rise.accent.velocity": "accent-velocity", "rise.banner.ascent-champion": "banner-ascent-champion",
   });
   const SLOT_NAMES = Object.freeze({ title: "Title", emblem: "Emblem", scene: "Environment", frame: "Profile frame", accent: "Accent", banner: "Banner" });
   const MAJOR = new Set(["scene", "frame", "banner"]);
@@ -38,19 +41,24 @@
     node.append(...children.flat().filter((child) => child !== null && child !== undefined && child !== false));
     return node;
   }
-  const fileFor = (item, small) => {
+  // Intrinsic sizes, so nothing shifts while a picture arrives.
+  const ITEM_SIZE = { scene: [240, 300], accent: [240, 240], frame: [200, 200], banner: [450, 140], emblem: [160, 194] };
+  // Which file suits a reward shown on its own, small (a card) or large (inspection, reveal).
+  const itemFile = (item, large) => {
+    const slot = item?.split(".")[1];
     const name = ITEM_ART[item];
     if (!name) return null;
-    return name.startsWith("scene-") ? `${ART}${name}${small ? "-480" : ""}.webp` : `${ART}${name}`;
+    if (slot === "scene" || slot === "accent") return art(name, large ? "s" : "t");
+    if (slot === "banner") return art(name, large ? "" : "s");
+    return art(name, large ? "" : "t");
   };
-  const sizeFor = (item) => item.startsWith("rise.scene.") ? { width: 480, height: 600 }
-    : item.startsWith("rise.banner.") ? { width: 900, height: 200 } : item.startsWith("rise.accent.") ? { width: 480, height: 600 } : { width: 240, height: 248 };
 
   // The picture of one reward, on its own.
-  function itemArt(item, label, { small = true } = {}) {
-    const src = item && fileFor(item, small);
+  function itemArt(item, label, { small = true, eager = false } = {}) {
+    const src = itemFile(item, !small);
     if (!src) return el("span", { class: "rs-title-art", "aria-hidden": "true" }, el("span", { text: label || "Title" }));
-    return el("img", { class: `rs-item-art rs-art-${item.split(".")[1]}`, src, alt: "", loading: "lazy", decoding: "async", ...sizeFor(item) });
+    const [width, height] = ITEM_SIZE[item.split(".")[1]];
+    return el("img", { class: `rs-item-art rs-art-${item.split(".")[1]}`, src, alt: "", loading: eager ? null : "lazy", decoding: "async", width, height });
   }
 
   // ---------- the character stage ----------
@@ -76,18 +84,23 @@
     const wearing = Object.values(loadout).map((key) => labels[key]).filter(Boolean);
     const root = el("div", { class: `rs-stage${small ? " rs-small" : ""}`, role: "img",
       "aria-label": `${name}${wearing.length ? `, with ${wearing.join(", ")}` : ""}` });
-    root.append(el("img", { class: "rs-scene", src: fileFor(loadout.scene, small) || `${ART}scene-warm-up${small ? "-480" : ""}.webp`, alt: "", width: 960, height: 1200, decoding: "async" }));
-    if (loadout.accent) root.append(el("img", { class: "rs-accent", src: fileFor(loadout.accent), alt: "", width: 480, height: 600 }));
-    root.append(figure(look, "full"));
+    const scene = ITEM_ART[loadout.scene] || "scene-warm-up";
+    root.append(el("img", { class: "rs-scene", src: art(scene, "s"), srcset: small ? null : `${art(scene, "s")} 480w, ${art(scene)} 960w`,
+      sizes: small ? null : "(max-width: 750px) 94vw, 540px", alt: "", width: 960, height: 1200, decoding: "async", fetchpriority: small ? null : "high" }));
+    if (loadout.accent) root.append(el("img", { class: "rs-accent", src: art(ITEM_ART[loadout.accent], small ? "s" : ""), alt: "", width: 960, height: 1200, decoding: "async" }));
+    // Ground shade between the scene and the figure, so the figure sits in the picture.
+    root.append(el("i", { class: "rs-ground", "aria-hidden": "true" }), figure(look, "full"));
     if (loadout.frame) {
-      root.append(el("div", { class: "rs-portrait" }, figure(look, "portrait"), el("img", { class: "rs-frame", src: fileFor(loadout.frame), alt: "", width: 200, height: 200 })));
+      root.append(el("div", { class: "rs-portrait" }, figure(look, "portrait"), el("img", { class: "rs-frame", src: art(ITEM_ART[loadout.frame], small ? "t" : ""), alt: "", width: 600, height: 600 })));
     }
-    if (loadout.emblem) root.append(el("img", { class: "rs-emblem", src: fileFor(loadout.emblem), alt: "", width: 240, height: 248 }));
+    if (loadout.emblem) root.append(el("img", { class: "rs-emblem", src: art(ITEM_ART[loadout.emblem], small ? "t" : ""), alt: "", width: 160, height: 194 }));
     if (loadout.banner || loadout.title) {
       root.append(el("div", { class: `rs-plate${loadout.banner ? " rs-banner" : ""}` },
-        loadout.banner ? el("img", { src: fileFor(loadout.banner), alt: "", width: 900, height: 200 }) : null,
+        loadout.banner ? el("img", { src: art(ITEM_ART[loadout.banner], small ? "s" : ""), alt: "", width: 900, height: 281 }) : null,
         el("span", { text: labels[loadout.title] || labels[loadout.banner] || "" })));
     }
+    // Small stages sit on pages that are usually hidden: fetch their art only when shown.
+    if (small) for (const image of root.querySelectorAll("img")) image.loading = "lazy";
     return root;
   }
 
@@ -238,6 +251,14 @@
   const MISSION_NAMES = Object.freeze({ attendance: "Weekly attendance goal", quiz: "Quiz", workshop: "Workshop" });
   const number = (value) => Number(value || 0).toLocaleString("en-GB");
 
+  // Rewards between here and the next new one that the student already has (from
+  // an earlier season or a staff grant), so the two XP figures never look at odds.
+  function alreadyOwnedNext() {
+    const { progress, track } = state.data;
+    if (!progress || progress.complete) return [];
+    return track.filter((row) => row.tier === progress.tier + 1 && owns(row.item)).map((row) => row.label);
+  }
+
   // The next tier's first unowned reward, and how far away it is.
   function nextReward() {
     const { progress, track } = state.data;
@@ -273,8 +294,8 @@
     const tiers = progress.tier - change.previousTier;
     if (!xp && !tiers) return null;
     const text = xp < 0 || tiers < 0 ? "Your records were updated and your total changed."
-      : `+${number(xp)} XP${tiers > 0 ? ` and ${tiers} new tier${tiers > 1 ? "s" : ""}` : ""} since you last looked.`;
-    return el("p", { class: "rs-change" }, el("b", { text: xp < 0 || tiers < 0 ? "Updated" : "New" }), ` ${text}`);
+      : `+${number(xp)} XP${tiers > 0 ? ` and ${tiers} new tier${tiers > 1 ? "s" : ""}` : ""} in the last few days.`;
+    return el("p", { class: "rs-change" }, el("b", { text: xp < 0 || tiers < 0 ? "Updated" : "Recent progress" }), ` ${text}`);
   }
 
   function ticket() {
@@ -283,31 +304,59 @@
     if (progress?.complete) {
       return el("div", { class: "rs-ticket rs-ticket-done" }, el("div", { class: "rs-ticket-art" }, itemArt("rise.scene.the-summit", "The Summit")),
         el("div", {}, el("p", { class: "rs-kicker", text: "Season complete" }), el("h3", { text: "Summit reached" }),
-          el("p", { text: "All ten rewards are yours to keep." })),
+          el("p", { text: "Every checkpoint reached. All your rewards are yours to keep." })),
         el("button", { type: "button", class: "button-solid", text: "Open Collection", onclick: () => go("collection") }));
     }
     if (!reward) return null;
-    return el("div", { class: "rs-ticket" }, el("div", { class: "rs-ticket-art" }, itemArt(reward.item, reward.label)),
-      el("div", {}, el("p", { class: "rs-kicker", text: `Next reward · Tier ${reward.tier}` }), el("h3", { text: reward.label }),
+    const skipped = alreadyOwnedNext().length > 0 && !owns(reward.item);
+    return el("div", { class: "rs-ticket" }, el("div", { class: "rs-ticket-art" }, itemArt(reward.item, reward.label, { small: false, eager: true })),
+      el("div", {}, el("p", { class: "rs-kicker", text: `${skipped ? "Next new reward" : "Next reward"} · Tier ${reward.tier}` }), el("h3", { text: reward.label }),
         el("p", { text: owns(reward.item) ? `${SLOT_NAMES[reward.slot]} · already yours` : reward.toGo !== null ? `${SLOT_NAMES[reward.slot]} · ${number(reward.toGo)} XP to go` : SLOT_NAMES[reward.slot] })),
       el("button", { type: "button", class: "button-solid", text: "View Arena Pass", onclick: () => go("pass") }));
+  }
+
+  function nextLine() {
+    const { progress } = state.data;
+    if (progress.xpToNextTier === null) return "";
+    const have = alreadyOwnedNext();
+    return `${number(progress.xpToNextTier)} XP to tier ${progress.tier + 1}${have.length ? ` · you already own ${have.join(" and ")}` : ""}`;
+  }
+  // On a phone the next objective sits above the character.
+  function nextChip() {
+    const reward = state.data.progress ? nextReward() : null;
+    if (!reward || owns(reward.item) || reward.toGo === null) return null;
+    return el("button", { type: "button", class: "rs-next-chip", onclick: () => go("pass") },
+      el("span", { text: "Next" }), el("b", { text: reward.label }), el("em", { text: `${number(reward.toGo)} XP` }));
+  }
+
+  const ZONE_NAMES = ["Training grounds", "Relay stadium", "Night district", "Ridgeline", "Championship summit"];
+  function trail() {
+    const { progress } = state.data;
+    const zone = progress.complete ? 4 : Math.min(4, Math.floor(progress.tier / 2));
+    return el("div", { class: "rs-trail" },
+      el("p", { text: `Zone ${zone + 1} of 5 · ${ZONE_NAMES[zone]}` }),
+      el("ol", { "aria-hidden": "true" }, Array.from({ length: 10 }, (_, i) =>
+        el("li", { "data-state": i < progress.tier ? "done" : i === progress.tier && !progress.complete ? "next" : "locked" }))));
   }
 
   function hero() {
     const { data } = state;
     const progress = data.progress;
-    const panel = el("div", { class: "rs-hero-copy" },
+    const head = el("header", { class: "rs-hero-head" },
       el("p", { class: "rs-kicker", text: data.season ? `Academic Arena: Rise · ${data.season.synthetic ? "Fictional test season" : "Season"}` : "Academic Arena: Rise" }),
       el("h1", { id: "arena-title", class: "rs-season", tabindex: "-1", text: data.season ? data.season.title : "My Arena" }),
       data.state === "closed" ? el("p", { class: "rs-flag", text: "This season has ended. Your results and rewards are kept." }) : null,
-      changeNote());
+      changeNote(),
+      nextChip());
+    const panel = el("div", { class: "rs-hero-copy" });
     if (progress) {
       panel.append(
         el("div", { class: "rs-score" },
           el("p", {}, el("strong", { text: number(progress.xp) }), el("span", { text: "Season XP" })),
           el("p", {}, el("strong", { text: `${progress.tier}` }), el("span", { text: "of 10 tiers" }))),
         meter(progress.complete ? "Season complete" : "Progress to the next tier"),
-        el("p", { class: "rs-next-line", text: progress.complete ? "Every tier reached." : progress.xpToNextTier !== null ? `${number(progress.xpToNextTier)} XP to tier ${progress.tier + 1}` : "" }),
+        el("p", { class: "rs-next-line", text: progress.complete ? "Every tier reached." : nextLine() }),
+        trail(),
         ticket());
     } else if (data.state === "pending") {
       panel.append(el("div", { class: "rs-empty rs-on-dark" }, el("h2", { text: "Your season is being set up" }),
@@ -318,7 +367,8 @@
         el("p", { text: "When a new season opens, your progress appears here. Everything you've earned stays in your Collection." }),
         el("button", { type: "button", class: "button-solid", text: "Open Collection", onclick: () => go("collection") })));
     }
-    return el("section", { class: "rs-hero", "aria-label": "Your season" },
+    return el("section", { class: `rs-hero${progress?.complete ? " rs-hero-complete" : ""}`, "aria-label": "Your season" },
+      head,
       el("div", { class: "rs-hero-stage" },
         stage({ look: state.look, loadout: data.loadout, labels: labels() }),
         el("button", { type: "button", class: "rs-stage-edit", text: state.look ? "Edit in Character Studio" : "Choose your character", onclick: () => go("avatar") })),
@@ -349,6 +399,12 @@
   const achievementName = (key) => key === "momentum-4" ? "Four weeks of momentum" : key === "momentum-8" ? "Eight weeks of momentum"
     : key.startsWith("pass:") ? `Completed the ${state.data.history.find((row) => row.key === key.slice(5))?.title || (state.data.season?.key === key.slice(5) ? state.data.season.title : "season")} Arena Pass` : "Achievement";
 
+  // Eight steps: achievements unlock at four and eight weeks in a row.
+  function ladder(current) {
+    return el("ol", { class: "rs-ladder", "aria-hidden": "true" }, Array.from({ length: 8 }, (_, i) =>
+      el("li", { "data-on": i < current ? "yes" : "no", "data-mark": i === 3 || i === 7 ? String(i + 1) : null })));
+  }
+
   function momentum() {
     const progress = state.data.progress;
     const owned = state.data.owned.length;
@@ -356,6 +412,7 @@
       progress ? el("div", { class: "rs-momentum" },
         el("p", { class: "rs-kicker", text: "Momentum" }),
         el("p", { class: "rs-big" }, el("strong", { text: number(progress.momentum.current) }), el("span", { text: progress.momentum.current === 1 ? "week in a row" : "weeks in a row" })),
+        ladder(progress.momentum.current),
         el("p", { text: `Personal best: ${number(progress.momentum.best)}` }),
         el("p", { class: "rs-note", text: progress.momentum.graceAvailable ? "Your grace week is unused: one missed week won't break your run." : "Your grace week is used for this season." })) : null,
       el("div", { class: "rs-highlights" },
@@ -368,12 +425,16 @@
   }
 
   function newShelf() {
-    const rows = state.data.receipts;
+    const rows = [...state.data.receipts].sort((a, b) => Number(major(b)) - Number(major(a)));
     if (!rows.length) return null;
+    const [lead, ...rest] = rows;
     return el("section", { class: "rs-new", "aria-label": "Newly earned" },
-      el("div", {}, el("p", { class: "rs-kicker", text: "Newly earned" }), el("h2", { text: `${rows.length} new ${rows.length === 1 ? "reward" : "rewards"}` })),
-      el("ul", {}, rows.map((row) => el("li", {}, itemArt(row.item, row.label), el("b", { text: row.label })))),
-      el("button", { type: "button", class: "button-solid", text: "Reveal", onclick: () => openReveal(rows) }));
+      el("div", { class: "rs-new-lead" }, itemArt(lead.item, lead.label, { small: false })),
+      el("div", { class: "rs-new-copy" }, el("p", { class: "rs-kicker", text: "Newly earned" }),
+        el("h2", { text: lead.label }),
+        el("p", { text: rows.length === 1 ? "1 new reward" : `and ${rest.length} more new ${rest.length === 1 ? "reward" : "rewards"}` }),
+        rest.length ? el("ul", {}, rest.slice(0, 6).map((row) => el("li", { title: row.label }, itemArt(row.item, row.label), el("span", { class: "sr-only", text: row.label })))) : null),
+      el("button", { type: "button", class: "button-solid", text: "Reveal", onclick: () => openReveal(state.data.receipts) }));
   }
 
   function renderArena() {
@@ -426,12 +487,13 @@
     const complete = state.data.progress?.complete && row.item === "rise.scene.the-summit";
     const equipped = state.data.loadout[row.slot] === row.item;
     const last = position === queue.length - 1;
+    const wearing = { ...state.data.loadout, [row.slot]: row.item };
     dialog.className = `rs-dialog rs-reveal${complete ? " rs-finale" : ""}${major(row) ? "" : " rs-minor"}`;
     dialog.replaceChildren(
       el("div", { class: "rs-reveal-art" },
-        row.slot === "title" ? itemArt(row.item, row.label)
-          : stage({ look: state.look, loadout: { ...state.data.loadout, [row.slot]: row.item }, labels: labels(), small: true })),
+        stage({ look: state.look, loadout: wearing, labels: labels(), small: !complete })),
       el("div", { class: "rs-reveal-copy" },
+        complete ? el("img", { class: "rs-seal", src: art("insignia-ascent"), alt: "", width: 360, height: 380 }) : el("div", { class: "rs-reveal-prize" }, itemArt(row.item, row.label, { small: false, eager: true })),
         el("p", { class: "rs-kicker", text: complete ? `${state.data.season.title} complete` : `${SLOT_NAMES[row.slot]} unlocked` }),
         el("h2", { id: "rise-reveal-title", text: complete ? "You reached the summit" : row.label }),
         el("p", { text: complete ? `${row.label} is yours, along with every reward on the way up.`
@@ -442,7 +504,8 @@
           el("button", { type: "button", text: "View in Collection", onclick: () => { closeReveal(true); go("collection"); } }),
           el("button", { type: "button", text: last ? "Done" : `Next (${position + 1} of ${queue.length})`, onclick: () => advance() })),
         queue.length > 1 && !last ? el("button", { type: "button", class: "rs-link", text: "Skip all", onclick: () => closeReveal(true) }) : null));
-    dialog.querySelector(".rs-actions button")?.focus();
+    dialog.querySelector(".rs-actions button")?.focus({ preventScroll: true });
+    dialog.scrollTop = 0;
   }
   async function acknowledge(rows) {
     const at = epoch;
@@ -500,7 +563,7 @@
   window.addEventListener("arena:v2-saved", () => { if (state.status !== "off") void load({ quiet: true }); });
 
   window.AcademicArenaRise = Object.freeze({
-    state, el, stage, itemArt, tabs, go, equip, load, owns, fresh, rewards, labels, errorPanel, number, segment, achievementName,
+    state, el, art, stage, itemArt, tabs, go, equip, load, owns, fresh, rewards, labels, errorPanel, number, segment, achievementName,
     SLOT_NAMES, onRender: (listener) => listeners.push(listener),
   });
 

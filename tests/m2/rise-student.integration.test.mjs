@@ -240,7 +240,7 @@ test("Rise end to end: staff to student, both engines, corrections, completion a
   await page.reload();
   await arena(page);
   assert.deepEqual((await mine(page)).loadout, { scene: "rise.scene.sunrise-stadium", title: "rise.title.showing-up", frame: "rise.frame.relay", emblem: "rise.emblem.spark-crest" });
-  assert.equal(await page.locator("#arena-body .rs-scene").getAttribute("src"), "assets/rise/scene-sunrise-stadium.webp");
+  assert.match(await page.locator("#arena-body .rs-scene").getAttribute("src"), /^assets\/rise\/scene-sunrise-stadium-480\.[0-9a-f]{10}\.webp$/u);
   await capture(page, "my-arena-equipped");
 
   // ---------- 13: a later import moves the student on ----------

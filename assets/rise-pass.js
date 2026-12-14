@@ -10,7 +10,7 @@
   const rise = window.AcademicArenaRise;
   const $ = (id) => document.getElementById(id);
   if (!rise) return;
-  const { el, itemArt, stage, state, number, SLOT_NAMES } = rise;
+  const { el, art, itemArt, stage, state, number, SLOT_NAMES } = rise;
   const SVG = "http://www.w3.org/2000/svg";
 
   const ZONES = [
@@ -143,9 +143,13 @@
     const [file, name] = ZONES[index];
     const g = GEOMETRY[shape];
     const { root, here } = route(index, shape, covered);
-    const node = el("li", { class: "rp-zone", "data-zone": index },
-      el("img", { class: "rp-art", src: `assets/rise/${file}-600.webp`, srcset: `assets/rise/${file}-600.webp 600w, assets/rise/${file}.webp 1000w`,
-        sizes: "(max-width: 750px) 100vw, 560px", alt: "", loading: "lazy", decoding: "async", width: 1000, height: 1000 }),
+    // The zones around the student load straight away once the map is on screen; the rest as they come near.
+    const near = !$("page-pass").hidden && Math.abs(index - currentZone()) <= 1;
+    const picture = el("img", { class: "rp-art", alt: "", loading: near ? "eager" : "lazy", decoding: "async", width: 1000, height: 1000,
+      sizes: "(max-width: 750px) 100vw, 580px", srcset: `${art(file, "s")} 600w, ${art(file)} 1000w`, src: art(file, "s") });
+    // Its own thumbnail shows underneath until the full picture has decoded, so a zone is never blank.
+    picture.style.setProperty("background-image", `url("${art(file, "t")}")`);
+    const node = el("li", { class: "rp-zone", "data-zone": index }, picture,
       el("h2", { class: "rp-zone-name" }, el("span", { text: `Zone ${index + 1}` }), ` ${name}`));
     node.append(root);
     const a = checkpoint(index * 2 + 1);
@@ -175,10 +179,25 @@
     const map = $("pass-body").querySelector(".rp-map");
     const zone = map?.querySelector(`[data-zone="${index}"]`);
     if (!zone) return;
+    zone.querySelector(".rp-art").loading = "eager";
     const behavior = smooth && !reduceMotion() ? "smooth" : "auto";
     if (narrow.matches) {
       if (smooth) zone.scrollIntoView({ behavior, block: "center" });
     } else map.scrollTo({ left: zone.offsetLeft - (map.clientWidth - zone.offsetWidth) / 2, behavior });
+  }
+
+  // The whole season at a glance; each part jumps to its zone.
+  function overview() {
+    return el("nav", { class: "rp-mini", "aria-label": "Season overview" }, el("ol", {}, ZONES.map(([file, name], index) => {
+      const tiers = [index * 2 + 1, index * 2 + 2];
+      const done = tiers.filter((tier) => tier <= reached()).length;
+      const here = state.data.progress && !complete() && index === currentZone();
+      return el("li", {}, el("button", { type: "button", "data-zone-jump": index, "aria-current": here ? "step" : null,
+        "aria-label": `Zone ${index + 1}, ${name}: ${done} of 2 checkpoints reached. Show it.`, onclick: () => scrollToZone(index, true) },
+        el("img", { src: art(file, "t"), alt: "", loading: "lazy", decoding: "async", width: 160, height: 160 }),
+        el("span", { text: name }),
+        el("i", { "aria-hidden": "true" }, tiers.map((tier) => el("b", { "data-state": tier <= reached() ? "done" : "locked" })))));
+    })));
   }
 
   function list() {
@@ -228,7 +247,7 @@
       if (next) { event.preventDefault(); next.focus(); next.scrollIntoView({ block: "nearest", inline: "center" }); }
     });
     const focusedTier = previous?.contains(document.activeElement) ? document.activeElement.dataset.tier : null;
-    body.replaceChildren(rise.tabs("pass"), header, controls, map, list());
+    body.replaceChildren(rise.tabs("pass"), header, overview(), controls, map, list());
     for (const { node, root, here } of markerPaths) marker(node, root, here);
     if (focusedTier) map.querySelector(`.rp-stop[data-tier="${focusedTier}"]`)?.focus({ preventScroll: true });
     if ($("page-pass").hidden) { shownFor = null; return; }
