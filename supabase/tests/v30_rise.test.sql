@@ -78,6 +78,19 @@ select is((select count(*)::int from app_private.rise_season_rewards where seaso
 create temp table real_season as select public.rise_create_season('v30-real', 'Fictional real', 'weekly', false, (select j from weeks_json)) as id;
 select throws_ok('select public.rise_set_season_status((select id from real_season), null, ''open'')', 'AAI10', null,
   'a real season cannot open without policy and artwork approval');
+-- Every part of the approval is required: the policy and all ten rewards, titles included.
+select app_private.operator_approve_rise_policy('rise-provisional', 2, 'TEST ONLY');
+select throws_ok('select public.rise_set_season_status((select id from real_season), null, ''open'')', 'AAI10', null,
+  'policy approval alone is not enough');
+select app_private.operator_approve_rise_artwork(item_key, 'TEST ONLY') from app_private.rise_catalogue where item_key <> 'rise.title.kickoff';
+select throws_ok('select public.rise_set_season_status((select id from real_season), null, ''open'')', 'AAI10', null,
+  'one unapproved title reward still blocks a real season');
+select app_private.operator_approve_rise_artwork('rise.title.kickoff', 'TEST ONLY');
+select lives_ok('select public.rise_set_season_status((select id from real_season), null, ''open'')',
+  'with the policy and all ten rewards approved, a real season can open');
+select public.rise_set_season_status((select id from real_season), null, 'closed');
+delete from app_private.rise_policy_approvals;
+delete from app_private.rise_artwork_approvals;
 update app_private.runtime_controls set allow_fictional_account_lifecycle = false;
 select throws_ok('select public.rise_set_season_status((select id from s), null, ''open'')', 'AAI10', null,
   'a synthetic season cannot open where fictional data is not allowed');
