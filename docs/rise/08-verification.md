@@ -1,3 +1,37 @@
+# Verification (Batch 4)
+
+Run on 2026-12-14 against commit `65dbd2e` with an isolated local stack and fictional accounts. Commits after it
+change documentation only.
+
+| Check | Result |
+|---|---|
+| Unit and frontend | 301 / 301 |
+| Live suite (`test:m2:local`: pgTAP and RLS, SQL/JS economy equivalence, BFF/Auth, Rise staff and student in Chromium and WebKit, 230-student import) and lifecycle gate | 65 / 65 and 1 / 1 |
+| Mutation of consent, visibility and authorisation rules | 26 / 26 killed |
+| Existing app, Chromium and WebKit | pass |
+| All 24 characters with every cosmetic combination | 528 per engine, 0 problems |
+| Rise prototypes | 26 / 26 |
+| Rise upgrade, interrupted reconciliation, switch rollback, encrypted backup and restore | pass |
+| Campus Wins and Release 2 upgrade, backup/restore, restore guard and concurrency drills | pass |
+| Legacy FastAPI smoke, secret scans, secret-scanner tests, production build | pass |
+| `npm audit`, all and production only | 0 vulnerabilities |
+| Performance budgets, phone, high-density phone and desktop | all met ([14](14-student-experience.md#performance)) |
+
+pgTAP with the new partial-approval cases is 1160 assertions, part of the live suite.
+
+## Found and fixed in Batch 4
+
+- Zone artwork was clamped by the site-wide image width, leaving a hard line at each zone boundary.
+- The browser's lazy loading fetched all five zones on opening the Pass.
+- The accent looked empty as a small picture; the Collection printed a stray "null"; a finished season still listed
+  "not in yet" missions; an archived season lost the final reward's larger card.
+- The CI live-suite job installed no WebKit although the Rise tests use it.
+
+## Not verified
+
+No physical iPhone or Android device and no screen reader were available ([manual steps](16-release-plan.md#manual-checks-still-outstanding)).
+Linux WebKit and the hosted platforms have not run this code. Performance figures are local, not field data.
+
 # Verification (Batch 3)
 
 Run on 2026-12-13, macOS, Node 24, `feature/arena-rise` against `origin/main` `47cb18f` (unchanged), isolated local
