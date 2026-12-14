@@ -1,3 +1,39 @@
+# Verification (final acceptance corrections)
+
+Run on 2026-12-14 against commit `01f2575` with an isolated local stack and fictional accounts. Commits after it change
+documentation only. **This must be repeated after the history cleanup**, which changes the commit hashes
+([18](18-history-cleanup.md)).
+
+| Check | Result |
+|---|---|
+| Unit and frontend | 305 / 305 |
+| Fresh clone with no master files: install, tests, demo and production build, secret scans | 304 pass, 1 reported unavailable |
+| Live suite (pgTAP and RLS, SQL/JS economy equivalence, BFF/Auth, Rise staff and student in Chromium and WebKit, 230-student import) and lifecycle gate | 65 / 65 and 1 / 1 |
+| All 24 characters: every cosmetic, nameplate below the picture, nothing cropped, corner cosmetics clear | 576 combinations per engine, 0 problems |
+| Artwork approvals match the artwork (none recorded) | pass |
+| Mutation of consent, visibility and authorisation rules | 26 / 26 killed |
+| Existing app and Character Studio, Chromium and WebKit | pass |
+| Rise prototypes | 26 / 26 |
+| Rise, Campus Wins and Release 2 upgrade, backup/restore, restore guard and concurrency drills | pass |
+| Legacy FastAPI smoke, secret scans, scanner tests, production build | pass |
+| `npm audit`, all and production only | 0 vulnerabilities |
+| Performance budgets, phone, high-density phone and desktop | all met, none changed |
+
+Performance against Batch 4: public page +7 KB (was +6), My Arena 290 / 423 KB, Pass 281 KB, no layout shift, slow-link
+hero picture 2.1 s (5.0 s on a high-density phone).
+
+## Corrected in this pass
+
+- The champion banner and title covered wheelchairs, hands and belongings; they are now a nameplate below the picture.
+- A stricter check then found the frame portrait touching 13 characters on smaller stages; it is now 19 % wide.
+- The tier bar did not say it covered one tier; 440 XP is exactly tier 6, so it was correctly empty.
+- Momentum of 7 with 4 weekly goals was correct (3 carried from the earlier season) and now says so.
+- An archived circuit read as if there had never been one.
+- On a 375 × 667 phone the inspection and finale buttons started off screen.
+- The art pipeline removed served files before checking that every master was present.
+
+Not verified: real phones, screen readers, Linux WebKit, hosted platforms.
+
 # Verification (Batch 4)
 
 Run on 2026-12-14 against commit `65dbd2e` with an isolated local stack and fictional accounts. Commits after it

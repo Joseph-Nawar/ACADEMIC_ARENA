@@ -4,6 +4,24 @@
 in a disposable clone, is done. Until then the 15 masters (33 MB) are still in this branch's local history, so **do not
 push yet**.
 
+## Rehearsal (2026-12-14, disposable clone; the real branch was not touched)
+
+| | |
+|---|---|
+| Original tip rehearsed | `01f2575` |
+| Rewritten tip in the clone | `00b90d7` |
+| Commits after `b804879` | 12 before and 12 after |
+| Difference between the two tips | 15 deleted files, all masters |
+| Master objects reachable in a fresh clone of the rewritten branch | none |
+| Branch objects since `b804879` | 35.8 MB before, 3.3 MB after |
+| Production and demo builds | byte-identical (2172 and 2174 files) |
+| Fresh clone without masters | tests 304 pass, 1 unavailable; secret scans pass |
+| Pipeline with masters restored from the archive | reproduced the committed artwork |
+| Original branch from the Git bundle | restored, all 15 masters, `fsck` clean |
+
+The test bundle was written to the same disk, which is **not** a backup. No verified backup on a second disk exists.
+Later commits change both tips; record the real ones after the run.
+
 ## Scope
 
 Only `rise/art/masters/`, added in one commit (the Batch 4 artwork integration) after `b804879` and never changed.
