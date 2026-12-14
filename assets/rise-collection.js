@@ -19,10 +19,12 @@
     const equipped = state.data.loadout[row.slot] === row.item;
     const isNew = rise.fresh(row.item);
     const words = equipped ? "Equipped" : owned ? "Owned" : "Locked";
-    return el("li", { class: row.tier === 10 ? "rc-crown" : null }, el("button", { type: "button", class: "rc-case", "data-item": row.item, "data-slot": row.slot,
+    // By key, not tier: an archived season has no track, and the final reward keeps its place.
+    const crown = row.item === "rise.scene.the-summit";
+    return el("li", { class: crown ? "rc-crown" : null }, el("button", { type: "button", class: "rc-case", "data-item": row.item, "data-slot": row.slot,
       "data-state": equipped ? "equipped" : owned ? "owned" : "locked",
       "aria-label": `${row.label}, ${SLOT_NAMES[row.slot]}. ${words}${isNew ? ", new" : ""}. Open details.`, onclick: () => inspect(row.item) },
-      el("span", { class: "rc-glass" }, itemArt(row.item, row.label, { small: row.tier !== 10 }), isNew ? el("i", { text: "New" }) : null),
+      el("span", { class: "rc-glass" }, itemArt(row.item, row.label, { small: !crown }), isNew ? el("i", { text: "New" }) : null),
       el("strong", { text: row.label }),
       el("em", { text: `${SLOT_NAMES[row.slot]} · ${words}${!owned && row.tier ? ` · Tier ${row.tier}` : ""}` })));
   }

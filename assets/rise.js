@@ -378,6 +378,8 @@
   function missionBoard() {
     const weeks = state.data.weeks;
     if (!weeks.length) return null;
+    // A season that has ended has no current week to work on, only its record.
+    const ended = state.data.state === "closed";
     // The first week still waiting on records, else the last one.
     const found = weeks.find((week) => week.attendance === "pending") || weeks.at(-1);
     // A week still waiting on records shows nothing as missed: activities may not be in either.
@@ -385,11 +387,11 @@
       ? { ...found, quiz: found.quiz === "not-met" ? "pending" : found.quiz, workshop: found.workshop === "not-met" ? "pending" : found.workshop }
       : found;
     return el("section", { class: "rs-board", "aria-labelledby": "rs-board-title" },
-      el("p", { class: "rs-kicker", text: "Mission board" }),
-      el("h2", { id: "rs-board-title", text: focus.label || `Week ${focus.week}` }),
-      el("ul", { class: "rs-missions" }, Object.entries(MISSION_NAMES).filter(([kind]) => focus[kind] !== "not-applicable").map(([kind, name]) =>
+      el("p", { class: "rs-kicker", text: ended ? "Season record" : "Mission board" }),
+      el("h2", { id: "rs-board-title", text: ended ? "Your weeks" : focus.label || `Week ${focus.week}` }),
+      ended ? null : el("ul", { class: "rs-missions" }, Object.entries(MISSION_NAMES).filter(([kind]) => focus[kind] !== "not-applicable").map(([kind, name]) =>
         el("li", { "data-state": focus[kind] }, el("span", { class: "rs-tick", "aria-hidden": "true" }), el("b", { text: name }), el("em", { text: MISSION_WORDS[focus[kind]] })))),
-      state.data.progress?.awaitingVerification ? el("p", { class: "rs-note", text: "Some weeks are still being verified. Waiting weeks don't count against you." }) : null,
+      !ended && state.data.progress?.awaitingVerification ? el("p", { class: "rs-note", text: "Some weeks are still being verified. Waiting weeks don't count against you." }) : null,
       el("h3", { text: "Weekly goals this season" }),
       el("ol", { class: "rs-weeks" }, weeks.map((week) => el("li", { "data-state": week.attendance, title: `${week.label || `Week ${week.week}`}: ${MISSION_WORDS[week.attendance]}` },
         el("span", { "aria-hidden": "true", text: week.week }), el("span", { class: "sr-only", text: `${week.label || `Week ${week.week}`}: ${MISSION_WORDS[week.attendance]}` })))),
