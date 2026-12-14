@@ -151,7 +151,7 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rp-tall .rp-zone+.rp-zone .rp-art,.rp-tall .rp-zone+.rp-zone::after{top:-48px;height:calc(100% + 48px)}
 .rp-head .rs-season{font-size:clamp(40px,4.6vw,66px)}
 .rp-tall .rp-zone{width:100%;max-width:620px;align-self:center}
-.rp-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background-size:cover;background-position:center;z-index:0}
+.rp-art{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;background-size:cover;background-position:center;z-index:0}
 /* A shade over the track so the route and labels read against the detail. */
 .rp-zone::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(transparent 34%,rgba(8,20,24,.28) 58%,rgba(8,20,24,.46))}
 /* Neighbouring zones dissolve into each other; every other one is mirrored so the track carries on. */
