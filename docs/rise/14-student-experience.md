@@ -46,7 +46,7 @@ need HTTPS for the session cookie (the automated tests serve it that way).
 1. As `demo.staff`, open **Staff Desk**, section **Arena Rise**, season **Ascent**.
 2. Choose "Attendance by week", download the template, add a row for week 8 for a roster reference, **Preview**, commit.
 3. **Check week 8** and finalise it (weeks with more than half the students missing are refused).
-4. Sign in as that student: XP moves, "since your last visit" appears, a crossed tier opens a reveal.
+4. Sign in as that student: XP moves, "Recent progress" appears, a crossed tier opens a reveal.
 5. In **Arena Pass**, open a locked checkpoint: preview only. In **The Collection**, equip something owned and reload.
 6. As staff, correct the same week with a lower count and a reason: XP and any reward that depended on it are
    withdrawn, and an equipped one falls back.
@@ -84,19 +84,27 @@ against their own weeks, never fewer than half. The economy was not changed in t
 - A stale session hides Rise and clears its private content; suspension hides it and keeps everything.
 - A visitor makes no private request and downloads no season artwork.
 
-## Performance (local, 390 px, CPU slowed 4x, against the Batch 2 build)
+## Performance
 
-| Measure | Result | Budget |
-|---|---|---|
-| Public page extra transfer | 23 KB | 30 KB |
-| Public page extra script time | 0 ms | 30 ms |
-| Extra transfer at student sign-in | 104 KB | 450 KB |
-| Arena Pass | 173 KB | 300 KB |
-| The Collection, after the Pass | 0 KB (cached) | 250 KB |
-| Frames over 34 ms during a reveal | 0 of 89 | 10 % |
+Local production build, CPU slowed 4×, gzip for text, Batch 3 (`b804879`) beside Batch 4, measured by
+`scripts/rise-perf.mjs`. Phone = 390 px; "3×" is a high-density phone screen.
 
-`node scripts/rise-perf.mjs <Batch 2 dist> <preview credentials>`. Sign-in already transfers about 600 KB without Rise,
-mostly the Studio's picker portraits; that is unchanged.
+| Measure | Batch 3 | Batch 4 phone / 3× / desktop | Budget |
+|---|---|---|---|
+| Public page | 603 KB, 37 requests | the same as Batch 3 | +30 KB over public baseline: met |
+| My Arena, extra at sign-in | 102 KB | 290 / 423 / 290 KB | 450 KB |
+| Arena Pass, on opening | 1 KB (all loaded at sign-in) | 281 / 281 / 284 KB | 300 KB |
+| Arena Pass, the rest of the circuit | 0 | +191 KB as zones come near | |
+| Collection | 1 KB | 1 KB | 250 KB |
+| Season gear: new season art | 0 | 0 | |
+| Repeat visit: season art from network | 0 | 0 | |
+| Layout shift at My Arena | 0 | 0 | |
+| Reveal frames over 34 ms | 0 | 0 | 10 % |
+| 1.6 Mbps, 150 ms: hero text / picture | 0.8 s / 2.5 s | 0.8 s / 2.1 s, 5.0 s at 3×, 2.1 s desktop | |
+
+The painted art costs about 650 KB more than Batch 3's flat art across a whole first Rise visit. It is paid only by a
+signed-in student, once (year-long cache). The Character Studio page itself is about 4.9 MB of existing character art,
+unchanged by Rise. These are local numbers, not field data.
 
 ## Limits
 

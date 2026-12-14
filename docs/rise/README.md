@@ -6,7 +6,9 @@ pushed, merged, deployed or applied to a hosted project, and every Rise switch i
 - **Batch 1** (`d91f644`): research and three clickable prototypes.
 - **Batch 2**: database engine, staff imports and Staff Desk section, private student API.
 - **Batch 3**: the student experience (My Arena, Arena Pass, The Collection, Season gear, reveals) and provisional
-  Ascent artwork. Start with [14-student-experience.md](14-student-experience.md).
+  artwork. Start with [14-student-experience.md](14-student-experience.md).
+- **Batch 4**: the owner's Ascent artwork, visual refinement and release preparation:
+  [15](15-artwork-and-release.md), [16 release plan](16-release-plan.md), [17 approvals](17-approvals.md).
 
 ## Run the prototypes
 
@@ -44,7 +46,9 @@ Other commands: `npm run rise:simulate`, `npm run test:rise:browser` (add `RISE_
 12. [Ascent design system and asset contract](12-ascent-design-system.md)
 13. [Retention, archival and dependency advisories](13-retention.md)
 14. [Student experience: launch, demo, measurements](14-student-experience.md)
-15. [Artwork inventory and release readiness](15-artwork-and-release.md)
+15. [Artwork: sources, pipeline, sizes and budgets](15-artwork-and-release.md)
+16. [Release plan](16-release-plan.md)
+17. [Approvals checklist and artwork approval workflow](17-approvals.md)
 
 ## Screenshots
 

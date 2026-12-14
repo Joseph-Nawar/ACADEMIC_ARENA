@@ -2,6 +2,12 @@
 
 Keep short. Newest first.
 
+## 2026-12-14 — Arena: Rise Batch 4 (branch `feature/arena-rise`, local, not pushed)
+
+- Owner-supplied Ascent artwork integrated, visual refinement, release preparation. No new migrations. Switches off.
+- Next (owner): play-through, device and screen-reader checks, then `docs/rise/16-release-plan.md`; approvals:
+  `17-approvals.md`. Evidence: `08-verification.md`.
+
 ## 2026-12-13 — Arena: Rise Batch 3 (branch `feature/arena-rise`, local, not pushed)
 
 - Student experience, provisional Ascent artwork, migrations `202612140001`–`002`, `wrangler` 4.171.0. Switches off.

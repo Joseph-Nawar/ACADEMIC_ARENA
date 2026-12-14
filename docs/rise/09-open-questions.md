@@ -6,7 +6,7 @@
 2. **Half-season floor** for late joiners and **no target reduction when eligibility ends**: confirm (both provisional).
 3. **One grace week** per season: confirm.
 4. Are past-season rewards ever offered again?
-5. Commission the ten rewards' artwork (none exists) and decide the season name.
+5. Accept or revise the integrated Ascent artwork ([17-approvals.md](17-approvals.md)) and confirm the season name.
 6. Retention period for participation records and history.
 7. Merge or restate PR #27 so `main` describes production correctly.
 
