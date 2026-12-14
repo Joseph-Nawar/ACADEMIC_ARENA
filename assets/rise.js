@@ -79,6 +79,8 @@
   }
 
   // Every slot is its own layer behind or beside the figure; none masks it.
+  // The title and banner are a nameplate below the picture, never on it, so
+  // nothing about a character (hands, belongings, a wheelchair) is hidden.
   // loadout: { slot: itemKey }; labels: { itemKey: label }.
   function stage({ look, loadout = {}, labels = {}, small = false, name = "Your character" }) {
     const wearing = Object.values(loadout).map((key) => labels[key]).filter(Boolean);
@@ -94,14 +96,15 @@
       root.append(el("div", { class: "rs-portrait" }, figure(look, "portrait"), el("img", { class: "rs-frame", src: art(ITEM_ART[loadout.frame], small ? "t" : ""), alt: "", width: 600, height: 600 })));
     }
     if (loadout.emblem) root.append(el("img", { class: "rs-emblem", src: art(ITEM_ART[loadout.emblem], small ? "t" : ""), alt: "", width: 160, height: 194 }));
-    if (loadout.banner || loadout.title) {
-      root.append(el("div", { class: `rs-plate${loadout.banner ? " rs-banner" : ""}` },
+    const plate = loadout.banner || loadout.title
+      ? el("div", { class: "rs-nameplate" }, el("div", { class: `rs-plate${loadout.banner ? " rs-banner" : ""}` },
         loadout.banner ? el("img", { src: art(ITEM_ART[loadout.banner], small ? "s" : ""), alt: "", width: 900, height: 281 }) : null,
-        el("span", { text: labels[loadout.title] || labels[loadout.banner] || "" })));
-    }
+        el("span", { text: labels[loadout.title] || labels[loadout.banner] || "" })))
+      : null;
+    const whole = plate ? el("div", { class: "rs-look" }, root, plate) : root;
     // Small stages sit on pages that are usually hidden: fetch their art only when shown.
-    if (small) for (const image of root.querySelectorAll("img")) image.loading = "lazy";
-    return root;
+    if (small) for (const image of whole.querySelectorAll("img")) image.loading = "lazy";
+    return whole;
   }
 
   // ---------- state ----------

@@ -19,11 +19,11 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-on-dark .button-solid,.rs-ticket .button-solid{background:var(--rise-gold);color:var(--ink);border-color:var(--rise-gold)}
 
 /* ---------- the character stage ----------
-   Layers, back to front: scene, accent, ground shade, figure, then the frame,
-   emblem and name plate around the edges. The classic pictures are waist-up, so
+   Layers, back to front: scene, accent, ground shade, figure, then the frame and
+   emblem in the top corners. The title or banner sits below the picture. The classic pictures are waist-up, so
    the figure stands on the bottom edge and the shade settles it into the scene. */
 .rs-stage{position:relative;aspect-ratio:4/5;width:100%;overflow:hidden;background:var(--rise-deep);isolation:isolate;container-type:inline-size}
-.rs-stage>img,.rs-stage>.rs-ground,.rs-stage>.rs-figure,.rs-stage>.rs-portrait,.rs-stage>.rs-plate{position:absolute}
+.rs-stage>img,.rs-stage>.rs-ground,.rs-stage>.rs-figure,.rs-stage>.rs-portrait{position:absolute}
 .rs-scene{inset:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;z-index:-3}
 .rs-accent{inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:rs-drift 3.2s ease-in-out infinite alternate}
 .rs-ground{left:0;right:0;bottom:0;height:46%;z-index:-1;background:radial-gradient(58% 34% at 50% 100%,rgba(8,20,24,.62),transparent 72%),linear-gradient(transparent,rgba(8,20,24,.42))}
@@ -32,19 +32,22 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-figure img{max-height:min(100%,418px);width:auto;max-width:96%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 14px rgba(8,20,24,.5))}
 .rs-figure[data-kind="classic"]{bottom:0;height:88%}
 .rs-figure[data-kind="none"]{display:none}
-/* The portrait window sits inside the frame's clear opening, so the artwork never crosses a face. */
-.rs-portrait{left:3%;top:3%;width:29%;aspect-ratio:1}
+/* The portrait window sits inside the frame's clear opening, so the artwork never crosses a face. At a fifth
+   of the width it stays clear of every character, on every shape of stage (scripts/rise-roster.mjs). */
+.rs-portrait{left:2%;top:2%;width:19%;aspect-ratio:1}
 .rs-portrait::before{content:"";position:absolute;inset:9%;background:var(--rise-teal)}
 .rs-portrait .rs-figure{position:absolute;inset:18% 12% 12%;height:auto;display:flex;overflow:hidden}
 .rs-portrait .rs-figure[data-kind="none"]{display:flex}
 .rs-portrait .rs-figure svg,.rs-portrait .rs-figure img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:top;filter:none}
 .rs-portrait .rs-frame{position:absolute;inset:0;width:100%;height:100%}
 .rs-emblem{right:3.5%;top:3.5%;width:21%;height:auto;filter:drop-shadow(0 4px 6px rgba(8,20,24,.55))}
-.rs-plate{left:50%;bottom:2.5%;transform:translateX(-50%);max-width:94%;background:var(--paper);border:2px solid var(--ink);padding:6px 16px;text-align:center;font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:clamp(14px,6cqw,26px);letter-spacing:.6px;white-space:nowrap}
-.rs-plate.rs-banner{width:90%;bottom:.5%;background:none;border:0;padding:0;color:#fff;font-size:clamp(12px,6cqw,30px);filter:drop-shadow(0 6px 10px rgba(8,20,24,.5))}
+.rs-look{display:flex;flex-direction:column;width:100%;min-width:0}
+.rs-nameplate{display:flex;justify-content:center;align-items:center;padding:8px 10px;background:var(--rise-night);border-top:3px solid var(--rise-gold)}
+.rs-plate{max-width:100%;background:var(--paper);color:var(--ink);border:2px solid var(--ink);padding:6px 16px;text-align:center;font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:20px;line-height:1.1;letter-spacing:.6px;overflow-wrap:anywhere}
+.rs-plate.rs-banner{position:relative;width:min(100%,380px);background:none;border:0;padding:0;color:#fff;container-type:inline-size}
 .rs-banner img{display:block;width:100%;height:auto}
 /* The clear enamel panel in the middle of the banner art. */
-.rs-banner span{position:absolute;left:19%;right:19%;top:43%;bottom:17%;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 0 rgba(8,20,24,.75)}
+.rs-banner span{position:absolute;left:19%;right:19%;top:43%;bottom:17%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(11px,6.4cqw,26px);text-shadow:0 2px 0 rgba(8,20,24,.75)}
 .rs-title-art{display:flex;align-items:center;justify-content:center;width:100%;height:100%;min-height:56px}
 .rs-title-art span{background:var(--rise-deep);color:var(--rise-cream);border-top:4px solid var(--rise-gold);border-bottom:4px solid var(--rise-gold);padding:8px 10px;font-family:var(--display);font-style:italic;text-transform:uppercase;font-size:15px;line-height:1.05;text-align:center}
 .rs-item-art{width:100%;height:100%;object-fit:contain}
@@ -55,6 +58,7 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rs-hero{display:grid;grid-template-columns:minmax(320px,460px) minmax(0,1fr);grid-template-rows:auto 1fr;grid-template-areas:"stage head" "stage copy";background:linear-gradient(150deg,#17454c,var(--rise-deep) 45%,var(--rise-night));color:var(--rise-cream);border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink)}
 .rs-hero-stage{grid-area:stage;display:flex;flex-direction:column;border-right:3px solid var(--ink);min-width:0}
 .rs-hero-stage .rs-stage{flex:1;aspect-ratio:4/5}
+.rs-hero-stage .rs-look{flex:1}
 .rs-stage-edit{background:var(--paper);color:var(--ink);border:0;border-top:3px solid var(--ink);min-height:46px;font-weight:900;font-size:12px;letter-spacing:1px;text-transform:uppercase}
 .rs-hero-head{grid-area:head;min-width:0;padding:clamp(22px,3vw,40px) clamp(22px,3vw,44px) 0}
 .rs-hero-copy{grid-area:copy;padding:14px clamp(22px,3vw,44px) clamp(22px,3vw,40px);min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
@@ -395,10 +399,16 @@ html[data-rise="on"] #v2-tab-pass,html[data-rise="on"] #v2-pass{display:none}
 .rc-history li>img{width:64px;height:auto;align-self:center}
 @media(max-width:750px){.rc-history li>img{width:52px}}
 /* The character fills the art column of a dialog, top to bottom. */
-@media(min-width:751px){.rs-inspect-stage .rs-stage,.rs-reveal-art .rs-stage{flex:1 0 auto}}
+@media(min-width:751px){
+.rs-inspect-stage>.rs-stage,.rs-reveal-art>.rs-stage,.rs-inspect-stage .rs-look,.rs-reveal-art .rs-look{flex:1 0 auto}
+.rs-inspect-stage .rs-look>.rs-stage,.rs-reveal-art .rs-look>.rs-stage{flex:1 0 auto}
+}
 /* On a phone the whole reveal, buttons included, fits without scrolling. */
 @media(max-width:750px){
 .rs-inspect-stage .rs-stage,.rs-reveal-art .rs-stage{width:100%;aspect-ratio:auto;height:min(36dvh,320px)}
+.rs-inspect-stage .rs-look>.rs-stage,.rs-reveal-art .rs-look>.rs-stage{height:min(30dvh,270px)}
+.rs-nameplate{padding:5px 8px}
+.rs-inspect-stage .rs-plate.rs-banner,.rs-reveal-art .rs-plate.rs-banner{width:min(100%,250px)}
 .rs-reveal-copy{padding:16px 16px 14px}
 .rs-reveal h2{font-size:32px;margin-bottom:8px}
 .rs-reveal .rs-reveal-copy>p{margin:6px 0}
