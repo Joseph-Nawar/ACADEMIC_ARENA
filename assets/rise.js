@@ -86,7 +86,7 @@
       "aria-label": `${name}${wearing.length ? `, with ${wearing.join(", ")}` : ""}` });
     const scene = ITEM_ART[loadout.scene] || "scene-warm-up";
     root.append(el("img", { class: "rs-scene", src: art(scene, "s"), srcset: small ? null : `${art(scene, "s")} 480w, ${art(scene)} 960w`,
-      sizes: small ? null : "(max-width: 750px) 94vw, 540px", alt: "", width: 960, height: 1200, decoding: "async", fetchpriority: small ? null : "high" }));
+      sizes: small ? null : "(max-width: 750px) 94vw, 460px", alt: "", width: 960, height: 1200, decoding: "async", fetchpriority: small ? null : "high" }));
     if (loadout.accent) root.append(el("img", { class: "rs-accent", src: art(ITEM_ART[loadout.accent], small ? "s" : ""), alt: "", width: 960, height: 1200, decoding: "async" }));
     // Ground shade between the scene and the figure, so the figure sits in the picture.
     root.append(el("i", { class: "rs-ground", "aria-hidden": "true" }), figure(look, "full"));

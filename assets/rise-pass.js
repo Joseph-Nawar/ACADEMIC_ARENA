@@ -143,10 +143,10 @@
     const [file, name] = ZONES[index];
     const g = GEOMETRY[shape];
     const { root, here } = route(index, shape, covered);
-    // The zones around the student load straight away once the map is on screen; the rest as they come near.
-    const near = !$("page-pass").hidden && Math.abs(index - currentZone()) <= 1;
-    const picture = el("img", { class: "rp-art", alt: "", loading: near ? "eager" : "lazy", decoding: "async", width: 1000, height: 1000,
-      sizes: "(max-width: 750px) 100vw, 580px", srcset: `${art(file, "s")} 600w, ${art(file)} 1000w`, src: art(file, "s") });
+    // A zone's picture is fetched only as it comes near (watchZones). The browser's own
+    // lazy loading reaches far enough ahead to pull the whole circuit at once.
+    // Phones get the 600 px file: the picture sits behind the route and labels.
+    const picture = el("img", { class: "rp-art", alt: "", decoding: "async", width: 1000, height: 1000, "data-zone-file": file });
     // Its own thumbnail shows underneath until the full picture has decoded, so a zone is never blank.
     picture.style.setProperty("background-image", `url("${art(file, "t")}")`);
     const node = el("li", { class: "rp-zone", "data-zone": index }, picture,
@@ -179,7 +179,7 @@
     const map = $("pass-body").querySelector(".rp-map");
     const zone = map?.querySelector(`[data-zone="${index}"]`);
     if (!zone) return;
-    zone.querySelector(".rp-art").loading = "eager";
+    load(zone.querySelector(".rp-art"));
     const behavior = smooth && !reduceMotion() ? "smooth" : "auto";
     if (narrow.matches) {
       if (smooth) zone.scrollIntoView({ behavior, block: "center" });
@@ -207,6 +207,23 @@
         el("button", { type: "button", "data-item": row.item, onclick: () => inspect(row.item) },
           el("b", { text: row.tier }), el("span", { text: row.label }),
           el("em", { text: `${SLOT_NAMES[row.slot]} · ${rise.owns(row.item) ? "Owned" : "Locked"}` }))))));
+  }
+
+  function load(picture) {
+    const file = picture.dataset.zoneFile;
+    if (!file) return;
+    delete picture.dataset.zoneFile;
+    picture.sizes = "(max-width: 750px) 50vw, 580px";
+    picture.srcset = `${art(file, "s")} 600w, ${art(file)} 1000w`;
+    picture.src = art(file, "s");
+  }
+  let watcher = null;
+  function watchZones(map, shape) {
+    watcher?.disconnect();
+    watcher = new IntersectionObserver((entries) => {
+      for (const entry of entries) if (entry.isIntersecting) { load(entry.target.querySelector(".rp-art")); watcher.unobserve(entry.target); }
+    }, shape === "wide" ? { root: map, rootMargin: "0px 80px" } : { rootMargin: "160px 0px" });
+    for (const zone of map.querySelectorAll(".rp-zone")) watcher.observe(zone);
   }
 
   let shownFor = null;
@@ -253,6 +270,8 @@
     if ($("page-pass").hidden) { shownFor = null; return; }
     if (shownFor !== data.season?.key) { shownFor = data.season?.key; scrollToZone(currentZone(), false); }
     else if (lastScroll !== null) map.scrollLeft = lastScroll;
+    // After the map is positioned, so only what is on screen is asked for.
+    watchZones(map, shape);
   }
 
   narrow.addEventListener("change", () => { if (state.status === "ready") renderPass(); });
