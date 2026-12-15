@@ -1,8 +1,7 @@
 # Verification (final acceptance corrections)
 
-Run on 2026-12-14 against commit `01f2575` with an isolated local stack and fictional accounts. Commits after it change
-documentation only. **This must be repeated after the history cleanup**, which changes the commit hashes
-([18](18-history-cleanup.md)).
+Run on 2026-12-15 against the rewritten tip `4e3c115` (original `4ea9402`; the run on `01f2575` gave the same results) with an isolated local stack and fictional accounts. The history cleanup ([18](18-history-cleanup.md)) is done and
+this run is on its result. All 26 stages passed. Later commits change documentation only.
 
 | Check | Result |
 |---|---|

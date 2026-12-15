@@ -8,8 +8,8 @@ time; one approval does not cover the next step.
 - Branch `feature/arena-rise`, on `origin/main` `47cb18f` (nothing newer to merge as of 2026-12-14). The verified commit
   and results are in [08-verification.md](08-verification.md).
 - **Before the first push:** the artwork masters come out of the branch history ([18-history-cleanup.md](18-history-cleanup.md)).
-  That changes the commit hashes, so the full verification runs again on the new tip. Original and rewritten tips are
-  recorded in 18; the original stays recoverable from a Git bundle.
+  Done: original tip `4ea9402`, rewritten `4e3c115`; hashes are mapped in 18 and the original is recoverable from a
+  local Git bundle (local only, not an offsite backup).
 - Six additive migrations, in order. None edits an earlier one; there is no down-migration. The review corrections added
   none.
 
@@ -21,6 +21,12 @@ time; one approval does not cover the next step.
 | `202612130004_rise_student_api` | student projection, equip, reveal acknowledgement |
 | `202612140001_rise_student_journey` | tier thresholds and the change note |
 | `202612140002_rise_retention` | owner-only preview purge and retention report |
+
+## Merging
+
+Use a **regular merge commit** (the repository allows it); do not squash or rebase-merge. That keeps the 37 individual
+commits and their authorship, which GitHub then counts on the owner's profile after the merge. Merge only on the owner's
+explicit go-ahead.
 
 ## Artwork approval (before a real season)
 

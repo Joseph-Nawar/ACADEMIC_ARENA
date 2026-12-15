@@ -1,26 +1,10 @@
 # Removing the artwork masters from the unpublished history
 
-**Status: not run.** It waits for a backup location on a second physical disk. Everything else, including a rehearsal
-in a disposable clone, is done. Until then the 15 masters (33 MB) are still in this branch's local history, so **do not
-push yet**.
-
-## Rehearsal (2026-12-14, disposable clone; the real branch was not touched)
-
-| | |
-|---|---|
-| Original tip rehearsed | `01f2575` |
-| Rewritten tip in the clone | `00b90d7` |
-| Commits after `b804879` | 12 before and 12 after |
-| Difference between the two tips | 15 deleted files, all masters |
-| Master objects reachable in a fresh clone of the rewritten branch | none |
-| Branch objects since `b804879` | 35.8 MB before, 3.3 MB after |
-| Production and demo builds | byte-identical (2172 and 2174 files) |
-| Fresh clone without masters | tests 304 pass, 1 unavailable; secret scans pass |
-| Pipeline with masters restored from the archive | reproduced the committed artwork |
-| Original branch from the Git bundle | restored, all 15 masters, `fsck` clean |
-
-The test bundle was written to the same disk, which is **not** a backup. No verified backup on a second disk exists.
-Later commits change both tips; record the real ones after the run.
+**Status: done on 2026-12-15, before the first push.** The owner waived the second-disk backup requirement, so the
+recovery copies are **local only**: a Git bundle and the artwork archive in a folder outside the repository, plus a
+local reference `refs/recovery/arena-rise-before-cleanup`. They protect against a bad rewrite, **not** against loss of
+this computer's disk. Keep the archive and bundle somewhere else too when you can; the script still demands a second
+physical disk by default (`--local-backup-authorized` is the explicit waiver).
 
 ## Scope
 
@@ -61,3 +45,46 @@ On a clean tree, `git reset --hard refs/original/refs/heads/feature/arena-rise`,
 
 CI and fresh clones cannot check the master files themselves. Commits between the artwork integration and the test
 change fail the old master test if checked out one by one.
+
+## Result
+
+| | |
+|---|---|
+| Original tip | `4ea9402` |
+| Rewritten tip | `4e3c115` (later commits add documentation only) |
+| Commits after `origin/main` (`47cb18f`) | 37 before, 37 after; order, messages, author and committer dates and identities identical |
+| Commits whose hash changed | 13 (the artwork integration and everything after it); the other 24 are unchanged |
+| Master objects reachable from the branch | none |
+| Production and demo builds before and after | byte-identical (2172 and 2174 files) |
+| Bundle SHA-256 | `7bd3cdd3359bd4e69786a4c65cdfb8b828d123bf66b45d7c3eac5dab5f2f95a2` |
+| Artwork archive SHA-256 | `c585e58d7780aac3db1450ee8e332f623cd2c78d45a39d2029ac6d24f8d79c6f` |
+
+The old commits remain locally under `refs/original/` and `refs/recovery/`; those are never pushed. Hash mapping of the
+changed commits:
+
+| Original | Rewritten |
+|---|---|
+| `3fdc004` | `8cf5b78` |
+| `9cb9723` | `03b20a6` |
+| `92d8f88` | `5fe4c05` |
+| `f223666` | `6101c99` |
+| `177fa4a` | `848aece` |
+| `65dbd2e` | `a594cfe` |
+| `eeffef1` | `868ff66` |
+| `c9b9235` | `ee426ee` |
+| `1f4c2e9` | `f452731` |
+| `029d682` | `a364770` |
+| `d66e3f0` | `864c6d8` |
+| `01f2575` | `00b90d7` |
+| `4ea9402` | `4e3c115` |
+
+## Attribution
+
+All 37 commits are authored and committed as the repository owner's GitHub account using its GitHub-provided no-reply
+address, which matches the account's numeric ID and the address on earlier merged work. No correction was needed, so no
+author field was changed. No commit was added, moved or re-dated. No third-party authors exist in the range.
+The repository-local Git identity is set to that account.
+
+GitHub counts commits on the profile once they are on the default branch, and only via a regular merge or fast-forward
+that keeps them. Merge this release with a **regular merge commit**, not a squash (squashing collapses 37 commits into
+one). Counts can take a while to appear after the merge.
