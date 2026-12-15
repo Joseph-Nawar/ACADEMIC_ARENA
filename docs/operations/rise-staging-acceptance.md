@@ -85,7 +85,8 @@ Everything here is private to you and uses invented names; no grades or attendan
 
 ## 6. Open finding and next authorization
 
-- **CI headroom:** the live suite takes about 1,000 s against a 1,200 s budget on the GitHub runner, and one run on the
-  same commit timed out. Raising the budget in the CI workflow (job limit is 35 min) is a small, separate change.
+- **CI headroom (fixed):** the live suite took about 1,000 s against a 1,200 s budget on the GitHub runner, and the push
+  run on `dc51077` timed out while the pull-request run passed. The budget is now 28 min (job limit 35 min); no test
+  was changed or skipped.
 - **Next authorization needed:** ★ step 1 onward (apply the six migrations to staging), then ★ the preview deployment, then
   the switches, each separately. Merging stays a separate owner decision (regular merge commit).
