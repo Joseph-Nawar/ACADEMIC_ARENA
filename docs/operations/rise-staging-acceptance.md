@@ -1,7 +1,7 @@
-# Arena: Rise — hosted staging acceptance (prepared 2026-12-15, NOT executed)
+# Arena: Rise — hosted staging acceptance (executed 2026-12-17; results in section 7)
 
-Staging only. No hosted migration, deployment, switch or season has been touched. Fictional data only; production is never
-used. Each step marked ★ needs the owner's separate go-ahead. Release plan: [16-release-plan.md](../rise/16-release-plan.md).
+Staging only. Sections 1 to 6 are the plan as prepared on 2026-12-15; section 7 records what was done on 2026-12-17.
+Fictional data only; production was never used. Release plan: [16-release-plan.md](../rise/16-release-plan.md).
 
 ## 1. State found (read-only, 2026-12-15)
 
@@ -90,3 +90,50 @@ Everything here is private to you and uses invented names; no grades or attendan
   was changed or skipped.
 - **Next authorization needed:** ★ step 1 onward (apply the six migrations to staging), then ★ the preview deployment, then
   the switches, each separately. Merging stays a separate owner decision (regular merge commit).
+
+## 7. Results (2026-12-17, authorized by the owner)
+
+**Outcome: accepted on staging, with manual device checks outstanding.** Everything was turned off again afterwards.
+
+| | |
+|---|---|
+| Deployed commit | `b4f673e`, branch preview `pr31-b4f673e` of `academic-arena-staging`; the staging production-environment and earlier previews untouched |
+| Preview | `https://pr31-b4f673e.academic-arena-staging.pages.dev` |
+| Backup | the 2026-12-15 export was still current: checksum OK and all 53 table counts identical to the hosted database. Local, same-disk only |
+| Migrations | dry run listed exactly the six; applied. 53 → 77 tables, no existing record changed (only the flag, dependency and permission seed rows added), 24 Rise tables with forced RLS and no API-role access, 14 public functions with no anonymous or service-role execute |
+| Size | 18.7 MB → 21.4 MB of 500 MB (part of it is dead space from the rolled-back cohort probe) |
+
+**Acceptance.** Run in three segments (a wrong expectation in the test script, then the app's own sign-in limiter on
+repeated staff MFA runs, which was waited out and never reset): 76, 66 and 15 checks passed. Covered: switches one at a
+time (including "rewards without progression reads as off"), lifecycle control on only to open each season, publisher,
+student and anonymous refusals, CSRF, unmatched and invalid rows, XP and tiers, reveals once only, all five zones,
+locked preview, equip and reload, correction with withdrawal and an independent frame kept, idempotent re-import,
+completion and the full set on both wheelchair characters (Zein, Zahra), close and archive, carried momentum,
+a by-session season (schedule and enrolment), switch-off, and the visitor page asking nothing about Rise. Chromium and
+WebKit, 320 to 1440 px; Axe (WCAG 2.1 A/AA) found no violations.
+
+**230 students.** One transaction on the hosted database, rolled back by raising its own report, so no accounts or rows
+remain: preview 0.7 s (sample 200 of 230 disclosed in the response), commit 0.3 s, two processing batches 0.34 s, all
+230 with XP, repeat import `no_change`, Rise storage +0.96 MB. This exercised the database functions, not HTTP or the
+sample wording in the UI (covered locally and in CI). Over HTTP a 230-row file was validated in 0.67 s without commit.
+
+**Timings.** Staff calls median 0.3 to 0.5 s (max 1.0 s), `/api/me/rise` about 0.24 s. Signed-in cold load to My Arena:
+2.2 s, or 5.8 s at 1.6 Mbps / 150 ms; Rise artwork 307 KB. 40 of 40 cold loads showed My Arena.
+
+**Findings.**
+
+1. **Staging allows public sign-up** (`disable_signup` is false, e-mail confirmation required; 0 Auth users without an app
+   account). The identity runbook says it stays disabled. Not caused by Rise and not changed here. Turn it off, and check
+   the same setting on production before any release.
+2. **Layout shift 0.106 at sign-in** on a phone (budget 0.1). The same with every Rise switch off (0.105): the leaderboard's
+   Campus Wins strip and account buttons move as the session resolves. My Arena itself: 0. A visitor: 0.003.
+3. **One unreproduced miss:** in one cold load the My Arena button did not appear within 30 s. 40 further loads and all
+   other runs were fine. Cause not established.
+4. One never-opened draft season (`…-load`) remains on staging; drafts cannot be archived and nothing was deleted.
+
+**Left as:** all 16 switches off, lifecycle control off, student switches and roles as before, the 10 fixtures used are
+suspended and banned with no MFA factor or session, no approval recorded, 3 active accounts as before. Fictional Rise
+records (archived seasons, ledger, rewards, audit) are kept. Production: no database access, no deployment.
+
+**Still manual:** real iPhone and Android, VoiceOver and TalkBack/NVDA, reduced motion on a device. To open staging for
+this: `node manual.mjs on`, then `node manual.mjs off` the same day (tools kept outside the repository, with the backups).
