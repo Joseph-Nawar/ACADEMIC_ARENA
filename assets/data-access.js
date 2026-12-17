@@ -989,6 +989,23 @@
         return { saved: payload?.saved === true, avatar: sanitizeAvatar(payload?.avatar), showOnLeaderboard: payload?.showOnLeaderboard === true,
           publication: publicationState(payload?.publication) };
       },
+      // Arena: Rise (production only). The server sends an allowlisted projection
+      // of the student's own progression; the browser never computes XP or tiers.
+      async getRise() {
+        if (mode === "demo") return { state: "unavailable" };
+        const payload = await request("GET", "/me/rise");
+        return payload && typeof payload.state === "string" ? payload : { state: "unavailable" };
+      },
+      async riseJourney() {
+        const payload = await request("POST", "/me/rise/journey");
+        return { thresholds: Array.isArray(payload?.thresholds) ? payload.thresholds : [], change: payload?.change || null };
+      },
+      async equipRise(slot, item) {
+        await request("PUT", "/me/rise/equip", { slot, item });
+      },
+      async acknowledgeRise(ids) {
+        await request("POST", "/me/rise/receipts", { ids });
+      },
       // Character V2 (production only; the fictional demo keeps it in the studio).
       async getCharacterV2() {
         if (mode === "demo") throw new ArenaDataError("Not connected in the fictional preview.", "unavailable");
@@ -1313,7 +1330,34 @@
       },
     };
 
+    const riseOnly = () => {
+      if (mode === "demo") throw new ArenaDataError("Rise is unavailable in the fictional preview.", "unauthorized");
+    };
     const staff = {
+      async riseOverview() {
+        riseOnly();
+        return (await request("GET", "/staff/rise")).overview;
+      },
+      async riseTemplate(kind) {
+        riseOnly();
+        return request("GET", "/staff/rise/template?" + new URLSearchParams({ kind }).toString());
+      },
+      async riseCreateSeason(input) {
+        riseOnly();
+        return request("POST", "/staff/rise/seasons", input);
+      },
+      async riseAction(action, seasonId, extra = {}) {
+        riseOnly();
+        return request("POST", "/staff/rise/season", { action, seasonId, ...extra });
+      },
+      async risePreview(input) {
+        riseOnly();
+        return (await request("POST", "/staff/rise/imports/preview", input)).preview;
+      },
+      async riseCommit(input) {
+        riseOnly();
+        return (await request("POST", "/staff/rise/imports/commit", input)).result;
+      },
       async uploadRankings(academicYear, releaseLabel, csv) {
         if (mode === "demo") throw new ArenaDataError("Staff publishing is unavailable in the fictional preview.", "unauthorized");
         if (typeof academicYear !== "string" || typeof releaseLabel !== "string" || typeof csv !== "string" || csv.length > 16384) {

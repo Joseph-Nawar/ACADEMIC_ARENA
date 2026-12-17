@@ -7,6 +7,8 @@
 <title>Academic Arena · European Universities in Egypt</title>
 <link rel="stylesheet" href="assets/app.css" />
 <link rel="stylesheet" href="assets/staff-wins.css" />
+<link rel="stylesheet" href="assets/staff-rise.css" />
+<link rel="stylesheet" href="assets/rise.css" />
 </head>
 <body>
 <div class="app">
@@ -15,6 +17,7 @@
   <nav class="rail-navigation">
    <button class="nav-link active" data-page="leaderboard" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 20h18M5 17V9h4v8M10 17V4h4v13M15 17v-6h4v6"/></svg>Leaderboards</button>
    <button class="nav-link" data-page="wins"><span class="nav-emoji" aria-hidden="true">✦</span>Campus Wins</button>
+   <button class="nav-link" data-page="arena" id="rise-nav" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><path d="M4 20 12 6l8 14M8 20l4-7 4 7M12 3v3"/></svg>My Arena</button>
    <button class="nav-link" data-page="avatar" data-requires-student><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2c0-5 16-5 16 0v2"/></svg>My Character</button>
    <button class="nav-link" data-page="staff" id="staff-nav" hidden><span class="nav-emoji" aria-hidden="true">★</span>Staff Desk</button>
    <button class="nav-link" data-page="about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v2"/></svg>How it works</button>
@@ -75,7 +78,7 @@
     <div class="wins-more" id="wins-more-wrap" hidden><button type="button" class="outline-btn" id="wins-more">LOAD MORE</button></div>
    </section>
    <section id="page-avatar" class="page" hidden aria-labelledby="avatar-title">
-    <div class="studio-heading"><div class="section-prelude"><span class="prelude-swatch"></span>THE EUE CHARACTER STUDIO</div><h1 class="hero-title" id="avatar-title">MAKE IT<br/><span>YOUR OWN.</span></h1><p id="avatar-lede">Pick a character, an art style, a backdrop and a sticker. Save it to your Arena account, and choose whether it shows on the leaderboard.</p></div>
+    <div class="studio-heading"><div class="section-prelude"><span class="prelude-swatch"></span>THE EUE CHARACTER STUDIO</div><h1 class="hero-title" id="avatar-title">MAKE IT<br/><span>YOUR OWN.</span></h1><p id="avatar-lede">Pick a character, an art style, a backdrop and a sticker. Save it to your Arena account, and choose whether it shows on the leaderboard.</p><button type="button" class="outline-btn rise-jump" id="rise-gear-jump" hidden>SEASON GEAR ↓</button></div>
     <div class="look-switch" id="look-switch" hidden><div role="radiogroup" aria-label="Which look you use"><button type="button" role="radio" data-look="v2" aria-checked="true">CUSTOM LOOK</button><button type="button" role="radio" data-look="classic" aria-checked="false">CLASSIC LOOK</button></div><p id="look-switch-note"></p><button type="button" class="v2-chip" id="look-use-classic" hidden>SHOW MY CLASSIC LOOK INSTEAD</button></div>
     <div id="studio-v2" class="v2" hidden>
      <div class="v2-sections" id="v2-sections" role="tablist" aria-label="Character studio sections"><button type="button" role="tab" id="v2-tab-create" aria-controls="v2-create" aria-selected="true">CREATE</button><button type="button" role="tab" id="v2-tab-wardrobe" aria-controls="v2-wardrobe" aria-selected="false">WARDROBE <span class="v2-count" id="v2-new-count" aria-label="new items" hidden></span></button><button type="button" role="tab" id="v2-tab-pass" aria-controls="v2-pass" aria-selected="false">ARENA PASS</button></div>
@@ -122,6 +125,7 @@
       <div class="studio-actions"><button class="button-solid" id="save-character">SAVE CHARACTER ↗</button><div class="save-note" id="save-note">Sign in with your Arena account to save.</div></div><div class="save-status" id="save-status" role="status" aria-live="polite"></div><div class="publication-state" id="publication-state" role="status" aria-live="polite" hidden><strong id="publication-state-label"></strong><p id="publication-state-text"></p><p class="publication-unsaved" id="publication-state-unsaved" hidden>You have unsaved changes. They are not public until you save.</p></div>
      </div>
     </div>
+    <section class="rs-gear" id="rise-gear" hidden aria-labelledby="rise-gear-title"></section>
    </section>
    <section id="page-staff" class="page staff-page" hidden aria-labelledby="staff-title">
     <div class="section-prelude"><span class="prelude-swatch"></span>STAFF ONLY / VERIFIED SESSION</div>
@@ -228,6 +232,53 @@
      </div>
     </section>
     <!-- end Release 2 Staff Desk -->
+    <!-- Arena Rise staff tools. Hidden unless the database owner has switched Rise imports on. Filled by assets/staff-rise.js. -->
+    <section class="staff-panel rise-panel" id="staff-rise" hidden aria-labelledby="rise-heading">
+     <h2 class="sheet-title" id="rise-heading">ARENA <em>RISE</em></h2>
+     <p class="staff-note">Season progress from verified participation. Files use an opaque student reference, never a university number. Uploaded files are not kept, and attendance is never shown to students or on any public page.</p>
+     <p class="staff-note" id="rise-switches"></p>
+     <p class="rise-status" id="rise-status" role="status" aria-live="polite"></p>
+     <div class="staff-form">
+      <div class="staff-field"><label for="rise-season">Season</label><select id="rise-season"></select></div>
+      <button class="outline-btn" type="button" id="rise-reload">RELOAD</button>
+     </div>
+     <p id="rise-none" hidden>No season yet.</p>
+     <details id="rise-new">
+      <summary>New season</summary>
+      <form id="rise-new-form" class="staff-form" novalidate autocomplete="off">
+       <div class="staff-field"><label for="rise-new-key">Season code</label><input id="rise-new-key" type="text" maxlength="32" spellcheck="false" /></div>
+       <div class="staff-field"><label for="rise-new-title">Title</label><input id="rise-new-title" type="text" maxlength="48" /></div>
+       <div class="staff-field"><label for="rise-new-weeks">Weeks</label><input id="rise-new-weeks" type="number" inputmode="numeric" min="1" max="60" value="12" /></div>
+       <div class="staff-field"><label for="rise-new-breaks">Break weeks</label><input id="rise-new-breaks" type="text" maxlength="60" placeholder="6 or 6-7" /></div>
+       <div class="staff-field"><label for="rise-new-contract">Attendance data</label><select id="rise-new-contract"><option value="weekly">By week</option><option value="sessions">By session</option></select></div>
+       <label class="optin-row"><input type="checkbox" id="rise-new-quiz" checked /><span>Quizzes on offer</span></label>
+       <label class="optin-row"><input type="checkbox" id="rise-new-workshop" /><span>Workshops on offer</span></label>
+       <label class="optin-row"><input type="checkbox" id="rise-new-synthetic" checked /><span>Test season (sample data only)</span></label>
+       <button class="button-solid" type="submit">CREATE SEASON</button>
+      </form>
+     </details>
+     <div id="rise-current" hidden>
+      <dl class="rise-facts" id="rise-facts"></dl>
+      <p class="staff-note" id="rise-tiers"></p>
+      <div class="rise-actions" id="rise-season-actions"></div>
+      <div id="rise-import-block">
+       <h3>IMPORT</h3>
+       <form id="rise-import-form" class="staff-form" novalidate>
+        <div class="staff-field"><label for="rise-kind">File type</label><select id="rise-kind"></select></div>
+        <div class="staff-field"><label for="rise-mode">How to apply</label><select id="rise-mode"><option value="patch">Add and update</option><option value="replace">Replace chosen weeks</option></select></div>
+        <div class="staff-field" id="rise-scope-field" hidden><label for="rise-scope">Weeks to replace</label><input id="rise-scope" type="text" maxlength="60" placeholder="3 or 3-4" /></div>
+        <div class="staff-field"><label for="rise-file">CSV file</label><input id="rise-file" type="file" accept=".csv,text/csv" /></div>
+        <button class="outline-btn" type="button" id="rise-template">DOWNLOAD TEMPLATE</button>
+        <button class="button-solid" type="submit">PREVIEW</button>
+       </form>
+       <div id="rise-preview" class="staff-preview" hidden></div>
+       <div id="rise-committed" class="staff-preview" role="status" hidden></div>
+      </div>
+      <details id="rise-weeks-block"><summary>Teaching weeks and finalising</summary><ul id="rise-weeks" class="staff-list"></ul></details>
+     </div>
+     <details><summary>Progression policy</summary><ul id="rise-policy"></ul></details>
+     <details><summary>Import history</summary><ul id="rise-history" class="staff-list"></ul></details>
+    </section>
     <section class="staff-panel" id="staff-artwork" hidden aria-labelledby="artwork-heading">
      <h2 class="sheet-title" id="artwork-heading">BOARD <em>CHARACTERS</em></h2>
      <p class="staff-note">Choose the default 3D character for each ranked row of a publication. <strong>Suggest from first names</strong> only pre-fills the list. It is a guess, not a verified attribute, and is never saved or sent. Check every row, decide the flagged ones yourself, and don’t assume religious dress or disability. Only the characters you approve are stored. Each publication needs its own approval. A student’s own opted-in character always takes precedence, and rows left on <em>neutral</em> show a neutral illustration.</p>
@@ -347,6 +398,12 @@
     <div class="about-steps"><div class="about-step"><b>01</b><div><h3>Find your level</h3><p>Switch between Level 4, 5 and 6 to see each level’s top ten. Anyone can view the standings; no sign-in needed.</p></div></div><div class="about-step"><b>02</b><div><h3>The characters</h3><p>Every ranked student appears as an illustrated 3D character, never a photo or a likeness. Staff choose a default character for each published ranking, and students with an Arena account can swap in their own.</p></div></div></div>
     <div class="about-signin" data-student-only><h2>SIGNING IN</h2><p>University staff give each student an Arena username and a temporary password. After your first sign-in you set your own password, then sign in again with it and open My Character to pick your look. It appears on the leaderboard only once staff confirm your ranking and you switch it on.</p></div>
    </section>
+   <section id="page-arena" class="page rs-page" hidden aria-labelledby="arena-title"><div id="arena-body"></div></section>
+   <section id="page-pass" class="page rs-page" hidden aria-labelledby="pass-title"><div id="pass-body"></div></section>
+   <section id="page-collection" class="page rs-page" hidden aria-labelledby="collection-title"><div id="collection-body"></div></section>
+   <dialog class="rs-dialog rs-reveal" id="rise-reveal" aria-labelledby="rise-reveal-title"></dialog>
+   <dialog class="rs-dialog rs-inspect" id="rise-inspect" aria-labelledby="rise-inspect-title"></dialog>
+   <p class="sr-only" id="rise-announce" role="status" aria-live="polite"></p>
   </main>
  </div>
 </div>
@@ -417,7 +474,12 @@
 <script src="assets/character-suggestions.js" defer></script>
 <script src="assets/app.js" defer></script>
 <script src="assets/staff-wins.js" defer></script>
+<script src="assets/staff-rise.js" defer></script>
 <script src="assets/staff.js" defer></script>
 <script src="assets/studio-v2.js" defer></script>
+<script src="assets/rise-art-map.js" defer></script>
+<script src="assets/rise.js" defer></script>
+<script src="assets/rise-pass.js" defer></script>
+<script src="assets/rise-collection.js" defer></script>
 </body>
 </html>

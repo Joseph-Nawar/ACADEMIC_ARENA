@@ -1,0 +1,4 @@
+{
+  "note": "One entry per reward the owner has approved for real use, with the revision and hashes that were reviewed (see docs/rise/17-approvals.md). Empty: nothing is approved.",
+  "approvals": []
+}

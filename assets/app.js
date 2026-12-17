@@ -141,12 +141,14 @@
       if (session.authenticated && session.user?.mustChangePassword) openLogin();
       target = "leaderboard";
     }
+    // Arena: Rise pages exist only while rise.js has a live, server-approved session for them.
+    if (["arena", "pass", "collection"].includes(target) && document.documentElement.dataset.rise !== "on") target = "leaderboard";
     currentPage = target;
     document.querySelectorAll(".page").forEach((section) => {
       section.hidden = section.id !== `page-${target}`;
     });
     document.querySelectorAll(".nav-link").forEach((button) => {
-      const active = button.dataset.page === target;
+      const active = button.dataset.page === (["pass", "collection"].includes(target) ? "arena" : target);
       button.classList.toggle("active", active);
       if (active) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
@@ -169,6 +171,7 @@
     // Links, opt-in and publications change elsewhere: re-ask the server on every visit.
     if (target === "avatar") void refreshPublicationState();
     if (target !== "wins") winsUi?.updateDot();
+    window.dispatchEvent(new CustomEvent("arena:page", { detail: target }));
     syncUrl();
   }
 

@@ -2,6 +2,36 @@
 
 Keep short. Newest first.
 
+## 2026-12-14 — Arena: Rise final acceptance corrections (local, not pushed)
+
+- Nameplate below the character; tier bar, carried momentum and archived circuit explained; artwork approval tied to
+  exact files; masters optional for builds and tests. No migrations. Switches off.
+- History cleanup done (masters removed from branch history, local-only backups). Release PR next; merge with a regular merge commit.
+
+## 2026-12-14 — Arena: Rise Batch 4 (branch `feature/arena-rise`, local, not pushed)
+
+- Owner-supplied Ascent artwork integrated, visual refinement, release preparation. No new migrations. Switches off.
+- Next (owner): play-through, device and screen-reader checks, then `docs/rise/16-release-plan.md`; approvals:
+  `17-approvals.md`. Evidence: `08-verification.md`.
+
+## 2026-12-13 — Arena: Rise Batch 3 (branch `feature/arena-rise`, local, not pushed)
+
+- Student experience, provisional Ascent artwork, migrations `202612140001`–`002`, `wrangler` 4.171.0. Switches off.
+- Evidence: `docs/rise/08-verification.md`; launch and demo: `14-student-experience.md`; next: `15-artwork-and-release.md`.
+
+## 2026-12-12 — Arena: Rise Batch 2 (branch `feature/arena-rise`, local, not pushed)
+
+- Migrations `202612130001`–`004`, staff imports and Staff Desk section, private student API, all behind five switches
+  that are off. No student screens. Evidence and limits: `docs/rise/08-verification.md`; guide: `10-operator-guide.md`.
+- Before real use: institutional attendance authorisation, policy and artwork approval (`docs/rise/09-open-questions.md`).
+  Nothing applied to any hosted project.
+
+## 2026-12-12 — Arena: Rise Batch 1 (branch `feature/arena-rise`, local, not pushed)
+
+- Pure progression engine, import contracts, simulator and three loopback-only fictional prototypes. No migration, BFF,
+  asset or switch change; nothing under `rise/` enters a build. Arena Pass stays frozen. Index: `docs/rise/README.md`.
+- Blocked on owner and institution decisions before Batch 2 (`docs/rise/09-open-questions.md`).
+
 ## 2026-12-11 — Campus Wins Release 2 hardened and accepted on hosted staging (draft PR #30, not merged)
 
 - Hardening: recipient privacy controls always available (accepted recognition listable/removable with both flags off); recognition cooldown

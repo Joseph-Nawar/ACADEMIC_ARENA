@@ -12,6 +12,8 @@ const ROLE_PERMISSIONS = Object.freeze({
   "rewards.process": new Set(["admin"]),
   "campus_wins.moderate": new Set(["moderator", "admin"]),
   "campus_wins.recognize": new Set(["moderator", "admin"]),
+  "rise.configure": new Set(["admin"]),
+  "rise.import": new Set(["publisher", "admin"]),
 });
 
 export function hasServerPermission(session, permission) {

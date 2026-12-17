@@ -35,3 +35,7 @@ art-intake/deliveries/
 /node_modules
 .demo-shots/
 dist-*/
+.rise-stack/
+
+# Original artwork masters: kept in the external archive, never committed
+/rise/art/masters/

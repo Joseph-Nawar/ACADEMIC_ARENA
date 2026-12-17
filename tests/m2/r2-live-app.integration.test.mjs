@@ -93,8 +93,20 @@ test("Release 2 in the real app: contribution, moderation, recognition, prompts 
     const recorded = size === "desktop";
     // ---- Weekly prompt: scheduled in the Staff Desk, shown to students.
     const staff = await open(modUi, size, { video: recorded });
+    // The desk loads the schedule both on sign-in and on opening; a late answer redraws the list and
+    // closes an open editor, so act only once every schedule request has finished.
+    const loading = new Set();
+    let answered = 0;
+    const schedule = (request) => new URL(request.url()).pathname === "/api/staff/prompts" && request.method() === "GET";
+    staff.page.on("request", (request) => { if (schedule(request)) loading.add(request); });
+    for (const event of ["requestfinished", "requestfailed"]) staff.page.on(event, (request) => { if (schedule(request)) { loading.delete(request); answered += 1; } });
     await staffDesk(staff.page);
     await staff.page.locator("#prompts-schedule .sw-week").first().waitFor();
+    for (let quiet = 0, tries = 0; quiet < 5; tries += 1) {
+      assert.ok(tries < 150, "the prompt schedule finishes loading");
+      await staff.page.waitForTimeout(100);
+      quiet = loading.size === 0 && answered > 0 ? quiet + 1 : 0;
+    }
     const week = staff.page.locator("#prompts-schedule .sw-week").first();
     await week.getByRole("button", { name: /Change the prompt/ }).click();
     await week.locator("select").selectOption("finally_understood");

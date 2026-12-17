@@ -10,7 +10,11 @@
     "build:demo": "node scripts/build.mjs --mode demo --allow-demo-output",
     "build:production": "node scripts/build.mjs --mode production",
     "preview": "npm run build:demo && wrangler pages dev dist --ip 127.0.0.1 --port 8788",
-    "test": "node --test tests/frontend/*.test.mjs",
+    "test": "node --test tests/frontend/*.test.mjs tests/rise/*.test.mjs",
+    "rise:showcase": "node scripts/rise-showcase.mjs",
+    "rise:simulate": "node scripts/rise-simulate.mjs",
+    "test:rise:browser": "node scripts/rise-browser.mjs",
+    "test:rise:roster": "npm run build:production && node scripts/rise-roster.mjs",
     "supabase:start": "node scripts/local-supabase.mjs start",
     "supabase:reset": "node scripts/local-supabase.mjs reset",
     "supabase:stop": "node scripts/local-supabase.mjs stop",
@@ -27,7 +31,7 @@
     "otpauth": "9.4.1",
     "playwright": "1.65.1",
     "supabase": "2.121.0",
-    "wrangler": "4.162.0"
+    "wrangler": "4.171.0"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.119.0",

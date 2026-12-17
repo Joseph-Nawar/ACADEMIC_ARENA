@@ -380,7 +380,9 @@ try {
       throw new Error("Could not verify the local Supabase stack state; refusing to start or reset an unknown stack.");
     }
   } else {
-    if (stackStatus.identity?.project_root !== root || !Array.isArray(stackStatus.services)) {
+    // SUPABASE_WORKDIR (honoured by the CLI) names an isolated copy such as scripts/rise-stack.mjs.
+    const ownedRoot = process.env.SUPABASE_WORKDIR ? path.resolve(process.env.SUPABASE_WORKDIR) : root;
+    if (stackStatus.identity?.project_root !== ownedRoot || !Array.isArray(stackStatus.services)) {
       throw new Error("Could not verify ownership of the local Supabase stack; refusing to start or reset it.");
     }
     const requiredServices = new Set(["database", "rest", "auth"]);
@@ -472,10 +474,10 @@ try {
     AA_RATE_LIMIT_HMAC_KEY: rateLimitKey,
   };
   // Whole-suite budget. The suite grew from ~222 s to ~300 s on GitHub runners
-  // and hit the old fixed 5-minute limit; Campus Wins V2 adds ~6 live minutes on a slow runner (budget now 20 min, CI job 30) (exit 124, in-flight test reported as
+  // and hit the old fixed 5-minute limit; Campus Wins V2 adds ~6 live minutes on a slow runner (budget was 20 min; Arena: Rise raised it to 28 min after a runner needed all of it, CI job 35) (exit 124, in-flight test reported as
   // "Promise resolution is still pending"). Override with AA_M2_TEST_TIMEOUT_MS
   // (e.g. a small value reproduces that failure on purpose).
-  const suiteBudgetMs = Number(process.env.AA_M2_TEST_TIMEOUT_MS) > 0 ? Number(process.env.AA_M2_TEST_TIMEOUT_MS) : 20 * 60 * 1000;
+  const suiteBudgetMs = Number(process.env.AA_M2_TEST_TIMEOUT_MS) > 0 ? Number(process.env.AA_M2_TEST_TIMEOUT_MS) : 28 * 60 * 1000;
   const suiteStarted = Date.now();
   const result = await capture(process.execPath, ["--test", "--test-concurrency=1", ...testFiles], testEnv, suiteBudgetMs);
   process.stdout.write(result.stdout);
