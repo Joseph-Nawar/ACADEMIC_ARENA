@@ -1140,7 +1140,8 @@
     }
   }
 
-  async function loadPrompts() {
+  // background: a reload nobody asked for (opening the desk); it must not close a picker that is in use.
+  async function loadPrompts({ background = false } = {}) {
     const seq = ++prompts.seq;
     const list = $("prompts-schedule");
     if (!list.querySelector(".sw-week")) {
@@ -1149,7 +1150,7 @@
     }
     try {
       const data = await ctx.api.staff.promptSchedule();
-      if (seq !== prompts.seq) return;
+      if (seq !== prompts.seq || (background && list.querySelector(".sw-editor"))) return;
       prompts.bank = data.bank;
       prompts.weeks = upcomingWeeks(data.schedule, localYmd(), 12);
       renderWeeks();
@@ -1287,7 +1288,7 @@
   function refresh() {
     if (!ctx.canModerate) return;
     void loadQueue();
-    void loadPrompts();
+    void loadPrompts({ background: true });
     if (ctx.isAdmin) { void loadTerms(); void loadLimits(); }
     void refreshRecognitionVisibility();
   }
