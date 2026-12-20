@@ -33,9 +33,11 @@
      <svg class="title-doodle" viewBox="0 0 96 96" fill="none" aria-hidden="true"><path d="m16 61 1-41 23 24 10-35 15 31 21-21-8 44-62-2Z" fill="#f4c856" stroke="#182526" stroke-width="4" stroke-linejoin="round"/><path d="m16 70 63-2" stroke="#182526" stroke-width="6"/><path d="M10 84l15-7M54 91l6-12" stroke="#ef6f56" stroke-width="5" stroke-linecap="round"/></svg></div>
     <p class="leaderboard-subtitle"><strong id="leaderboard-subtitle">Quiz Leaderboard</strong><span>Ranked by quizzes attended, then quiz scores.</span></p>
     <div class="filters" role="group" aria-label="Leaderboard selection">
+     <div class="view-tabs week-tabs" id="week-tabs" role="group" aria-label="Week" hidden></div>
      <div class="view-tabs level-tabs" role="group" aria-label="Level"><button class="tab active" data-level="4" aria-pressed="true">Level 4</button><button class="tab" data-level="5" aria-pressed="false">Level 5</button><button class="tab" data-level="6" aria-pressed="false">Level 6</button></div>
     </div>
     <p id="ranking-status" class="data-status" role="status" aria-live="polite">Loading approved standings…</p>
+    <p id="week-standing" class="week-standing" role="status" aria-live="polite" hidden></p>
     <div class="arena-grid">
      <section class="podium-zone" aria-labelledby="podium-heading" hidden>
       <div class="burst-shape" aria-hidden="true"></div><div class="small-scribble" aria-hidden="true">✳</div>

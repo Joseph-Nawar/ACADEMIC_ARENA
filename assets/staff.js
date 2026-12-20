@@ -4,7 +4,7 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
-  const stateLabels = { live: "Live", draft: "Draft", previous: "Previous", withdrawn: "Withdrawn" };
+  const stateLabels = { live: "Live", week_live: "Live (earlier week)", draft: "Draft", previous: "Previous", withdrawn: "Withdrawn" };
   let api = null;
   let showPage = () => {};
   let canPublish = false;
@@ -79,7 +79,10 @@
       for (const item of publications) {
         const when = item.publishedAt ? new Date(item.publishedAt).toLocaleString("en-GB") : "not published";
         const actions = item.state === "live" || item.format !== "level_only" ? [] : [button(item.state === "draft" ? "PUBLISH" : "ROLL BACK TO THIS", async () => {
-          if (!window.confirm(`Make version ${item.version} the live rankings?`)) return;
+          const question = item.state === "week_live"
+            ? `Roll back to version ${item.version} (${item.releaseLabel})? Every later week leaves the public site until you publish it again.`
+            : `Make version ${item.version} the live rankings for ${item.releaseLabel || "the board"}? Other weeks stay available.`;
+          if (!window.confirm(question)) return;
           try {
             await api.staff.publishLeaderboard(item.id);
             status(`Version ${item.version} is now live.`, "ready");
@@ -484,7 +487,7 @@
   }
 
   async function withdraw() {
-    if (!window.confirm("Withdraw the live rankings? The public site will show no standings until you publish again.")) return;
+    if (!window.confirm("Withdraw the live rankings, including every earlier week? The public site will show no standings until you publish again.")) return;
     try {
       const result = await api.staff.withdrawLeaderboard();
       status(result.withdrawn ? "Live rankings withdrawn." : "Nothing was live.", "ready");
