@@ -893,7 +893,7 @@
     saved_private: ["SAVED PRIVATELY", "Only you can see it. Public characters aren't switched on yet."],
     display_off: ["PUBLIC DISPLAY OFF", "Saved to your account. Leaderboards show the default character for your rank."],
     awaiting_link: ["PUBLIC DISPLAY ON · NOT SHOWN YET", "It appears once you are in a published top 10 and staff have verified which ranking is yours."],
-    public: ["PUBLIC NOW", "Your shown look is on the current leaderboard. Saved changes appear the next time anyone loads it."],
+    public: ["PUBLIC NOW", "Your shown look is on a published leaderboard. Saved changes appear the next time anyone loads it."],
     unknown: ["STATUS UNAVAILABLE", "We couldn't check whether your character is public. Try again later."],
   });
   function renderPublicState() {

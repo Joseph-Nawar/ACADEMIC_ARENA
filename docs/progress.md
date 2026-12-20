@@ -2,6 +2,14 @@
 
 Keep short. Newest first.
 
+## 2026-12-20 — Weekly leaderboards (branch `feature/weekly-leaderboards`, in review, production unchanged)
+
+- Migration `202612200001` (additive): complete private rankings per week keyed by account, a live version per week, week-aware
+  public read, own-rank read. `scripts/import-week.mjs` reads the official workbook. Week selector on the board; scores stay private.
+- Local rehearsal with anonymized copies of both workbooks: Week 5 = 82, Week 6 = 76 (33/25/18); 73 returning, 3 new, 9 absent;
+  identities, credentials, characters and Week 5 rows unchanged; repeat, interruption, rollback and backup/restore pass.
+- Next (owner): review and merge, then `docs/operations/weekly-leaderboards.md` "First release".
+
 ## 2026-12-11 — Campus Wins Release 2 hardened and accepted on hosted staging (draft PR #30, not merged)
 
 - Hardening: recipient privacy controls always available (accepted recognition listable/removable with both flags off); recognition cooldown

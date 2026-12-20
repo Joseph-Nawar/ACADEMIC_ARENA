@@ -50,7 +50,7 @@
   const SERVER_ERROR_CODE = /^[a-z_]{2,40}$/;
   const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
   const SUBMISSION_STATES = new Set(["pending", "approved", "rejected", "not_shown"]);
-  const PUBLICATION_STATES = new Set(["live", "draft", "previous", "withdrawn"]);
+  const PUBLICATION_STATES = new Set(["live", "week_live", "draft", "previous", "withdrawn"]);
 
   function text(value, fallback = "") {
     return typeof value === "string" ? value.trim().slice(0, 120) : fallback;
@@ -357,12 +357,22 @@
   }
 
   // V1 public boards are level-only: Level 4, 5, or 6.
+  const WEEK_KEY = /^20\d{2}-\d{2}:[1-9]\d?$/;
   function validFilters(filters = {}) {
     const level = String(filters.level || "");
     if (!["4", "5", "6"].includes(level)) {
       throw new ArenaDataError("Choose a valid level.", "invalid_filters");
     }
-    return { level };
+    return filters.week ? { level, week: WEEK_KEY.test(filters.week) ? filters.week : "" } : { level };
+  }
+
+  // Published weeks, oldest first. Anything unexpected is dropped, never guessed.
+  function sanitizeWeeks(value) {
+    return (Array.isArray(value) ? value : []).slice(0, 60)
+      .filter((item) => item && WEEK_KEY.test(item.key) && item.key === `${item.year}:${item.week}`)
+      .map((item) => ({ key: item.key, year: item.year, week: item.week, latest: item.latest === true,
+        basis: item.basis === "weight_then_grades" ? item.basis : "quizzes_then_scores" }))
+      .sort((a, b) => a.year.localeCompare(b.year) || a.week - b.week);
   }
 
   function copyCounts(counts) {
@@ -832,7 +842,12 @@
           const rows = payload.rows.map(sanitizeBoardRow).filter(Boolean);
           if (rows.length !== payload.rows.length) return unavailable;
           const label = text(payload.releaseLabel);
+          const week = WEEK_KEY.test(payload.week) ? payload.week : null;
+          // Never show one week's rows under another week's label.
+          if (filters.week && rows.length && week !== filters.week) return unavailable;
           return {
+            week,
+            weeks: sanitizeWeeks(payload.weeks),
             state: rows.length ? "ok" : "empty",
             publishedAt: text(payload.publishedAt) || null,
             releaseLabel: /^[A-Za-z0-9][A-Za-z0-9 ._-]{0,39}$/.test(label) ? label : null,
@@ -960,6 +975,15 @@
     };
 
     const student = {
+      // The student's own level and rank in one published week (never a score).
+      async getStanding(week) {
+        if (mode === "demo" || !WEEK_KEY.test(week)) return { state: "unavailable" };
+        const payload = await request("GET", "/me/standing?" + new URLSearchParams({ week }).toString());
+        if (payload?.state === "ranked" && [4, 5, 6].includes(payload.level) && Number.isSafeInteger(payload.position) && payload.position > 0) {
+          return { state: "ranked", level: payload.level, position: payload.position };
+        }
+        return { state: payload?.state === "absent" ? "absent" : "unavailable" };
+      },
       async getMyCharacter() {
         if (mode === "demo") {
           const saved = sanitizeAvatar(storageRead("arena-v1-demo-avatar", null));

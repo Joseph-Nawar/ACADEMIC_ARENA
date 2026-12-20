@@ -38,10 +38,16 @@ plus approved public names).
 Each upload replaces the previous unpublished draft. Only one draft is kept at a
 time, so coordinate if two publishers are working.
 
+A release label such as `Week 7` files the version under that week. Earlier weeks
+stay public and visitors can switch between them. The complete weekly import is
+an operator task: `weekly-leaderboards.md`.
+
 ## Correcting rankings
 
-- **Roll back**: Publication history → *Roll back to this* on a previous version.
-- **Withdraw**: *Withdraw live rankings* hides all standings immediately until
+- **Roll back**: Publication history → *Roll back to this*. On an earlier week
+  that is still live, later weeks leave the public site. On another version of a
+  week, only that week changes.
+- **Withdraw**: *Withdraw live rankings* hides every week immediately until
   the next publication. Use this for any takedown request, then investigate.
 
 ## Campus Wins moderation

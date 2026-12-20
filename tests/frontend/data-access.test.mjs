@@ -40,6 +40,8 @@ test("public_board_query_encodes_all_filters_and_allowlists_rows", async () => {
   assert.equal(observed.options.credentials, "same-origin");
   assert.deepEqual(result, {
     state: "ok",
+    week: null,
+    weeks: [],
     publishedAt: null,
     releaseLabel: null,
     rows: [{ position: 1, name: "Fictional Student", avatar: "amara", personalized: false }],
@@ -92,7 +94,7 @@ test("empty_public_responses_are_distinct_from_backend_unavailability", async ()
   });
   const board = await api.public.getLeaderboard({ level: "5" });
   const wins = await api.public.getWins("all");
-  assert.deepEqual(board, { state: "empty", publishedAt: null, releaseLabel: null, rows: [] });
+  assert.deepEqual(board, { state: "empty", week: null, weeks: [], publishedAt: null, releaseLabel: null, rows: [] });
   assert.deepEqual(wins, { state: "empty", posts: [] });
 });
 
