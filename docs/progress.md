@@ -2,7 +2,7 @@
 
 Keep short. Newest first.
 
-## 2026-12-20 — Weekly leaderboards (branch `feature/weekly-leaderboards`, not pushed, production unchanged)
+## 2026-12-20 — Weekly leaderboards (branch `feature/weekly-leaderboards`, in review, production unchanged)
 
 - Migration `202612200001` (additive): complete private rankings per week keyed by account, a live version per week, week-aware
   public read, own-rank read. `scripts/import-week.mjs` reads the official workbook. Week selector on the board; scores stay private.
