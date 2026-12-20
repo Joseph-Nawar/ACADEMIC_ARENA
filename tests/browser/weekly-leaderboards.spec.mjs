@@ -47,7 +47,9 @@ export async function runWeeklyLeaderboardTests(browser, baseUrl, root) {
     await waitFirst(page, "W6L4");
     let view = await shown(page);
     assert.deepEqual([view.subtitle, view.method, view.pressed], ["Week 6 · Quiz Leaderboard", "Ranked by score of weight, then grade sum.", ["Week 6"]], "the latest week is the default");
-    assert.equal(view.overflow, false, `${label}: no horizontal overflow`);
+    const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((item) => item.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+      .map((item) => `${item.tagName}#${item.id}.${item.className} ${Math.round(item.getBoundingClientRect().right)}/${document.documentElement.clientWidth}`).slice(0, 8).join("; "));
+    assert.equal(view.overflow, false, `${label}: no horizontal overflow (${wide})`);
     assert.deepEqual(await page.locator("#week-tabs button").allTextContents(), ["Week 5", "Week 6"]);
     await page.locator("#week-standing").waitFor({ state: "visible" });
     assert.match(await page.locator("#week-standing").textContent(), /not on the Week 6 leaderboard/);

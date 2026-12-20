@@ -206,6 +206,8 @@ html:not([data-character-access="on"]) [data-requires-student]{display:none!impo
 @media(max-width:700px){.kicker-long{display:none}.kicker-short{display:inline}}
 @media(max-width:500px){.eue-endorsement{padding:4px 8px;gap:6px;max-width:none;box-shadow:2px 2px 0 #0b1415}.eue-mark{font-size:24px}.eue-name{display:block;font-size:6.5px;letter-spacing:.3px;padding-left:6px;border-left-width:1.5px}.brand-type{font-size:12px}.brand-type strong{font-size:15px}}
 @media(max-width:360px){.eue-name{display:none}}
+/* Without Impact (Android, Linux) the title falls back to a wider font: keep it inside the narrowest screens. */
+@media(max-width:340px){#leaderboard-title{font-size:38px}}
 @media(min-width:941px){.eue-endorsement{grid-template-columns:1fr;gap:6px;padding:12px 14px 13px;margin-right:4px}.eue-mark{font-size:46px}.eue-name{border-left:0;border-top:2px solid #173456;padding:7px 0 0;font-size:10px;letter-spacing:1px}.eue-name br{display:none}.eue-name{line-height:1.35}}
 @media(min-width:941px) and (max-width:1250px){.eue-endorsement{padding:10px}.eue-mark{font-size:38px}.eue-name{font-size:8.5px;letter-spacing:.6px}}
 @media(min-width:941px){.brand-lockup{margin-bottom:22px}}
