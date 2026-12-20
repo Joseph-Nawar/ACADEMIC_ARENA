@@ -2,31 +2,44 @@
 
 Keep short. Newest first.
 
-## 2026-12-14 — Arena: Rise final acceptance corrections (local, not pushed)
+## 2026-12-20 — Weekly leaderboards (branch `feature/weekly-leaderboards`, in review, production unchanged)
+
+- Migration `202612200001` (additive): complete private rankings per week keyed by account, a live version per week, week-aware
+  public read, own-rank read. `scripts/import-week.mjs` reads the official workbook. Week selector on the board; scores stay private.
+- Local rehearsal with anonymized copies of both workbooks: Week 5 = 82, Week 6 = 76 (33/25/18); 73 returning, 3 new, 9 absent;
+  identities, credentials, characters and Week 5 rows unchanged; repeat, interruption, rollback and backup/restore pass.
+- Next (owner): review and merge, then `docs/operations/weekly-leaderboards.md` "First release".
+
+## 2026-12-17 — Arena: Rise accepted on hosted staging (PR #31, not merged)
+
+- Six migrations applied to staging only; preview `pr31-b4f673e` walked through with fictional accounts, 230-student check, both
+  engines. All switches off again. Findings (sign-up setting, layout shift) and manual device checks: `docs/operations/rise-staging-acceptance.md`.
+
+## 2026-12-14 — Arena: Rise final acceptance corrections 
 
 - Nameplate below the character; tier bar, carried momentum and archived circuit explained; artwork approval tied to
   exact files; masters optional for builds and tests. No migrations. Switches off.
 - History cleanup done (masters removed from branch history, local-only backups). Release PR next; merge with a regular merge commit.
 
-## 2026-12-14 — Arena: Rise Batch 4 (branch `feature/arena-rise`, local, not pushed)
+## 2026-12-14 — Arena: Rise Batch 4 (branch `feature/arena-rise`)
 
 - Owner-supplied Ascent artwork integrated, visual refinement, release preparation. No new migrations. Switches off.
 - Next (owner): play-through, device and screen-reader checks, then `docs/rise/16-release-plan.md`; approvals:
   `17-approvals.md`. Evidence: `08-verification.md`.
 
-## 2026-12-13 — Arena: Rise Batch 3 (branch `feature/arena-rise`, local, not pushed)
+## 2026-12-13 — Arena: Rise Batch 3 (branch `feature/arena-rise`)
 
 - Student experience, provisional Ascent artwork, migrations `202612140001`–`002`, `wrangler` 4.171.0. Switches off.
 - Evidence: `docs/rise/08-verification.md`; launch and demo: `14-student-experience.md`; next: `15-artwork-and-release.md`.
 
-## 2026-12-12 — Arena: Rise Batch 2 (branch `feature/arena-rise`, local, not pushed)
+## 2026-12-12 — Arena: Rise Batch 2 (branch `feature/arena-rise`)
 
 - Migrations `202612130001`–`004`, staff imports and Staff Desk section, private student API, all behind five switches
   that are off. No student screens. Evidence and limits: `docs/rise/08-verification.md`; guide: `10-operator-guide.md`.
 - Before real use: institutional attendance authorisation, policy and artwork approval (`docs/rise/09-open-questions.md`).
   Nothing applied to any hosted project.
 
-## 2026-12-12 — Arena: Rise Batch 1 (branch `feature/arena-rise`, local, not pushed)
+## 2026-12-12 — Arena: Rise Batch 1 (branch `feature/arena-rise`)
 
 - Pure progression engine, import contracts, simulator and three loopback-only fictional prototypes. No migration, BFF,
   asset or switch change; nothing under `rise/` enters a build. Arena Pass stays frozen. Index: `docs/rise/README.md`.

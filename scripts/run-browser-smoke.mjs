@@ -9,6 +9,7 @@ import { runDemoBrowserTests, runProductionBrowserTests } from "../tests/browser
 import { runM2AuthBrowserTests } from "../tests/browser/m2-auth.spec.mjs";
 import { runAccountUxBrowserTests } from "../tests/browser/v15-account-ux.spec.mjs";
 import { runBoardCharacterBrowserTests } from "../tests/browser/board-characters.spec.mjs";
+import { runWeeklyLeaderboardTests } from "../tests/browser/weekly-leaderboards.spec.mjs";
 import { runPublicCharacterBrowserTests } from "../tests/browser/v17-public-character.spec.mjs";
 import { runCharacterStudioV2DemoTests, runCharacterStudioV2ProductionTests } from "../tests/browser/v2-character-studio.spec.mjs";
 import { runIllustratedWardrobeTests } from "../tests/browser/v2-illustrated-wardrobe.spec.mjs";
@@ -180,6 +181,7 @@ try {
   await runM2AuthBrowserTests(browser, server.baseUrl);
   await runAccountUxBrowserTests(browser, server.baseUrl);
   await runBoardCharacterBrowserTests(browser, server.baseUrl);
+  await runWeeklyLeaderboardTests(browser, server.baseUrl, root);
   await runPublicCharacterBrowserTests(browser, server.baseUrl, root);
   await runCharacterStudioV2ProductionTests(browser, server.baseUrl);
   await runCharacterServerTests(browser, server.baseUrl, root);

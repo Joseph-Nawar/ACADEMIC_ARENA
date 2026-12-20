@@ -73,7 +73,11 @@
   const reactionTypes = ["heart", "clap", "fire"];
   const reactionIcons = ["❤️", "👏", "🔥"];
   // V1: one public board per level (4, 5, 6). Semester/module boards are a later version.
-  const boardState = { level: "4" };
+  // week: null follows the latest published week; otherwise the week the visitor chose ("2026-27:5").
+  const boardState = { level: "4", week: null };
+  let boardWeeks = [];
+  let shownWeek = null;
+  let standingRequest = 0;
   let boardSequence = 0;
   let lastBoardLoad = 0;
   let currentPage = "leaderboard";
@@ -301,6 +305,69 @@
     }
   }
 
+  const weekByKey = (key) => boardWeeks.find((item) => item.key === key) || null;
+
+  // One button per published week, from the server's list. A single week needs no choice.
+  function renderWeeks() {
+    const tabs = $("week-tabs");
+    const active = boardState.week || shownWeek;
+    const several = new Set(boardWeeks.map((item) => item.year)).size > 1;
+    tabs.hidden = boardWeeks.length < 2;
+    const signature = JSON.stringify(boardWeeks);
+    if (tabs.dataset.weeks !== signature) {
+      tabs.dataset.weeks = signature;
+      tabs.replaceChildren(...boardWeeks.map((item) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "tab";
+        button.dataset.week = item.key;
+        button.textContent = `Week ${item.week}${several ? ` · ${item.year}` : ""}`;
+        button.addEventListener("click", () => {
+          boardState.week = item.key;
+          void loadLeaderboard();
+        });
+        return button;
+      }));
+    }
+    for (const button of tabs.children) {
+      const on = button.dataset.week === active;
+      button.classList.toggle("active", on);
+      button.setAttribute("aria-pressed", String(on));
+      if (on && !tabs.hidden) tabs.scrollLeft = Math.max(0, button.offsetLeft - (tabs.clientWidth - button.offsetWidth) / 2);
+    }
+  }
+
+  function renderBoardHeading(week, releaseLabel) {
+    const label = week ? `Week ${week.week}` : releaseLabel;
+    // Only name a release (e.g. "Week 5") when a publication actually carries that label.
+    $("leaderboard-subtitle").textContent = label ? `${label} · Quiz Leaderboard` : "Quiz Leaderboard";
+    document.querySelector("#leaderboard-subtitle + span").textContent = week?.basis === "weight_then_grades"
+      ? "Ranked by score of weight, then grade sum." : "Ranked by quizzes attended, then quiz scores.";
+  }
+
+  // The signed-in student's own rank, always for the week on screen.
+  async function loadStanding() {
+    const request = ++standingRequest;
+    const box = $("week-standing");
+    const week = weekByKey(shownWeek);
+    if (!week || mode === "demo" || !characterAccess()) {
+      box.hidden = true;
+      box.textContent = "";
+      return;
+    }
+    let standing;
+    try {
+      standing = await api.student.getStanding(week.key);
+    } catch {
+      standing = { state: "unavailable" };
+    }
+    if (request !== standingRequest) return;
+    box.dataset.state = standing.state;
+    box.textContent = standing.state === "ranked" ? `Your Week ${week.week} rank: #${standing.position} in Level ${standing.level}.${standing.position > 10 ? " Only you can see this." : ""}`
+      : standing.state === "absent" ? `You’re not on the Week ${week.week} leaderboard. Your account, character and other weeks are unchanged.` : "";
+    box.hidden = !box.textContent;
+  }
+
   // quiet: refresh an already shown board in place, without a loading flash.
   // Any outcome other than a new board still clears it: withdrawn, empty or
   // unavailable standings are never left on screen.
@@ -316,12 +383,32 @@
     };
     if (!quiet) {
       clearBoard();
+      // The previous week's label and own rank leave with its rows.
+      standingRequest += 1;
+      $("week-standing").hidden = true;
+      if (boardState.week) renderBoardHeading(weekByKey(boardState.week), null);
+      renderWeeks();
       announce("ranking-status", "Loading approved standings…", "loading");
     }
-    const result = await api.public.getLeaderboard({ level: boardState.level });
+    const result = await api.public.getLeaderboard(boardState.week ? { level: boardState.level, week: boardState.week } : { level: boardState.level });
     if (sequence !== boardSequence) return;
-    // Only name a release (e.g. "Week 5") when a publication actually carries that label.
-    $("leaderboard-subtitle").textContent = result.releaseLabel ? `${result.releaseLabel} · Quiz Leaderboard` : "Quiz Leaderboard";
+    if (result.state !== "unavailable") {
+      boardWeeks = result.weeks || [];
+      if (boardState.week && !weekByKey(boardState.week)) {
+        // The chosen week is no longer published: go back to the latest one.
+        boardState.week = null;
+        shownWeek = null;
+        return loadLeaderboard();
+      }
+      shownWeek = result.week || null;
+    } else shownWeek = boardState.week;
+    renderWeeks();
+    renderBoardHeading(weekByKey(shownWeek), result.releaseLabel);
+    if (result.state === "ok") void loadStanding();
+    else {
+      standingRequest += 1;
+      $("week-standing").hidden = true;
+    }
     if (result.state !== "ok" || result.rows.length < 3) clearBoard();
     if (result.state === "unavailable") {
       announce("ranking-status", "Standings are temporarily unavailable. Please try again later.", "unavailable");
@@ -336,7 +423,7 @@
       return;
     }
     renderBoard(result.rows);
-    announce("ranking-status", `Showing the approved Level ${boardState.level} top ten.`, "ready");
+    announce("ranking-status", `Showing the approved ${weekByKey(shownWeek) ? `Week ${weekByKey(shownWeek).week} ` : ""}Level ${boardState.level} top ten.`, "ready");
   }
 
   function updateCharacterControls() {
@@ -529,7 +616,7 @@
     saved_private: ["SAVED PRIVATELY", "Only you can see it. Showing characters on public leaderboards isn’t switched on yet, so leaderboards show the default character."],
     display_off: ["PUBLIC DISPLAY OFF", "Saved to your account. Leaderboards show the default character for your rank. To change that, tick “Show my character on public leaderboards” and save."],
     awaiting_link: ["PUBLIC DISPLAY ON · NOT SHOWN YET", "Public display is on, but your character is not on a leaderboard yet. It appears only if you are in a published top 10 and staff have verified which ranking is yours. You don’t need to do anything else."],
-    public: ["PUBLIC NOW", "Your character is on the current leaderboard. Changes you save appear there the next time anyone loads it."],
+    public: ["PUBLIC NOW", "Your character is on a published leaderboard. Changes you save appear there the next time anyone loads it."],
     unknown: ["STATUS UNAVAILABLE", "We couldn’t check whether your character is public. Try again later."],
     checking: ["CHECKING…", "Checking whether your character is on the leaderboard."],
   });
@@ -683,6 +770,7 @@
     }
     renderAccountForms();
     void onSessionChanged();
+    void loadStanding();
   }
 
   // The server ended the session (expiry, revocation): show it honestly.

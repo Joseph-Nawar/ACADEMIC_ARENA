@@ -99,7 +99,9 @@ test("release A: a linked, opted-in student's saved look syncs to the public boa
   const week6 = await upload(example.replace(/^4,3,[^\n]+$/mu, "4,3,Fictional Newcomer"), "Week 6");
   assert.equal((await publish(week6)).status, 200);
   assert.ok((await board(4)).rows.every((row) => row.personalized === false), "links never carry over to a new week");
-  assert.equal(await state(alpha), "awaiting_link");
+  // Week 5 can still be viewed after Week 6 is published, so "public" stays the truthful answer.
+  assert.equal((await json(await api("/api/public/leaderboards?level=4&week=2026-27:5"))).rows[0].avatar, "zein");
+  assert.equal(await state(alpha), "public");
 
   // ---- rollback restores that version's links with the latest saved look
   assert.equal((await publish(week5)).status, 200);

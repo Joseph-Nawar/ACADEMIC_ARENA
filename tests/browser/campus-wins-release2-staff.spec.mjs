@@ -468,6 +468,18 @@ async function prompts(browser, baseUrl, root) {
   // Admin-only blocks are absent for a moderator.
   assert.equal(await page.locator("#prompts-admin").isVisible(), false);
   await shot(page, root, "prompts-desktop", "#staff-prompts");
+  // A background reload that answers late never closes a picker the moderator has already opened.
+  let release; state.holds["/api/staff/prompts"] = new Promise((resolve) => { release = resolve; });
+  const late = page.waitForResponse((response) => response.url().endsWith("/api/staff/prompts"));
+  await page.locator("#staff-nav").evaluate((el) => el.click());
+  const open = page.locator("#prompts-schedule .sw-week").first();
+  await open.getByRole("button", { name: /Change the prompt/ }).click();
+  await open.locator("select").selectOption("p_proud");
+  delete state.holds["/api/staff/prompts"]; release(); await (await late).finished();
+  await page.evaluate(() => new Promise((resolve) => setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(resolve)), 50)));
+  assert.equal(await open.locator("select").count(), 1, "the open picker survives a background reload");
+  assert.equal(await open.locator("select").inputValue(), "p_proud");
+  await open.getByRole("button", { name: "CANCEL" }).click();
   // Schedule a prompt from the bank.
   const first = page.locator("#prompts-schedule .sw-week").first();
   await first.getByRole("button", { name: /Change the prompt/ }).click();
