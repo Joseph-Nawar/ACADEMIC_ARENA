@@ -43,7 +43,7 @@ select ok(not exists (select 1 from unnest(array['anon', 'authenticated', 'servi
   where has_table_privilege(r, 'app_private.feature_flag_dependencies', p)), 'no browser or service role can touch the dependencies');
 
 -- 5-6. All eleven flags exist and are off; the effective state is false everywhere.
-select is((select count(*)::int || '/' || count(*) filter (where not enabled)::int from app_private.feature_flags), '11/11', 'eleven flags, all off');
+select is((select count(*)::int || '/' || count(*) filter (where not enabled)::int from app_private.feature_flags), '16/16', 'sixteen flags (eleven Campus Wins, five Rise), all off');
 select ok(not exists (select 1 from app_private.feature_flags where app_private.feature_enabled(flag_key))
   and not app_private.feature_enabled('no_such_flag') and not app_private.feature_enabled(null), 'every effective state is false; unknown and null are false');
 

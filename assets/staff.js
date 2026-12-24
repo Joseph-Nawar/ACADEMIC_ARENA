@@ -814,6 +814,7 @@
       if (canPublish) void loadHistory();
       // The Release 2 panels (moderation queue, recognition, prompts) live in assets/staff-wins.js.
       if (canModerate) window.AcademicArenaStaffWins?.refresh();
+      if (canPublish) window.AcademicArenaStaffRise?.refresh();
       if (isAdmin) loadRecognition();
     });
   }
@@ -839,11 +840,13 @@
     if (verifiedStaff && user.role === "admin") { void loadLinkPublications(); void loadRewardPublications(); }
     if (!verifiedStaff) {
       window.AcademicArenaStaffWins?.onSession({ api, status, canModerate: false, isAdmin: false });
+      window.AcademicArenaStaffRise?.onSession({ api, canImport: false });
       if (!$("page-staff").hidden) showPage("leaderboard");
       return;
     }
     bind();
     window.AcademicArenaStaffWins?.onSession({ api, status, canModerate, isAdmin });
+    window.AcademicArenaStaffRise?.onSession({ api, canImport: canPublish });
     if (isAdmin) loadRecognition();
     status("Signed in with staff verification.", "ready");
   }

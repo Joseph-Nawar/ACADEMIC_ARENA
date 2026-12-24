@@ -31,9 +31,9 @@ jobs:
       - name: Install pinned dependencies
         run: npm ci
 
-      # The live suite includes a real-app browser test (r2-live-app); same pinned install as the validate job.
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+      # The live suite drives the real app in a browser (r2-live-app, and the Rise tests in WebKit as well).
+      - name: Install Playwright Chromium and WebKit
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Start local Supabase and test fictional identities
         run: npm run test:m2:local

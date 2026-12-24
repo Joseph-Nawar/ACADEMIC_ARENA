@@ -1,0 +1,23 @@
+/* Staff Desk: Arena Rise. Classes only: no inline styles. */
+.rise-panel .button-solid,.rise-panel .outline-btn{min-height:44px}
+.rise-panel :focus-visible{outline:3px solid #156b70;outline-offset:2px}
+.rise-panel select,.rise-panel input[type=text],.rise-panel input[type=number],.rise-panel input[type=file]{border:2px solid var(--ink);background:var(--cream);padding:8px;font:inherit;min-width:0;width:100%;min-height:44px;border-radius:0;color:var(--ink)}
+.rise-panel details{border:2px solid var(--line);padding:8px 12px;margin:12px 0}
+.rise-panel summary{font-weight:900;min-height:44px;display:flex;align-items:center;cursor:pointer}
+.rise-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin:12px 0}
+.rise-facts dt{font-size:10px;letter-spacing:1.1px;text-transform:uppercase;font-weight:900;color:#4e5b57}
+.rise-facts dd{margin:2px 0 0;font-weight:900;overflow-wrap:anywhere}
+.rise-actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.rise-confirm{display:inline-flex;flex-wrap:wrap;gap:8px}
+.rise-panel .optin-row{display:flex;gap:10px;align-items:flex-start;min-height:44px;font-weight:800;text-transform:none;letter-spacing:0;font-size:14px;overflow-wrap:anywhere}
+.rise-reason{max-width:320px;margin:8px 0 12px}
+.rise-status{font-weight:800;margin:12px 0;min-height:20px}
+.rise-status[data-state=error]{color:#9b2c1f}
+.rise-status:empty{margin:0;min-height:0}
+.rise-panel ul,.rise-panel p{overflow-wrap:anywhere}
+.rise-week-editor{flex:1 1 100%;margin:0}
+.rise-sample{border-left:6px solid #c4432f;background:#fff1cf;padding:10px 14px;font-weight:900;color:#182526}
+#rise-committed table{border-collapse:collapse;font-size:13px}
+#rise-committed th,#rise-committed td{border-bottom:1px solid #c4c7bb;padding:4px 18px 4px 0;text-align:left}
+/* WebKit ignores min-height on a native menulist. */
+.rise-panel select{-webkit-appearance:menulist-button;height:44px}

@@ -34,7 +34,7 @@ await copyFile(join(root, "public", "_headers"), join(outDir, "_headers"));
 
 const sourceAssets = join(root, "assets");
 const targetAssets = join(outDir, "assets");
-const packagedRootAssets = new Set(["app.css", "staff-wins.css", "app.js", "win-text.js", "win-catalog.js", "data-access.js", "campus-wins-core.js", "campus-wins-ui.js", "notifications.js", "composer-v2.js", "display-names.js", "character-suggestions.js", "staff-wins.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
+const packagedRootAssets = new Set(["app.css", "staff-wins.css", "staff-rise.css", "app.js", "win-text.js", "win-catalog.js", "data-access.js", "campus-wins-core.js", "campus-wins-ui.js", "notifications.js", "composer-v2.js", "display-names.js", "character-suggestions.js", "staff-wins.js", "staff-rise.js", "rise.css", "rise-art-map.js", "rise.js", "rise-pass.js", "rise-collection.js", "staff.js", "studio-v2.js", "avatar-v2/catalog.js", "avatar-v2/render.js", "avatar-v2/illustrated-manifest.js", "avatar-v2/illustrated.js", "avatar-v2/hybrid-manifest.js", "avatar-v2/hybrid.js"]);
 await mkdir(targetAssets, { recursive: true });
 await cp(sourceAssets, targetAssets, {
   recursive: true,
@@ -48,6 +48,8 @@ await cp(sourceAssets, targetAssets, {
       // assets/competitors/ (code-generated anonymous figures) is no longer
       // shipped: the neutral fallback is illustrated (avatar-v2/illustrated/neutral).
       relative === "avatar-v2" ||
+      // Arena: Rise season artwork (images and its manifest only; shown only when the server enables Rise).
+      relative === "rise" || relative.startsWith("rise/") ||
       relative === "avatar-v2/illustrated" || relative.startsWith("avatar-v2/illustrated/") ||
       packagedRootAssets.has(relative);
   },

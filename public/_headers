@@ -20,5 +20,11 @@
 /assets/*.css
   ! Cache-Control
   Cache-Control: no-cache
+/assets/rise/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/assets/rise/manifest.json
+  ! Cache-Control
+  Cache-Control: no-cache
 /fixtures/demo/*
   Cache-Control: no-store
