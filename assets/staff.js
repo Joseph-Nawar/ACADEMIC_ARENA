@@ -4,6 +4,8 @@
   "use strict";
 
   const $ = (id) => document.getElementById(id);
+  // Display only: the 2026-27 release labelled "Week 6" is shown as Week 10. Stored labels and reward periods keep "Week 6".
+  const shownLabel = (item) => item.academicYear === "2026-27" && item.releaseLabel === "Week 6" ? "Week 10" : item.releaseLabel || "";
   const stateLabels = { live: "Live", week_live: "Live (earlier week)", draft: "Draft", previous: "Previous", withdrawn: "Withdrawn" };
   let api = null;
   let showPage = () => {};
@@ -80,8 +82,8 @@
         const when = item.publishedAt ? new Date(item.publishedAt).toLocaleString("en-GB") : "not published";
         const actions = item.state === "live" || item.format !== "level_only" ? [] : [button(item.state === "draft" ? "PUBLISH" : "ROLL BACK TO THIS", async () => {
           const question = item.state === "week_live"
-            ? `Roll back to version ${item.version} (${item.releaseLabel})? Every later week leaves the public site until you publish it again.`
-            : `Make version ${item.version} the live rankings for ${item.releaseLabel || "the board"}? Other weeks stay available.`;
+            ? `Roll back to version ${item.version} (${shownLabel(item)})? Every later week leaves the public site until you publish it again.`
+            : `Make version ${item.version} the live rankings for ${shownLabel(item) || "the board"}? Other weeks stay available.`;
           if (!window.confirm(question)) return;
           try {
             await api.staff.publishLeaderboard(item.id);
@@ -95,7 +97,7 @@
           textNode("strong", `v${item.version}`),
           stateTag(item.state, stateLabels[item.state]),
           textNode("span", item.format === "level_only"
-            ? `${item.releaseLabel || ""} · ${item.academicYear} · ${item.rowCount} rows · ${when}`
+            ? `${shownLabel(item)} · ${item.academicYear} · ${item.rowCount} rows · ${when}`
             : `legacy semester/module format · ${item.academicYear} · ${when}`),
         ], actions));
       }
@@ -178,7 +180,7 @@
       for (const item of (await api.staff.publicationHistory()).filter((entry) => entry.format === "level_only")) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = `v${item.version} · ${item.releaseLabel || ""} · ${stateLabels[item.state]}`;
+        option.textContent = `v${item.version} · ${shownLabel(item)} · ${stateLabels[item.state]}`;
         option.dataset.version = String(item.version);
         select.append(option);
       }
@@ -399,7 +401,7 @@
       for (const item of publications) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = `v${item.version} · ${item.releaseLabel || ""} · ${stateLabels[item.state]}`;
+        option.textContent = `v${item.version} · ${shownLabel(item)} · ${stateLabels[item.state]}`;
         select.append(option);
       }
       await loadCurrentLinks();
@@ -525,7 +527,7 @@
       for (const item of publications) {
         const option = document.createElement("option");
         option.value = item.id;
-        option.textContent = `v${item.version} · ${item.releaseLabel || ""} · ${stateLabels[item.state]}`;
+        option.textContent = `v${item.version} · ${shownLabel(item)} · ${stateLabels[item.state]}`;
         option.dataset.period = item.releaseLabel ? `${slug(item.academicYear)}:${slug(item.releaseLabel)}`.slice(0, 64) : "";
         option.dataset.label = item.releaseLabel || `Version ${item.version}`;
         select.append(option);

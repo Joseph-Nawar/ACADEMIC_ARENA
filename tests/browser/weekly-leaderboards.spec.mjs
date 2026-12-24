@@ -46,13 +46,13 @@ export async function runWeeklyLeaderboardTests(browser, baseUrl, root) {
     const { page, state, context } = await open(browser, baseUrl, { viewport, signedIn: true });
     await waitFirst(page, "W6L4");
     let view = await shown(page);
-    assert.deepEqual([view.subtitle, view.method, view.pressed], ["Week 6 · Quiz Leaderboard", "Ranked by score of weight, then grade sum.", ["Week 6"]], "the latest week is the default");
+    assert.deepEqual([view.subtitle, view.method, view.pressed], ["Week 10 · Quiz Leaderboard", "Ranked by score of weight, then grade sum.", ["Week 10"]], "the latest week is the default");
     const wide = await page.evaluate(() => [...document.querySelectorAll("body *")].filter((item) => item.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
       .map((item) => `${item.tagName}#${item.id}.${item.className} ${Math.round(item.getBoundingClientRect().right)}/${document.documentElement.clientWidth}`).slice(0, 8).join("; "));
     assert.equal(view.overflow, false, `${label}: no horizontal overflow (${wide})`);
-    assert.deepEqual(await page.locator("#week-tabs button").allTextContents(), ["Week 5", "Week 6"]);
+    assert.deepEqual(await page.locator("#week-tabs button").allTextContents(), ["Week 5", "Week 10"]);
     await page.locator("#week-standing").waitFor({ state: "visible" });
-    assert.match(await page.locator("#week-standing").textContent(), /not on the Week 6 leaderboard/);
+    assert.match(await page.locator("#week-standing").textContent(), /not on the Week 10 leaderboard/);
     assert.doesNotMatch(await page.locator("#week-standing").textContent(), /#\d/, "never an incorrect rank");
     await page.screenshot({ path: join(root, "test-results", `weekly-${label}-week6.png`) });
     const weekSixArt = view.firstArt;
@@ -74,20 +74,20 @@ export async function runWeeklyLeaderboardTests(browser, baseUrl, root) {
     await context.close();
   }
 
-  // A slow Week 5 answer must never land under the Week 6 label.
+  // A slow Week 5 answer must never land under the Week 10 label.
   let release; const gate = new Promise((resolve) => { release = resolve; });
   const slow = await open(browser, baseUrl, { viewport: { width: 1280, height: 900 }, hold: { 5: gate } });
   await waitFirst(slow.page, "W6L4");
   await slow.page.locator("#week-tabs button", { hasText: "Week 5" }).click();
   let view = await shown(slow.page);
   assert.deepEqual([view.podium, view.subtitle], [false, "Week 5 · Quiz Leaderboard"], "old rows are gone while the new week loads");
-  await slow.page.locator("#week-tabs button", { hasText: "Week 6" }).click();
+  await slow.page.locator("#week-tabs button", { hasText: "Week 10" }).click();
   await waitFirst(slow.page, "W6L4");
   const late = slow.page.waitForResponse((response) => response.url().includes("week=2026-27%3A5"));
   release(); await late;
   await slow.page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   view = await shown(slow.page);
-  assert.deepEqual([view.first.includes("W6L4"), view.subtitle, view.pressed], [true, "Week 6 · Quiz Leaderboard", ["Week 6"]]);
+  assert.deepEqual([view.first.includes("W6L4"), view.subtitle, view.pressed], [true, "Week 10 · Quiz Leaderboard", ["Week 10"]]);
   assert.equal(await slow.page.locator("#week-standing").isVisible(), false, "signed-out visitors get no own-rank line");
 
   // The chosen week is taken down while the page is open: fall back to the latest one.

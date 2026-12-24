@@ -303,6 +303,8 @@
   }
 
   const weekByKey = (key) => boardWeeks.find((item) => item.key === key) || null;
+  // Display only: the release stored as 2026-27 week 6 is shown as Week 10. Its key, order and data stay as they are.
+  const weekName = (item) => `Week ${item.key === "2026-27:6" ? 10 : item.week}`;
 
   // One button per published week, from the server's list. A single week needs no choice.
   function renderWeeks() {
@@ -318,7 +320,7 @@
         button.type = "button";
         button.className = "tab";
         button.dataset.week = item.key;
-        button.textContent = `Week ${item.week}${several ? ` · ${item.year}` : ""}`;
+        button.textContent = `${weekName(item)}${several ? ` · ${item.year}` : ""}`;
         button.addEventListener("click", () => {
           boardState.week = item.key;
           void loadLeaderboard();
@@ -335,7 +337,7 @@
   }
 
   function renderBoardHeading(week, releaseLabel) {
-    const label = week ? `Week ${week.week}` : releaseLabel;
+    const label = week ? weekName(week) : releaseLabel;
     // Only name a release (e.g. "Week 5") when a publication actually carries that label.
     $("leaderboard-subtitle").textContent = label ? `${label} · Quiz Leaderboard` : "Quiz Leaderboard";
     document.querySelector("#leaderboard-subtitle + span").textContent = week?.basis === "weight_then_grades"
@@ -360,8 +362,8 @@
     }
     if (request !== standingRequest) return;
     box.dataset.state = standing.state;
-    box.textContent = standing.state === "ranked" ? `Your Week ${week.week} rank: #${standing.position} in Level ${standing.level}.${standing.position > 10 ? " Only you can see this." : ""}`
-      : standing.state === "absent" ? `You’re not on the Week ${week.week} leaderboard. Your account, character and other weeks are unchanged.` : "";
+    box.textContent = standing.state === "ranked" ? `Your ${weekName(week)} rank: #${standing.position} in Level ${standing.level}.${standing.position > 10 ? " Only you can see this." : ""}`
+      : standing.state === "absent" ? `You’re not on the ${weekName(week)} leaderboard. Your account, character and other weeks are unchanged.` : "";
     box.hidden = !box.textContent;
   }
 
@@ -420,7 +422,7 @@
       return;
     }
     renderBoard(result.rows);
-    announce("ranking-status", `Showing the approved ${weekByKey(shownWeek) ? `Week ${weekByKey(shownWeek).week} ` : ""}Level ${boardState.level} top ten.`, "ready");
+    announce("ranking-status", `Showing the approved ${weekByKey(shownWeek) ? `${weekName(weekByKey(shownWeek))} ` : ""}Level ${boardState.level} top ten.`, "ready");
   }
 
   function updateCharacterControls() {
